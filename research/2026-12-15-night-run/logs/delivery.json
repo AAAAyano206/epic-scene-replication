@@ -1,0 +1,158 @@
+{
+  "deliveries": {
+    "film": {
+      "path": "research/2026-12-15-night-run/outputs/film.mp4",
+      "sha256": "4a9912edb399b7ead58f114b728e6021334a0fb9e81f343df25fb67eea1058de",
+      "bytes": 201283175,
+      "duration": 60.0,
+      "expected_duration": 60.0,
+      "duration_passed": true,
+      "decode": {
+        "decoded_frames": 1440,
+        "expected_frames": 1440,
+        "measured_fps": 24.0,
+        "expected_fps": 24,
+        "width": 1920,
+        "height": 960,
+        "consecutive_exact_duplicates": [],
+        "passed": true
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "passed": true
+      },
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 960,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "1440"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "2813"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "passed": true
+    },
+    "turn": {
+      "path": "research/2026-12-15-night-run/outputs/turn.mp4",
+      "sha256": "d9d5dfa6f5b068ca2cc62b2643741e4374057b4c8cabe3125a143ca4de0fd27b",
+      "bytes": 51550257,
+      "duration": 8.0,
+      "expected_duration": 8.0,
+      "duration_passed": true,
+      "decode": {
+        "decoded_frames": 384,
+        "expected_frames": 384,
+        "measured_fps": 48.0,
+        "expected_fps": 48,
+        "width": 1920,
+        "height": 960,
+        "consecutive_exact_duplicates": [],
+        "passed": true
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "passed": true
+      },
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 960,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "48/1",
+            "nb_read_frames": "384"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "375"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      },
+      "passed": true
+    },
+    "quarter": {
+      "path": "research/2026-12-15-night-run/outputs/quarter.mp4",
+      "sha256": "fa7d3877cfbf571cd492aa46f2fc5a9223e959d84e83e82da634f4d98fcd9c39",
+      "bytes": 98679401,
+      "duration": 32.0,
+      "expected_duration": 32.0,
+      "duration_passed": true,
+      "decode": {
+        "decoded_frames": 768,
+        "expected_frames": 768,
+        "measured_fps": 24.0,
+        "expected_fps": 24,
+        "width": 1920,
+        "height": 960,
+        "consecutive_exact_duplicates": [],
+        "passed": true
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "passed": true
+      },
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 960,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "768"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "1500"
+          }
+        ],
+        "format": {
+          "duration": "32.000000"
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

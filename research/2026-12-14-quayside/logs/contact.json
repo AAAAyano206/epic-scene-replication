@@ -1,0 +1,231 @@
+{
+  "state": "success",
+  "prompt_id": "e1fe46c7-2668-4053-854a-612c48dff162",
+  "file": "h3_curve_29643bd9dc3347ce876d8e5c7b488f9b_00001_.mp4",
+  "seed": 26121485,
+  "prompt_sha256": "7614bec98fe4ac41ebe70f4d74dbac09af07beab4972035e43e555a5eedc433d",
+  "sha256": "4cb211439ebb42b78d120ec5baf9ce6f3943658210d34dc76ce65cb2da7889bb",
+  "bytes": 4477016,
+  "events_ms": {
+    "execution_start": 1797263860498,
+    "execution_cached": 1797263860752,
+    "execution_success": 1797264060819
+  },
+  "run_ms": 200321,
+  "workflow": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MultiNPUParallelConfig",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "clip": [
+          "2",
+          0
+        ],
+        "video_vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "npu_count": "2"
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "5",
+          1
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "prompt": "在码头公路上实拍特技车祸。一镜到底，完全连续的碰撞动作，摄影车向后移动，与事故同步。红车飞速从左侧驶出镜头，银色轿车横着滑过积水，后方黑色越野车从右后冲向画面左侧，来不及刹车，车头右角猛烈撞在银色轿车尾部。直到接触前两车完全分离。撞上的瞬间银车后备箱铁皮向内深陷，车灯和玻璃渣飞溅，黑色越野车一侧车轮被顶起。银车始终留在左侧，保持四门银色轿车造型，黑色越野车在右侧，阳光在轮胎水雾中折射。写实胶片，只有实景马达、持续的刹车尖叫和结尾的撞击声音。",
+        "width": 1344,
+        "height": 768,
+        "length": 158,
+        "first_frame": [
+          "19",
+          0
+        ],
+        "last_frame": [
+          "20",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 26121485
+      }
+    },
+    "9": {
+      "class_type": "MiniMaxH3TurboSampler",
+      "inputs": {}
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "scheduler": "beta",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "conditioning": [
+          "7",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "11",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "7",
+          1
+        ]
+      }
+    },
+    "13": {
+      "class_type": "MiniMaxH3VAEDecodeParallel",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "model": [
+          "5",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          3
+        ]
+      }
+    },
+    "15": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "13",
+          0
+        ],
+        "audio": [
+          "14",
+          0
+        ],
+        "fps": 24.0,
+        "bit_depth": 8
+      }
+    },
+    "16": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "15",
+          0
+        ],
+        "filename_prefix": "h3_curve_29643bd9dc3347ce876d8e5c7b488f9b",
+        "format": "mp4",
+        "codec": "auto"
+      }
+    },
+    "19": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "h3-bridge/29643bd9dc3347ce876d8e5c7b488f9b/2da61ad20677ea171585993e913b6a4daf85f7c88c31268708cea03f9e2e305f.png"
+      }
+    },
+    "20": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "h3-bridge/29643bd9dc3347ce876d8e5c7b488f9b/21618960fda8ff4d0cc59e1f8059dc003ccb58204fa8b7bd4dbcb97b4a4efff1.png"
+      }
+    }
+  }
+}

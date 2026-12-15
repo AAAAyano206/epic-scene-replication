@@ -1,0 +1,47 @@
+{
+  "objects_added": 52,
+  "detached_pieces": 32,
+  "materials_added": 11,
+  "vehicles": {
+    "silver": {
+      "damage_frames": [
+        137,
+        144,
+        146,
+        148
+      ],
+      "layers": 8
+    },
+    "black": {
+      "damage_frames": [
+        138,
+        188,
+        207,
+        243
+      ],
+      "layers": 7
+    },
+    "amber": {
+      "damage_frames": [
+        186
+      ],
+      "layers": 1
+    },
+    "bus": {
+      "damage_frames": [
+        145,
+        147
+      ],
+      "layers": 4
+    }
+  },
+  "contact_calibration_changed": false,
+  "base_vehicle_meshes_edited": false,
+  "root_animation_actions_changed": false,
+  "seconds": 0.705,
+  "limitations": [
+    "Damage is event-timed visual geometry and does not feed forces back to MuJoCo.",
+    "Crack curves lie just above the glass and do not split the source glass topology.",
+    "Detached pieces use a deterministic ballistic bake with road-height clamping."
+  ]
+}

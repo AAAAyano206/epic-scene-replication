@@ -1,0 +1,224 @@
+{
+  "source": "16be5982aeaacd080be82095105351b2e9cbc821831162d6ced1ac81e6a40767",
+  "blender": "4.5.3 LTS",
+  "light": {
+    "hdri": "urban_street_03.hdr",
+    "sha": "65d92f6ca47c6f2577b8863d98b1bcf611028ad3a39646a7a6a9fee456ddbc82",
+    "exposure": 0.44999998807907104
+  },
+  "fastback": {
+    "source_sha256": "ecf099c15c25ef42f42d5778932b2907307d03468c9abd86776c83db1f69c12d",
+    "converted": "a62bbe63204d03c9cd0f4d1b44865000bba96d32c175c3b7ed26d858d8f01cf3",
+    "compression": {
+      "bonnet": {
+        "max_m": 0.46,
+        "affected": 7,
+        "vertices": 8222
+      }
+    },
+    "fit": {
+      "186": 0.27028125000000003,
+      "187": 0.22047656249999997,
+      "188": 0.18162890625,
+      "189": 0.18461718749999997,
+      "190": 0.16967578125,
+      "181": 0.018105410666693588,
+      "182": 0.0675703125,
+      "183": 0.135140625,
+      "184": 0.2027109375,
+      "185": 0.25217583933330645,
+      "191": 0.15830965910973568,
+      "192": 0.12725683593749998,
+      "193": 0.084837890625,
+      "194": 0.04241894531250002,
+      "195": 0.011366122140264327
+    }
+  },
+  "lead": {
+    "triangles": 358788,
+    "parts": 51,
+    "wheels": 4,
+    "source_sha": "cafe3f48da6797aa9bde75ca768bc5b57db366575fd233e90df186ae988a876e",
+    "decoded_sha": "9af9cbc7eb3d45de5dcbd39a3dc91bb764610a3d7b7390a59e2d9acf2dad1341"
+  },
+  "district": {
+    "version": 1,
+    "seed": 26121431,
+    "collection": "Aftershock / district detail",
+    "objects_before": 4730,
+    "objects_added": 1,
+    "triangles_before": 8385786,
+    "triangles_added": 14536,
+    "materials_added": 13,
+    "materials_upgraded": [
+      "geo-harbor-facade-0",
+      "geo-harbor-facade-1",
+      "geo-harbor-facade-2",
+      "geo-harbor-facade-3",
+      "geo-harbor-roof-0",
+      "geo-harbor-roof-1",
+      "geo-harbor-roof-2",
+      "geo-harbor-roof-3",
+      "HC.harbor.137.wall-brick",
+      "HC.harbor.137.wall-honey",
+      "HC.harbor.137.wall-sandstone",
+      "HC.harbor.137.wall-smoke",
+      "HC.harbor.137.window-glass",
+      "HC.harbor.137.window-warm"
+    ],
+    "storefront_shadowboxes": 24,
+    "drainpipes": 30,
+    "upper_window_sills": 182,
+    "road_repairs": 23,
+    "crack_segments": 82,
+    "puddles": 5,
+    "roof_items": 21,
+    "minimum_abs_x_storefront_m": 14.43,
+    "vehicle_corridor_half_width_m": 10.85,
+    "minimum_horizontal_clearance_m": 3.58,
+    "road_height_changed": false,
+    "dynamic_objects_changed": false,
+    "external_files_added": [],
+    "existing_pbr_surfaces": [
+      "Poly Haven aerial_asphalt_01 CC0",
+      "Poly Haven pavement_02 CC0"
+    ],
+    "limitations": [
+      "Facade and roof additions are authored detail, not survey data.",
+      "Puddles, road repairs, and cracks are render surfaces and do not change vehicle collision geometry.",
+      "Store interiors are shallow display shadowboxes and do not represent complete rooms."
+    ]
+  },
+  "wreck": {
+    "objects_added": 52,
+    "detached_pieces": 32,
+    "materials_added": 11,
+    "vehicles": {
+      "silver": {
+        "damage_frames": [
+          137,
+          144,
+          146,
+          148
+        ],
+        "layers": 8
+      },
+      "black": {
+        "damage_frames": [
+          138,
+          188,
+          207,
+          243
+        ],
+        "layers": 7
+      },
+      "amber": {
+        "damage_frames": [
+          186
+        ],
+        "layers": 1
+      },
+      "bus": {
+        "damage_frames": [
+          145,
+          147
+        ],
+        "layers": 4
+      }
+    },
+    "contact_calibration_changed": false,
+    "base_vehicle_meshes_edited": false,
+    "root_animation_actions_changed": false,
+    "seconds": 0.564,
+    "limitations": [
+      "Damage is event-timed visual geometry and does not feed forces back to MuJoCo.",
+      "Crack curves lie just above the glass and do not split the source glass topology.",
+      "Detached pieces use a deterministic ballistic bake with road-height clamping."
+    ]
+  },
+  "hardware": {
+    "brake_systems": 0
+  },
+  "weather": {
+    "surfaces": {
+      "Aftershock / district / puddle": [
+        "asphalt_02",
+        3.5
+      ],
+      "Aftershock / district / repair": [
+        "asphalt_02",
+        3.5
+      ],
+      "Aftershock / district / tar": [
+        "asphalt_02",
+        3.5
+      ],
+      "geo-harbor-facade-0": [
+        "factory_brick",
+        1.8
+      ],
+      "geo-harbor-facade-1": [
+        "dark_brick_wall",
+        1.65
+      ],
+      "geo-harbor-facade-2": [
+        "factory_brick",
+        1.8
+      ],
+      "geo-harbor-facade-3": [
+        "large_sandstone_blocks",
+        3.6
+      ],
+      "HC.harbor.137.wall-brick": [
+        "factory_brick",
+        1.8
+      ],
+      "HC.harbor.137.wall-honey": [
+        "large_sandstone_blocks",
+        3.6
+      ],
+      "HC.harbor.137.wall-sandstone": [
+        "large_sandstone_blocks",
+        3.6
+      ],
+      "HC.harbor.137.wall-smoke": [
+        "dark_brick_wall",
+        1.65
+      ]
+    },
+    "photos": {
+      "large_sandstone_blocks_disp.jpg": "f495a9e4749fb8bf1dbfa89246bcdb5c52eb7a1aa18333a3fffa5020df429a50",
+      "large_sandstone_blocks_diff.jpg": "2ad242551c841b0c3227bdaec693acc4a4fff3fee6a9576aa501310af2595ee9",
+      "factory_brick_diff.jpg": "3de1dbf92a786ce7785bac87447961f496404cb4f76dc80510f6e967e6577e6a",
+      "factory_brick_disp.jpg": "e280cda9cc63f375f00f559bc6d8b2fccd20dd4cf9cf717f75f7c50fba984f29",
+      "asphalt_02_disp.jpg": "9e651a0fdb6f9749e9cd7a85b0f470b76c4b1a96837bd7ff30fb5f6bea92d3f1",
+      "asphalt_02_diff.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "dark_brick_wall_disp.jpg": "4ce0458032a9452437bf09be6bb0efd329a2a67e583b60b9750572bc28e7d89f",
+      "dark_brick_wall_diff.jpg": "5ec2718d497fadae9492d0b6977a1de3f0867c9ccbf65a835f9bbe48d632a228"
+    },
+    "reactions": [
+      "Walker 06",
+      "Walker 07",
+      "Walker 08",
+      "Walker 09",
+      "Walker 21",
+      "Walker 22",
+      "Walker 23"
+    ]
+  },
+  "director": {
+    "angles": [
+      "avenue",
+      "hunt",
+      "pivot",
+      "blockade"
+    ],
+    "seam_polygons": 4800,
+    "pilot_polygons": 2342
+  },
+  "seconds": 5.301979834010126,
+  "stats": "Scene Collection | Verts:2,117,787 | Faces:1,955,449 | Tris:3,208,312 | Objects:51/4,842 | Duration: 00:16+00 (Frame 1/384) | Memory: 758.4 MiB | 4.5.3",
+  "external": [],
+  "sha": "ba650885e443ebe7635953bd1d73c08bf4abcb60c231dc68f4ff41001247bfb5",
+  "objects": 4798
+}

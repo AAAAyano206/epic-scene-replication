@@ -1,0 +1,10095 @@
+{
+  "schema_version": 1,
+  "input": {
+    "video": "research/2026-12-14-curve-scale/outputs/cars-5-6s.mp4",
+    "video_sha256": "68598981c1f505732c8e161eddeff9878f5d46b3da9fa10d91c30244d553f8c3",
+    "expected": "research/2026-12-14-curve-scale/logs/high-5-render.json",
+    "expected_sha256": "d531f8e284ed9af9c1a19ee3e40b3c620fc5c405f4d6fa8e2fdbeaa696c2c55f",
+    "width": 1344,
+    "height": 768,
+    "fps": 24.0,
+    "frames": 144,
+    "expected_count": 5
+  },
+  "policy": {
+    "meaning": "same-frame spatial coverage, not vehicle identity",
+    "match": "greedy one-to-one pairs in descending IoU",
+    "iou_threshold": 0.3,
+    "box_coordinates": "pixel xyxy; expected converted from id,x,y,w,h,area",
+    "detector_confidence": 0.12,
+    "cross_source_merge_iou": 0.5,
+    "center_crop_enabled": true,
+    "center_crop_x_fraction": [
+      0.25,
+      0.75
+    ],
+    "known_error": "detector boxes and render mask bounds differ; occlusion, tiny distant cars, stylization, glare, and crop-edge truncation can lower IoU"
+  },
+  "detector": {
+    "name": "OpenCV Zoo YOLOX-S INT8, COCO",
+    "model_sha256": "dcaae0aaa2fea4167f89235ee340eb869d3707b25712218d4c7ce921ac90e2ba",
+    "opencv": "5.1.0",
+    "confidence": 0.12,
+    "nms": 0.5
+  },
+  "summary": {
+    "expected_instances": 720,
+    "detected_instances": 51,
+    "matched_instances": 51,
+    "spatial_coverage": 0.070833,
+    "mean_matched_iou": 0.727447,
+    "main_3_ids": [
+      1,
+      2,
+      3
+    ],
+    "main_3_matched_instances": 36,
+    "main_3_spatial_coverage": 0.083333,
+    "exact_count_frames": 0,
+    "mean_absolute_count_error": 4.645833,
+    "per_id": {
+      "1": {
+        "matched_frames": 4,
+        "total_frames": 144,
+        "coverage": 0.027778,
+        "mean_matched_iou": 0.611975
+      },
+      "2": {
+        "matched_frames": 20,
+        "total_frames": 144,
+        "coverage": 0.138889,
+        "mean_matched_iou": 0.71484
+      },
+      "3": {
+        "matched_frames": 12,
+        "total_frames": 144,
+        "coverage": 0.083333,
+        "mean_matched_iou": 0.728183
+      },
+      "4": {
+        "matched_frames": 15,
+        "total_frames": 144,
+        "coverage": 0.104167,
+        "mean_matched_iou": 0.77446
+      },
+      "5": {
+        "matched_frames": 0,
+        "total_frames": 144,
+        "coverage": 0.0,
+        "mean_matched_iou": null
+      }
+    },
+    "elapsed_seconds": 18.42
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "seconds": 0.0,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            541.0,
+            422.0,
+            607.0,
+            522.0
+          ],
+          "area": 5653.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            644.0,
+            495.0,
+            712.0,
+            613.0
+          ],
+          "area": 6888.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            751.0,
+            464.0,
+            822.0,
+            569.0
+          ],
+          "area": 6137.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            406.0
+          ],
+          "area": 3418.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            728.0,
+            323.0,
+            786.0,
+            394.0
+          ],
+          "area": 3303.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 1,
+      "seconds": 0.042,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            541.0,
+            422.0,
+            606.0,
+            522.0
+          ],
+          "area": 5647.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            644.0,
+            495.0,
+            712.0,
+            613.0
+          ],
+          "area": 6905.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            750.0,
+            464.0,
+            821.0,
+            569.0
+          ],
+          "area": 6135.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            405.0
+          ],
+          "area": 3421.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            729.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3291.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 2,
+      "seconds": 0.083,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            540.0,
+            422.0,
+            606.0,
+            522.0
+          ],
+          "area": 5650.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            642.0,
+            495.0,
+            711.0,
+            613.0
+          ],
+          "area": 6904.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            750.0,
+            464.0,
+            820.0,
+            569.0
+          ],
+          "area": 6140.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            405.0
+          ],
+          "area": 3413.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            729.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3294.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 3,
+      "seconds": 0.125,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            540.0,
+            422.0,
+            606.0,
+            522.0
+          ],
+          "area": 5661.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            642.0,
+            495.0,
+            710.0,
+            613.0
+          ],
+          "area": 6884.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            750.0,
+            464.0,
+            820.0,
+            569.0
+          ],
+          "area": 6116.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            405.0
+          ],
+          "area": 3397.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3297.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 4,
+      "seconds": 0.167,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            539.0,
+            422.0,
+            606.0,
+            522.0
+          ],
+          "area": 5668.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            641.0,
+            495.0,
+            710.0,
+            613.0
+          ],
+          "area": 6904.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            749.0,
+            464.0,
+            819.0,
+            570.0
+          ],
+          "area": 6188.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            404.0
+          ],
+          "area": 3390.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3312.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 5,
+      "seconds": 0.208,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            538.0,
+            422.0,
+            605.0,
+            522.0
+          ],
+          "area": 5666.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            640.0,
+            495.0,
+            708.0,
+            613.0
+          ],
+          "area": 6911.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            748.0,
+            464.0,
+            818.0,
+            570.0
+          ],
+          "area": 6186.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            404.0
+          ],
+          "area": 3386.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3333.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 6,
+      "seconds": 0.25,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            538.0,
+            422.0,
+            605.0,
+            522.0
+          ],
+          "area": 5679.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            640.0,
+            495.0,
+            708.0,
+            613.0
+          ],
+          "area": 6894.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            748.0,
+            464.0,
+            818.0,
+            570.0
+          ],
+          "area": 6167.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3390.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3327.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 7,
+      "seconds": 0.292,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            537.0,
+            422.0,
+            604.0,
+            522.0
+          ],
+          "area": 5677.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            639.0,
+            495.0,
+            707.0,
+            613.0
+          ],
+          "area": 6887.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            748.0,
+            464.0,
+            816.0,
+            570.0
+          ],
+          "area": 6163.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3409.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3338.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 8,
+      "seconds": 0.333,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            536.0,
+            422.0,
+            604.0,
+            522.0
+          ],
+          "area": 5680.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            638.0,
+            495.0,
+            706.0,
+            614.0
+          ],
+          "area": 6913.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            747.0,
+            464.0,
+            816.0,
+            570.0
+          ],
+          "area": 6166.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3418.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3318.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.1233,
+          "box_xyxy": [
+            538.06,
+            432.08,
+            606.39,
+            538.5
+          ],
+          "area_fraction": 0.007045,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 1,
+          "detection_index": 0,
+          "iou": 0.7282
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 9,
+      "seconds": 0.375,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            536.0,
+            422.0,
+            604.0,
+            523.0
+          ],
+          "area": 5701.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            638.0,
+            495.0,
+            706.0,
+            614.0
+          ],
+          "area": 6907.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            746.0,
+            464.0,
+            815.0,
+            570.0
+          ],
+          "area": 6138.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            612.0,
+            404.0
+          ],
+          "area": 3391.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            731.0,
+            325.0,
+            786.0,
+            396.0
+          ],
+          "area": 3318.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 10,
+      "seconds": 0.417,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            535.0,
+            422.0,
+            603.0,
+            523.0
+          ],
+          "area": 5732.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            636.0,
+            495.0,
+            705.0,
+            614.0
+          ],
+          "area": 6901.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            746.0,
+            465.0,
+            814.0,
+            570.0
+          ],
+          "area": 6126.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            612.0,
+            403.0
+          ],
+          "area": 3388.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            731.0,
+            325.0,
+            786.0,
+            396.0
+          ],
+          "area": 3317.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 11,
+      "seconds": 0.458,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            534.0,
+            422.0,
+            603.0,
+            523.0
+          ],
+          "area": 5723.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            636.0,
+            495.0,
+            704.0,
+            614.0
+          ],
+          "area": 6919.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            746.0,
+            465.0,
+            814.0,
+            571.0
+          ],
+          "area": 6118.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            403.0
+          ],
+          "area": 3396.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            325.0,
+            786.0,
+            396.0
+          ],
+          "area": 3302.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1438,
+          "box_xyxy": [
+            536.98,
+            440.22,
+            606.48,
+            549.88
+          ],
+          "area_fraction": 0.007384,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 1,
+          "detection_index": 0,
+          "iou": 0.5989
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 12,
+      "seconds": 0.5,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            534.0,
+            423.0,
+            602.0,
+            524.0
+          ],
+          "area": 5738.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            635.0,
+            495.0,
+            704.0,
+            614.0
+          ],
+          "area": 6896.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            745.0,
+            465.0,
+            813.0,
+            571.0
+          ],
+          "area": 6151.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            403.0
+          ],
+          "area": 3393.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            396.0
+          ],
+          "area": 3279.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1497,
+          "box_xyxy": [
+            535.93,
+            443.57,
+            606.05,
+            553.89
+          ],
+          "area_fraction": 0.007494,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 1,
+          "detection_index": 0,
+          "iou": 0.572
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 13,
+      "seconds": 0.542,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            533.0,
+            423.0,
+            602.0,
+            524.0
+          ],
+          "area": 5759.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            634.0,
+            495.0,
+            702.0,
+            614.0
+          ],
+          "area": 6912.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            744.0,
+            465.0,
+            812.0,
+            571.0
+          ],
+          "area": 6162.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            402.0
+          ],
+          "area": 3382.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            397.0
+          ],
+          "area": 3306.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1542,
+          "box_xyxy": [
+            535.79,
+            444.99,
+            605.92,
+            556.13
+          ],
+          "area_fraction": 0.007551,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 1,
+          "detection_index": 0,
+          "iou": 0.5488
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 14,
+      "seconds": 0.583,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            532.0,
+            423.0,
+            602.0,
+            524.0
+          ],
+          "area": 5727.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            634.0,
+            495.0,
+            702.0,
+            614.0
+          ],
+          "area": 6921.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            744.0,
+            465.0,
+            812.0,
+            571.0
+          ],
+          "area": 6134.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            402.0
+          ],
+          "area": 3390.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            397.0
+          ],
+          "area": 3317.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 15,
+      "seconds": 0.625,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            532.0,
+            424.0,
+            601.0,
+            525.0
+          ],
+          "area": 5750.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            633.0,
+            495.0,
+            701.0,
+            614.0
+          ],
+          "area": 6907.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            744.0,
+            465.0,
+            811.0,
+            572.0
+          ],
+          "area": 6142.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            402.0
+          ],
+          "area": 3387.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            397.0
+          ],
+          "area": 3323.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 16,
+      "seconds": 0.667,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            531.0,
+            424.0,
+            601.0,
+            526.0
+          ],
+          "area": 5799.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            632.0,
+            495.0,
+            700.0,
+            614.0
+          ],
+          "area": 6928.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            743.0,
+            465.0,
+            810.0,
+            572.0
+          ],
+          "area": 6168.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            613.0,
+            402.0
+          ],
+          "area": 3396.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            733.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3326.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 17,
+      "seconds": 0.708,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            530.0,
+            424.0,
+            600.0,
+            526.0
+          ],
+          "area": 5812.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            632.0,
+            495.0,
+            700.0,
+            614.0
+          ],
+          "area": 6924.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            742.0,
+            465.0,
+            810.0,
+            572.0
+          ],
+          "area": 6145.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            613.0,
+            402.0
+          ],
+          "area": 3391.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            733.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3355.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 18,
+      "seconds": 0.75,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            529.0,
+            425.0,
+            600.0,
+            526.0
+          ],
+          "area": 5795.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            630.0,
+            495.0,
+            699.0,
+            614.0
+          ],
+          "area": 6913.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            742.0,
+            466.0,
+            809.0,
+            572.0
+          ],
+          "area": 6148.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            614.0,
+            402.0
+          ],
+          "area": 3380.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            733.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3359.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 19,
+      "seconds": 0.792,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            528.0,
+            425.0,
+            600.0,
+            527.0
+          ],
+          "area": 5817.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            630.0,
+            495.0,
+            698.0,
+            614.0
+          ],
+          "area": 6915.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            741.0,
+            466.0,
+            808.0,
+            572.0
+          ],
+          "area": 6163.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            329.0,
+            614.0,
+            402.0
+          ],
+          "area": 3382.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            326.0,
+            787.0,
+            398.0
+          ],
+          "area": 3331.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 20,
+      "seconds": 0.833,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            528.0,
+            426.0,
+            599.0,
+            528.0
+          ],
+          "area": 5868.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            629.0,
+            495.0,
+            698.0,
+            614.0
+          ],
+          "area": 6914.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            741.0,
+            466.0,
+            808.0,
+            572.0
+          ],
+          "area": 6162.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            329.0,
+            614.0,
+            402.0
+          ],
+          "area": 3385.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            326.0,
+            787.0,
+            398.0
+          ],
+          "area": 3327.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 21,
+      "seconds": 0.875,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            527.0,
+            426.0,
+            598.0,
+            528.0
+          ],
+          "area": 5862.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            628.0,
+            495.0,
+            697.0,
+            614.0
+          ],
+          "area": 6919.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            740.0,
+            466.0,
+            807.0,
+            572.0
+          ],
+          "area": 6178.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            329.0,
+            614.0,
+            401.0
+          ],
+          "area": 3383.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            326.0,
+            787.0,
+            398.0
+          ],
+          "area": 3312.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 22,
+      "seconds": 0.917,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            526.0,
+            427.0,
+            598.0,
+            529.0
+          ],
+          "area": 5879.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            628.0,
+            495.0,
+            696.0,
+            614.0
+          ],
+          "area": 6902.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            740.0,
+            466.0,
+            807.0,
+            572.0
+          ],
+          "area": 6161.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            328.0,
+            614.0,
+            401.0
+          ],
+          "area": 3384.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            399.0
+          ],
+          "area": 3320.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 23,
+      "seconds": 0.958,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            525.0,
+            428.0,
+            598.0,
+            530.0
+          ],
+          "area": 5902.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            627.0,
+            495.0,
+            695.0,
+            614.0
+          ],
+          "area": 6907.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            739.0,
+            466.0,
+            806.0,
+            572.0
+          ],
+          "area": 6158.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            328.0,
+            614.0,
+            401.0
+          ],
+          "area": 3388.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            399.0
+          ],
+          "area": 3332.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 24,
+      "seconds": 1.0,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            524.0,
+            428.0,
+            597.0,
+            531.0
+          ],
+          "area": 5913.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            626.0,
+            495.0,
+            694.0,
+            614.0
+          ],
+          "area": 6909.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            739.0,
+            466.0,
+            806.0,
+            573.0
+          ],
+          "area": 6176.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            614.0,
+            401.0
+          ],
+          "area": 3388.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            327.0,
+            787.0,
+            399.0
+          ],
+          "area": 3319.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 25,
+      "seconds": 1.042,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            524.0,
+            428.0,
+            596.0,
+            532.0
+          ],
+          "area": 5945.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            625.0,
+            495.0,
+            694.0,
+            614.0
+          ],
+          "area": 6915.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            738.0,
+            466.0,
+            805.0,
+            573.0
+          ],
+          "area": 6176.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            615.0,
+            400.0
+          ],
+          "area": 3392.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            327.0,
+            787.0,
+            400.0
+          ],
+          "area": 3325.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 26,
+      "seconds": 1.083,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            523.0,
+            429.0,
+            596.0,
+            532.0
+          ],
+          "area": 5958.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            624.0,
+            495.0,
+            693.0,
+            614.0
+          ],
+          "area": 6911.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            738.0,
+            466.0,
+            804.0,
+            573.0
+          ],
+          "area": 6154.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            615.0,
+            400.0
+          ],
+          "area": 3396.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            327.0,
+            787.0,
+            400.0
+          ],
+          "area": 3319.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 27,
+      "seconds": 1.125,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            522.0,
+            430.0,
+            596.0,
+            534.0
+          ],
+          "area": 5994.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            624.0,
+            494.0,
+            692.0,
+            614.0
+          ],
+          "area": 6912.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            737.0,
+            466.0,
+            804.0,
+            573.0
+          ],
+          "area": 6175.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            615.0,
+            400.0
+          ],
+          "area": 3400.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            400.0
+          ],
+          "area": 3316.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 28,
+      "seconds": 1.167,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            521.0,
+            430.0,
+            595.0,
+            534.0
+          ],
+          "area": 6006.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            623.0,
+            494.0,
+            692.0,
+            614.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            737.0,
+            466.0,
+            803.0,
+            574.0
+          ],
+          "area": 6171.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            616.0,
+            400.0
+          ],
+          "area": 3400.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            400.0
+          ],
+          "area": 3328.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 29,
+      "seconds": 1.208,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            520.0,
+            431.0,
+            594.0,
+            535.0
+          ],
+          "area": 6032.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            622.0,
+            494.0,
+            691.0,
+            614.0
+          ],
+          "area": 6902.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            736.0,
+            466.0,
+            802.0,
+            574.0
+          ],
+          "area": 6174.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            616.0,
+            400.0
+          ],
+          "area": 3402.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            400.0
+          ],
+          "area": 3336.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 30,
+      "seconds": 1.25,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            519.0,
+            432.0,
+            594.0,
+            536.0
+          ],
+          "area": 6069.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            622.0,
+            494.0,
+            690.0,
+            614.0
+          ],
+          "area": 6911.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            736.0,
+            466.0,
+            802.0,
+            574.0
+          ],
+          "area": 6180.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3401.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            400.0
+          ],
+          "area": 3340.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 31,
+      "seconds": 1.292,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            518.0,
+            433.0,
+            594.0,
+            538.0
+          ],
+          "area": 6084.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            620.0,
+            494.0,
+            690.0,
+            614.0
+          ],
+          "area": 6914.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            735.0,
+            466.0,
+            801.0,
+            574.0
+          ],
+          "area": 6174.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3397.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            401.0
+          ],
+          "area": 3346.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1521,
+          "box_xyxy": [
+            557.42,
+            329.79,
+            611.42,
+            405.37
+          ],
+          "area_fraction": 0.003954,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.8247
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 32,
+      "seconds": 1.333,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            518.0,
+            434.0,
+            593.0,
+            538.0
+          ],
+          "area": 6104.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            620.0,
+            494.0,
+            689.0,
+            614.0
+          ],
+          "area": 6909.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            734.0,
+            466.0,
+            800.0,
+            574.0
+          ],
+          "area": 6169.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3385.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            401.0
+          ],
+          "area": 3350.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1667,
+          "box_xyxy": [
+            557.3,
+            329.53,
+            611.55,
+            405.31
+          ],
+          "area_fraction": 0.003983,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.832
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 33,
+      "seconds": 1.375,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            516.0,
+            434.0,
+            592.0,
+            540.0
+          ],
+          "area": 6155.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            619.0,
+            494.0,
+            688.0,
+            614.0
+          ],
+          "area": 6919.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            734.0,
+            466.0,
+            800.0,
+            574.0
+          ],
+          "area": 6187.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            616.0,
+            400.0
+          ],
+          "area": 3383.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            401.0
+          ],
+          "area": 3340.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 34,
+      "seconds": 1.417,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            516.0,
+            436.0,
+            592.0,
+            541.0
+          ],
+          "area": 6159.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            618.0,
+            494.0,
+            688.0,
+            614.0
+          ],
+          "area": 6929.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            734.0,
+            466.0,
+            800.0,
+            574.0
+          ],
+          "area": 6176.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            617.0,
+            399.0
+          ],
+          "area": 3399.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3341.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1356,
+          "box_xyxy": [
+            557.44,
+            329.61,
+            611.42,
+            405.33
+          ],
+          "area_fraction": 0.00396,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7933
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 35,
+      "seconds": 1.458,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            515.0,
+            436.0,
+            591.0,
+            542.0
+          ],
+          "area": 6205.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            618.0,
+            494.0,
+            687.0,
+            614.0
+          ],
+          "area": 6917.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            733.0,
+            466.0,
+            799.0,
+            574.0
+          ],
+          "area": 6169.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            617.0,
+            399.0
+          ],
+          "area": 3403.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3339.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1369,
+          "box_xyxy": [
+            557.64,
+            330.99,
+            612.3,
+            406.31
+          ],
+          "area_fraction": 0.003989,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7778
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 36,
+      "seconds": 1.5,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            514.0,
+            437.0,
+            590.0,
+            543.0
+          ],
+          "area": 6239.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            617.0,
+            494.0,
+            686.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            732.0,
+            467.0,
+            798.0,
+            574.0
+          ],
+          "area": 6170.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            618.0,
+            399.0
+          ],
+          "area": 3407.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3332.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1543,
+          "box_xyxy": [
+            557.57,
+            331.06,
+            612.16,
+            406.19
+          ],
+          "area_fraction": 0.003973,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7654
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 37,
+      "seconds": 1.542,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            513.0,
+            438.0,
+            590.0,
+            544.0
+          ],
+          "area": 6268.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            616.0,
+            494.0,
+            686.0,
+            614.0
+          ],
+          "area": 6924.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            732.0,
+            467.0,
+            798.0,
+            575.0
+          ],
+          "area": 6186.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            618.0,
+            399.0
+          ],
+          "area": 3420.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3346.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2289,
+          "box_xyxy": [
+            557.54,
+            330.85,
+            611.76,
+            406.39
+          ],
+          "area_fraction": 0.003968,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7613
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 38,
+      "seconds": 1.583,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            512.0,
+            439.0,
+            589.0,
+            546.0
+          ],
+          "area": 6297.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            616.0,
+            494.0,
+            686.0,
+            614.0
+          ],
+          "area": 6913.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            731.0,
+            467.0,
+            797.0,
+            575.0
+          ],
+          "area": 6198.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            399.0
+          ],
+          "area": 3421.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            402.0
+          ],
+          "area": 3348.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1299,
+          "box_xyxy": [
+            557.49,
+            328.98,
+            611.44,
+            405.29
+          ],
+          "area_fraction": 0.003989,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7764
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 39,
+      "seconds": 1.625,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            511.0,
+            440.0,
+            588.0,
+            547.0
+          ],
+          "area": 6321.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            615.0,
+            494.0,
+            685.0,
+            614.0
+          ],
+          "area": 6931.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            730.0,
+            467.0,
+            796.0,
+            575.0
+          ],
+          "area": 6178.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            398.0
+          ],
+          "area": 3419.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            402.0
+          ],
+          "area": 3347.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.172,
+          "box_xyxy": [
+            557.47,
+            329.17,
+            611.67,
+            405.17
+          ],
+          "area_fraction": 0.003991,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7688
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 40,
+      "seconds": 1.667,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            510.0,
+            441.0,
+            588.0,
+            548.0
+          ],
+          "area": 6362.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            614.0,
+            494.0,
+            684.0,
+            614.0
+          ],
+          "area": 6929.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            730.0,
+            467.0,
+            796.0,
+            575.0
+          ],
+          "area": 6181.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            398.0
+          ],
+          "area": 3419.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            403.0
+          ],
+          "area": 3350.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 41,
+      "seconds": 1.708,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            509.0,
+            442.0,
+            588.0,
+            550.0
+          ],
+          "area": 6403.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            614.0,
+            494.0,
+            684.0,
+            614.0
+          ],
+          "area": 6918.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            730.0,
+            467.0,
+            796.0,
+            575.0
+          ],
+          "area": 6203.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            398.0
+          ],
+          "area": 3412.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            403.0
+          ],
+          "area": 3349.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1486,
+          "box_xyxy": [
+            644.76,
+            498.84,
+            710.32,
+            611.51
+          ],
+          "area_fraction": 0.007156,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1353,
+          "box_xyxy": [
+            557.68,
+            329.0,
+            611.16,
+            404.49
+          ],
+          "area_fraction": 0.003911,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.389
+        },
+        {
+          "expected_id": 4,
+          "detection_index": 1,
+          "iou": 0.767
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 42,
+      "seconds": 1.75,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            508.0,
+            443.0,
+            587.0,
+            551.0
+          ],
+          "area": 6421.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            614.0,
+            494.0,
+            684.0,
+            614.0
+          ],
+          "area": 6915.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            729.0,
+            467.0,
+            795.0,
+            575.0
+          ],
+          "area": 6206.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            619.0,
+            398.0
+          ],
+          "area": 3420.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            403.0
+          ],
+          "area": 3357.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 43,
+      "seconds": 1.792,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            508.0,
+            444.0,
+            586.0,
+            552.0
+          ],
+          "area": 6456.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            613.0,
+            494.0,
+            683.0,
+            614.0
+          ],
+          "area": 6935.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            728.0,
+            467.0,
+            794.0,
+            576.0
+          ],
+          "area": 6188.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            619.0,
+            398.0
+          ],
+          "area": 3423.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3355.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 44,
+      "seconds": 1.833,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            506.0,
+            446.0,
+            586.0,
+            554.0
+          ],
+          "area": 6510.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            612.0,
+            494.0,
+            682.0,
+            614.0
+          ],
+          "area": 6931.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            728.0,
+            467.0,
+            794.0,
+            576.0
+          ],
+          "area": 6188.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            619.0,
+            398.0
+          ],
+          "area": 3431.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3357.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 45,
+      "seconds": 1.875,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            506.0,
+            446.0,
+            585.0,
+            556.0
+          ],
+          "area": 6525.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            612.0,
+            494.0,
+            682.0,
+            614.0
+          ],
+          "area": 6924.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            728.0,
+            467.0,
+            794.0,
+            576.0
+          ],
+          "area": 6202.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            620.0,
+            398.0
+          ],
+          "area": 3440.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3360.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 46,
+      "seconds": 1.917,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            504.0,
+            448.0,
+            584.0,
+            557.0
+          ],
+          "area": 6570.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            611.0,
+            494.0,
+            682.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            727.0,
+            467.0,
+            793.0,
+            576.0
+          ],
+          "area": 6200.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            398.0
+          ],
+          "area": 3444.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3377.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 47,
+      "seconds": 1.958,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            504.0,
+            449.0,
+            584.0,
+            558.0
+          ],
+          "area": 6608.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            681.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            727.0,
+            467.0,
+            793.0,
+            576.0
+          ],
+          "area": 6185.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            398.0
+          ],
+          "area": 3450.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3377.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 48,
+      "seconds": 2.0,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            503.0,
+            450.0,
+            583.0,
+            560.0
+          ],
+          "area": 6633.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            681.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            467.0,
+            792.0,
+            576.0
+          ],
+          "area": 6194.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            398.0
+          ],
+          "area": 3454.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            404.0
+          ],
+          "area": 3377.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 49,
+      "seconds": 2.042,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            502.0,
+            452.0,
+            582.0,
+            562.0
+          ],
+          "area": 6691.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6925.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            467.0,
+            792.0,
+            576.0
+          ],
+          "area": 6192.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            397.0
+          ],
+          "area": 3449.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            404.0
+          ],
+          "area": 3377.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 50,
+      "seconds": 2.083,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            501.0,
+            453.0,
+            582.0,
+            563.0
+          ],
+          "area": 6714.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            468.0,
+            792.0,
+            576.0
+          ],
+          "area": 6198.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            397.0
+          ],
+          "area": 3444.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            404.0
+          ],
+          "area": 3382.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 51,
+      "seconds": 2.125,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            500.0,
+            454.0,
+            581.0,
+            565.0
+          ],
+          "area": 6746.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            609.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6937.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            725.0,
+            468.0,
+            791.0,
+            576.0
+          ],
+          "area": 6203.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3444.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3387.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 52,
+      "seconds": 2.167,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            499.0,
+            455.0,
+            580.0,
+            566.0
+          ],
+          "area": 6783.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            679.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            725.0,
+            468.0,
+            791.0,
+            576.0
+          ],
+          "area": 6200.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3446.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3391.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1422,
+          "box_xyxy": [
+            558.18,
+            330.65,
+            614.74,
+            406.21
+          ],
+          "area_fraction": 0.004141,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.7126
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 53,
+      "seconds": 2.208,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            498.0,
+            456.0,
+            580.0,
+            568.0
+          ],
+          "area": 6836.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            679.0,
+            614.0
+          ],
+          "area": 6936.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            468.0,
+            790.0,
+            576.0
+          ],
+          "area": 6202.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3450.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3393.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 54,
+      "seconds": 2.25,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            498.0,
+            458.0,
+            580.0,
+            570.0
+          ],
+          "area": 6868.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            679.0,
+            614.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            468.0,
+            790.0,
+            576.0
+          ],
+          "area": 6204.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3453.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3391.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 55,
+      "seconds": 2.292,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            497.0,
+            460.0,
+            579.0,
+            572.0
+          ],
+          "area": 6915.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6934.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            468.0,
+            790.0,
+            576.0
+          ],
+          "area": 6211.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            397.0
+          ],
+          "area": 3456.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3386.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 56,
+      "seconds": 2.333,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            496.0,
+            461.0,
+            578.0,
+            574.0
+          ],
+          "area": 6966.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            607.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6943.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            468.0,
+            790.0,
+            576.0
+          ],
+          "area": 6204.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            396.0
+          ],
+          "area": 3458.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            789.0,
+            406.0
+          ],
+          "area": 3393.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1343,
+          "box_xyxy": [
+            558.34,
+            329.61,
+            611.75,
+            404.79
+          ],
+          "area_fraction": 0.00389,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1227,
+          "box_xyxy": [
+            643.82,
+            498.08,
+            710.51,
+            611.89
+          ],
+          "area_fraction": 0.007354,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 1,
+          "iou": 0.3183
+        },
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.6791
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 57,
+      "seconds": 2.375,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            495.0,
+            462.0,
+            578.0,
+            576.0
+          ],
+          "area": 6998.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            607.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6945.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            468.0,
+            790.0,
+            576.0
+          ],
+          "area": 6194.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            396.0
+          ],
+          "area": 3463.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3392.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2353,
+          "box_xyxy": [
+            643.8,
+            497.74,
+            710.41,
+            611.66
+          ],
+          "area_fraction": 0.007351,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1545,
+          "box_xyxy": [
+            751.09,
+            462.55,
+            819.78,
+            570.73
+          ],
+          "area_fraction": 0.0072,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1428,
+          "box_xyxy": [
+            558.39,
+            329.6,
+            611.68,
+            404.69
+          ],
+          "area_fraction": 0.003877,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.319
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.3785
+        },
+        {
+          "expected_id": 4,
+          "detection_index": 2,
+          "iou": 0.6785
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 3,
+      "matched_count": 3,
+      "count_error": -2,
+      "coverage": 0.6
+    },
+    {
+      "frame": 58,
+      "seconds": 2.417,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            494.0,
+            464.0,
+            577.0,
+            578.0
+          ],
+          "area": 7037.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6942.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            468.0,
+            789.0,
+            576.0
+          ],
+          "area": 6196.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            396.0
+          ],
+          "area": 3468.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3398.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.147,
+          "box_xyxy": [
+            644.05,
+            498.36,
+            710.34,
+            611.92
+          ],
+          "area_fraction": 0.007293,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1363,
+          "box_xyxy": [
+            751.07,
+            462.7,
+            819.78,
+            571.04
+          ],
+          "area_fraction": 0.007212,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.3131
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.3665
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 59,
+      "seconds": 2.458,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            494.0,
+            465.0,
+            576.0,
+            579.0
+          ],
+          "area": 7068.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6942.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            468.0,
+            789.0,
+            576.0
+          ],
+          "area": 6196.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3472.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3397.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 60,
+      "seconds": 2.5,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            493.0,
+            466.0,
+            576.0,
+            581.0
+          ],
+          "area": 7112.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            468.0,
+            789.0,
+            576.0
+          ],
+          "area": 6195.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3473.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3396.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1346,
+          "box_xyxy": [
+            751.02,
+            462.63,
+            819.63,
+            570.78
+          ],
+          "area_fraction": 0.007189,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 3,
+          "detection_index": 0,
+          "iou": 0.3667
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 61,
+      "seconds": 2.542,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            492.0,
+            468.0,
+            576.0,
+            583.0
+          ],
+          "area": 7154.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6937.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            789.0,
+            576.0
+          ],
+          "area": 6203.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3474.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3400.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2148,
+          "box_xyxy": [
+            750.95,
+            462.59,
+            819.45,
+            570.54
+          ],
+          "area_fraction": 0.007163,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1435,
+          "box_xyxy": [
+            644.02,
+            498.9,
+            710.18,
+            611.18
+          ],
+          "area_fraction": 0.007196,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 1,
+          "iou": 0.3024
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 0,
+          "iou": 0.3637
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 62,
+      "seconds": 2.583,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            492.0,
+            470.0,
+            575.0,
+            585.0
+          ],
+          "area": 7200.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6939.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6207.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3478.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3399.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 63,
+      "seconds": 2.625,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            491.0,
+            471.0,
+            574.0,
+            587.0
+          ],
+          "area": 7237.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6935.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6211.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3482.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3402.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 64,
+      "seconds": 2.667,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            490.0,
+            473.0,
+            574.0,
+            589.0
+          ],
+          "area": 7288.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6939.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6208.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3481.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3404.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 65,
+      "seconds": 2.708,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            490.0,
+            474.0,
+            574.0,
+            591.0
+          ],
+          "area": 7329.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6205.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3477.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3406.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 66,
+      "seconds": 2.75,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            489.0,
+            476.0,
+            573.0,
+            593.0
+          ],
+          "area": 7374.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6931.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6203.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3476.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3406.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 67,
+      "seconds": 2.792,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            488.0,
+            478.0,
+            572.0,
+            595.0
+          ],
+          "area": 7415.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6199.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3475.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3398.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 68,
+      "seconds": 2.833,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            488.0,
+            479.0,
+            572.0,
+            597.0
+          ],
+          "area": 7466.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6198.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3479.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3399.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 69,
+      "seconds": 2.875,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            488.0,
+            481.0,
+            572.0,
+            600.0
+          ],
+          "area": 7509.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6938.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            468.0,
+            788.0,
+            576.0
+          ],
+          "area": 6200.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3479.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3397.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 70,
+      "seconds": 2.917,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            487.0,
+            482.0,
+            572.0,
+            602.0
+          ],
+          "area": 7555.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6938.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            467.0,
+            788.0,
+            576.0
+          ],
+          "area": 6199.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3484.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3395.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 71,
+      "seconds": 2.958,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            486.0,
+            484.0,
+            571.0,
+            604.0
+          ],
+          "area": 7598.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6939.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            467.0,
+            788.0,
+            576.0
+          ],
+          "area": 6197.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3483.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3398.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 72,
+      "seconds": 3.0,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            486.0,
+            486.0,
+            571.0,
+            606.0
+          ],
+          "area": 7653.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6949.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            467.0,
+            788.0,
+            576.0
+          ],
+          "area": 6197.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3482.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3396.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 73,
+      "seconds": 3.042,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            486.0,
+            488.0,
+            570.0,
+            608.0
+          ],
+          "area": 7699.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6955.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            722.0,
+            467.0,
+            789.0,
+            576.0
+          ],
+          "area": 6195.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3482.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3397.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1274,
+          "box_xyxy": [
+            558.13,
+            330.83,
+            613.17,
+            405.97
+          ],
+          "area_fraction": 0.004007,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 4,
+          "detection_index": 0,
+          "iou": 0.6594
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 74,
+      "seconds": 3.083,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            486.0,
+            490.0,
+            570.0,
+            610.0
+          ],
+          "area": 7736.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            606.0,
+            494.0,
+            677.0,
+            614.0
+          ],
+          "area": 6942.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            467.0,
+            789.0,
+            576.0
+          ],
+          "area": 6192.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3481.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3395.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 75,
+      "seconds": 3.125,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            485.0,
+            491.0,
+            570.0,
+            613.0
+          ],
+          "area": 7782.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            607.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6940.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            467.0,
+            789.0,
+            576.0
+          ],
+          "area": 6199.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3477.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3394.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 76,
+      "seconds": 3.167,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            485.0,
+            493.0,
+            570.0,
+            615.0
+          ],
+          "area": 7841.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            607.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6948.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            467.0,
+            789.0,
+            576.0
+          ],
+          "area": 6199.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            623.0,
+            396.0
+          ],
+          "area": 3474.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3397.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 77,
+      "seconds": 3.208,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            495.0,
+            570.0,
+            618.0
+          ],
+          "area": 7904.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            723.0,
+            467.0,
+            790.0,
+            576.0
+          ],
+          "area": 6185.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3470.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3398.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 78,
+      "seconds": 3.25,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            497.0,
+            569.0,
+            620.0
+          ],
+          "area": 7939.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6931.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            467.0,
+            790.0,
+            576.0
+          ],
+          "area": 6197.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3472.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3401.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 79,
+      "seconds": 3.292,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            500.0,
+            569.0,
+            623.0
+          ],
+          "area": 8002.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6939.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            467.0,
+            790.0,
+            575.0
+          ],
+          "area": 6192.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3471.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3402.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 80,
+      "seconds": 3.333,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            502.0,
+            569.0,
+            626.0
+          ],
+          "area": 8066.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            608.0,
+            494.0,
+            678.0,
+            614.0
+          ],
+          "area": 6945.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            467.0,
+            790.0,
+            575.0
+          ],
+          "area": 6187.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3472.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3401.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 81,
+      "seconds": 3.375,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            504.0,
+            569.0,
+            629.0
+          ],
+          "area": 8122.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            609.0,
+            494.0,
+            679.0,
+            614.0
+          ],
+          "area": 6948.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            724.0,
+            467.0,
+            790.0,
+            575.0
+          ],
+          "area": 6186.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3474.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3397.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 82,
+      "seconds": 3.417,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            506.0,
+            568.0,
+            632.0
+          ],
+          "area": 8192.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            609.0,
+            494.0,
+            679.0,
+            614.0
+          ],
+          "area": 6943.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            725.0,
+            467.0,
+            791.0,
+            575.0
+          ],
+          "area": 6181.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3474.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3396.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 83,
+      "seconds": 3.458,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            508.0,
+            568.0,
+            635.0
+          ],
+          "area": 8247.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            725.0,
+            467.0,
+            791.0,
+            575.0
+          ],
+          "area": 6180.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3466.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3391.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 84,
+      "seconds": 3.5,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            511.0,
+            568.0,
+            638.0
+          ],
+          "area": 8323.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6932.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            467.0,
+            792.0,
+            575.0
+          ],
+          "area": 6183.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            323.0,
+            622.0,
+            396.0
+          ],
+          "area": 3464.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3388.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 85,
+      "seconds": 3.542,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            513.0,
+            568.0,
+            641.0
+          ],
+          "area": 8379.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            610.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6945.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            466.0,
+            792.0,
+            575.0
+          ],
+          "area": 6174.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            396.0
+          ],
+          "area": 3464.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3392.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 86,
+      "seconds": 3.583,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            516.0,
+            568.0,
+            644.0
+          ],
+          "area": 8482.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            611.0,
+            494.0,
+            680.0,
+            614.0
+          ],
+          "area": 6936.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            466.0,
+            792.0,
+            574.0
+          ],
+          "area": 6165.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            396.0
+          ],
+          "area": 3458.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3393.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 87,
+      "seconds": 3.625,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            518.0,
+            568.0,
+            647.0
+          ],
+          "area": 8545.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            612.0,
+            494.0,
+            681.0,
+            614.0
+          ],
+          "area": 6929.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            726.0,
+            466.0,
+            792.0,
+            574.0
+          ],
+          "area": 6160.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            396.0
+          ],
+          "area": 3453.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3398.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 88,
+      "seconds": 3.667,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            520.0,
+            568.0,
+            650.0
+          ],
+          "area": 8615.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            612.0,
+            494.0,
+            682.0,
+            614.0
+          ],
+          "area": 6929.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            727.0,
+            466.0,
+            793.0,
+            574.0
+          ],
+          "area": 6189.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            397.0
+          ],
+          "area": 3451.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            331.0,
+            789.0,
+            406.0
+          ],
+          "area": 3390.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 89,
+      "seconds": 3.708,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            523.0,
+            568.0,
+            654.0
+          ],
+          "area": 8670.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            613.0,
+            494.0,
+            682.0,
+            614.0
+          ],
+          "area": 6940.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            728.0,
+            466.0,
+            794.0,
+            574.0
+          ],
+          "area": 6174.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            622.0,
+            397.0
+          ],
+          "area": 3446.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3386.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 90,
+      "seconds": 3.75,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            526.0,
+            568.0,
+            657.0
+          ],
+          "area": 8751.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            614.0,
+            494.0,
+            682.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            728.0,
+            466.0,
+            794.0,
+            574.0
+          ],
+          "area": 6179.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3445.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3381.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 91,
+      "seconds": 3.792,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            528.0,
+            568.0,
+            660.0
+          ],
+          "area": 8858.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            614.0,
+            494.0,
+            683.0,
+            614.0
+          ],
+          "area": 6919.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            728.0,
+            466.0,
+            794.0,
+            574.0
+          ],
+          "area": 6161.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3437.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3384.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 92,
+      "seconds": 3.833,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            530.0,
+            569.0,
+            663.0
+          ],
+          "area": 8909.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            614.0,
+            494.0,
+            684.0,
+            614.0
+          ],
+          "area": 6946.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            729.0,
+            466.0,
+            795.0,
+            574.0
+          ],
+          "area": 6170.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            621.0,
+            397.0
+          ],
+          "area": 3438.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            789.0,
+            405.0
+          ],
+          "area": 3382.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 93,
+      "seconds": 3.875,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            482.0,
+            533.0,
+            569.0,
+            666.0
+          ],
+          "area": 8969.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            615.0,
+            494.0,
+            684.0,
+            614.0
+          ],
+          "area": 6936.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            730.0,
+            466.0,
+            796.0,
+            574.0
+          ],
+          "area": 6174.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            397.0
+          ],
+          "area": 3439.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            788.0,
+            405.0
+          ],
+          "area": 3369.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 94,
+      "seconds": 3.917,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            536.0,
+            569.0,
+            670.0
+          ],
+          "area": 9044.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            616.0,
+            494.0,
+            685.0,
+            614.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            730.0,
+            466.0,
+            796.0,
+            574.0
+          ],
+          "area": 6180.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            397.0
+          ],
+          "area": 3440.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3368.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 95,
+      "seconds": 3.958,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            538.0,
+            570.0,
+            673.0
+          ],
+          "area": 9128.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            616.0,
+            494.0,
+            685.0,
+            614.0
+          ],
+          "area": 6930.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            730.0,
+            466.0,
+            796.0,
+            574.0
+          ],
+          "area": 6153.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            398.0
+          ],
+          "area": 3441.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3365.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 96,
+      "seconds": 4.0,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            540.0,
+            570.0,
+            676.0
+          ],
+          "area": 9228.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            617.0,
+            494.0,
+            686.0,
+            614.0
+          ],
+          "area": 6941.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            731.0,
+            466.0,
+            797.0,
+            573.0
+          ],
+          "area": 6169.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            324.0,
+            620.0,
+            398.0
+          ],
+          "area": 3441.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3369.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 97,
+      "seconds": 4.042,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            483.0,
+            543.0,
+            570.0,
+            679.0
+          ],
+          "area": 9278.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            618.0,
+            494.0,
+            686.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            732.0,
+            466.0,
+            798.0,
+            573.0
+          ],
+          "area": 6165.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            620.0,
+            398.0
+          ],
+          "area": 3433.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3368.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 98,
+      "seconds": 4.083,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            545.0,
+            570.0,
+            682.0
+          ],
+          "area": 9338.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            618.0,
+            494.0,
+            687.0,
+            614.0
+          ],
+          "area": 6932.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            732.0,
+            466.0,
+            798.0,
+            573.0
+          ],
+          "area": 6155.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            620.0,
+            398.0
+          ],
+          "area": 3432.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3356.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 99,
+      "seconds": 4.125,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            548.0,
+            570.0,
+            685.0
+          ],
+          "area": 9406.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            619.0,
+            494.0,
+            688.0,
+            614.0
+          ],
+          "area": 6928.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            732.0,
+            466.0,
+            798.0,
+            573.0
+          ],
+          "area": 6164.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            620.0,
+            398.0
+          ],
+          "area": 3427.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3356.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 100,
+      "seconds": 4.167,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            550.0,
+            571.0,
+            688.0
+          ],
+          "area": 9523.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            620.0,
+            494.0,
+            688.0,
+            614.0
+          ],
+          "area": 6933.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            733.0,
+            466.0,
+            799.0,
+            572.0
+          ],
+          "area": 6175.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            619.0,
+            398.0
+          ],
+          "area": 3417.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3352.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 101,
+      "seconds": 4.208,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            484.0,
+            552.0,
+            572.0,
+            691.0
+          ],
+          "area": 9578.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            620.0,
+            494.0,
+            689.0,
+            614.0
+          ],
+          "area": 6924.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            734.0,
+            466.0,
+            800.0,
+            572.0
+          ],
+          "area": 6160.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            325.0,
+            619.0,
+            398.0
+          ],
+          "area": 3416.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            404.0
+          ],
+          "area": 3354.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 102,
+      "seconds": 4.25,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            485.0,
+            554.0,
+            572.0,
+            694.0
+          ],
+          "area": 9662.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            622.0,
+            495.0,
+            690.0,
+            614.0
+          ],
+          "area": 6915.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            734.0,
+            466.0,
+            800.0,
+            572.0
+          ],
+          "area": 6149.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            619.0,
+            398.0
+          ],
+          "area": 3409.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            330.0,
+            788.0,
+            403.0
+          ],
+          "area": 3347.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 103,
+      "seconds": 4.292,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            485.0,
+            556.0,
+            572.0,
+            696.0
+          ],
+          "area": 9719.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            622.0,
+            495.0,
+            690.0,
+            614.0
+          ],
+          "area": 6939.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            734.0,
+            466.0,
+            801.0,
+            572.0
+          ],
+          "area": 6167.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            398.0
+          ],
+          "area": 3408.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            403.0
+          ],
+          "area": 3349.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 104,
+      "seconds": 4.333,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            486.0,
+            558.0,
+            573.0,
+            699.0
+          ],
+          "area": 9802.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            623.0,
+            495.0,
+            691.0,
+            614.0
+          ],
+          "area": 6913.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            735.0,
+            466.0,
+            802.0,
+            572.0
+          ],
+          "area": 6152.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            398.0
+          ],
+          "area": 3411.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            403.0
+          ],
+          "area": 3344.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 105,
+      "seconds": 4.375,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            486.0,
+            560.0,
+            573.0,
+            702.0
+          ],
+          "area": 9860.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            624.0,
+            495.0,
+            692.0,
+            614.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            735.0,
+            465.0,
+            802.0,
+            572.0
+          ],
+          "area": 6152.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            556.0,
+            326.0,
+            618.0,
+            398.0
+          ],
+          "area": 3411.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            736.0,
+            329.0,
+            788.0,
+            402.0
+          ],
+          "area": 3347.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 106,
+      "seconds": 4.417,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            487.0,
+            562.0,
+            574.0,
+            704.0
+          ],
+          "area": 9914.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            624.0,
+            495.0,
+            692.0,
+            614.0
+          ],
+          "area": 6937.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            736.0,
+            465.0,
+            803.0,
+            572.0
+          ],
+          "area": 6141.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            618.0,
+            399.0
+          ],
+          "area": 3417.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            329.0,
+            788.0,
+            402.0
+          ],
+          "area": 3345.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 107,
+      "seconds": 4.458,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            487.0,
+            564.0,
+            574.0,
+            706.0
+          ],
+          "area": 9952.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            625.0,
+            495.0,
+            693.0,
+            613.0
+          ],
+          "area": 6904.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            736.0,
+            465.0,
+            803.0,
+            572.0
+          ],
+          "area": 6147.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            618.0,
+            399.0
+          ],
+          "area": 3406.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            329.0,
+            788.0,
+            402.0
+          ],
+          "area": 3335.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 108,
+      "seconds": 4.5,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            488.0,
+            566.0,
+            575.0,
+            709.0
+          ],
+          "area": 10006.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            626.0,
+            495.0,
+            694.0,
+            613.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            737.0,
+            465.0,
+            804.0,
+            572.0
+          ],
+          "area": 6138.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            617.0,
+            399.0
+          ],
+          "area": 3399.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3332.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 109,
+      "seconds": 4.542,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            488.0,
+            567.0,
+            576.0,
+            711.0
+          ],
+          "area": 10037.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            626.0,
+            495.0,
+            694.0,
+            613.0
+          ],
+          "area": 6911.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            737.0,
+            465.0,
+            804.0,
+            571.0
+          ],
+          "area": 6149.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            617.0,
+            399.0
+          ],
+          "area": 3394.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3339.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 110,
+      "seconds": 4.583,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            489.0,
+            569.0,
+            576.0,
+            713.0
+          ],
+          "area": 10101.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            627.0,
+            495.0,
+            695.0,
+            613.0
+          ],
+          "area": 6886.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            738.0,
+            465.0,
+            805.0,
+            571.0
+          ],
+          "area": 6132.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            326.0,
+            617.0,
+            399.0
+          ],
+          "area": 3379.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            402.0
+          ],
+          "area": 3334.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 111,
+      "seconds": 4.625,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            490.0,
+            570.0,
+            577.0,
+            715.0
+          ],
+          "area": 10180.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            628.0,
+            495.0,
+            696.0,
+            613.0
+          ],
+          "area": 6921.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            738.0,
+            465.0,
+            806.0,
+            571.0
+          ],
+          "area": 6128.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3379.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            401.0
+          ],
+          "area": 3335.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 112,
+      "seconds": 4.667,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            490.0,
+            572.0,
+            578.0,
+            716.0
+          ],
+          "area": 10169.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            628.0,
+            495.0,
+            697.0,
+            613.0
+          ],
+          "area": 6899.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            739.0,
+            465.0,
+            806.0,
+            571.0
+          ],
+          "area": 6137.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3386.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            401.0
+          ],
+          "area": 3347.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 113,
+      "seconds": 4.708,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            491.0,
+            572.0,
+            578.0,
+            718.0
+          ],
+          "area": 10258.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            629.0,
+            495.0,
+            698.0,
+            613.0
+          ],
+          "area": 6888.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            739.0,
+            465.0,
+            807.0,
+            570.0
+          ],
+          "area": 6116.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3394.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            401.0
+          ],
+          "area": 3340.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 114,
+      "seconds": 4.75,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            492.0,
+            574.0,
+            579.0,
+            720.0
+          ],
+          "area": 10259.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            630.0,
+            495.0,
+            698.0,
+            613.0
+          ],
+          "area": 6921.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            740.0,
+            464.0,
+            808.0,
+            570.0
+          ],
+          "area": 6114.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            327.0,
+            616.0,
+            400.0
+          ],
+          "area": 3396.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            400.0
+          ],
+          "area": 3330.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 115,
+      "seconds": 4.792,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            493.0,
+            574.0,
+            580.0,
+            720.0
+          ],
+          "area": 10308.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            631.0,
+            495.0,
+            699.0,
+            613.0
+          ],
+          "area": 6895.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            740.0,
+            464.0,
+            808.0,
+            570.0
+          ],
+          "area": 6152.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            616.0,
+            400.0
+          ],
+          "area": 3398.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            788.0,
+            400.0
+          ],
+          "area": 3323.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 116,
+      "seconds": 4.833,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            494.0,
+            575.0,
+            580.0,
+            722.0
+          ],
+          "area": 10328.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            632.0,
+            495.0,
+            700.0,
+            613.0
+          ],
+          "area": 6886.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            741.0,
+            464.0,
+            809.0,
+            570.0
+          ],
+          "area": 6167.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            616.0,
+            400.0
+          ],
+          "area": 3396.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            787.0,
+            400.0
+          ],
+          "area": 3313.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 117,
+      "seconds": 4.875,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            494.0,
+            576.0,
+            581.0,
+            722.0
+          ],
+          "area": 10344.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            632.0,
+            495.0,
+            700.0,
+            613.0
+          ],
+          "area": 6900.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            741.0,
+            464.0,
+            810.0,
+            570.0
+          ],
+          "area": 6163.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            615.0,
+            400.0
+          ],
+          "area": 3396.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            328.0,
+            787.0,
+            400.0
+          ],
+          "area": 3318.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 118,
+      "seconds": 4.917,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            496.0,
+            576.0,
+            582.0,
+            723.0
+          ],
+          "area": 10356.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            633.0,
+            495.0,
+            701.0,
+            613.0
+          ],
+          "area": 6895.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            742.0,
+            464.0,
+            810.0,
+            570.0
+          ],
+          "area": 6171.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            615.0,
+            400.0
+          ],
+          "area": 3389.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            735.0,
+            327.0,
+            787.0,
+            400.0
+          ],
+          "area": 3321.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 119,
+      "seconds": 4.958,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            496.0,
+            576.0,
+            583.0,
+            724.0
+          ],
+          "area": 10371.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            634.0,
+            495.0,
+            702.0,
+            613.0
+          ],
+          "area": 6898.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            742.0,
+            464.0,
+            811.0,
+            570.0
+          ],
+          "area": 6161.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            614.0,
+            401.0
+          ],
+          "area": 3383.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            400.0
+          ],
+          "area": 3323.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 120,
+      "seconds": 5.0,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            498.0,
+            576.0,
+            584.0,
+            724.0
+          ],
+          "area": 10369.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            634.0,
+            495.0,
+            703.0,
+            613.0
+          ],
+          "area": 6898.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            743.0,
+            464.0,
+            812.0,
+            570.0
+          ],
+          "area": 6170.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            328.0,
+            614.0,
+            401.0
+          ],
+          "area": 3385.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            399.0
+          ],
+          "area": 3327.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 121,
+      "seconds": 5.042,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            499.0,
+            576.0,
+            584.0,
+            724.0
+          ],
+          "area": 10371.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            635.0,
+            495.0,
+            704.0,
+            613.0
+          ],
+          "area": 6901.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            743.0,
+            464.0,
+            812.0,
+            569.0
+          ],
+          "area": 6127.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            328.0,
+            614.0,
+            401.0
+          ],
+          "area": 3381.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            399.0
+          ],
+          "area": 3324.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 122,
+      "seconds": 5.083,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            500.0,
+            576.0,
+            586.0,
+            724.0
+          ],
+          "area": 10364.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            636.0,
+            495.0,
+            704.0,
+            613.0
+          ],
+          "area": 6899.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            744.0,
+            464.0,
+            813.0,
+            569.0
+          ],
+          "area": 6109.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            329.0,
+            614.0,
+            401.0
+          ],
+          "area": 3378.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            399.0
+          ],
+          "area": 3313.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 123,
+      "seconds": 5.125,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            501.0,
+            576.0,
+            586.0,
+            724.0
+          ],
+          "area": 10352.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            637.0,
+            495.0,
+            705.0,
+            613.0
+          ],
+          "area": 6892.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            744.0,
+            464.0,
+            814.0,
+            569.0
+          ],
+          "area": 6134.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            329.0,
+            614.0,
+            401.0
+          ],
+          "area": 3382.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            327.0,
+            787.0,
+            398.0
+          ],
+          "area": 3312.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 124,
+      "seconds": 5.167,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            502.0,
+            577.0,
+            587.0,
+            724.0
+          ],
+          "area": 10361.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            638.0,
+            495.0,
+            706.0,
+            613.0
+          ],
+          "area": 6900.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            745.0,
+            464.0,
+            815.0,
+            569.0
+          ],
+          "area": 6132.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            329.0,
+            614.0,
+            402.0
+          ],
+          "area": 3382.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            734.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3312.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 125,
+      "seconds": 5.208,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            503.0,
+            577.0,
+            588.0,
+            724.0
+          ],
+          "area": 10357.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            638.0,
+            495.0,
+            706.0,
+            614.0
+          ],
+          "area": 6899.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            745.0,
+            464.0,
+            816.0,
+            569.0
+          ],
+          "area": 6117.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            614.0,
+            402.0
+          ],
+          "area": 3372.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            733.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3332.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 126,
+      "seconds": 5.25,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            504.0,
+            577.0,
+            589.0,
+            724.0
+          ],
+          "area": 10367.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            639.0,
+            495.0,
+            707.0,
+            614.0
+          ],
+          "area": 6892.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            746.0,
+            464.0,
+            816.0,
+            569.0
+          ],
+          "area": 6102.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            613.0,
+            402.0
+          ],
+          "area": 3389.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            733.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3354.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 127,
+      "seconds": 5.292,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            505.0,
+            577.0,
+            590.0,
+            724.0
+          ],
+          "area": 10356.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            640.0,
+            495.0,
+            708.0,
+            614.0
+          ],
+          "area": 6924.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            746.0,
+            463.0,
+            817.0,
+            568.0
+          ],
+          "area": 6098.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            613.0,
+            402.0
+          ],
+          "area": 3394.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            733.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3348.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 128,
+      "seconds": 5.333,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            506.0,
+            577.0,
+            590.0,
+            724.0
+          ],
+          "area": 10347.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            640.0,
+            495.0,
+            709.0,
+            614.0
+          ],
+          "area": 6896.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            747.0,
+            463.0,
+            818.0,
+            568.0
+          ],
+          "area": 6108.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            613.0,
+            402.0
+          ],
+          "area": 3393.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            398.0
+          ],
+          "area": 3324.0
+        }
+      ],
+      "detections": [],
+      "matches": [],
+      "expected_count": 5,
+      "detected_count": 0,
+      "matched_count": 0,
+      "count_error": -5,
+      "coverage": 0.0
+    },
+    {
+      "frame": 129,
+      "seconds": 5.375,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            507.0,
+            577.0,
+            592.0,
+            724.0
+          ],
+          "area": 10362.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            641.0,
+            495.0,
+            710.0,
+            614.0
+          ],
+          "area": 6905.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            748.0,
+            463.0,
+            818.0,
+            568.0
+          ],
+          "area": 6125.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            402.0
+          ],
+          "area": 3389.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            397.0
+          ],
+          "area": 3319.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.187,
+          "box_xyxy": [
+            651.07,
+            498.07,
+            719.03,
+            612.3
+          ],
+          "area_fraction": 0.007521,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.7283
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 130,
+      "seconds": 5.417,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            508.0,
+            577.0,
+            592.0,
+            724.0
+          ],
+          "area": 10339.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            642.0,
+            495.0,
+            710.0,
+            614.0
+          ],
+          "area": 6928.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            748.0,
+            463.0,
+            819.0,
+            568.0
+          ],
+          "area": 6133.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            402.0
+          ],
+          "area": 3379.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            397.0
+          ],
+          "area": 3317.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.2295,
+          "box_xyxy": [
+            650.87,
+            497.91,
+            718.98,
+            612.36
+          ],
+          "area_fraction": 0.007552,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1723,
+          "box_xyxy": [
+            555.89,
+            331.13,
+            610.81,
+            404.88
+          ],
+          "area_fraction": 0.003923,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.7421
+        },
+        {
+          "expected_id": 4,
+          "detection_index": 1,
+          "iou": 0.892
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 131,
+      "seconds": 5.458,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            509.0,
+            577.0,
+            593.0,
+            724.0
+          ],
+          "area": 10336.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            643.0,
+            495.0,
+            711.0,
+            614.0
+          ],
+          "area": 6889.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            748.0,
+            463.0,
+            820.0,
+            568.0
+          ],
+          "area": 6131.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            402.0
+          ],
+          "area": 3384.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            397.0
+          ],
+          "area": 3291.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.3019,
+          "box_xyxy": [
+            650.47,
+            497.45,
+            719.11,
+            612.66
+          ],
+          "area_fraction": 0.00766,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.152,
+          "box_xyxy": [
+            753.72,
+            460.05,
+            827.86,
+            567.56
+          ],
+          "area_fraction": 0.007722,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.7726
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.8058
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 132,
+      "seconds": 5.5,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            510.0,
+            577.0,
+            594.0,
+            724.0
+          ],
+          "area": 10321.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            644.0,
+            495.0,
+            712.0,
+            614.0
+          ],
+          "area": 6919.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            749.0,
+            462.0,
+            821.0,
+            568.0
+          ],
+          "area": 6143.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            330.0,
+            612.0,
+            403.0
+          ],
+          "area": 3412.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            732.0,
+            326.0,
+            786.0,
+            396.0
+          ],
+          "area": 3275.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.3588,
+          "box_xyxy": [
+            650.36,
+            497.16,
+            719.14,
+            612.72
+          ],
+          "area_fraction": 0.007701,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.2339,
+          "box_xyxy": [
+            754.31,
+            460.0,
+            828.02,
+            568.14
+          ],
+          "area_fraction": 0.007723,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1531,
+          "box_xyxy": [
+            556.6,
+            330.21,
+            610.72,
+            404.64
+          ],
+          "area_fraction": 0.003902,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.7988
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.8284
+        },
+        {
+          "expected_id": 4,
+          "detection_index": 2,
+          "iou": 0.9286
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 3,
+      "matched_count": 3,
+      "count_error": -2,
+      "coverage": 0.6
+    },
+    {
+      "frame": 133,
+      "seconds": 5.542,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            511.0,
+            577.0,
+            595.0,
+            724.0
+          ],
+          "area": 10329.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            644.0,
+            495.0,
+            712.0,
+            614.0
+          ],
+          "area": 6924.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            750.0,
+            462.0,
+            822.0,
+            568.0
+          ],
+          "area": 6158.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            612.0,
+            403.0
+          ],
+          "area": 3385.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            731.0,
+            325.0,
+            786.0,
+            396.0
+          ],
+          "area": 3305.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2581,
+          "box_xyxy": [
+            650.38,
+            498.17,
+            719.3,
+            612.71
+          ],
+          "area_fraction": 0.007648,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1302,
+          "box_xyxy": [
+            753.8,
+            460.46,
+            827.94,
+            567.53
+          ],
+          "area_fraction": 0.007691,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.7905
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.8596
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 134,
+      "seconds": 5.583,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            512.0,
+            577.0,
+            596.0,
+            724.0
+          ],
+          "area": 10328.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            645.0,
+            495.0,
+            713.0,
+            614.0
+          ],
+          "area": 6906.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            750.0,
+            462.0,
+            822.0,
+            568.0
+          ],
+          "area": 6153.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3383.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            731.0,
+            325.0,
+            786.0,
+            396.0
+          ],
+          "area": 3315.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.1882,
+          "box_xyxy": [
+            650.89,
+            498.77,
+            719.55,
+            612.71
+          ],
+          "area_fraction": 0.007579,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.8007
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 135,
+      "seconds": 5.625,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            513.0,
+            577.0,
+            596.0,
+            724.0
+          ],
+          "area": 10308.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            646.0,
+            495.0,
+            714.0,
+            614.0
+          ],
+          "area": 6927.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            750.0,
+            462.0,
+            823.0,
+            568.0
+          ],
+          "area": 6156.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3413.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            731.0,
+            325.0,
+            786.0,
+            396.0
+          ],
+          "area": 3309.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1941,
+          "box_xyxy": [
+            650.83,
+            498.75,
+            719.48,
+            612.73
+          ],
+          "area_fraction": 0.007581,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.826
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 136,
+      "seconds": 5.667,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            514.0,
+            577.0,
+            598.0,
+            724.0
+          ],
+          "area": 10328.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            646.0,
+            495.0,
+            715.0,
+            614.0
+          ],
+          "area": 6913.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            751.0,
+            462.0,
+            824.0,
+            568.0
+          ],
+          "area": 6161.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            558.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3418.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3326.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2118,
+          "box_xyxy": [
+            650.93,
+            498.94,
+            719.25,
+            612.66
+          ],
+          "area_fraction": 0.007527,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1228,
+          "box_xyxy": [
+            753.6,
+            460.48,
+            828.02,
+            567.77
+          ],
+          "area_fraction": 0.007735,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.838
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.8997
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 137,
+      "seconds": 5.708,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            515.0,
+            577.0,
+            598.0,
+            724.0
+          ],
+          "area": 10309.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            647.0,
+            495.0,
+            716.0,
+            614.0
+          ],
+          "area": 6915.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            752.0,
+            462.0,
+            824.0,
+            568.0
+          ],
+          "area": 6154.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            331.0,
+            611.0,
+            404.0
+          ],
+          "area": 3398.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3336.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1239,
+          "box_xyxy": [
+            650.58,
+            498.37,
+            719.6,
+            612.83
+          ],
+          "area_fraction": 0.007654,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.8684
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 138,
+      "seconds": 5.75,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            516.0,
+            577.0,
+            599.0,
+            724.0
+          ],
+          "area": 10306.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            648.0,
+            495.0,
+            716.0,
+            614.0
+          ],
+          "area": 6912.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            752.0,
+            462.0,
+            825.0,
+            568.0
+          ],
+          "area": 6146.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            331.0,
+            610.0,
+            404.0
+          ],
+          "area": 3391.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3335.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1594,
+          "box_xyxy": [
+            651.03,
+            498.53,
+            719.51,
+            612.59
+          ],
+          "area_fraction": 0.007566,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.8726
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 139,
+      "seconds": 5.792,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            517.0,
+            577.0,
+            600.0,
+            724.0
+          ],
+          "area": 10297.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            648.0,
+            495.0,
+            717.0,
+            614.0
+          ],
+          "area": 6905.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            752.0,
+            462.0,
+            826.0,
+            568.0
+          ],
+          "area": 6138.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            404.0
+          ],
+          "area": 3390.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            396.0
+          ],
+          "area": 3332.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.1314,
+          "box_xyxy": [
+            651.16,
+            498.1,
+            719.87,
+            612.96
+          ],
+          "area_fraction": 0.007646,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.8855
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 1,
+      "matched_count": 1,
+      "count_error": -4,
+      "coverage": 0.2
+    },
+    {
+      "frame": 140,
+      "seconds": 5.833,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            518.0,
+            577.0,
+            601.0,
+            724.0
+          ],
+          "area": 10290.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            649.0,
+            495.0,
+            718.0,
+            614.0
+          ],
+          "area": 6914.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            753.0,
+            462.0,
+            826.0,
+            567.0
+          ],
+          "area": 6125.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            405.0
+          ],
+          "area": 3395.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            730.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3313.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.1798,
+          "box_xyxy": [
+            651.24,
+            498.64,
+            719.74,
+            612.61
+          ],
+          "area_fraction": 0.007564,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1527,
+          "box_xyxy": [
+            753.74,
+            460.39,
+            827.8,
+            566.45
+          ],
+          "area_fraction": 0.007611,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.9048
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.9467
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 141,
+      "seconds": 5.875,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            519.0,
+            577.0,
+            602.0,
+            725.0
+          ],
+          "area": 10307.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            650.0,
+            495.0,
+            719.0,
+            614.0
+          ],
+          "area": 6913.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            754.0,
+            462.0,
+            827.0,
+            567.0
+          ],
+          "area": 6123.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            405.0
+          ],
+          "area": 3410.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            729.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3306.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2278,
+          "box_xyxy": [
+            651.21,
+            498.51,
+            719.83,
+            612.54
+          ],
+          "area_fraction": 0.007581,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1571,
+          "box_xyxy": [
+            753.7,
+            460.37,
+            827.73,
+            566.29
+          ],
+          "area_fraction": 0.007597,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.9307
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.9645
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 142,
+      "seconds": 5.917,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            520.0,
+            577.0,
+            602.0,
+            725.0
+          ],
+          "area": 10288.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            651.0,
+            495.0,
+            720.0,
+            614.0
+          ],
+          "area": 6905.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            754.0,
+            461.0,
+            828.0,
+            567.0
+          ],
+          "area": 6131.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            405.0
+          ],
+          "area": 3416.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            729.0,
+            324.0,
+            786.0,
+            395.0
+          ],
+          "area": 3299.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2358,
+          "box_xyxy": [
+            651.25,
+            498.7,
+            719.88,
+            612.57
+          ],
+          "area_fraction": 0.007571,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.1718,
+          "box_xyxy": [
+            753.66,
+            460.39,
+            827.7,
+            566.36
+          ],
+          "area_fraction": 0.007602,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.9518
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.9798
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    },
+    {
+      "frame": 143,
+      "seconds": 5.958,
+      "expected": [
+        {
+          "id": 1,
+          "box_xyxy": [
+            521.0,
+            577.0,
+            603.0,
+            725.0
+          ],
+          "area": 10295.0
+        },
+        {
+          "id": 2,
+          "box_xyxy": [
+            652.0,
+            495.0,
+            720.0,
+            614.0
+          ],
+          "area": 6910.0
+        },
+        {
+          "id": 3,
+          "box_xyxy": [
+            754.0,
+            461.0,
+            828.0,
+            567.0
+          ],
+          "area": 6130.0
+        },
+        {
+          "id": 4,
+          "box_xyxy": [
+            557.0,
+            332.0,
+            610.0,
+            406.0
+          ],
+          "area": 3419.0
+        },
+        {
+          "id": 5,
+          "box_xyxy": [
+            729.0,
+            323.0,
+            786.0,
+            395.0
+          ],
+          "area": 3303.0
+        }
+      ],
+      "detections": [
+        {
+          "class": "truck",
+          "confidence": 0.2301,
+          "box_xyxy": [
+            651.26,
+            498.67,
+            719.75,
+            612.62
+          ],
+          "area_fraction": 0.007561,
+          "source": "center_crop"
+        },
+        {
+          "class": "truck",
+          "confidence": 0.166,
+          "box_xyxy": [
+            753.51,
+            460.37,
+            827.75,
+            566.36
+          ],
+          "area_fraction": 0.007622,
+          "source": "center_crop"
+        }
+      ],
+      "matches": [
+        {
+          "expected_id": 2,
+          "detection_index": 0,
+          "iou": 0.9442
+        },
+        {
+          "expected_id": 3,
+          "detection_index": 1,
+          "iou": 0.9783
+        }
+      ],
+      "expected_count": 5,
+      "detected_count": 2,
+      "matched_count": 2,
+      "count_error": -3,
+      "coverage": 0.4
+    }
+  ]
+}

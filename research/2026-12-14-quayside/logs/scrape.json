@@ -1,0 +1,243 @@
+{
+  "state": "success",
+  "prompt_id": "a136c095-e0da-4e79-89ae-6940693264cf",
+  "file": "h3_curve_dc623dc9ed1c4984a3020c1277f533f0_00001_.mp4",
+  "seed": 26121487,
+  "prompt_sha256": "8fecc8560ba695b1678ae55343bde06eb28667b146ffc4b5e15a71229cccae29",
+  "sha256": "79296d3215e41258d93f269aa37f5013aaa15fd5bb99437b739eb5e8c0f14423",
+  "bytes": 4534556,
+  "events_ms": {
+    "execution_start": 1797263963244,
+    "execution_cached": 1797263963268,
+    "execution_success": 1797264157729
+  },
+  "run_ms": 194485,
+  "workflow": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MultiNPUParallelConfig",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "clip": [
+          "2",
+          0
+        ],
+        "video_vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "npu_count": "2"
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "5",
+          1
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "prompt": "One unbroken moving shot of a massive live action pile-up on a wet quay. The moving camera retreats with the overturned black four-wheel-drive sliding on its roof in the foreground, leaving a long burning streak of sparks until friction brings it to rest next to the river railing. The black wreck stays upside down with all four wheels still turning in the air. The battered silver car stays jammed against the warehouse wall. Behind it, the yellow station wagon is spun around by the navy sedan; the turquoise and cream city bus leans as it brakes hard, slewing sideways and ploughing into the pileup, heavy impact, its windshield spiderwebs, glass and rain spray shower the wet asphalt. Other traffic brakes in disarray. Huge sense of momentum and weight. Camera gradually cranes up revealing the blocked road. Practical car stunts, real speed. Screeching brakes and heavy metal crunch, no music or dialogue.",
+        "width": 1344,
+        "height": 768,
+        "length": 158,
+        "first_frame": [
+          "19",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 26121487
+      }
+    },
+    "9": {
+      "class_type": "MiniMaxH3TurboSampler",
+      "inputs": {}
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "scheduler": "beta",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "conditioning": [
+          "7",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "11",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "7",
+          1
+        ]
+      }
+    },
+    "13": {
+      "class_type": "MiniMaxH3VAEDecodeParallel",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "model": [
+          "5",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          3
+        ]
+      }
+    },
+    "15": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "17",
+          0
+        ],
+        "audio": [
+          "18",
+          0
+        ],
+        "fps": 24.0,
+        "bit_depth": 8
+      }
+    },
+    "16": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "15",
+          0
+        ],
+        "filename_prefix": "h3_curve_dc623dc9ed1c4984a3020c1277f533f0",
+        "format": "mp4",
+        "codec": "auto"
+      }
+    },
+    "19": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "h3-bridge/dc623dc9ed1c4984a3020c1277f533f0/870aad73607eb7c8b96bdd78ccae0b62703f559404d1207daed1d4d90c081aa4.png"
+      }
+    },
+    "17": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "13",
+          0
+        ],
+        "batch_index": 0,
+        "length": 144
+      }
+    },
+    "18": {
+      "class_type": "TrimAudioDuration",
+      "inputs": {
+        "audio": [
+          "14",
+          0
+        ],
+        "start_index": 0.0,
+        "duration": 6.0
+      }
+    }
+  }
+}

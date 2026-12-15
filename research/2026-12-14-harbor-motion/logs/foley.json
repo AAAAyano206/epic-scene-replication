@@ -1,0 +1,41 @@
+{
+  "direct": {
+    "path": "research/2026-12-14-harbor-motion/outputs/direct-foley.wav",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_seconds": 6.0,
+    "frames": 288000,
+    "format": "PCM 16-bit little-endian WAV",
+    "peak_dbfs": -3.5,
+    "rms_dbfs_left": -18.796,
+    "rms_dbfs_right": -18.765,
+    "dc_left": -1.5389094075318373e-06,
+    "dc_right": 8.734618813807105e-07,
+    "clipped_samples": 0
+  },
+  "incident": {
+    "path": "research/2026-12-14-harbor-motion/outputs/incident-foley.wav",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_seconds": 6.0,
+    "frames": 288000,
+    "format": "PCM 16-bit little-endian WAV",
+    "peak_dbfs": -2.5,
+    "rms_dbfs_left": -22.732,
+    "rms_dbfs_right": -22.698,
+    "dc_left": 1.24578923711942e-06,
+    "dc_right": 5.979306901660566e-07,
+    "clipped_samples": 0
+  },
+  "events": {
+    "red_brake": 1.15,
+    "silver_brake": 1.62,
+    "black_overtake": 2.375,
+    "impact": 1.2
+  },
+  "limitations": [
+    "Procedural foley is synchronized to scripted events, not measured vehicle RPM or wheel slip.",
+    "No convolution reverb or measured city impulse response is used.",
+    "Reported peak is a sample peak; broadcast loudness and inter-sample true peak require a final video mix pass."
+  ]
+}

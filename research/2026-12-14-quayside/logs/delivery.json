@@ -1,0 +1,131 @@
+{
+  "movie": "research/2026-12-14-quayside/outputs/quayside.mp4",
+  "sha256": "674d9e89d9ff33b547c8cac87b82fc3e8179bce33c110dd5e0ddde719e7af27b",
+  "bytes": 95531663,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 960,
+      "avg_frame_rate": "24/1",
+      "duration": "28.000000",
+      "nb_frames": "672"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "28.000000",
+      "nb_frames": "1314"
+    }
+  },
+  "frames": 672,
+  "identical_consecutive_frames": [],
+  "luma_checks_excluding_final_fade": [
+    {
+      "name": "quay",
+      "tested": 110,
+      "min_corr": 0.99978,
+      "median_corr": 0.99984
+    },
+    {
+      "name": "shift",
+      "tested": 23,
+      "min_corr": 0.998,
+      "median_corr": 0.9985
+    },
+    {
+      "name": "pursuit",
+      "tested": 59,
+      "min_corr": 0.99992,
+      "median_corr": 0.99993
+    },
+    {
+      "name": "overtake",
+      "tested": 75,
+      "min_corr": 0.99987,
+      "median_corr": 0.99991
+    },
+    {
+      "name": "collision",
+      "tested": 106,
+      "min_corr": 0.99985,
+      "median_corr": 0.99987
+    },
+    {
+      "name": "glass",
+      "tested": 20,
+      "min_corr": 0.9995,
+      "median_corr": 0.99963
+    },
+    {
+      "name": "swerve",
+      "tested": 17,
+      "min_corr": 0.99977,
+      "median_corr": 0.99981
+    },
+    {
+      "name": "recoil",
+      "tested": 32,
+      "min_corr": 0.9998,
+      "median_corr": 0.99988
+    },
+    {
+      "name": "scrape",
+      "tested": 57,
+      "min_corr": 0.99982,
+      "median_corr": 0.99986
+    },
+    {
+      "name": "bus-hit",
+      "tested": 46,
+      "min_corr": 0.9998,
+      "median_corr": 0.99983
+    },
+    {
+      "name": "departure",
+      "tested": 109,
+      "min_corr": 0.99986,
+      "median_corr": 0.99991
+    }
+  ],
+  "audio_ebu_r128": {
+    "I": -16.6,
+    "LRA": 4.4,
+    "Peak": -5.7
+  },
+  "source_frames": 2648,
+  "submitted_seconds": 108,
+  "source_files": 18,
+  "final_takes": 11,
+  "original_scene_keyframes": 14,
+  "preview_sha256": "76939e4c174986141a5646a27d0d65a62677d21049a6e9ef15ef29641936632c",
+  "preview_streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1344,
+      "height": 672,
+      "avg_frame_rate": "24/1",
+      "duration": "28.000000",
+      "nb_frames": "672"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "28.000000",
+      "nb_frames": "1314"
+    }
+  },
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "opencv": "5.1.0",
+    "numpy": "2.3.5"
+  }
+}

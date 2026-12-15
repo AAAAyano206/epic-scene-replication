@@ -1,0 +1,14 @@
+  # Project the entire oriented body, including height. A 2-axis
+  # footprint would diverge when the car stands on its side.
+  M=R[[0,2],:]@np.diag([1.04,.81,l*.485])
+  inv=np.linalg.inv(M@M.T+.013*np.eye(2))
+  r=inv[0,0]*xx[ids]**2+2*inv[0,1]*zz[ids]*xx[ids]+inv[1,1]*zz[ids]**2
+  gap=max(0,HEIGHT-np.percentile(a[:,1],99.9))
+  shade[ids]*=(1.-(.65*np.exp(-r*r)+.21*np.exp(-r*.42))*np.exp(-.64*gap))
+  # Low intensity streaks on wet asphalt, aligned with the actual lamps.
+  for side in (-1.,1.):
+   lamp=root+R@np.array([side*.674,.73,l*.464])
+   if lamp[1]<.43: continue
+   mask=ids[(abs(x[ids]-lamp[0])<.85)&(z[ids]<lamp[2])]
+   wash=.21*np.exp(-((x[mask]-lamp[0])/.37)**2-((z[mask]-lamp[2])/2.31)**2)
+   out[idx[mask],11:]+=wash[:,None]*np.array([.98,.052,.015])/K0

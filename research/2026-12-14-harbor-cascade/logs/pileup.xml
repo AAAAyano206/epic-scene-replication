@@ -1,0 +1,260 @@
+<mujoco><compiler angle="radian" inertiafromgeom="auto"/>
+    <option timestep="0.0020833333333333333" gravity="0 0 -9.81" solver="Newton" iterations="35" integrator="implicitfast" cone="elliptic" tolerance="1e-8"/>
+    <default><geom friction=".49 .005 .001" solref=".007 1." solimp=".85 .98 .009" condim="3"/></default>
+    <worldbody><geom name="road" conaffinity="3" type="plane" size="0 0 .2" friction=".56 .003 .001"/><geom conaffinity="3" name="curb-1" type="box" size="1.1 80 .075" pos="-11.82 15 .075"/><geom conaffinity="3" name="curb1" type="box" size="1.1 80 .075" pos="11.82 15 .075"/><body name="black" pos="4.28642364575458 0 .002" euler="0 0 -0.02178611301197475"><freejoint name="black"/>
+        <inertial pos="0 0 0.7838522275650793" mass="2120" diaginertia="4494.22022400 1185.36662400 4631.73360000"/><geom type="box" name="black.sill" size="0.97200000 1.92000000 0.46000000" pos="0.00000000 0.00000000 0.64000000" euler="0.0 0 0" /><geom type="box" name="black.roof" size="0.82000000 1.54000000 0.34000000" pos="0.00000000 -0.19000000 1.44000000" euler="0.0 0 0" /><body name="black.aft" pos="0 0 0">
+            <joint name="black.aft" type="slide" axis="0 1 0" limited="true" range="0 .46" solreflimit=".005 1" frictionloss="103000" damping="6200" armature="25"/>
+            <inertial pos="0 -2.1300000000000003 .6" mass="48" diaginertia="20 24 30"/><geom type="box" name="black.aft" size="0.96100000 0.33500000 0.43000000" pos="0.00000000 -2.11500000 0.67000000" euler="0.0 0 0" /></body><body name="black.bow" pos="0 0 0">
+            <joint name="black.bow" type="slide" axis="0 -1 0" limited="true" range="0 .46" solreflimit=".005 1" frictionloss="103000" damping="6200" armature="25"/>
+            <inertial pos="0 2.1300000000000003 .6" mass="48" diaginertia="20 24 30"/><geom type="box" name="black.bow" size="0.96100000 0.33500000 0.43000000" pos="0.00000000 2.11500000 0.67000000" euler="0.0 0 0" /></body><body name="black.wheel0" pos="-0.847 -1.45 0.39">
+            <joint type="hinge" axis="1 0 0" name="black.wheel0" damping=".032"/>
+            <geom type="sphere" name="black.tire0" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="black.wheel1" pos="0.847 -1.45 0.39">
+            <joint type="hinge" axis="1 0 0" name="black.wheel1" damping=".032"/>
+            <geom type="sphere" name="black.tire1" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="black.wheel2" pos="-0.847 1.45 0.39">
+            <joint type="hinge" axis="1 0 0" name="black.wheel2" damping=".032"/>
+            <geom type="sphere" name="black.tire2" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="black.wheel3" pos="0.847 1.45 0.39">
+            <joint type="hinge" axis="1 0 0" name="black.wheel3" damping=".032"/>
+            <geom type="sphere" name="black.tire3" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body></body><body name="silver" pos="5.4 16 .002" euler="0 0 -0.031022898737228896"><freejoint name="silver"/>
+        <inertial pos="0 0 0.58" mass="1490" diaginertia="2757.31950000 663.90675000 2932.52115000"/><geom type="box" name="silver.sill" size="0.92340000 1.79500000 0.35500000" pos="0.00000000 0.00000000 0.53500000" euler="0.0 0 0" /><geom type="box" name="silver.roof" size="0.77900000 1.08000000 0.28000000" pos="0.00000000 -0.19000000 1.17000000" euler="0.0 0 0" /><body name="silver.aft" pos="0 0 0">
+            <joint name="silver.aft" type="slide" axis="0 1 0" limited="true" range="0 .46" solreflimit=".005 1" frictionloss="75000" damping="6200" armature="25"/>
+            <inertial pos="0 -2.0050000000000003 .6" mass="48" diaginertia="20 24 30"/><geom type="box" name="silver.aft" size="0.91200000 0.32000000 0.21000000" pos="0.00000000 -1.98500000 0.47000000" euler="0.0 0 0" /><geom type="box" name="silver.deck" size="0.91675000 0.62200000 0.12900000" pos="0.00000000 -1.72500000 0.80000000" euler="0.428 0 0" /></body><body name="silver.bow" pos="0 0 0">
+            <joint name="silver.bow" type="slide" axis="0 -1 0" limited="true" range="0 .46" solreflimit=".005 1" frictionloss="75000" damping="6200" armature="25"/>
+            <inertial pos="0 2.0050000000000003 .6" mass="48" diaginertia="20 24 30"/><geom type="box" name="silver.bow" size="0.91295000 0.33500000 0.32500000" pos="0.00000000 1.99000000 0.56500000" euler="0.0 0 0" /></body><body name="silver.wheel0" pos="-0.7969999999999999 -1.38 0.34">
+            <joint type="hinge" axis="1 0 0" name="silver.wheel0" damping=".032"/>
+            <geom type="sphere" name="silver.tire0" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="silver.wheel1" pos="0.7969999999999999 -1.38 0.34">
+            <joint type="hinge" axis="1 0 0" name="silver.wheel1" damping=".032"/>
+            <geom type="sphere" name="silver.tire1" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="silver.wheel2" pos="-0.7969999999999999 1.38 0.34">
+            <joint type="hinge" axis="1 0 0" name="silver.wheel2" damping=".032"/>
+            <geom type="sphere" name="silver.tire2" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="silver.wheel3" pos="0.7969999999999999 1.38 0.34">
+            <joint type="hinge" axis="1 0 0" name="silver.wheel3" damping=".032"/>
+            <geom type="sphere" name="silver.tire3" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body></body><body name="bus" pos="5.55 26.2 .002" euler="0 0 0"><freejoint name="bus"/>
+        <inertial pos="0 0 1.3" mass="11500" diaginertia="107794.73250000 14506.73250000 104500.50000000"/><geom type="box" name="bus.sill" size="1.21500000 5.14000000 0.53500000" pos="0.00000000 0.00000000 0.71500000" euler="0.0 0 0" /><geom type="box" name="bus.roof" size="1.23750000 5.13000000 0.95000000" pos="0.00000000 -0.10000000 2.20000000" euler="0.0 0 0" /><geom type="box" name="bus.aft" size="1.25000000 0.10000000 0.44000000" pos="0.00000000 -5.15000000 0.65000000" euler="0.0 0 0" /><geom type="box" name="bus.bow" size="1.25000000 0.10000000 0.44000000" pos="0.00000000 5.15000000 0.65000000" euler="0.0 0 0" /><body name="bus.wheel0" pos="-1.097 -2.82 0.49">
+            <joint type="hinge" axis="1 0 0" name="bus.wheel0" damping=".032"/>
+            <geom type="sphere" name="bus.tire0" size="0.49" mass="69" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="bus.wheel1" pos="1.097 -2.82 0.49">
+            <joint type="hinge" axis="1 0 0" name="bus.wheel1" damping=".032"/>
+            <geom type="sphere" name="bus.tire1" size="0.49" mass="69" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="bus.wheel2" pos="-1.097 2.82 0.49">
+            <joint type="hinge" axis="1 0 0" name="bus.wheel2" damping=".032"/>
+            <geom type="sphere" name="bus.tire2" size="0.49" mass="69" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="bus.wheel3" pos="1.097 2.82 0.49">
+            <joint type="hinge" axis="1 0 0" name="bus.wheel3" damping=".032"/>
+            <geom type="sphere" name="bus.tire3" size="0.49" mass="69" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body></body><body name="amber" pos="3.5461161383795656 -18.152217942407006 .002" euler="0 0 0"><freejoint name="amber"/>
+        <inertial pos="0 0 0.55" mass="1510" diaginertia="2806.98007200 643.93859400 3040.47892200"/><geom type="box" name="amber.sill" size="0.93798000 1.82000000 0.35500000" pos="0.00000000 0.00000000 0.53500000" euler="0.0 0 0" /><geom type="box" name="amber.roof" size="0.79130000 1.08000000 0.21500000" pos="0.00000000 -0.19000000 1.10500000" euler="0.0 0 0" /><body name="amber.aft" pos="0 0 0">
+            <joint name="amber.aft" type="slide" axis="0 1 0" limited="true" range="0 .46" solreflimit=".005 1" frictionloss="75000" damping="6200" armature="25"/>
+            <inertial pos="0 -2.0300000000000002 .6" mass="48" diaginertia="20 24 30"/><geom type="box" name="amber.aft" size="0.92736500 0.33500000 0.32500000" pos="0.00000000 -2.01500000 0.56500000" euler="0.0 0 0" /></body><body name="amber.bow" pos="0 0 0">
+            <joint name="amber.bow" type="slide" axis="0 -1 0" limited="true" range="0 .46" solreflimit=".005 1" frictionloss="75000" damping="6200" armature="25"/>
+            <inertial pos="0 2.0300000000000002 .6" mass="48" diaginertia="20 24 30"/><geom type="box" name="amber.bow" size="0.92736500 0.33500000 0.32500000" pos="0.00000000 2.01500000 0.56500000" euler="0.0 0 0" /></body><body name="amber.wheel0" pos="-0.8119999999999999 -1.4 0.4">
+            <joint type="hinge" axis="1 0 0" name="amber.wheel0" damping=".032"/>
+            <geom type="sphere" name="amber.tire0" size="0.4" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="amber.wheel1" pos="0.8119999999999999 -1.4 0.4">
+            <joint type="hinge" axis="1 0 0" name="amber.wheel1" damping=".032"/>
+            <geom type="sphere" name="amber.tire1" size="0.4" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="amber.wheel2" pos="-0.8119999999999999 1.4 0.4">
+            <joint type="hinge" axis="1 0 0" name="amber.wheel2" damping=".032"/>
+            <geom type="sphere" name="amber.tire2" size="0.4" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body><body name="amber.wheel3" pos="0.8119999999999999 1.4 0.4">
+            <joint type="hinge" axis="1 0 0" name="amber.wheel3" damping=".032"/>
+            <geom type="sphere" name="amber.tire3" size="0.4" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+            </body></body><body name="a0" pos="-1.35 -77.6 .002" euler="0 0 0.0">
+    <freejoint name="a0"/>
+    <inertial pos="0 0 0.59" mass="1540" diaginertia="2890.48359600 693.20050800 3064.54948800"/>
+    <geom name="a0.cell" type="box" size="0.9215 1.7599999999999998 0.355" pos="0 0 0.535"/>
+    <geom name="a0.roof" type="box" size="0.7789999999999999 1.1 0.29" pos="0 -.18 1.18"/><body name="a0.aft.inner" pos="0 0 0">
+        <joint name="a0.aft.inner" type="slide" axis="0 1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 -1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="a0.aft.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 -1.77 0.565"/>
+        <body name="a0.aft.outer" pos="0 0 0">
+        <joint name="a0.aft.outer" type="slide" axis="0 1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 -2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="a0.aft.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 -2.05 0.555"/>
+        </body></body><body name="a0.bow.inner" pos="0 0 0">
+        <joint name="a0.bow.inner" type="slide" axis="0 -1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="a0.bow.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 1.77 0.565"/>
+        <body name="a0.bow.outer" pos="0 0 0">
+        <joint name="a0.bow.outer" type="slide" axis="0 -1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="a0.bow.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 2.05 0.555"/>
+        </body></body><body name="a0.wheel0" pos="-0.7969999999999999 -1.39 0.34">
+        <joint name="a0.wheel0" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a0.tire0" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a0.wheel1" pos="0.7969999999999999 -1.39 0.34">
+        <joint name="a0.wheel1" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a0.tire1" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a0.wheel2" pos="-0.7969999999999999 1.39 0.34">
+        <joint name="a0.wheel2" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a0.tire2" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a0.wheel3" pos="0.7969999999999999 1.39 0.34">
+        <joint name="a0.wheel3" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a0.tire3" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body></body><body name="a1" pos="0.68 -97.9 .002" euler="0 0 0.0">
+    <freejoint name="a1"/>
+    <inertial pos="0 0 0.82" mass="2100" diaginertia="4467.89070000 1174.18392000 4604.10678000"/>
+    <geom name="a1.cell" type="box" size="0.97 1.875 0.4600000000000001" pos="0 0 0.64"/>
+    <geom name="a1.roof" type="box" size="0.82 1.54 0.33999999999999997" pos="0 -.18 1.44"/><body name="a1.aft.inner" pos="0 0 0">
+        <joint name="a1.aft.inner" type="slide" axis="0 1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 -1.8850000000000002 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="a1.aft.rail" type="box" size="0.91 .28 0.43000000000000005" pos="0 -1.8850000000000002 0.67"/>
+        <body name="a1.aft.outer" pos="0 0 0">
+        <joint name="a1.aft.outer" type="slide" axis="0 1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 -2.165 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="a1.aft.bumper" type="box" size="0.96 .29 0.44000000000000006" pos="0 -2.165 0.66"/>
+        </body></body><body name="a1.bow.inner" pos="0 0 0">
+        <joint name="a1.bow.inner" type="slide" axis="0 -1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 1.8850000000000002 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="a1.bow.rail" type="box" size="0.91 .28 0.43000000000000005" pos="0 1.8850000000000002 0.67"/>
+        <body name="a1.bow.outer" pos="0 0 0">
+        <joint name="a1.bow.outer" type="slide" axis="0 -1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 2.165 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="a1.bow.bumper" type="box" size="0.96 .29 0.44000000000000006" pos="0 2.165 0.66"/>
+        </body></body><body name="a1.wheel0" pos="-0.847 -1.45 0.39">
+        <joint name="a1.wheel0" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a1.tire0" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a1.wheel1" pos="0.847 -1.45 0.39">
+        <joint name="a1.wheel1" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a1.tire1" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a1.wheel2" pos="-0.847 1.45 0.39">
+        <joint name="a1.wheel2" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a1.tire2" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a1.wheel3" pos="0.847 1.45 0.39">
+        <joint name="a1.wheel3" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a1.tire3" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body></body><body name="a2" pos="0.77 -119.5 .002" euler="0 0 0.0">
+    <freejoint name="a2"/>
+    <inertial pos="0 0 0.59" mass="1540" diaginertia="2890.48359600 693.20050800 3064.54948800"/>
+    <geom name="a2.cell" type="box" size="0.9215 1.7599999999999998 0.355" pos="0 0 0.535"/>
+    <geom name="a2.roof" type="box" size="0.7789999999999999 1.1 0.29" pos="0 -.18 1.18"/><body name="a2.aft.inner" pos="0 0 0">
+        <joint name="a2.aft.inner" type="slide" axis="0 1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 -1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="a2.aft.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 -1.77 0.565"/>
+        <body name="a2.aft.outer" pos="0 0 0">
+        <joint name="a2.aft.outer" type="slide" axis="0 1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 -2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="a2.aft.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 -2.05 0.555"/>
+        </body></body><body name="a2.bow.inner" pos="0 0 0">
+        <joint name="a2.bow.inner" type="slide" axis="0 -1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="a2.bow.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 1.77 0.565"/>
+        <body name="a2.bow.outer" pos="0 0 0">
+        <joint name="a2.bow.outer" type="slide" axis="0 -1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="a2.bow.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 2.05 0.555"/>
+        </body></body><body name="a2.wheel0" pos="-0.7969999999999999 -1.39 0.34">
+        <joint name="a2.wheel0" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a2.tire0" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a2.wheel1" pos="0.7969999999999999 -1.39 0.34">
+        <joint name="a2.wheel1" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a2.tire1" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a2.wheel2" pos="-0.7969999999999999 1.39 0.34">
+        <joint name="a2.wheel2" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a2.tire2" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="a2.wheel3" pos="0.7969999999999999 1.39 0.34">
+        <joint name="a2.wheel3" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="a2.tire3" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body></body><body name="b0" pos="-0.55 91.5 .002" euler="0 0 3.141592653589793">
+    <freejoint name="b0"/>
+    <inertial pos="0 0 0.59" mass="1570" diaginertia="2946.79171800 706.70441400 3124.24850400"/>
+    <geom name="b0.cell" type="box" size="0.9215 1.7599999999999998 0.355" pos="0 0 0.535"/>
+    <geom name="b0.roof" type="box" size="0.7789999999999999 1.1 0.29" pos="0 -.18 1.18"/><body name="b0.aft.inner" pos="0 0 0">
+        <joint name="b0.aft.inner" type="slide" axis="0 1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 -1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="b0.aft.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 -1.77 0.565"/>
+        <body name="b0.aft.outer" pos="0 0 0">
+        <joint name="b0.aft.outer" type="slide" axis="0 1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 -2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="b0.aft.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 -2.05 0.555"/>
+        </body></body><body name="b0.bow.inner" pos="0 0 0">
+        <joint name="b0.bow.inner" type="slide" axis="0 -1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="b0.bow.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 1.77 0.565"/>
+        <body name="b0.bow.outer" pos="0 0 0">
+        <joint name="b0.bow.outer" type="slide" axis="0 -1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="b0.bow.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 2.05 0.555"/>
+        </body></body><body name="b0.wheel0" pos="-0.7969999999999999 -1.39 0.34">
+        <joint name="b0.wheel0" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b0.tire0" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b0.wheel1" pos="0.7969999999999999 -1.39 0.34">
+        <joint name="b0.wheel1" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b0.tire1" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b0.wheel2" pos="-0.7969999999999999 1.39 0.34">
+        <joint name="b0.wheel2" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b0.tire2" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b0.wheel3" pos="0.7969999999999999 1.39 0.34">
+        <joint name="b0.wheel3" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b0.tire3" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body></body><body name="b1" pos="-0.48 105.4 .002" euler="0 0 3.141592653589793">
+    <freejoint name="b1"/>
+    <inertial pos="0 0 0.82" mass="2130" diaginertia="4531.71771000 1190.95797600 4669.87973400"/>
+    <geom name="b1.cell" type="box" size="0.97 1.875 0.4600000000000001" pos="0 0 0.64"/>
+    <geom name="b1.roof" type="box" size="0.82 1.54 0.33999999999999997" pos="0 -.18 1.44"/><body name="b1.aft.inner" pos="0 0 0">
+        <joint name="b1.aft.inner" type="slide" axis="0 1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 -1.8850000000000002 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="b1.aft.rail" type="box" size="0.91 .28 0.43000000000000005" pos="0 -1.8850000000000002 0.67"/>
+        <body name="b1.aft.outer" pos="0 0 0">
+        <joint name="b1.aft.outer" type="slide" axis="0 1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 -2.165 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="b1.aft.bumper" type="box" size="0.96 .29 0.44000000000000006" pos="0 -2.165 0.66"/>
+        </body></body><body name="b1.bow.inner" pos="0 0 0">
+        <joint name="b1.bow.inner" type="slide" axis="0 -1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 1.8850000000000002 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="b1.bow.rail" type="box" size="0.91 .28 0.43000000000000005" pos="0 1.8850000000000002 0.67"/>
+        <body name="b1.bow.outer" pos="0 0 0">
+        <joint name="b1.bow.outer" type="slide" axis="0 -1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 2.165 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="b1.bow.bumper" type="box" size="0.96 .29 0.44000000000000006" pos="0 2.165 0.66"/>
+        </body></body><body name="b1.wheel0" pos="-0.847 -1.45 0.39">
+        <joint name="b1.wheel0" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b1.tire0" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b1.wheel1" pos="0.847 -1.45 0.39">
+        <joint name="b1.wheel1" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b1.tire1" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b1.wheel2" pos="-0.847 1.45 0.39">
+        <joint name="b1.wheel2" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b1.tire2" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b1.wheel3" pos="0.847 1.45 0.39">
+        <joint name="b1.wheel3" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b1.tire3" type="sphere" size="0.39" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body></body><body name="b2" pos="-0.6 121.2 .002" euler="0 0 3.141592653589793">
+    <freejoint name="b2"/>
+    <inertial pos="0 0 0.59" mass="1570" diaginertia="2946.79171800 706.70441400 3124.24850400"/>
+    <geom name="b2.cell" type="box" size="0.9215 1.7599999999999998 0.355" pos="0 0 0.535"/>
+    <geom name="b2.roof" type="box" size="0.7789999999999999 1.1 0.29" pos="0 -.18 1.18"/><body name="b2.aft.inner" pos="0 0 0">
+        <joint name="b2.aft.inner" type="slide" axis="0 1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 -1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="b2.aft.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 -1.77 0.565"/>
+        <body name="b2.aft.outer" pos="0 0 0">
+        <joint name="b2.aft.outer" type="slide" axis="0 1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 -2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="b2.aft.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 -2.05 0.555"/>
+        </body></body><body name="b2.bow.inner" pos="0 0 0">
+        <joint name="b2.bow.inner" type="slide" axis="0 -1 0" limited="true" range="-.004 0.3132" armature="18" solreflimit=".004 1"/>
+        <inertial pos="0 1.77 .57" mass="39" diaginertia="16 21 24"/>
+        <geom name="b2.bow.rail" type="box" size="0.8644999999999999 .28 0.325" pos="0 1.77 0.565"/>
+        <body name="b2.bow.outer" pos="0 0 0">
+        <joint name="b2.bow.outer" type="slide" axis="0 -1 0" limited="true" range="-.004 0.2268" armature="11" solreflimit=".004 1"/>
+        <inertial pos="0 2.05 .53" mass="22" diaginertia="9 12 15"/>
+        <geom name="b2.bow.bumper" type="box" size="0.9119999999999999 .29 0.335" pos="0 2.05 0.555"/>
+        </body></body><body name="b2.wheel0" pos="-0.7969999999999999 -1.39 0.34">
+        <joint name="b2.wheel0" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b2.tire0" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b2.wheel1" pos="0.7969999999999999 -1.39 0.34">
+        <joint name="b2.wheel1" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b2.tire1" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b2.wheel2" pos="-0.7969999999999999 1.39 0.34">
+        <joint name="b2.wheel2" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b2.tire2" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body><body name="b2.wheel3" pos="0.7969999999999999 1.39 0.34">
+        <joint name="b2.wheel3" type="hinge" axis="1 0 0" damping=".032"/>
+        <geom name="b2.tire3" type="sphere" size="0.34" mass="21" friction=".79 .008 .001" solref=".009 1" contype="2" conaffinity="0"/>
+        </body></body></worldbody><contact><exclude body1="a0" body2="a0.bow.outer"/><exclude body1="a0" body2="a0.aft.outer"/><exclude body1="a1" body2="a1.bow.outer"/><exclude body1="a1" body2="a1.aft.outer"/><exclude body1="a2" body2="a2.bow.outer"/><exclude body1="a2" body2="a2.aft.outer"/><exclude body1="b0" body2="b0.bow.outer"/><exclude body1="b0" body2="b0.aft.outer"/><exclude body1="b1" body2="b1.bow.outer"/><exclude body1="b1" body2="b1.aft.outer"/><exclude body1="b2" body2="b2.bow.outer"/><exclude body1="b2" body2="b2.aft.outer"/></contact></mujoco>

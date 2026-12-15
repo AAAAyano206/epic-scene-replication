@@ -1,0 +1,78 @@
+{
+  "case": "default",
+  "mode": "anchors",
+  "input": "research/2026-12-14-harbor-motion/outputs/h3-anchors.mp4",
+  "input_sha256": "89cbc499dd92bb5421a4015792f85114e56a50fbc3448a5ed27407f3db2f7f84",
+  "input_media": {
+    "video": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24.0,
+      "frames": 158,
+      "duration": 6.583333
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 32000,
+      "channels": 2,
+      "duration": 6.575
+    },
+    "duration": 6.583333,
+    "bytes": 3298273
+  },
+  "output": "research/2026-12-14-harbor-motion/outputs/h3-anchors-6s.mp4",
+  "sha256": "0db5bf2e44914f1df9128d9e26e47ba017cc3b30699b1ca8c9afe6e5b468373c",
+  "media": {
+    "video": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24.0,
+      "frames": 144,
+      "duration": 6.0
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 32000,
+      "channels": 2,
+      "duration": 6.0
+    },
+    "duration": 6.0,
+    "bytes": 6565143
+  },
+  "method": "uniformly selected 144 of 158 frames including both endpoints",
+  "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-v",
+    "error",
+    "-xerror",
+    "-y",
+    "-i",
+    "research/2026-12-14-harbor-motion/outputs/h3-anchors.mp4",
+    "-vf",
+    "select='gt(floor(n*143/157),floor((n-1)*143/157))',setpts=N/(24*TB)",
+    "-af",
+    "atempo=1.09722222222,apad,atrim=duration=6,asetpts=PTS-STARTPTS",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "15",
+    "-preset",
+    "fast",
+    "-threads",
+    "3",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "research/2026-12-14-harbor-motion/outputs/h3-anchors-6s.tmp.mp4"
+  ],
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "normalized_ms": 1797242853502
+}

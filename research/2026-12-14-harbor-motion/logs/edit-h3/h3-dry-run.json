@@ -1,0 +1,105 @@
+{
+  "local_ready": true,
+  "failures": [],
+  "modes": {
+    "anchors": {
+      "model": "MiniMax-H3",
+      "mode": "FL2VA first+last",
+      "duration": 6,
+      "width": 1344,
+      "height": 768,
+      "fps": 24,
+      "steps": 4,
+      "seed": 26121407,
+      "prompt_sha256": "96ef79f89c944f2ccded5d0590074a5d4dbb90fae46b8ba90a2b9cf006054ca4",
+      "assets": [
+        {
+          "name": "h3-first-frame.png",
+          "sha256": "58ba489595f343f3ca141a633e433fa8c4126930817f82e13789d9ab931c9efa",
+          "bytes": 1133389
+        },
+        {
+          "name": "h3-last-frame.png",
+          "sha256": "8896b332355ba15de4dec183aa7b6285ca00b756dcd218b4f1ae72fa6534446d",
+          "bytes": 1202979
+        }
+      ],
+      "estimated_request_asset_bytes_base64": 3115160
+    },
+    "reference": {
+      "model": "MiniMax-H3",
+      "mode": "REF2VA reference video",
+      "duration": 6,
+      "width": 1344,
+      "height": 768,
+      "fps": 24,
+      "steps": 4,
+      "seed": 26121407,
+      "prompt_sha256": "1af19e214d386f722c5a30e3deef0031d19aaaf963c35df755a95238216de05e",
+      "assets": [
+        {
+          "name": "h3-conditioning.mp4",
+          "sha256": "971fb4527fa9da405a3dc710d524e100429ad9a31b5b21c44acc193327c5f428",
+          "bytes": 17736547
+        }
+      ],
+      "estimated_request_asset_bytes_base64": 23648732
+    }
+  },
+  "remote": {
+    "deployment": "existing-minimax-h3",
+    "instances_file": true,
+    "bridge": true,
+    "weights": {
+      "anchors_unet": true,
+      "anchors_lora": true,
+      "reference_unet": true,
+      "reference_lora": true,
+      "clip": true,
+      "video_vae": true,
+      "audio_vae": true
+    },
+    "weight_discovery_error": null,
+    "workers": [
+      {
+        "worker": 1,
+        "device_count": 2,
+        "reachable": true,
+        "queued_items": 0,
+        "idle": true,
+        "error": null
+      },
+      {
+        "worker": 2,
+        "device_count": 2,
+        "reachable": true,
+        "queued_items": 0,
+        "idle": true,
+        "error": null
+      },
+      {
+        "worker": 3,
+        "device_count": 2,
+        "reachable": true,
+        "queued_items": 0,
+        "idle": true,
+        "error": null
+      },
+      {
+        "worker": 4,
+        "device_count": 2,
+        "reachable": true,
+        "queued_items": 0,
+        "idle": true,
+        "error": null
+      }
+    ],
+    "ready": true,
+    "checked_ms": 1797242902610,
+    "new_jobs": 0,
+    "configured": true,
+    "local_checked_ms": 1797242902756
+  },
+  "new_jobs": 0,
+  "checked_ms": 1797242902757
+}

@@ -1,0 +1,40 @@
+{
+  "requests": 1,
+  "requested_seconds": 6,
+  "workflow_s": 154.502,
+  "npu_hours": 0.085834,
+  "jobs": [
+    {
+      "name": "motion",
+      "mode": "ref2va",
+      "seed": 26121402,
+      "steps": 4,
+      "task": "d42f8201-98ba-4b60-9f82-c080ccdb5e35",
+      "local_inputs": [
+        {
+          "role": "reference_video",
+          "name": "chase.mp4",
+          "sha256": "27b12336862b420642520cd0f0700c8eb043e663d61948a2a4f96cc6ad634910"
+        }
+      ],
+      "inputs": [
+        "a7408c3c3579adfd8a839ef9453baa93f7028c8881aec1b8d4cf5e77532779a7"
+      ],
+      "processed_inputs": [
+        {
+          "role": "reference_video",
+          "input_name": "h3-bridge/c6ecfd125dbb4170ab0338bb88f830f7/a7408c3c3579adfd8a839ef9453baa93f7028c8881aec1b8d4cf5e77532779a7.mp4",
+          "sha256": "a7408c3c3579adfd8a839ef9453baa93f7028c8881aec1b8d4cf5e77532779a7"
+        }
+      ],
+      "submitted": "2026-12-14T16:31:19.118+08:00",
+      "finished": "2026-12-14T16:33:53.628+08:00",
+      "run_ms": 154502,
+      "npu_count": 2,
+      "checkpoint": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "source_sha256": "d5ef4e639efbeb2fe8a77e6f098ce82d55e919bbbfab713f566aa674c71d080e",
+      "display": "motion.mp4",
+      "display_sha256": "d5ef4e639efbeb2fe8a77e6f098ce82d55e919bbbfab713f566aa674c71d080e"
+    }
+  ]
+}

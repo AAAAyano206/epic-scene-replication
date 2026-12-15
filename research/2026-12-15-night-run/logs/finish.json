@@ -1,0 +1,65 @@
+{
+  "master_fps": 96,
+  "finish": {
+    "bloom_threshold": 0.76,
+    "bloom_strength": 0.0,
+    "streak_strength": 0.0,
+    "vignette_strength": 0.105,
+    "grain_sigma": 0.0039,
+    "grain_seed": 261215
+  },
+  "interpolation": false,
+  "deliveries": {
+    "film": {
+      "path": "research/2026-12-15-night-run/outputs/film.mp4",
+      "sha256": "4a9912edb399b7ead58f114b728e6021334a0fb9e81f343df25fb67eea1058de",
+      "bytes": 201283175,
+      "width": 1920,
+      "height": 960,
+      "fps": 24,
+      "frames": 1440,
+      "seconds": 60.0,
+      "source_first": 0,
+      "source_last": 5756,
+      "source_stride": 4,
+      "processing_seconds": 10.196,
+      "audio": "research/2026-12-15-night-run/outputs/film.wav",
+      "audio_seek": null,
+      "audio_filter": null
+    },
+    "turn": {
+      "path": "research/2026-12-15-night-run/outputs/turn.mp4",
+      "sha256": "d9d5dfa6f5b068ca2cc62b2643741e4374057b4c8cabe3125a143ca4de0fd27b",
+      "bytes": 51550257,
+      "width": 1920,
+      "height": 960,
+      "fps": 48,
+      "frames": 384,
+      "seconds": 8.0,
+      "source_first": 4608,
+      "source_last": 5374,
+      "source_stride": 2,
+      "processing_seconds": 2.959,
+      "audio": "research/2026-12-15-night-run/outputs/effects.wav",
+      "audio_seek": 48,
+      "audio_filter": "alimiter=limit=0.92:latency=1"
+    },
+    "quarter": {
+      "path": "research/2026-12-15-night-run/outputs/quarter.mp4",
+      "sha256": "fa7d3877cfbf571cd492aa46f2fc5a9223e959d84e83e82da634f4d98fcd9c39",
+      "bytes": 98679401,
+      "width": 1920,
+      "height": 960,
+      "fps": 24,
+      "frames": 768,
+      "seconds": 32.0,
+      "source_first": 4608,
+      "source_last": 5375,
+      "source_stride": 1,
+      "processing_seconds": 5.237,
+      "audio": "research/2026-12-15-night-run/outputs/effects.wav",
+      "audio_seek": 48,
+      "audio_filter": "asetrate=12000,aresample=48000,lowpass=f=5500,volume=0.78,alimiter=limit=0.92:latency=1"
+    }
+  }
+}

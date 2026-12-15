@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 304, in <module>
+  File "<stdin>", line 296, in main
+  File "<stdin>", line 189, in submit
+  File "/home/ma-user/work/minimax-h3-deployment/h3_bridge/conditioning.py", line 142, in prepare_assets
+    if scope is not None and not re.fullmatch(r'[0-9a-f]{32}',scope):raise ValueError('Invalid task scope')
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid task scope

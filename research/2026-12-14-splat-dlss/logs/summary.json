@@ -1,0 +1,203 @@
+{
+  "all": {
+    "original_lanczos": {
+      "psnr_to_native": 36.77305,
+      "ssaa_psnr": 33.31723,
+      "ssaa_ssim_y": 0.95184,
+      "mae": 2.44994,
+      "temporal_error": 2.67163
+    },
+    "original_dlss": {
+      "psnr_to_native": 34.1197,
+      "ssaa_psnr": 32.12933,
+      "ssaa_ssim_y": 0.94063,
+      "mae": 3.23262,
+      "temporal_error": 3.41796
+    },
+    "matched_lanczos": {
+      "psnr_to_native": 45.0878,
+      "ssaa_psnr": 39.79351,
+      "ssaa_ssim_y": 0.98668,
+      "mae": 0.85933,
+      "temporal_error": 1.22686
+    },
+    "matched_dlss": {
+      "psnr_to_native": 37.14375,
+      "ssaa_psnr": 35.93108,
+      "ssaa_ssim_y": 0.977,
+      "mae": 2.06739,
+      "temporal_error": 2.28983
+    },
+    "dlaa": {
+      "psnr_to_native": 39.02217,
+      "ssaa_psnr": 36.80768,
+      "ssaa_ssim_y": 0.9802,
+      "mae": 1.67588,
+      "temporal_error": 1.7828
+    },
+    "native": {
+      "ssaa_psnr": 40.63874,
+      "ssaa_ssim_y": 0.99067,
+      "mae": 0.0,
+      "temporal_error": 0.0
+    }
+  },
+  "harbor": {
+    "original_lanczos": {
+      "psnr_to_native": 33.47557,
+      "ssaa_psnr": 30.65712,
+      "ssaa_ssim_y": 0.92934,
+      "mae": 3.56002,
+      "temporal_error": 3.39371
+    },
+    "original_dlss": {
+      "psnr_to_native": 31.8074,
+      "ssaa_psnr": 30.00693,
+      "ssaa_ssim_y": 0.92124,
+      "mae": 4.25381,
+      "temporal_error": 3.87262
+    },
+    "matched_lanczos": {
+      "psnr_to_native": 42.57876,
+      "ssaa_psnr": 37.51571,
+      "ssaa_ssim_y": 0.98219,
+      "mae": 1.1671,
+      "temporal_error": 1.58408
+    },
+    "matched_dlss": {
+      "psnr_to_native": 35.8631,
+      "ssaa_psnr": 34.44436,
+      "ssaa_ssim_y": 0.97479,
+      "mae": 2.39857,
+      "temporal_error": 2.30905
+    },
+    "dlaa": {
+      "psnr_to_native": 37.85851,
+      "ssaa_psnr": 35.31071,
+      "ssaa_ssim_y": 0.9782,
+      "mae": 1.94297,
+      "temporal_error": 1.75002
+    },
+    "native": {
+      "ssaa_psnr": 38.34179,
+      "ssaa_ssim_y": 0.98685,
+      "mae": 0.0,
+      "temporal_error": 0.0
+    }
+  },
+  "night": {
+    "original_lanczos": {
+      "psnr_to_native": 39.65834,
+      "ssaa_psnr": 35.97734,
+      "ssaa_ssim_y": 0.97435,
+      "mae": 1.47861,
+      "temporal_error": 2.04222
+    },
+    "original_dlss": {
+      "psnr_to_native": 36.14297,
+      "ssaa_psnr": 34.25173,
+      "ssaa_ssim_y": 0.96001,
+      "mae": 2.33909,
+      "temporal_error": 3.02164
+    },
+    "matched_lanczos": {
+      "psnr_to_native": 47.28321,
+      "ssaa_psnr": 42.0713,
+      "ssaa_ssim_y": 0.99117,
+      "mae": 0.59004,
+      "temporal_error": 0.91549
+    },
+    "matched_dlss": {
+      "psnr_to_native": 38.26432,
+      "ssaa_psnr": 37.4178,
+      "ssaa_ssim_y": 0.97921,
+      "mae": 1.7776,
+      "temporal_error": 2.27307
+    },
+    "dlaa": {
+      "psnr_to_native": 40.04037,
+      "ssaa_psnr": 38.30466,
+      "ssaa_ssim_y": 0.9822,
+      "mae": 1.44218,
+      "temporal_error": 1.81138
+    },
+    "native": {
+      "ssaa_psnr": 42.93568,
+      "ssaa_ssim_y": 0.9945,
+      "mae": 0.0,
+      "temporal_error": 0.0
+    }
+  },
+  "runtime": {
+    "frames": {
+      "workers": 10,
+      "capture_wall": 115.89470065198839,
+      "missing": 0,
+      "low_or_native_ms": 542.4506235285662,
+      "ngx_median_ms": 1.731,
+      "ngx_p95_ms": 3.83455,
+      "ngx_sum_s": 0.6183399999999999,
+      "cuts": [
+        0,
+        48,
+        72,
+        101,
+        146,
+        168,
+        207,
+        244,
+        273,
+        316
+      ],
+      "native_ms": 853.3125360263512,
+      "low_plain_ms": 518.2483699172735,
+      "native_missing": 3
+    },
+    "matched": {
+      "workers": 9,
+      "capture_wall": 82.02099162701052,
+      "missing": 0,
+      "low_or_native_ms": 534.8204444744624,
+      "ngx_median_ms": 1.733,
+      "ngx_p95_ms": 1.7760500000000001,
+      "ngx_sum_s": 0.4831720000000001,
+      "cuts": [
+        0,
+        48,
+        72,
+        101,
+        146,
+        168,
+        207,
+        244,
+        273,
+        316
+      ],
+      "matched_spatial_median_ms": 544.6245069615543,
+      "matched_spatial_missing": 0
+    },
+    "dlaa": {
+      "workers": 8,
+      "capture_wall": 72.14209354307968,
+      "missing": 5,
+      "low_or_native_ms": 799.8909635352902,
+      "ngx_median_ms": 2.1555,
+      "ngx_p95_ms": 4.5568,
+      "ngx_sum_s": 0.721883,
+      "cuts": [
+        0,
+        48,
+        72,
+        101,
+        146,
+        168,
+        207,
+        244,
+        273,
+        316
+      ]
+    }
+  },
+  "improved_frames": 0,
+  "improved_ssaa": 0
+}

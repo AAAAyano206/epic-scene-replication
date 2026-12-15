@@ -1,0 +1,257 @@
+{
+  "state": "success",
+  "prompt_id": "80ea3bff-d562-47dd-9906-9f87849a4b6d",
+  "file": "h3_harbor_reference_6f5e2417dd304d59892da2abb4cf1eb6_00001_.mp4",
+  "seed": 26121407,
+  "prompt_sha256": "c72d79731ef85a93a2609d5de7754b4b69b62d5802fa37ec411d5d7de36d35cd",
+  "sha256": "791b82f279f7f8f5368ff74aeeeb4adb957b56cb6b0efadf545574bf350b62ed",
+  "bytes": 3107595,
+  "events_ms": {
+    "execution_start": 1797242915287,
+    "execution_cached": 1797242915295,
+    "execution_success": 1797243076117
+  },
+  "run_ms": 160830,
+  "workflow": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MultiNPUParallelConfig",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "clip": [
+          "2",
+          0
+        ],
+        "video_vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "npu_count": "2"
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "inputs": {
+        "clip": [
+          "5",
+          1
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "audio_vae": [
+          "5",
+          3
+        ],
+        "prompt": "<Video 1> 全长 6 秒。请把这组原创街头交通预演转化为真实城市实拍质感的汽车广告片。保留原视频每一个切点，切点处直接换角度。保持所有车辆的色彩、运动方向、车道、相对前后关系、速度与公交的变道时刻。保持四个主体，青绿色单层公交、红色概念跑车、银色家用轿车、黑色越野车。车牌和车标不作特写。没有字幕，没有解说，没有片头和配乐。\n俯拍先交代右侧公交向左驶出站湾。切到红跑车车尾，尾灯突然亮起，照亮雨后地面。回到高处时让后方银车稍晚亮灯。再切到红车斜前方低机位，旁边黑车追平并前冲，最后回到高机位，黑车已在前面。每个镜头都来自同一个街口。按照参考片切换，保留门窗、路边树木、雨篷、拱门与车站的透视和位置。\n重点提升黑车和银车的真实结构。车窗内有座椅和方向盘，A 柱、门缝、分体式灯组、轮辋、橡胶胎壁和刹车盘清楚。车身避免塑料感，漆面有可辨的临街橱窗反射；轮胎压住沥青，水雾贴路逸散。真实薄云散射日光，窗面亮度有层次，旧石材表面有自然风化与雨痕。保留原车车身比例，切镜前后车色和车型一致。没有撞击、飞车、跳帧、物体融化、复制车辆或多余车轮。声音只有街道、加速和湿路轮胎声。",
+        "width": 1344,
+        "height": 768,
+        "length": 158,
+        "ref_image_size": "match",
+        "ref_videos.ref_video_0": [
+          "20",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 26121407
+      }
+    },
+    "9": {
+      "class_type": "MiniMaxH3TurboSampler",
+      "inputs": {}
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "scheduler": "beta",
+        "steps": 4,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "conditioning": [
+          "7",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "11",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "7",
+          1
+        ]
+      }
+    },
+    "13": {
+      "class_type": "MiniMaxH3VAEDecodeParallel",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "model": [
+          "5",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          3
+        ]
+      }
+    },
+    "15": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "17",
+          0
+        ],
+        "audio": [
+          "18",
+          0
+        ],
+        "fps": 24.0,
+        "bit_depth": 8
+      }
+    },
+    "16": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "15",
+          0
+        ],
+        "filename_prefix": "h3_harbor_reference_6f5e2417dd304d59892da2abb4cf1eb6",
+        "format": "mp4",
+        "codec": "auto"
+      }
+    },
+    "19": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "h3-bridge/6f5e2417dd304d59892da2abb4cf1eb6/799c6c49b1ab14f0a99578d8658ff88b89aa4210f30e9005d4065cea1e6c4b06.mp4"
+      }
+    },
+    "20": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "19",
+          0
+        ]
+      }
+    },
+    "17": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "13",
+          0
+        ],
+        "batch_index": 0,
+        "length": 144
+      }
+    },
+    "18": {
+      "class_type": "TrimAudioDuration",
+      "inputs": {
+        "audio": [
+          "14",
+          0
+        ],
+        "start_index": 0.0,
+        "duration": 6.0
+      }
+    }
+  }
+}

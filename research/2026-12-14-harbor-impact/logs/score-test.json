@@ -1,0 +1,101 @@
+{
+  "input": "research/2026-12-14-harbor-impact/logs/score-test-timeline.json",
+  "output": "research/2026-12-14-harbor-impact/outputs/score-test.wav",
+  "duration_seconds": 16.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "sample_format": "signed 16-bit little-endian PCM",
+  "frames": 768000,
+  "seed": 261214,
+  "events": [
+    {
+      "time": 1.1,
+      "kind": "engine",
+      "pan": -0.45,
+      "gain": 1.0
+    },
+    {
+      "time": 3.1,
+      "kind": "pass",
+      "pan": -0.62,
+      "gain": 1.0
+    },
+    {
+      "time": 5.55,
+      "kind": "brake",
+      "pan": 0.22,
+      "gain": 1.0
+    },
+    {
+      "time": 6.15,
+      "kind": "hit",
+      "pan": 0.34,
+      "gain": 1.0
+    },
+    {
+      "time": 6.2,
+      "kind": "glass",
+      "pan": 0.34,
+      "gain": 0.9
+    },
+    {
+      "time": 7.05,
+      "kind": "hit",
+      "pan": -0.2,
+      "gain": 0.9
+    },
+    {
+      "time": 7.15,
+      "kind": "roll",
+      "pan": -0.18,
+      "gain": 1.0
+    },
+    {
+      "time": 8.0,
+      "kind": "scrape",
+      "pan": 0.0,
+      "gain": 0.9
+    },
+    {
+      "time": 10.6,
+      "kind": "glass",
+      "pan": -0.3,
+      "gain": 0.7
+    },
+    {
+      "time": 12.25,
+      "kind": "engine",
+      "pan": 0.25,
+      "gain": 0.85
+    },
+    {
+      "time": 15.25,
+      "kind": "end",
+      "pan": 0.0,
+      "gain": 1.0
+    }
+  ],
+  "event_counts": {
+    "brake": 1,
+    "end": 1,
+    "engine": 2,
+    "glass": 2,
+    "hit": 2,
+    "pass": 1,
+    "roll": 1,
+    "scrape": 1
+  },
+  "levels": {
+    "pre_limiter_peak": 0.5683504267609175,
+    "peak": 0.8912509381337457,
+    "peak_dbfs": -0.9999999999999987,
+    "rms": 0.11715176307506703,
+    "rms_dbfs": -18.625023422089647,
+    "clipped_samples": 0
+  },
+  "wav_sha256": "ee05166e34ca4ddbed14a3afc951d8bb2226933847361f6f80c58dc7949ce684",
+  "wav_bytes": 3072044,
+  "render_seconds": 0.3938,
+  "sources": "All music, engines, tyres, impacts, glass, debris, scrape and ambience are synthesized by score.py; no external recordings or generated audio are used.",
+  "limitations": "Programmatic foley is timed and reproducible but has not been human-listened in the final picture mix and does not model measured vehicle acoustics or room impulse responses."
+}

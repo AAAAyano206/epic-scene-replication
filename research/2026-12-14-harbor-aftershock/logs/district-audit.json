@@ -1,0 +1,74 @@
+{
+  "question": "Can an additive district pass improve close storefront, facade, road and roof detail without moving the road, cameras or dynamic vehicles?",
+  "input": {
+    "blend": "research/2026-12-14-harbor-impact/outputs/breakaway-final.blend",
+    "sha256": "16be5982aeaacd080be82095105351b2e9cbc821831162d6ced1ac81e6a40767"
+  },
+  "blender": "4.5.3 LTS",
+  "module": "skills/harbor-aftershock/district.py",
+  "seed": 26121431,
+  "apply_seconds": 0.254,
+  "result": {
+    "objects_added": 1,
+    "triangles_added": 14536,
+    "materials_added": 13,
+    "materials_upgraded": 14,
+    "storefront_shadowboxes": 24,
+    "drainpipes": 30,
+    "upper_window_sills": 182,
+    "road_repairs": 23,
+    "crack_segments": 82,
+    "puddles": 5,
+    "roof_items": 21,
+    "minimum_abs_x_storefront_m": 14.43,
+    "vehicle_corridor_half_width_m": 10.85,
+    "minimum_horizontal_clearance_m": 3.58,
+    "road_height_changed": false,
+    "dynamic_objects_changed": false,
+    "external_unpacked_paths": []
+  },
+  "validation": {
+    "rerun_count": 2,
+    "idempotent_object_count": true,
+    "idempotent_triangle_count": true,
+    "idempotent_material_node_count": true,
+    "watched_matrix_changes": [],
+    "watched_prefixes": [
+      "Drive.",
+      "Queue.",
+      "Approach.",
+      "CAM"
+    ],
+    "watched_road": "01 • Asphalt and cobble paving",
+    "python_compile": "pass",
+    "ruff_f_e9": "pass",
+    "cycles_cpu_smoke_frame": 149,
+    "cycles_cpu_smoke_resolution": [
+      320,
+      144
+    ],
+    "cycles_cpu_smoke_samples": 1,
+    "cycles_cpu_smoke_seconds": 1.85
+  },
+  "sources": [
+    {
+      "asset": "aerial_asphalt_01",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "provenance": "research/2026-12-14-harbor-city/logs/materials.json"
+    },
+    {
+      "asset": "pavement_02",
+      "provider": "Poly Haven",
+      "license": "CC0-1.0",
+      "provenance": "research/2026-12-14-harbor-city/logs/materials.json"
+    }
+  ],
+  "answer": "yes for the geometry, resource and isolation checks; final visual acceptance belongs to the integrated render",
+  "limitations": [
+    "The facade and roof additions are authored detail rather than survey data.",
+    "The display windows are shallow shadowboxes rather than complete interiors.",
+    "The one-sample CPU smoke render verifies renderability and cannot judge final image quality.",
+    "No held-out city or road template was tested."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "harbor-crowd-audit-v1",
+  "seed": 137,
+  "variant": "closure",
+  "source_walker": "skills/harbor-city/extras.py::walk",
+  "source_scene": ".runtime/gauge.blend",
+  "frame_range": [
+    1,
+    145
+  ],
+  "fps": 24,
+  "duration_seconds": 6.0,
+  "pedestrians": 110,
+  "umbrellas": 27,
+  "lanes": 10,
+  "pedestrians_per_lane": 11,
+  "lane_spacing_m": 1.5,
+  "groups": 5,
+  "directions": {
+    "positive_x": 55,
+    "negative_x": 55
+  },
+  "speed_mps": {
+    "minimum": 0.8822,
+    "maximum": 1.3054,
+    "mean": 1.0615
+  },
+  "body_scale": {
+    "minimum": 0.9054,
+    "maximum": 1.0894,
+    "mean": 0.9876
+  },
+  "sampled_frames": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    125,
+    129,
+    133,
+    137,
+    141,
+    145
+  ],
+  "minimum_centre_distance_m": 1.5,
+  "minimum_body_or_umbrella_clearance_m": 0.1505,
+  "closest_pedestrian_pair": [
+    "Walker 190",
+    "Walker 202",
+    145
+  ],
+  "minimum_tree_or_street_furniture_clearance_m": 1.096,
+  "closest_obstacle_pair": [
+    "Walker 202",
+    "lamp -1 61",
+    61
+  ],
+  "continuous_minimum_body_or_umbrella_clearance_m": 0.1474,
+  "continuous_closest_pedestrian_pair": [
+    "Walker 190",
+    "Walker 202"
+  ],
+  "continuous_minimum_tree_or_street_furniture_clearance_m": 1.0954,
+  "continuous_closest_obstacle_pair": [
+    "Walker 202",
+    "lamp -1 61"
+  ],
+  "hidden_vehicle_objects": 843,
+  "hidden_vehicle_roots": [
+    "Drive.black",
+    "Drive.bus",
+    "Drive.cross-0-+1-00",
+    "Drive.cross-0--1-00",
+    "Drive.cross-1-+1-00",
+    "Drive.cross-1--1-00",
+    "Drive.cross-far-0-+1-00",
+    "Drive.cross-far-0--1-00",
+    "Drive.f-left-+01",
+    "Drive.f-left--01",
+    "Drive.f-right-front-01",
+    "Drive.f-right-front-02",
+    "Drive.f-right-rear-01",
+    "Drive.f-right-rear-02",
+    "Drive.oncoming-0-13",
+    "Drive.oncoming-0-14",
+    "Drive.oncoming-1-13",
+    "Drive.oncoming-1-14",
+    "Drive.red",
+    "Drive.silver"
+  ],
+  "camera": {
+    "name": "CAM • crowd transfer wide",
+    "lens_mm": 32.0,
+    "location": [
+      0.0,
+      -16.0,
+      18.0
+    ],
+    "minimum_walker_distance_m_at_frame_1": 63.6128,
+    "sampled_projection_bounds": {
+      "minimum_x": 0.0346,
+      "maximum_x": 0.9668,
+      "minimum_y": 0.4339,
+      "maximum_y": 0.5595
+    },
+    "outside_safe_frame_samples": [],
+    "containing_scene_mesh_bounds": [],
+    "framing_claim": "wide environmental view, not a character close-up"
+  },
+  "violations": [],
+  "output_scene": ".runtime/gauge-crowd.blend",
+  "output_bytes": 34535353
+}

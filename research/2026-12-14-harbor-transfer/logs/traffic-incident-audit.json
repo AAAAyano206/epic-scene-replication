@@ -1,0 +1,71 @@
+{
+  "builder": "skills/harbor-city/incident.py:build",
+  "frames": 144,
+  "fps": 24,
+  "build_elapsed_s": 0.886916292,
+  "incident_collection_objects": 135,
+  "impact_time_s": 1.2,
+  "impact_world_m": [1.8, -0.40000000000000213, 0.0],
+  "impact_closing_speed_mps": 18.0,
+  "debris_pieces": 18,
+  "dust_puffs": 10,
+  "sparks": 16,
+  "animated_front_parts": 8,
+  "animated_wheels": 4,
+  "wheel_motion": "All four wheel pivots rotate continuously about local X from path distance / 0.355 m radius.",
+  "front_parts": [
+    "front fascia",
+    "front plate",
+    "grille",
+    "left headlight",
+    "right headlight",
+    "splitter",
+    "left front wheel",
+    "right front wheel"
+  ],
+  "dust_volume": {
+    "color": "sparse gray-white",
+    "noise": "3D Noise Texture -> Color Ramp -> Density",
+    "active_duration_s": 1.75,
+    "review": "No opaque black sphere in Eevee review frames; ten puffs have separate expanding trajectories."
+  },
+  "minimum_mesh_clearance_m": 0.0,
+  "maximum_roll_clearance_lift_m": 0.9646713137626648,
+  "test_blend": ".runtime/incident-test.blend",
+  "test_frames": [34, 40, 44, 55, 72],
+  "review_frames": [
+    ".runtime/incident-v4-034-car-front.png",
+    ".runtime/incident-v4-040-car-roll.png",
+    ".runtime/incident-v5-044-dust.png",
+    ".runtime/incident-v5-055-dust.png"
+  ],
+  "rejected_review": [
+    {
+      "frames": [
+        ".runtime/crashpilot/impact/0044.png",
+        ".runtime/crashpilot/impact/0072.png"
+      ],
+      "failure": "The first incident build left bumper, grille and lamps outside the crumpled body.",
+      "fix": "Eight front assemblies now follow the body shape-key compression and wrinkle rotation."
+    },
+    {
+      "frames": [
+        ".runtime/crashpilot/impact/0044.png"
+      ],
+      "failure": "The first smoke treatment read as a solid black sphere.",
+      "fix": "Ten separate pale gray-white volumes use 3D noise-modulated density, delayed expansion and divergent paths."
+    }
+  ],
+  "suggested_camera": {
+    "location_m": [10.5, -8.5, 3.2],
+    "target_m": [1.2, 8.0, 0.9],
+    "lens_mm": 34.0,
+    "usable_frames": [22, 96]
+  },
+  "limits": [
+    "The collision and rollover are authored kinematics, not a rigid-body solve.",
+    "Nose deformation is a body-mesh shape key; eight exterior front parts follow the crumple but do not fracture structurally.",
+    "Debris and noise-modulated dust are deterministic visual effects without secondary collision response.",
+    "The quick review used Blender Eevee; final Cycles appearance remains an integration check."
+  ]
+}

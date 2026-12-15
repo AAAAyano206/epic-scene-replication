@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3DGS 车辆资产检视</title>
+<style>
+  :root{color-scheme:dark;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#111416;color:#edf1f2}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas.drag{cursor:grabbing}
+  .panel{position:fixed;left:20px;top:20px;width:min(316px,calc(100% - 40px));padding:18px;border:1px solid #ffffff1b;border-radius:14px;background:#151a1ddf;box-shadow:0 12px 42px #0008;backdrop-filter:blur(12px)}
+  h1{font-size:17px;margin:0 0 4px;font-weight:660;letter-spacing:.02em}.sub{color:#98a3a8;font-size:12px;margin-bottom:15px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tabs button,.reset{border:1px solid #ffffff1b;background:#242a2e;color:#d6dcdf;padding:8px 6px;border-radius:8px;cursor:pointer}.tabs button.active{background:#d9e1e3;color:#15191b;border-color:#d9e1e3}
+  .meta{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:14px 0 13px;color:#aab3b7}.meta strong{color:#edf1f2;font-variant-numeric:tabular-nums}.reset{width:100%;background:#1d2326}
+  .help{margin-top:12px;color:#899499;font-size:12px}.status{position:fixed;right:18px;bottom:16px;padding:7px 10px;background:#1118;border-radius:7px;color:#a8b3b8;font-variant-numeric:tabular-nums}
+  .credit{position:fixed;left:20px;bottom:17px;max-width:min(690px,calc(100% - 170px));color:#7e8a8f;font-size:11px}.credit a{color:#9aa6aa}
+  .error{color:#ffb7a9;white-space:pre-wrap}@media(max-width:600px){.panel{left:10px;top:10px;width:calc(100% - 20px)}.credit{left:12px;bottom:12px;max-width:calc(100% - 24px)}.status{display:none}}
+@media(max-width:939px) and (max-height:790px){.panel{padding:12px;top:10px;left:10px;width:calc(100% - 20px)}.meta{display:none}.sub{margin-bottom:5px}.help{margin-top:6px}.reset{display:none}.credit{bottom:6px}}
+@media(max-height:500px){.sub,.help,.status{display:none}.panel{width:280px}.credit{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<section class="panel">
+  <h1>3DGS 车辆资产检视</h1>
+  <div class="sub">原始空间高斯 · 本机离线渲染</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="meta"><span>当前资产</span><strong id="title">载入中</strong><span>高斯数量</span><strong id="count">—</strong><span>渲染模式</span><strong>WebGL2 / SH3</strong></div>
+  <button class="reset" id="reset">复位视角</button>
+  <div class="help">拖动旋转 · 滚轮或双指缩放 · 双击复位<br>松开后按深度重新排序，并用三阶球谐更新车身反光。</div>
+</section>
+<div class="status" id="status">准备数据…</div>
+<div class="credit">扫描资产由 Neel Gajera 的 <a href="https://huggingface.co/neelgajera09/beta-splatting-showcase-models">Beta Splatting Showcase</a> 提供，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本研究对资产做了尺度归一、姿态与离线 WebGL2 检视适配。</div>
+<script id="asset-data" type="application/json">__ASSET_JSON__</script>
+<script>
+"use strict";
+const ASSETS=JSON.parse(document.getElementById("asset-data").textContent), canvas=document.getElementById("view"), statusEl=document.getElementById("status");
+const gl=canvas.getContext("webgl2",{alpha:false,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false});
+if(!gl){document.querySelector(".panel").innerHTML='<h1 class="error">需要支持 WebGL2 的浏览器</h1>';throw Error("WebGL2 unavailable")}
+const VS=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 pos;layout(location=1) in float opacity;layout(location=2) in vec3 scale;layout(location=3) in vec4 quat;layout(location=4) in vec3 rgb;
+uniform mat4 view;uniform vec2 focal;uniform vec2 viewport;uniform vec2 shift;
+flat out vec3 conic;flat out vec3 color;flat out float alpha;flat out float radius;
+mat3 qmat(vec4 q){q=normalize(q);float w=q.x,x=q.y,y=q.z,z=q.w;return mat3(1.-2.*(y*y+z*z),2.*(x*y+w*z),2.*(x*z-w*y),2.*(x*y-w*z),1.-2.*(x*x+z*z),2.*(y*z+w*x),2.*(x*z+w*y),2.*(y*z-w*x),1.-2.*(x*x+y*y));}
+void main(){vec4 p=view*vec4(pos,1.);if(p.z<.05){gl_Position=vec4(2,2,2,1);gl_PointSize=1.;return;}mat3 R=mat3(view)*qmat(quat);mat3 cov=R*mat3(scale.x*scale.x,0,0,0,scale.y*scale.y,0,0,0,scale.z*scale.z)*transpose(R);float iz=1./p.z;mat3 J=mat3(focal.x*iz,0.,0.,0.,focal.y*iz,0.,-focal.x*p.x*iz*iz,-focal.y*p.y*iz*iz,0.);mat3 c=J*cov*transpose(J);float a=c[0][0]+.3,b=c[0][1],d=c[1][1]+.3,det=max(a*d-b*b,1e-8);conic=vec3(d/det,-b/det,a/det);float mid=.5*(a+d),lambda=mid+sqrt(max(0.,mid*mid-det));radius=min(190.,3.*sqrt(max(lambda,.01)));gl_PointSize=2.*radius;gl_Position=vec4(shift.x+2.*(focal.x*p.x*iz)/viewport.x,shift.y+2.*(focal.y*p.y*iz)/viewport.y,(p.z-0.1)/50.*2.-1.,1.);color=rgb;alpha=opacity;}`;
+const FS=`#version 300 es
+precision highp float;flat in vec3 conic;flat in vec3 color;flat in float alpha;flat in float radius;out vec4 frag;
+void main(){vec2 d=(gl_PointCoord*2.-1.)*vec2(radius,-radius);float power=-.5*(conic.x*d.x*d.x+2.*conic.y*d.x*d.y+conic.z*d.y*d.y);if(power< -4.5)discard;float a=min(.985,alpha*exp(power));frag=vec4(color*a,a);}`;
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const dataBuffer=gl.createBuffer(),indexBuffer=gl.createBuffer(),states=new Map();let active=0,yaw=2.38,pitch=.175,distance=7.2,drag=null,sortTimer=0;
+async function inflate(base64){const raw=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"));return await new Response(stream).arrayBuffer()}
+function viewMatrix(){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),eye=[distance*sy*cp,.72+distance*sp,distance*cy*cp],target=[0,.72,0];let z=norm(sub(target,eye)),x=norm(cross(z,[0,1,0])),y=cross(x,z);return {m:new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]),forward:z,eye}}
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let n=Math.hypot(...a);return a.map(x=>x/n)};
+async function load(i){active=i;document.querySelectorAll(".tabs button").forEach((b,j)=>b.classList.toggle("active",i===j));const a=ASSETS[i];document.getElementById("title").textContent=a.title;document.getElementById("count").textContent=a.count.toLocaleString("zh-CN");statusEl.textContent="解压资产…";if(!states.has(i)){const v=new Float32Array(await inflate(a.gzipBase64));const h=new Uint16Array(await inflate(a.sh));states.set(i,{base:v.slice(),v,h,indices:new Uint32Array(a.count)});}if(active===i){bind();scheduleSort(true)}}
+function bind(){const s=states.get(active),stride=14*4;gl.bindBuffer(gl.ARRAY_BUFFER,dataBuffer);gl.bufferData(gl.ARRAY_BUFFER,s.v,gl.STATIC_DRAW);[[0,3,0],[1,1,3],[2,3,4],[3,4,7],[4,3,11]].forEach(([loc,n,off])=>{gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,stride,off*4)});}
+const halves=Float32Array.from({length:65536},(_,i)=>{
+ const exponent=i>>10&31,m=i&1023;
+ return (i>>15?-1:1)*(exponent?(1+m/1024)*2**(exponent-15):m*2**-24);
+});
+function shade(s,eye) {
+ const {base,v,h}=s, sh=new Float32Array(15);
+ for (let a=0,k=0;a<v.length;a+=14,k+=45) {
+  let x=base[a]-eye[0],y=base[a+1]-eye[1],z=base[a+2]-eye[2];
+  const r=1/Math.sqrt(x*x+y*y+z*z);
+  x*=r;y*=r;z*=r;
+  let xx=x*x,yy=y*y,zz=z*z;
+  sh[0]=-.48860251*y;sh[1]=.48860251*z;sh[2]=-.48860251*x;
+  sh[3]=1.09254843*x*y;sh[4]=-1.09254843*y*z;sh[5]=.31539156*(2*zz-xx-yy);sh[6]=-1.09254843*x*z;sh[7]=.54627422*(xx-yy);
+  sh[8]=-.59004359*y*(3*xx-yy);sh[9]=2.89061144*x*y*z;sh[10]=-.45704580*y*(4*zz-xx-yy);
+  sh[11]=.37317633*z*(2*zz-3*xx-3*yy);sh[12]=-.45704580*x*(4*zz-xx-yy);sh[13]=1.44530572*z*(xx-yy);sh[14]=-.59004359*x*(xx-3*yy);
+  for(let ch=0;ch<3;ch++){
+   let c=base[a+11+ch];
+   for(let j=0;j<15;j++)c+=halves[h[k+3*j+ch]]*sh[j];
+   v[a+11+ch]=Math.min(1,Math.max(0,c));
+  }
+ }
+ gl.bindBuffer(gl.ARRAY_BUFFER,dataBuffer);
+ gl.bufferSubData(gl.ARRAY_BUFFER,0,v);
+}
+
+function sortNow(){const s=states.get(active);if(!s)return;shade(s,viewMatrix().eye);const f=viewMatrix().forward,v=s.v,n=ASSETS[active].count,keys=new Array(n);for(let i=0;i<n;i++)keys[i]=i;keys.sort((a,b)=>(v[b*14]*f[0]+v[b*14+1]*f[1]+v[b*14+2]*f[2])-(v[a*14]*f[0]+v[a*14+1]*f[1]+v[a*14+2]*f[2]));for(let i=0;i<n;i++)s.indices[i]=keys[i];gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,s.indices,gl.DYNAMIC_DRAW);statusEl.textContent=n.toLocaleString("zh-CN")+" 高斯 · 已排序";draw()}
+function scheduleSort(now=false){clearTimeout(sortTimer);if(now)sortNow();else sortTimer=setTimeout(sortNow,70)}
+function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(2,Math.round(innerWidth*dpr)),h=Math.max(2,Math.round(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}draw()}
+function draw(){const s=states.get(active);if(!s)return;const vm=viewMatrix();gl.clearColor(.064,.078,.086,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.uniformMatrix4fv(gl.getUniformLocation(prog,"view"),false,vm.m);const wide=innerWidth>=940;
+ gl.uniform2f(gl.getUniformLocation(prog,"shift"),wide?Math.min(.30,320/innerWidth):0,wide?-.02:-.12);
+ const f=Math.min(canvas.width*(wide?.77:1),canvas.height)*(wide?1.31:1.105);gl.uniform2f(gl.getUniformLocation(prog,"focal"),f,f);gl.uniform2f(gl.getUniformLocation(prog,"viewport"),canvas.width,canvas.height);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);gl.drawElements(gl.POINTS,ASSETS[active].count,gl.UNSIGNED_INT,0)}
+function reset(){yaw=2.38;pitch=.175;distance=7.2;draw();scheduleSort()}
+ASSETS.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a.role;b.onclick=()=>load(i);document.getElementById("tabs").appendChild(b)});document.getElementById("reset").onclick=reset;canvas.ondblclick=reset;
+const touches=new Map();
+let pinch;
+function span(){
+ const [a,b]=[...touches.values()];
+ return Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]));
+}
+canvas.onpointerdown=e=>{
+ touches.set(e.pointerId,[e.clientX,e.clientY]);
+ canvas.setPointerCapture(e.pointerId);
+ if(touches.size===1)drag=[e.clientX,e.clientY,yaw,pitch];
+ if(touches.size===2)pinch=[span(),distance];
+ canvas.classList.add("drag");
+};
+canvas.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return;
+ touches.set(e.pointerId,[e.clientX,e.clientY]);
+ if(touches.size===2)distance=Math.max(3.6,Math.min(13,pinch[1]*pinch[0]/span()));
+ else if(touches.size===1&&drag){
+  yaw=drag[2]-(e.clientX-drag[0])*.008;
+  pitch=Math.max(-.38,Math.min(.68,drag[3]+(e.clientY-drag[1])*.006));
+ }
+ draw();scheduleSort();
+};
+canvas.onpointerup=canvas.onpointercancel=e=>{
+ touches.delete(e.pointerId);
+ drag=touches.size===1?[...[...touches.values()][0],yaw,pitch]:null;
+ if(!touches.size)canvas.classList.remove("drag");
+ scheduleSort(true);
+};
+canvas.onwheel=e=>{e.preventDefault();distance=Math.max(3.6,Math.min(13,distance*Math.exp(e.deltaY*.001)));draw();scheduleSort()};addEventListener("resize",resize);
+resize();load(0).catch(e=>{statusEl.textContent="载入失败";document.querySelector(".sub").className="sub error";document.querySelector(".sub").textContent=e.stack||e});
+</script>
+</body>
+</html>

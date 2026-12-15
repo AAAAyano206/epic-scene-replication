@@ -1,0 +1,74 @@
+{
+  "source": "deterministic procedural synthesis; no external audio asset",
+  "seed": 26121541,
+  "dynamics": {
+    "path": "research/2026-12-15-tracking/dynamics.py",
+    "sha256": "05513592a86aebac95408ec85b02ead29e003958d0ade28ecab8be85d4372cc3",
+    "wheelbase_metres": 2.65,
+    "rolling_radius_metres": 0.358,
+    "speed_start_metres_per_second": 5.3,
+    "speed_end_metres_per_second": 10.0
+  },
+  "output": "research/2026-12-15-tracking/outputs/tracking.wav",
+  "sha256": "0c3821abd63105de55c860baa8072a9922e0a9c0e75d6fa79d42b2249732cc0c",
+  "bytes": 768044,
+  "sample_format": "signed 16-bit little-endian PCM",
+  "sample_rate": 48000,
+  "channels": 2,
+  "frames": 192000,
+  "duration_seconds": 4.0,
+  "clipped_samples": 0,
+  "engine": {
+    "architecture": "even-firing four-stroke V8, procedural",
+    "gearbox_and_final_drive_ratio": 11.45,
+    "rpm_start": 1618.712,
+    "rpm_end": 3054.174,
+    "firing_frequency_start_hz": 107.914,
+    "firing_frequency_end_hz": 203.612
+  },
+  "road_events": [
+    {
+      "feature": "shallow ridge",
+      "world_x_metres": 10.6,
+      "axle": "front",
+      "time_seconds": 1.575835,
+      "speed_metres_per_second": 6.913618,
+      "tyre_load_newtons": 6078.985
+    },
+    {
+      "feature": "shallow ridge",
+      "world_x_metres": 10.6,
+      "axle": "rear",
+      "time_seconds": 1.942429,
+      "speed_metres_per_second": 7.548559,
+      "tyre_load_newtons": 7069.915
+    },
+    {
+      "feature": "broad depression",
+      "world_x_metres": 21.7,
+      "axle": "front",
+      "time_seconds": 2.94778,
+      "speed_metres_per_second": 9.195416,
+      "tyre_load_newtons": 6475.419
+    },
+    {
+      "feature": "broad depression",
+      "world_x_metres": 21.7,
+      "axle": "rear",
+      "time_seconds": 3.230398,
+      "speed_metres_per_second": 9.544996,
+      "tyre_load_newtons": 7200.77
+    }
+  ],
+  "peak_dbfs": -3.0,
+  "rms_dbfs_left": -16.874,
+  "rms_dbfs_right": -17.377,
+  "dc_left": -4.568565278446911e-05,
+  "dc_right": -6.450981984050086e-05,
+  "render_seconds": 0.1301,
+  "limitations": [
+    "Engine and tyre audio are physically parameterized procedural synthesis, not a measured vehicle recording.",
+    "The half-car model resolves axle loads but has no left/right tyre load split or enclosed-space impulse response.",
+    "Sample peak is reported; final picture assembly must measure its own integrated loudness and true peak."
+  ]
+}

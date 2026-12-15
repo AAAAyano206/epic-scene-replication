@@ -1,0 +1,96 @@
+{
+  "source": "16be5982aeaacd080be82095105351b2e9cbc821831162d6ced1ac81e6a40767",
+  "blender": "4.5.3 LTS",
+  "light": {
+    "hdri": "modern_evening_street.hdr",
+    "sha": "bf137341121135c18be55d1aa905e938946b40b97b5877b5b388de56ba282e3e",
+    "exposure": 0.44999998807907104
+  },
+  "fastback": {
+    "source_sha256": "ecf099c15c25ef42f42d5778932b2907307d03468c9abd86776c83db1f69c12d",
+    "converted": "a62bbe63204d03c9cd0f4d1b44865000bba96d32c175c3b7ed26d858d8f01cf3",
+    "compression": {
+      "bonnet": {
+        "max_m": 0.46,
+        "affected": 7,
+        "vertices": 8222
+      }
+    },
+    "fit": {
+      "186": 0.27028125000000003,
+      "187": 0.22047656249999997,
+      "188": 0.18162890625,
+      "189": 0.18461718749999997,
+      "190": 0.16967578125,
+      "181": 0.018105410666693588,
+      "182": 0.0675703125,
+      "183": 0.135140625,
+      "184": 0.2027109375,
+      "185": 0.25217583933330645,
+      "191": 0.15830965910973568,
+      "192": 0.12725683593749998,
+      "193": 0.084837890625,
+      "194": 0.04241894531250002,
+      "195": 0.011366122140264327
+    }
+  },
+  "lead": {
+    "triangles": 358788,
+    "parts": 51,
+    "wheels": 4,
+    "source_sha": "cafe3f48da6797aa9bde75ca768bc5b57db366575fd233e90df186ae988a876e",
+    "decoded_sha": "9af9cbc7eb3d45de5dcbd39a3dc91bb764610a3d7b7390a59e2d9acf2dad1341"
+  },
+  "wreck": {
+    "objects_added": 55,
+    "detached_pieces": 32,
+    "materials_added": 11,
+    "vehicles": {
+      "silver": {
+        "damage_frames": [
+          137,
+          144,
+          146,
+          148
+        ],
+        "layers": 7
+      },
+      "black": {
+        "damage_frames": [
+          138,
+          188,
+          207,
+          243
+        ],
+        "layers": 6
+      },
+      "amber": {
+        "damage_frames": [
+          186
+        ],
+        "layers": 4
+      },
+      "bus": {
+        "damage_frames": [
+          145,
+          147
+        ],
+        "layers": 4
+      }
+    },
+    "contact_calibration_changed": false,
+    "base_vehicle_meshes_edited": false,
+    "root_animation_actions_changed": false,
+    "seconds": 0.543,
+    "limitations": [
+      "Damage is event-timed visual geometry and does not feed forces back to MuJoCo.",
+      "Crack curves lie just above the glass and do not split the source glass topology.",
+      "Detached pieces use a deterministic ballistic bake with road-height clamping."
+    ]
+  },
+  "seconds": 4.2281377500039525,
+  "stats": "Scene Collection | Verts:2,102,618 | Faces:1,976,951 | Tris:3,201,639 | Objects:51/4,823 | Duration: 00:16+00 (Frame 1/384) | Memory: 411.9 MiB | 4.5.3",
+  "external": [],
+  "sha": "ab274b3f03fba55d2a013b0020d3ee58a38649d611f96c472325fe3b15926944",
+  "objects": 4785
+}

@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "city": {
+      "file": "city.mp4",
+      "sha256": "5a2a757ebb8cc7d5f0ca27d2cf363181f0d4700cc127bb3b317876270c52da8f",
+      "start_s": 0
+    },
+    "bend": {
+      "file": "bend-two.mp4",
+      "sha256": "cc4360046248619d1e379c7d5c123eb756c3b4c0fa0eb0137a52609f042e1b89",
+      "start_s": 6
+    },
+    "night": {
+      "file": "night.mp4",
+      "sha256": "4273a7000e8efc612ca040531cde77b4199b7c9cca2030357e474febdd5802d4",
+      "start_s": 12
+    }
+  },
+  "output": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1344,
+      "height": 768,
+      "avg_frame_rate": "24/1",
+      "duration": "18.000000",
+      "nb_frames": "432"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "32000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "18.000000",
+      "nb_frames": "564",
+      "peak_db": -12.2
+    },
+    "cut_candidates": [
+      144,
+      288
+    ],
+    "peak_scd": 22.372,
+    "sha256": "eecb7a3004d910acc06d20a4332531f9df3b0bec0640e38cbecb03c92fde4f44"
+  }
+}

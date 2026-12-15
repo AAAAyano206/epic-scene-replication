@@ -1,0 +1,191 @@
+{
+  "input": "research/2026-12-14-harbor-impact/logs/timeline.json",
+  "output": "research/2026-12-14-harbor-impact/outputs/score.wav",
+  "duration_seconds": 16.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "sample_format": "signed 16-bit little-endian PCM",
+  "frames": 768000,
+  "seed": 261214,
+  "events": [
+    {
+      "time": 0.18,
+      "kind": "engine",
+      "pan": 0.24,
+      "gain": 0.83
+    },
+    {
+      "time": 1.19,
+      "kind": "pass",
+      "pan": -0.4,
+      "gain": 0.7
+    },
+    {
+      "time": 2.28,
+      "kind": "engine",
+      "pan": -0.4,
+      "gain": 1.0
+    },
+    {
+      "time": 3.88,
+      "kind": "brake",
+      "pan": 0.36,
+      "gain": 0.92
+    },
+    {
+      "time": 4.42,
+      "kind": "pass",
+      "pan": -0.42,
+      "gain": 0.87
+    },
+    {
+      "time": 5.7047,
+      "kind": "hit",
+      "pan": -0.24,
+      "gain": 1.2
+    },
+    {
+      "time": 5.7517,
+      "kind": "glass",
+      "pan": -0.24,
+      "gain": 0.948
+    },
+    {
+      "time": 6.0184,
+      "kind": "hit",
+      "pan": 0.26,
+      "gain": 1.2
+    },
+    {
+      "time": 6.0654,
+      "kind": "glass",
+      "pan": 0.26,
+      "gain": 0.948
+    },
+    {
+      "time": 7.1,
+      "kind": "brake",
+      "pan": 0.15,
+      "gain": 0.64
+    },
+    {
+      "time": 7.731,
+      "kind": "hit",
+      "pan": -0.24,
+      "gain": 0.9822240758405519
+    },
+    {
+      "time": 7.778,
+      "kind": "glass",
+      "pan": -0.24,
+      "gain": 0.7759570199140361
+    },
+    {
+      "time": 9.1946,
+      "kind": "hit",
+      "pan": 0.26,
+      "gain": 0.6030607722994421
+    },
+    {
+      "time": 9.2416,
+      "kind": "glass",
+      "pan": 0.26,
+      "gain": 0.47641801011655927
+    },
+    {
+      "time": 10.109,
+      "kind": "scrape",
+      "pan": 0.26,
+      "gain": 0.6879681481669322
+    },
+    {
+      "time": 10.109,
+      "kind": "roll",
+      "pan": 0.26,
+      "gain": 0.72
+    },
+    {
+      "time": 10.1819,
+      "kind": "hit",
+      "pan": 0.26,
+      "gain": 0.7233571476252028
+    },
+    {
+      "time": 10.2289,
+      "kind": "glass",
+      "pan": 0.26,
+      "gain": 0.5714521466239102
+    },
+    {
+      "time": 10.892,
+      "kind": "scrape",
+      "pan": 0.26,
+      "gain": 0.6477873796971263
+    },
+    {
+      "time": 10.892,
+      "kind": "roll",
+      "pan": 0.26,
+      "gain": 0.72
+    },
+    {
+      "time": 11.4327,
+      "kind": "hit",
+      "pan": 0.26,
+      "gain": 0.6684367337705289
+    },
+    {
+      "time": 11.4797,
+      "kind": "glass",
+      "pan": 0.26,
+      "gain": 0.5280650196787179
+    },
+    {
+      "time": 12.7947,
+      "kind": "scrape",
+      "pan": 0.26,
+      "gain": 1.2
+    },
+    {
+      "time": 12.7947,
+      "kind": "roll",
+      "pan": 0.26,
+      "gain": 0.72
+    },
+    {
+      "time": 14.62,
+      "kind": "engine",
+      "pan": 0.15,
+      "gain": 0.77
+    },
+    {
+      "time": 15.58,
+      "kind": "end",
+      "pan": 0.0,
+      "gain": 0.81
+    }
+  ],
+  "event_counts": {
+    "brake": 2,
+    "end": 1,
+    "engine": 3,
+    "glass": 6,
+    "hit": 6,
+    "pass": 2,
+    "roll": 3,
+    "scrape": 3
+  },
+  "levels": {
+    "pre_limiter_peak": 0.5343855656233738,
+    "peak": 0.8912509381337455,
+    "peak_dbfs": -1.0000000000000007,
+    "rms": 0.13283157418726022,
+    "rms_dbfs": -17.53397360998771,
+    "clipped_samples": 0
+  },
+  "wav_sha256": "ae72f5ff4a9ee626750fa633b3dc11e0a08f87072506c4970a3bfbec876b1f2b",
+  "wav_bytes": 3072044,
+  "render_seconds": 0.4614,
+  "sources": "All music, engines, tyres, impacts, glass, debris, scrape and ambience are synthesized by score.py; no external recordings or generated audio are used.",
+  "limitations": "Programmatic foley is timed and reproducible but has not been human-listened in the final picture mix and does not model measured vehicle acoustics or room impulse responses."
+}

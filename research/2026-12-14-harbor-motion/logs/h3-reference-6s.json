@@ -1,0 +1,52 @@
+{
+  "case": "default",
+  "mode": "reference",
+  "input": "research/2026-12-14-harbor-motion/outputs/h3-reference.mp4",
+  "input_sha256": "ba5d4e0fc2d927b7b71f0725143f5624252b15f6721566a7fe7be8726c478bb6",
+  "input_media": {
+    "video": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24.0,
+      "frames": 144,
+      "duration": 6.0
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 32000,
+      "channels": 2,
+      "duration": 6.0
+    },
+    "duration": 6.0,
+    "bytes": 2968561
+  },
+  "output": "research/2026-12-14-harbor-motion/outputs/h3-reference-6s.mp4",
+  "sha256": "ba5d4e0fc2d927b7b71f0725143f5624252b15f6721566a7fe7be8726c478bb6",
+  "media": {
+    "video": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24.0,
+      "frames": 144,
+      "duration": 6.0
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 32000,
+      "channels": 2,
+      "duration": 6.0
+    },
+    "duration": 6.0,
+    "bytes": 2968561
+  },
+  "method": "native 144-frame take copied without transcoding",
+  "command": [
+    "copy",
+    "research/2026-12-14-harbor-motion/outputs/h3-reference.mp4",
+    "research/2026-12-14-harbor-motion/outputs/h3-reference-6s.mp4"
+  ],
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "normalized_ms": 1797242855149
+}

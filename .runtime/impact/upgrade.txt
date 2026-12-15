@@ -1,0 +1,43 @@
+def rectify(roots):
+    bus=roots['bus']
+    if abs(bus.rotation_euler.z)>.1 or bus.rotation_mode=='QUATERNION' or any(abs(v-1)>.001 for v in bus.scale):
+        bus.name='Coach / adapted'
+        r=bpy.data.objects.new('Drive.bus',None)
+        bpy.context.collection.objects.link(r)
+        bus.parent=r
+        roots['bus']=r
+    bpy.context.view_layer.update()
+    for car in ('black','silver','bus'):
+        r=roots[car]
+        for w in wheels(r):
+            # Spin in a clean frame *outside* the non-uniform scale of the source.
+            # A lateral roll must not alternate between the two ellipse radii.
+            wm=w.matrix_world.copy()
+            new=bpy.data.objects.new(car+' / contact wheel',None)
+            bpy.context.collection.objects.link(new)
+            new.parent=r
+            ctr=wm.translation
+            new.location=ctr
+            new['wheel_radius']=float(ctr.z)
+            new['vehicle_wheel']=True
+            for key in ('vehicle_wheel','wheel_radius'):
+                if key in w:del w[key]
+            w.parent=new
+            w.matrix_parent_inverse.identity()
+            w.matrix_basis=wm
+            w.location=(0,0,0)
+            # Measure Y/Z tyre outside radii from actual vertices, not corners.
+            points=[]
+            for item in [w,*w.children_recursive]:
+                if item.type!='MESH':continue
+                raw=np.empty(len(item.data.vertices)*3,'f')
+                item.data.vertices.foreach_get('co',raw)
+                a=np.array(item.matrix_world)
+                points.append(raw.reshape(-1,3)@a[:3,:3].T+a[:3,3]-np.array(ctr))
+            pts=np.vstack(points)
+            ry,rz=np.max(np.abs(pts[:,1:]),axis=0)
+            w.scale.y*=ctr.z/ry
+            w.scale.z*=ctr.z/rz
+            print('RADIUS',car,w.name,ry,rz,'radius',ctr.z)
+    bpy.context.view_layer.update()
+

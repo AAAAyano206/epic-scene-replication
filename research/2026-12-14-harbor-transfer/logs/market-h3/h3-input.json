@@ -1,0 +1,60 @@
+{
+  "source": "research/2026-12-14-harbor-transfer/outputs/market-6s.mp4",
+  "source_sha256": "f09a7aa2fd7cadf33b8a54dc678e502fd493fb6a9fe227eb6ab058667f44daf2",
+  "source_role": "original_blender_direct_render",
+  "attested_original": true,
+  "media": {
+    "codec": "h264",
+    "width": 960,
+    "height": 540,
+    "fps": 24.0,
+    "frames": 144,
+    "duration": 6.0,
+    "bytes": 8224034,
+    "pixel_format": "yuv420p"
+  },
+  "conditioning": {
+    "path": "research/2026-12-14-harbor-transfer/outputs/market-h3/h3-conditioning.mp4",
+    "sha256": "f6276df280d8aadce1ee735d63019be4c722a5f21e52c3e733ce65872bac650b",
+    "media": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24.0,
+      "frames": 144,
+      "duration": 6.0,
+      "bytes": 18803606,
+      "pixel_format": "yuv420p"
+    },
+    "normalization": "preserve aspect ratio; pad to 1344 x 768 with black bars; H.264 CRF 10; no audio"
+  },
+  "seed": 26121407,
+  "anchors": {
+    "first": {
+      "path": "research/2026-12-14-harbor-transfer/outputs/market-h3/h3-first-frame.png",
+      "bytes": 1051885,
+      "sha256": "8de041ef9c5f0de064df899ca3c5c1a502d6d0c080625408da12f3d44ab274bc",
+      "width": 1344,
+      "height": 768
+    },
+    "last": {
+      "path": "research/2026-12-14-harbor-transfer/outputs/market-h3/h3-last-frame.png",
+      "bytes": 1148989,
+      "sha256": "e9bd3ae3ab2a74cbb017622672ec812c9277849052c1bcba1f64786ca1407402",
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "prompts": {
+    "anchors": {
+      "path": "research/2026-12-14-harbor-transfer/prompts/market-h3/h3-anchors.txt",
+      "sha256": "707879c8549c572a6dce1180e2bd39791cf4778054086b49f5ef59139bf4a423"
+    },
+    "reference": {
+      "path": "research/2026-12-14-harbor-transfer/prompts/market-h3/h3-reference.txt",
+      "sha256": "5479f366cd3818c31c5ea8aa1d7efc8c659383e56fe8f8355fa22c54b9940c79"
+    }
+  },
+  "prepared_ms": 1797243088201,
+  "new_jobs": 0
+}

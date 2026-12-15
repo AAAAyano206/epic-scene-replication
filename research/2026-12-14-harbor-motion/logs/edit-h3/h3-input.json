@@ -1,0 +1,60 @@
+{
+  "source": "research/2026-12-14-harbor-motion/outputs/edit-6s.mp4",
+  "source_sha256": "4257850c7a1e7e02e8ed398c33fa909b1aee606303ac8c2e27348502d60bf9ff",
+  "source_role": "original_blender_direct_render",
+  "attested_original": true,
+  "media": {
+    "codec": "h264",
+    "width": 960,
+    "height": 540,
+    "fps": 24.0,
+    "frames": 144,
+    "duration": 6.0,
+    "bytes": 7906240,
+    "pixel_format": "yuv420p"
+  },
+  "conditioning": {
+    "path": "research/2026-12-14-harbor-motion/outputs/edit-h3/h3-conditioning.mp4",
+    "sha256": "971fb4527fa9da405a3dc710d524e100429ad9a31b5b21c44acc193327c5f428",
+    "media": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24.0,
+      "frames": 144,
+      "duration": 6.0,
+      "bytes": 17736547,
+      "pixel_format": "yuv420p"
+    },
+    "normalization": "preserve aspect ratio; pad to 1344 x 768 with black bars; H.264 CRF 10; no audio"
+  },
+  "seed": 26121407,
+  "anchors": {
+    "first": {
+      "path": "research/2026-12-14-harbor-motion/outputs/edit-h3/h3-first-frame.png",
+      "bytes": 1133389,
+      "sha256": "58ba489595f343f3ca141a633e433fa8c4126930817f82e13789d9ab931c9efa",
+      "width": 1344,
+      "height": 768
+    },
+    "last": {
+      "path": "research/2026-12-14-harbor-motion/outputs/edit-h3/h3-last-frame.png",
+      "bytes": 1202979,
+      "sha256": "8896b332355ba15de4dec183aa7b6285ca00b756dcd218b4f1ae72fa6534446d",
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "prompts": {
+    "anchors": {
+      "path": "research/2026-12-14-harbor-motion/prompts/edit-h3/h3-anchors.txt",
+      "sha256": "96ef79f89c944f2ccded5d0590074a5d4dbb90fae46b8ba90a2b9cf006054ca4"
+    },
+    "reference": {
+      "path": "research/2026-12-14-harbor-motion/prompts/edit-h3/h3-reference.txt",
+      "sha256": "1af19e214d386f722c5a30e3deef0031d19aaaf963c35df755a95238216de05e"
+    }
+  },
+  "prepared_ms": 1797242898192,
+  "new_jobs": 0
+}

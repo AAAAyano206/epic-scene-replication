@@ -1,0 +1,141 @@
+{
+  "source": "deterministic procedural synthesis only; no external audio asset",
+  "license": "original synthesis for this experiment; no sampled or copied music",
+  "seed": 26121560,
+  "motion": {
+    "mode": "motion.py sampled at 200 Hz",
+    "path": "research/2026-12-15-night-run/motion.py",
+    "sha256": "9a5aaa9a9874c1e48046468448b4fa9c3d1a188c5ee3fadc9bc5e019268a7d9a",
+    "raw_event_container": "tuple"
+  },
+  "outputs": {
+    "film": {
+      "path": "research/2026-12-15-night-run/outputs/film.wav",
+      "sha256": "d738a2b52eab27ce458cdd586cec5ecdcb94c84adb630fd99c8ae578290660b5",
+      "bytes": 17280044,
+      "sample_format": "signed 24-bit little-endian PCM",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 2880000,
+      "duration_seconds": 60.0,
+      "sample_peak_dbfs": -1.9,
+      "rms_dbfs": [
+        -20.495,
+        -20.168
+      ],
+      "dc": [
+        -1.6113883350491218e-09,
+        -1.6264009250576015e-09
+      ],
+      "clipped_samples": 0,
+      "integrated_lufs": -18.1,
+      "loudness_range_lu": 5.3,
+      "true_peak_dbtp": -1.7
+    },
+    "effects": {
+      "path": "research/2026-12-15-night-run/outputs/effects.wav",
+      "sha256": "d7a709c23eaf2a3d2ac88826d0cacf448872360901112a1f2d76013c0b25f7b2",
+      "bytes": 17280044,
+      "sample_format": "signed 24-bit little-endian PCM",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 2880000,
+      "duration_seconds": 60.0,
+      "sample_peak_dbfs": -2.1,
+      "rms_dbfs": [
+        -20.807,
+        -20.394
+      ],
+      "dc": [
+        -3.906878672478421e-10,
+        -1.1475289077781763e-09
+      ],
+      "clipped_samples": 0,
+      "integrated_lufs": -18.1,
+      "loudness_range_lu": 5.7,
+      "true_peak_dbtp": -1.6
+    }
+  },
+  "sound_design": {
+    "vehicles": {
+      "red": {
+        "speed_min_metres_per_second": 5.93,
+        "speed_max_metres_per_second": 19.582,
+        "rpm_min": 1874.5,
+        "rpm_max": 3171.9,
+        "gears_heard": [
+          1,
+          2,
+          3
+        ],
+        "upshifts": 6,
+        "downshifts": 5
+      },
+      "black": {
+        "speed_min_metres_per_second": 0.0,
+        "speed_max_metres_per_second": 19.761,
+        "rpm_min": 850.1,
+        "rpm_max": 2909.0,
+        "gears_heard": [
+          1,
+          2,
+          3
+        ],
+        "upshifts": 3,
+        "downshifts": 4
+      },
+      "silver": {
+        "speed_min_metres_per_second": 0.874,
+        "speed_max_metres_per_second": 13.231,
+        "rpm_min": 850.1,
+        "rpm_max": 1850.5,
+        "gears_heard": [
+          1,
+          2,
+          3
+        ],
+        "upshifts": 0,
+        "downshifts": 2
+      }
+    },
+    "events_seconds": {
+      "first_close_start": 9.8,
+      "first_close_end": 13.8,
+      "second_close_start": 33.0,
+      "second_close_end": 38.0,
+      "second_bend": 48.0,
+      "steer": 49.0,
+      "hard_brake": 49.6,
+      "slide_start": 50.8,
+      "slide_end": 52.2,
+      "first_impact": 52.2,
+      "second_impact": 54.15,
+      "escape": 56.0
+    }
+  },
+  "score": {
+    "original_motif_midi": [
+      38,
+      41,
+      36,
+      39,
+      32
+    ],
+    "description": "original asymmetric five-note cell, bowed layers, low ostinato, synthesized membrane percussion and tension noise",
+    "dialogue": false,
+    "external_samples": 0
+  },
+  "quality_checks": {
+    "exact_duration_seconds": 60.0,
+    "expected_sample_rate": 48000,
+    "expected_channels": 2,
+    "no_sample_clipping": true,
+    "ffmpeg_ebur128_measured": true
+  },
+  "render_seconds": 6.522,
+  "limitations": [
+    "All engines, tyres, impacts, glass and score are procedural approximations rather than measured production recordings.",
+    "Spatialization is a stereo edit model, not object-based acoustics tied to the final shot cameras.",
+    "Integrated loudness is measured on the standalone WAV files and must be rechecked after final picture editing or codec conversion."
+  ]
+}

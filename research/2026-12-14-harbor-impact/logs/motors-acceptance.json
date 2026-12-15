@@ -1,0 +1,48 @@
+{
+  "seconds": 2.462,
+  "renderer": "BLENDER_EEVEE_NEXT",
+  "resolution": [
+    1280,
+    720
+  ],
+  "shots": [
+    "motors-acceptance.png",
+    "motors-acceptance-rear.png"
+  ],
+  "vehicles": {
+    "black": {
+      "root": "Drive.black",
+      "source": "https://tevy.dev/models/suv/v1/lod0.glb",
+      "source_sha256": "f18997c19ba8220f0870456eda66c788b48db29b221113ee75fc57dc56771e41",
+      "license": "CC0-1.0",
+      "objects": 27,
+      "triangles": 44605,
+      "dimensions_m": [
+        2.0,
+        4.9,
+        1.78
+      ],
+      "minimum_z_m": 0.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.3716,
+      "deformable_meshes": 1
+    },
+    "silver": {
+      "root": "Drive.silver",
+      "source": "https://tevy.dev/models/family-sedan/v1/lod0.glb",
+      "source_sha256": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "license": "CC0-1.0",
+      "objects": 77,
+      "triangles": 149996,
+      "dimensions_m": [
+        1.9,
+        4.65,
+        1.45
+      ],
+      "minimum_z_m": 0.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.33516,
+      "deformable_meshes": 7
+    }
+  }
+}

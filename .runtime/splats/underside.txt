@@ -1,0 +1,61 @@
+WHEELS={'black':(-1.635,1.338,.371,.88),'silver':(-1.397,1.244,.303,.795),'amber':(-1.562,1.328,.344,.768)}
+@lru_cache(None)
+def undertray():
+ # The phone never saw the underside. Author a separate, dark serviceable
+ # floor, cross members, twin exhaust runs and mufflers in local 3D.
+ r=np.random.default_rng(60251)
+ rows=[]
+ def sheet(x,y,z,sx,sy,sz,c):
+  X,Y,Z=np.broadcast_arrays(x,y,z)
+  q=np.zeros((X.size,14),'f')
+  q[:,:3]=np.c_[X.flatten(),Y.flatten(),Z.flatten()]
+  q[:,4:7]=[sx,sy,sz]
+  q[:,7]=1
+  q[:,3]=.953
+  v=np.asarray(c)+r.normal(0,.012,(len(q),1))
+  q[:,11:14]=(v.clip(.009,.9)-.5)/K0
+  rows.append(q)
+ x,z=np.mgrid[-.76:.761:.022,-2.12:2.08:.021]
+ sheet(x,.214+.016*np.cos(30*x),z,.016,.014,.016,[.057,.06,.066])
+ for sign in [-1,1]:
+  q=np.arange(-1.98,1.94,.016)
+  sheet(sign*.575,.161,q,.054,.041,.018,[.095,.10,.114])
+  sheet(sign*.54,.126,q,.009,.009,.017,[.2,.208,.216])
+  pipe=sign*(.223+.127*np.tanh(3*q)+.167*np.tanh(12*(q-1.21)))
+  sheet(pipe,.135,q,.034,.032,.014,[.254,.245,.21])
+  sheet(pipe+sign*.019,.109,q,.012,.007,.014,[.37,.363,.352])
+  q=np.arange(1.47,1.99,.013)
+  sheet(.495*sign,.145,q,.106,.047,.016,[.226,.226,.228])
+  for edge in [1.47,1.97]:
+   sheet(np.arange(-.104,.11,.012)+.495*sign,.10,edge,.01,.019,.009,[.34,.32,.295])
+ for z0 in [-1.57,-1.1,.48,1.32]:
+  q=np.arange(-.741,.745,.016)
+  sheet(q,.15,z0,.014,.032,.05,[.115,.127,.128])
+  sheet(q,.124,z0+.037,.014,.013,.013,[.18,.185,.194])
+ for z0 in [-1.63,1.34]:
+  sheet(np.arange(-.85,.86,.017),.213,z0,.016,.057,.057,[.07,.079,.08])
+  sheet(0.,.181,z0,.122,.087,.132,[.13,.135,.14])
+ for a,b in ((-.69,-.48),(-.44,-.15),(.14,.44),(.47,.69)):
+  x,z=np.mgrid[a:b:.017,-.89:.36:.015]
+  sheet(x,.178+.01*np.cos(57*x),z,.014,.008,.014,[.09,.095,.096])
+ return np.vstack(rows)
+@lru_cache(None)
+def wheel_travel(k):
+ a=np.array([x[k][:7] for x in SOLVE['stream']])
+ dirs=Rotation.from_quat(a[:,3:7],scalar_first=True).apply([0.,1.,0.])
+ d=(np.diff(a[:,:3],axis=0)*dirs[:-1]).sum(1)
+ return np.cumsum(np.r_[0,d])
+def animate(k,t,a):
+ front,back,r,offset=WHEELS[k]
+ d=wheel_travel(k)
+ phi=-np.interp(t*96,np.arange(len(d)),d)/r
+ for z0 in (front,back):
+  for side in (-1,1):
+   center=np.array([side*offset,r,z0],'f')
+   diff=a[:,:3]-center
+   ix=np.flatnonzero((abs(diff[:,0])<.182)&(diff[:,1]**2+diff[:,2]**2<(.88*r)**2))
+   a[ix]=rigid(a[ix],np.zeros(3),np.array([np.cos(phi/2),np.sin(phi/2),0,0],'f'),center)
+ if k=='black':
+  x,y,z=a[:,:3].T
+  a=np.vstack([a[~((abs(x)<.693)&(y<.26)&(abs(z)<2.13))],undertray()])
+ return a

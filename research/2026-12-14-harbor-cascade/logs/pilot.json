@@ -1,0 +1,2482 @@
+{
+  "source": "96a56a0025b2588f2f85b8f01bd56c7cf121d667169c28d65571f80a3d9418bc",
+  "solver": "7458bfaf6033bd06efd7cc9779e231bb35bb575a6be60c8e21e668a4a39032a2",
+  "engine": "4.5.3 LTS",
+  "actors": {
+    "a0": {
+      "kind": "silver",
+      "triangles": 149996,
+      "sha": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "livery": [
+        0.63,
+        0.61,
+        0.53
+      ]
+    },
+    "a1": {
+      "kind": "black",
+      "triangles": 44605,
+      "sha": "f18997c19ba8220f0870456eda66c788b48db29b221113ee75fc57dc56771e41",
+      "livery": [
+        0.015,
+        0.077,
+        0.187
+      ]
+    },
+    "a2": {
+      "kind": "silver",
+      "triangles": 149996,
+      "sha": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "livery": [
+        0.35,
+        0.021,
+        0.013
+      ]
+    },
+    "b0": {
+      "kind": "silver",
+      "triangles": 149996,
+      "sha": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "livery": [
+        0.092,
+        0.232,
+        0.223
+      ]
+    },
+    "b1": {
+      "kind": "black",
+      "triangles": 44605,
+      "sha": "f18997c19ba8220f0870456eda66c788b48db29b221113ee75fc57dc56771e41",
+      "livery": [
+        0.43,
+        0.39,
+        0.348
+      ]
+    },
+    "b2": {
+      "kind": "silver",
+      "triangles": 149996,
+      "sha": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "livery": [
+        0.246,
+        0.041,
+        0.02
+      ]
+    }
+  },
+  "body": {
+    "a0": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "silver",
+      "mode": "full",
+      "actor": "silver",
+      "events": 5,
+      "panels": [
+        "Drive.a0.bays",
+        "Drive.a0.body.001",
+        "Drive.a0.bonnet_body",
+        "Drive.a0.boot_body",
+        "Drive.a0.door_RL_body",
+        "Drive.a0.door_RL_glass_side_L",
+        "Drive.a0.door_RR_body",
+        "Drive.a0.door_RR_glass_side_R",
+        "Drive.a0.glass_rear.001",
+        "Drive.a0.glass_side_L.001",
+        "Drive.a0.glass_side_R.001",
+        "Drive.a0.grille_bars",
+        "Drive.a0.grille_slats",
+        "Drive.a0.headlamp_internals",
+        "Drive.a0.headlamp_lens_L",
+        "Drive.a0.headlamp_lens_R",
+        "Drive.a0.plates",
+        "Drive.a0.taillamp_internals",
+        "Drive.a0.taillamp_lens_L",
+        "Drive.a0.taillamp_lens_R",
+        "Drive.a0.underbody",
+        "Drive.a0.window_trim_L",
+        "Drive.a0.window_trim_R"
+      ],
+      "panel_vertices": 59397,
+      "shape_keys": 322,
+      "key_frames": [
+        0,
+        369,
+        370,
+        389,
+        390,
+        440,
+        441,
+        447,
+        448,
+        452,
+        453,
+        472,
+        473,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          369,
+          370,
+          440,
+          441,
+          447,
+          448,
+          452,
+          453,
+          472,
+          473,
+          479
+        ],
+        "rear": [
+          0,
+          389,
+          390,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.02788,
+      "rear_max_compression_m": 0.01034,
+      "plastic_shortening_m": 0.00787,
+      "failed_beams": 0,
+      "peak_strain": 0.16398,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.011393,
+          "worst_frame": 471
+        },
+        "rear": {
+          "max_compression_error_m": 6.9e-05,
+          "max_displacement_error_m": 0.005273,
+          "worst_frame": 2
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.05718,
+          "terminal_displacement_m": 0.05718,
+          "plastic_shortening_m": 0.00775,
+          "failed_beams": 0,
+          "peak_strain": 0.16398
+        },
+        "rear": {
+          "max_displacement_m": 0.01034,
+          "terminal_displacement_m": 0.01034,
+          "plastic_shortening_m": 0.00012,
+          "failed_beams": 0,
+          "peak_strain": 0.05918
+        }
+      }
+    },
+    "a1": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "black",
+      "mode": "full",
+      "actor": "black",
+      "events": 5,
+      "panels": [
+        "Drive.a1.body.001",
+        "Drive.a1.glass_rear.001",
+        "Drive.a1.glass_side_L.001",
+        "Drive.a1.glass_side_R.001",
+        "Drive.a1.spoiler"
+      ],
+      "panel_vertices": 18168,
+      "shape_keys": 45,
+      "key_frames": [
+        0,
+        362,
+        363,
+        364,
+        432,
+        433,
+        471,
+        472,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          362,
+          363,
+          364,
+          471,
+          472,
+          479
+        ],
+        "rear": [
+          0,
+          432,
+          433,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.02349,
+      "rear_max_compression_m": 0.0195,
+      "plastic_shortening_m": 0.00376,
+      "failed_beams": 0,
+      "peak_strain": 0.13048,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.010953,
+          "worst_frame": 478
+        },
+        "rear": {
+          "max_compression_error_m": 0.002308,
+          "max_displacement_error_m": 0.006878,
+          "worst_frame": 434
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.02898,
+          "terminal_displacement_m": 0.02898,
+          "plastic_shortening_m": 0.00315,
+          "failed_beams": 0,
+          "peak_strain": 0.13048
+        },
+        "rear": {
+          "max_displacement_m": 0.0195,
+          "terminal_displacement_m": 0.0195,
+          "plastic_shortening_m": 0.00061,
+          "failed_beams": 0,
+          "peak_strain": 0.09473
+        }
+      }
+    },
+    "a2": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "silver",
+      "mode": "full",
+      "actor": "silver",
+      "events": 6,
+      "panels": [
+        "Drive.a2.bays",
+        "Drive.a2.body.001",
+        "Drive.a2.bonnet_body",
+        "Drive.a2.boot_body",
+        "Drive.a2.door_RL_body",
+        "Drive.a2.door_RL_glass_side_L",
+        "Drive.a2.door_RR_body",
+        "Drive.a2.door_RR_glass_side_R",
+        "Drive.a2.glass_rear.001",
+        "Drive.a2.glass_side_L.001",
+        "Drive.a2.glass_side_R.001",
+        "Drive.a2.grille_bars",
+        "Drive.a2.grille_slats",
+        "Drive.a2.headlamp_internals",
+        "Drive.a2.headlamp_lens_L",
+        "Drive.a2.headlamp_lens_R",
+        "Drive.a2.plates",
+        "Drive.a2.taillamp_internals",
+        "Drive.a2.taillamp_lens_L",
+        "Drive.a2.taillamp_lens_R",
+        "Drive.a2.underbody",
+        "Drive.a2.window_trim_L",
+        "Drive.a2.window_trim_R"
+      ],
+      "panel_vertices": 59397,
+      "shape_keys": 230,
+      "key_frames": [
+        0,
+        405,
+        406,
+        465,
+        466,
+        469,
+        470,
+        473,
+        474,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          405,
+          406,
+          465,
+          466,
+          469,
+          470,
+          473,
+          474,
+          479
+        ],
+        "rear": [
+          0,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.02807,
+      "rear_max_compression_m": 0.00049,
+      "plastic_shortening_m": 0.00786,
+      "failed_beams": 0,
+      "peak_strain": 0.16513,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.00936,
+          "worst_frame": 464
+        },
+        "rear": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.005273,
+          "worst_frame": 2
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.05016,
+          "terminal_displacement_m": 0.05016,
+          "plastic_shortening_m": 0.00786,
+          "failed_beams": 0,
+          "peak_strain": 0.16513
+        },
+        "rear": {
+          "max_displacement_m": 0.00532,
+          "terminal_displacement_m": 0.00519,
+          "plastic_shortening_m": 0.0,
+          "failed_beams": 0,
+          "peak_strain": 0.0029
+        }
+      }
+    },
+    "b0": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "silver",
+      "mode": "full",
+      "actor": "silver",
+      "events": 7,
+      "panels": [
+        "Drive.b0.bays",
+        "Drive.b0.body.001",
+        "Drive.b0.bonnet_body",
+        "Drive.b0.boot_body",
+        "Drive.b0.door_RL_body",
+        "Drive.b0.door_RL_glass_side_L",
+        "Drive.b0.door_RR_body",
+        "Drive.b0.door_RR_glass_side_R",
+        "Drive.b0.glass_rear.001",
+        "Drive.b0.glass_side_L.001",
+        "Drive.b0.glass_side_R.001",
+        "Drive.b0.grille_bars",
+        "Drive.b0.grille_slats",
+        "Drive.b0.headlamp_internals",
+        "Drive.b0.headlamp_lens_L",
+        "Drive.b0.headlamp_lens_R",
+        "Drive.b0.plates",
+        "Drive.b0.taillamp_internals",
+        "Drive.b0.taillamp_lens_L",
+        "Drive.b0.taillamp_lens_R",
+        "Drive.b0.underbody",
+        "Drive.b0.window_trim_L",
+        "Drive.b0.window_trim_R"
+      ],
+      "panel_vertices": 59397,
+      "shape_keys": 138,
+      "key_frames": [
+        0,
+        342,
+        343,
+        372,
+        373,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          342,
+          343,
+          479
+        ],
+        "rear": [
+          0,
+          372,
+          373,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.00891,
+      "rear_max_compression_m": 0.01422,
+      "plastic_shortening_m": 0.00073,
+      "failed_beams": 0,
+      "peak_strain": 0.08245,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.002194,
+          "max_displacement_error_m": 0.005273,
+          "worst_frame": 2
+        },
+        "rear": {
+          "max_compression_error_m": 0.000147,
+          "max_displacement_error_m": 0.00593,
+          "worst_frame": 374
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.00891,
+          "terminal_displacement_m": 0.00891,
+          "plastic_shortening_m": 0.0,
+          "failed_beams": 0,
+          "peak_strain": 0.03952
+        },
+        "rear": {
+          "max_displacement_m": 0.01422,
+          "terminal_displacement_m": 0.01422,
+          "plastic_shortening_m": 0.00073,
+          "failed_beams": 0,
+          "peak_strain": 0.08245
+        }
+      }
+    },
+    "b1": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "black",
+      "mode": "full",
+      "actor": "black",
+      "events": 4,
+      "panels": [
+        "Drive.b1.body.001",
+        "Drive.b1.glass_rear.001",
+        "Drive.b1.glass_side_L.001",
+        "Drive.b1.glass_side_R.001",
+        "Drive.b1.spoiler"
+      ],
+      "panel_vertices": 18168,
+      "shape_keys": 30,
+      "key_frames": [
+        0,
+        372,
+        373,
+        399,
+        400,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          372,
+          373,
+          479
+        ],
+        "rear": [
+          0,
+          399,
+          400,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.01382,
+      "rear_max_compression_m": 0.00915,
+      "plastic_shortening_m": 0.0004,
+      "failed_beams": 0,
+      "peak_strain": 0.0768,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.006503,
+          "worst_frame": 374
+        },
+        "rear": {
+          "max_compression_error_m": 0.00012,
+          "max_displacement_error_m": 0.005501,
+          "worst_frame": 2
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.01382,
+          "terminal_displacement_m": 0.01382,
+          "plastic_shortening_m": 0.0004,
+          "failed_beams": 0,
+          "peak_strain": 0.0768
+        },
+        "rear": {
+          "max_displacement_m": 0.00915,
+          "terminal_displacement_m": 0.00915,
+          "plastic_shortening_m": 0.0,
+          "failed_beams": 0,
+          "peak_strain": 0.05026
+        }
+      }
+    },
+    "b2": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "silver",
+      "mode": "full",
+      "actor": "silver",
+      "events": 2,
+      "panels": [
+        "Drive.b2.bays",
+        "Drive.b2.body.001",
+        "Drive.b2.bonnet_body",
+        "Drive.b2.boot_body",
+        "Drive.b2.door_RL_body",
+        "Drive.b2.door_RL_glass_side_L",
+        "Drive.b2.door_RR_body",
+        "Drive.b2.door_RR_glass_side_R",
+        "Drive.b2.glass_rear.001",
+        "Drive.b2.glass_side_L.001",
+        "Drive.b2.glass_side_R.001",
+        "Drive.b2.grille_bars",
+        "Drive.b2.grille_slats",
+        "Drive.b2.headlamp_internals",
+        "Drive.b2.headlamp_lens_L",
+        "Drive.b2.headlamp_lens_R",
+        "Drive.b2.plates",
+        "Drive.b2.taillamp_internals",
+        "Drive.b2.taillamp_lens_L",
+        "Drive.b2.taillamp_lens_R",
+        "Drive.b2.underbody",
+        "Drive.b2.window_trim_L",
+        "Drive.b2.window_trim_R"
+      ],
+      "panel_vertices": 59397,
+      "shape_keys": 92,
+      "key_frames": [
+        0,
+        399,
+        400,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          399,
+          400,
+          479
+        ],
+        "rear": [
+          0,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.01878,
+      "rear_max_compression_m": 0.00041,
+      "plastic_shortening_m": 0.00209,
+      "failed_beams": 0,
+      "peak_strain": 0.11048,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.005921,
+          "worst_frame": 401
+        },
+        "rear": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.005273,
+          "worst_frame": 2
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.01878,
+          "terminal_displacement_m": 0.01878,
+          "plastic_shortening_m": 0.00209,
+          "failed_beams": 0,
+          "peak_strain": 0.11048
+        },
+        "rear": {
+          "max_displacement_m": 0.00532,
+          "terminal_displacement_m": 0.00519,
+          "plastic_shortening_m": 0.0,
+          "failed_beams": 0,
+          "peak_strain": 0.00243
+        }
+      }
+    },
+    "black": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "black",
+      "mode": "folds",
+      "actor": "black",
+      "events": 11,
+      "panels": [
+        "Drive.black.body",
+        "Drive.black.glass_rear",
+        "Drive.black.glass_side_L",
+        "Drive.black.glass_side_R",
+        "Drive.black.spoiler",
+        "Grille / bi-xenon reflectors",
+        "Pressed number plate",
+        "Rear trim",
+        "Pressed number plate.001"
+      ],
+      "panel_vertices": 25712,
+      "shape_keys": 1800,
+      "key_frames": [
+        0,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        230,
+        231,
+        232,
+        233,
+        239,
+        240,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        255,
+        256,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        268,
+        269,
+        271,
+        272,
+        274,
+        275,
+        276,
+        279,
+        280,
+        285,
+        286,
+        290,
+        291,
+        292,
+        293,
+        299,
+        300,
+        304,
+        305,
+        308,
+        309,
+        314,
+        315,
+        319,
+        320,
+        323,
+        324,
+        327,
+        328,
+        330,
+        331,
+        333,
+        334,
+        336,
+        337,
+        339,
+        340,
+        342,
+        343,
+        345,
+        346,
+        348,
+        349,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        376,
+        377,
+        379,
+        380,
+        383,
+        384,
+        388,
+        389,
+        396,
+        397,
+        418,
+        419,
+        432,
+        433,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          197,
+          198,
+          200,
+          201,
+          203,
+          204,
+          206,
+          207,
+          209,
+          210,
+          212,
+          213,
+          216,
+          217,
+          220,
+          221,
+          225,
+          226,
+          232,
+          233,
+          242,
+          243,
+          263,
+          264,
+          479
+        ],
+        "rear": [
+          0,
+          148,
+          149,
+          185,
+          186,
+          187,
+          196,
+          197,
+          201,
+          202,
+          205,
+          206,
+          208,
+          209,
+          211,
+          212,
+          214,
+          215,
+          217,
+          218,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          230,
+          231,
+          232,
+          233,
+          239,
+          240,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          255,
+          256,
+          259,
+          260,
+          261,
+          262,
+          263,
+          265,
+          266,
+          268,
+          269,
+          271,
+          272,
+          274,
+          275,
+          276,
+          279,
+          280,
+          285,
+          286,
+          290,
+          291,
+          292,
+          293,
+          299,
+          300,
+          304,
+          305,
+          308,
+          309,
+          314,
+          315,
+          319,
+          320,
+          323,
+          324,
+          327,
+          328,
+          330,
+          331,
+          333,
+          334,
+          336,
+          337,
+          339,
+          340,
+          342,
+          343,
+          345,
+          346,
+          348,
+          349,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          376,
+          377,
+          379,
+          380,
+          383,
+          384,
+          388,
+          389,
+          396,
+          397,
+          418,
+          419,
+          432,
+          433,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.48,
+      "rear_max_compression_m": 0.29046,
+      "plastic_shortening_m": 0.29689,
+      "failed_beams": 5,
+      "peak_strain": 0.95025,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.006821,
+          "worst_frame": 238
+        },
+        "rear": {
+          "max_compression_error_m": 0.005014,
+          "max_displacement_error_m": 0.01167,
+          "worst_frame": 417
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.48,
+          "terminal_displacement_m": 0.48,
+          "plastic_shortening_m": 0.28835,
+          "failed_beams": 5,
+          "peak_strain": 0.95025
+        },
+        "rear": {
+          "max_displacement_m": 0.38635,
+          "terminal_displacement_m": 0.38635,
+          "plastic_shortening_m": 0.00854,
+          "failed_beams": 0,
+          "peak_strain": 0.16625
+        }
+      }
+    },
+    "silver": {
+      "model": "discrete elasto-plastic beam lattice",
+      "solver_hz": 480,
+      "kind": "silver",
+      "mode": "folds",
+      "actor": "silver",
+      "events": 6,
+      "panels": [
+        "Drive.silver.bays",
+        "Drive.silver.body",
+        "Drive.silver.bonnet_body",
+        "Drive.silver.boot_body",
+        "Drive.silver.door_RL_body",
+        "Drive.silver.door_RL_glass_side_L",
+        "Drive.silver.door_RR_body",
+        "Drive.silver.door_RR_glass_side_R",
+        "Drive.silver.glass_rear",
+        "Drive.silver.glass_side_L",
+        "Drive.silver.glass_side_R",
+        "Drive.silver.grille_bars",
+        "Drive.silver.grille_slats",
+        "Drive.silver.headlamp_internals",
+        "Drive.silver.headlamp_lens_L",
+        "Drive.silver.headlamp_lens_R",
+        "Drive.silver.plates",
+        "Drive.silver.taillamp_internals",
+        "Drive.silver.taillamp_lens_L",
+        "Drive.silver.taillamp_lens_R",
+        "Drive.silver.underbody",
+        "Drive.silver.window_trim_L",
+        "Drive.silver.window_trim_R"
+      ],
+      "panel_vertices": 59397,
+      "shape_keys": 3220,
+      "key_frames": [
+        0,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        196,
+        197,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        208,
+        209,
+        211,
+        212,
+        214,
+        215,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        226,
+        227,
+        228,
+        230,
+        231,
+        232,
+        233,
+        234,
+        237,
+        238,
+        240,
+        241,
+        242,
+        244,
+        245,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        286,
+        287,
+        292,
+        293,
+        301,
+        302,
+        327,
+        328,
+        479
+      ],
+      "key_frames_by_end": {
+        "front": [
+          0,
+          141,
+          142,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          196,
+          197,
+          199,
+          200,
+          202,
+          203,
+          205,
+          206,
+          208,
+          209,
+          211,
+          212,
+          214,
+          215,
+          218,
+          219,
+          222,
+          223,
+          227,
+          228,
+          233,
+          234,
+          240,
+          241,
+          249,
+          250,
+          261,
+          262,
+          279,
+          280,
+          479
+        ],
+        "rear": [
+          0,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          164,
+          165,
+          167,
+          168,
+          171,
+          172,
+          176,
+          177,
+          183,
+          184,
+          191,
+          192,
+          200,
+          201,
+          208,
+          209,
+          214,
+          215,
+          220,
+          221,
+          226,
+          227,
+          230,
+          231,
+          232,
+          233,
+          237,
+          238,
+          241,
+          242,
+          244,
+          245,
+          247,
+          248,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          277,
+          278,
+          281,
+          282,
+          286,
+          287,
+          292,
+          293,
+          301,
+          302,
+          327,
+          328,
+          479
+        ]
+      },
+      "front_max_compression_m": 0.48,
+      "rear_max_compression_m": 0.48,
+      "plastic_shortening_m": 0.68492,
+      "failed_beams": 10,
+      "peak_strain": 0.95935,
+      "wheel_openings_protected": 4,
+      "root_animation_edited": false,
+      "timeline_audit": {
+        "anticipatory_frames": 0,
+        "front": {
+          "max_compression_error_m": 0.0,
+          "max_displacement_error_m": 0.007301,
+          "worst_frame": 217
+        },
+        "rear": {
+          "max_compression_error_m": 1e-06,
+          "max_displacement_error_m": 0.011546,
+          "worst_frame": 326
+        }
+      },
+      "simulated_response": {
+        "front": {
+          "max_displacement_m": 0.48,
+          "terminal_displacement_m": 0.48,
+          "plastic_shortening_m": 0.24822,
+          "failed_beams": 5,
+          "peak_strain": 0.95935
+        },
+        "rear": {
+          "max_displacement_m": 0.48,
+          "terminal_displacement_m": 0.48,
+          "plastic_shortening_m": 0.4367,
+          "failed_beams": 5,
+          "peak_strain": 0.8273
+        }
+      }
+    }
+  },
+  "paths": {
+    "a0": {
+      "actor": "a0",
+      "wheels": 4,
+      "start": 0,
+      "ground": []
+    },
+    "a1": {
+      "actor": "a1",
+      "wheels": 4,
+      "start": 0,
+      "ground": []
+    },
+    "a2": {
+      "actor": "a2",
+      "wheels": 4,
+      "start": 0,
+      "ground": []
+    },
+    "b0": {
+      "actor": "b0",
+      "wheels": 4,
+      "start": 0,
+      "ground": []
+    },
+    "b1": {
+      "actor": "b1",
+      "wheels": 4,
+      "start": 0,
+      "ground": []
+    },
+    "b2": {
+      "actor": "b2",
+      "wheels": 4,
+      "start": 0,
+      "ground": []
+    },
+    "red": {
+      "actor": "red",
+      "wheels": 4,
+      "start": 307,
+      "ground": []
+    },
+    "black": {
+      "actor": "black",
+      "wheels": 4,
+      "start": 307,
+      "ground": [
+        [
+          307,
+          0.0018,
+          0.0279
+        ],
+        [
+          308,
+          0.0018,
+          0.0287
+        ],
+        [
+          309,
+          0.0018,
+          0.0468
+        ],
+        [
+          310,
+          0.0018,
+          0.0611
+        ],
+        [
+          311,
+          0.0018,
+          0.0745
+        ],
+        [
+          312,
+          0.0018,
+          0.0866
+        ],
+        [
+          313,
+          0.0018,
+          0.0973
+        ],
+        [
+          314,
+          0.0018,
+          0.1065
+        ],
+        [
+          315,
+          0.0018,
+          0.1144
+        ],
+        [
+          316,
+          0.0018,
+          0.1225
+        ],
+        [
+          317,
+          0.0018,
+          0.1338
+        ],
+        [
+          318,
+          0.0018,
+          0.1431
+        ],
+        [
+          319,
+          0.0018,
+          0.1531
+        ],
+        [
+          320,
+          0.0018,
+          0.1622
+        ],
+        [
+          321,
+          0.0018,
+          0.1716
+        ],
+        [
+          322,
+          0.0018,
+          0.1805
+        ],
+        [
+          323,
+          0.0018,
+          0.1819
+        ],
+        [
+          324,
+          -0.0131,
+          0.1666
+        ],
+        [
+          325,
+          -0.0144,
+          0.1649
+        ],
+        [
+          326,
+          -0.0156,
+          0.1631
+        ],
+        [
+          327,
+          -0.0169,
+          0.1613
+        ],
+        [
+          328,
+          -0.0182,
+          0.1595
+        ],
+        [
+          329,
+          -0.0195,
+          0.1577
+        ],
+        [
+          330,
+          -0.0208,
+          0.1558
+        ],
+        [
+          331,
+          -0.0221,
+          0.1539
+        ],
+        [
+          332,
+          -0.0234,
+          0.152
+        ],
+        [
+          333,
+          -0.0247,
+          0.1501
+        ],
+        [
+          334,
+          -0.0258,
+          0.1484
+        ],
+        [
+          335,
+          -0.0269,
+          0.1468
+        ],
+        [
+          336,
+          -0.028,
+          0.1451
+        ],
+        [
+          337,
+          -0.0291,
+          0.1434
+        ],
+        [
+          338,
+          -0.0302,
+          0.1417
+        ],
+        [
+          339,
+          -0.0313,
+          0.14
+        ],
+        [
+          340,
+          -0.0325,
+          0.1383
+        ],
+        [
+          341,
+          -0.0336,
+          0.1365
+        ],
+        [
+          342,
+          -0.0348,
+          0.1347
+        ],
+        [
+          343,
+          -0.0348,
+          0.1496
+        ],
+        [
+          344,
+          -0.033,
+          0.1928
+        ],
+        [
+          345,
+          -0.0312,
+          0.2334
+        ],
+        [
+          346,
+          -0.0294,
+          0.2709
+        ],
+        [
+          347,
+          -0.0277,
+          0.3051
+        ],
+        [
+          348,
+          -0.026,
+          0.3361
+        ],
+        [
+          349,
+          -0.0243,
+          0.364
+        ],
+        [
+          350,
+          -0.0227,
+          0.3821
+        ],
+        [
+          351,
+          -0.0211,
+          0.3839
+        ],
+        [
+          352,
+          -0.0196,
+          0.3824
+        ],
+        [
+          353,
+          -0.018,
+          0.3774
+        ],
+        [
+          354,
+          -0.0165,
+          0.3686
+        ],
+        [
+          355,
+          -0.0151,
+          0.3561
+        ],
+        [
+          356,
+          -0.0137,
+          0.34
+        ],
+        [
+          357,
+          0.0018,
+          0.3352
+        ],
+        [
+          358,
+          0.0018,
+          0.3192
+        ],
+        [
+          359,
+          0.0018,
+          0.3024
+        ],
+        [
+          360,
+          0.0018,
+          0.2819
+        ],
+        [
+          361,
+          0.0018,
+          0.2578
+        ],
+        [
+          362,
+          0.0018,
+          0.23
+        ],
+        [
+          363,
+          0.0018,
+          0.203
+        ],
+        [
+          364,
+          0.0018,
+          0.1879
+        ],
+        [
+          365,
+          0.0018,
+          0.1711
+        ],
+        [
+          366,
+          0.0018,
+          0.152
+        ],
+        [
+          367,
+          0.0018,
+          0.1277
+        ],
+        [
+          368,
+          0.0018,
+          0.1005
+        ],
+        [
+          369,
+          0.0018,
+          0.0688
+        ],
+        [
+          370,
+          0.0018,
+          0.0565
+        ],
+        [
+          371,
+          0.0018,
+          0.0602
+        ],
+        [
+          372,
+          0.0018,
+          0.0662
+        ],
+        [
+          373,
+          0.0018,
+          0.0903
+        ],
+        [
+          374,
+          0.0018,
+          0.1133
+        ],
+        [
+          375,
+          0.0018,
+          0.1375
+        ],
+        [
+          376,
+          0.0018,
+          0.161
+        ],
+        [
+          377,
+          0.0018,
+          0.1838
+        ],
+        [
+          378,
+          0.0018,
+          0.206
+        ],
+        [
+          379,
+          0.0018,
+          0.2274
+        ],
+        [
+          380,
+          0.0018,
+          0.2479
+        ],
+        [
+          381,
+          0.0018,
+          0.2679
+        ],
+        [
+          382,
+          0.0018,
+          0.2864
+        ],
+        [
+          383,
+          0.0018,
+          0.3051
+        ],
+        [
+          384,
+          0.0018,
+          0.3234
+        ],
+        [
+          385,
+          0.0018,
+          0.3251
+        ],
+        [
+          386,
+          0.0018,
+          0.3215
+        ],
+        [
+          387,
+          0.0018,
+          0.3144
+        ],
+        [
+          388,
+          0.0018,
+          0.3074
+        ],
+        [
+          389,
+          0.0018,
+          0.3006
+        ],
+        [
+          390,
+          0.0018,
+          0.2941
+        ],
+        [
+          391,
+          0.0018,
+          0.2877
+        ],
+        [
+          392,
+          0.0018,
+          0.2814
+        ],
+        [
+          393,
+          0.0018,
+          0.2753
+        ],
+        [
+          394,
+          0.0018,
+          0.269
+        ],
+        [
+          395,
+          0.0018,
+          0.2628
+        ],
+        [
+          396,
+          0.0018,
+          0.2565
+        ],
+        [
+          397,
+          0.0018,
+          0.2555
+        ],
+        [
+          398,
+          0.0018,
+          0.2569
+        ],
+        [
+          399,
+          0.0018,
+          0.2529
+        ],
+        [
+          400,
+          0.0018,
+          0.2436
+        ],
+        [
+          401,
+          0.0018,
+          0.2376
+        ],
+        [
+          402,
+          0.0018,
+          0.2352
+        ],
+        [
+          403,
+          0.0018,
+          0.2324
+        ],
+        [
+          404,
+          0.0018,
+          0.23
+        ],
+        [
+          405,
+          0.0018,
+          0.228
+        ],
+        [
+          406,
+          0.0018,
+          0.2264
+        ],
+        [
+          407,
+          0.0018,
+          0.2251
+        ],
+        [
+          408,
+          0.0018,
+          0.2239
+        ],
+        [
+          409,
+          0.0018,
+          0.223
+        ],
+        [
+          410,
+          0.0018,
+          0.2223
+        ],
+        [
+          411,
+          0.0018,
+          0.2218
+        ],
+        [
+          412,
+          0.0018,
+          0.2216
+        ],
+        [
+          413,
+          0.0018,
+          0.2218
+        ],
+        [
+          414,
+          0.0018,
+          0.2481
+        ],
+        [
+          415,
+          0.0018,
+          0.2743
+        ],
+        [
+          416,
+          0.0018,
+          0.2947
+        ],
+        [
+          417,
+          0.0018,
+          0.3121
+        ],
+        [
+          418,
+          0.0018,
+          0.3267
+        ],
+        [
+          419,
+          0.0018,
+          0.338
+        ],
+        [
+          420,
+          0.0018,
+          0.324
+        ],
+        [
+          421,
+          0.0018,
+          0.2724
+        ],
+        [
+          422,
+          0.0018,
+          0.2293
+        ],
+        [
+          423,
+          0.0018,
+          0.1838
+        ],
+        [
+          424,
+          0.0018,
+          0.136
+        ],
+        [
+          425,
+          0.0018,
+          0.0869
+        ],
+        [
+          426,
+          0.0018,
+          0.0374
+        ],
+        [
+          427,
+          0.0018,
+          0.0031
+        ],
+        [
+          428,
+          0.0018,
+          0.0286
+        ],
+        [
+          429,
+          0.0018,
+          0.0515
+        ],
+        [
+          430,
+          0.0018,
+          0.0689
+        ],
+        [
+          431,
+          0.0018,
+          0.083
+        ],
+        [
+          432,
+          0.0018,
+          0.0933
+        ],
+        [
+          433,
+          0.0018,
+          0.1074
+        ],
+        [
+          434,
+          0.0018,
+          0.128
+        ],
+        [
+          435,
+          0.0018,
+          0.1494
+        ],
+        [
+          436,
+          0.0018,
+          0.1691
+        ],
+        [
+          437,
+          0.0018,
+          0.1841
+        ],
+        [
+          438,
+          0.0018,
+          0.1941
+        ],
+        [
+          439,
+          0.0018,
+          0.2002
+        ],
+        [
+          440,
+          0.0018,
+          0.2071
+        ],
+        [
+          441,
+          0.0018,
+          0.2105
+        ],
+        [
+          442,
+          0.0018,
+          0.2136
+        ],
+        [
+          443,
+          0.0018,
+          0.2158
+        ],
+        [
+          444,
+          0.0018,
+          0.2129
+        ],
+        [
+          445,
+          0.0018,
+          0.2058
+        ],
+        [
+          446,
+          0.0018,
+          0.2022
+        ],
+        [
+          447,
+          0.0018,
+          0.195
+        ],
+        [
+          448,
+          0.0018,
+          0.1824
+        ],
+        [
+          449,
+          0.0018,
+          0.1645
+        ],
+        [
+          450,
+          0.0018,
+          0.1416
+        ],
+        [
+          451,
+          0.0018,
+          0.0917
+        ],
+        [
+          452,
+          0.0018,
+          0.0301
+        ],
+        [
+          453,
+          0.0018,
+          0.0103
+        ],
+        [
+          454,
+          0.0018,
+          0.0238
+        ],
+        [
+          455,
+          0.0018,
+          0.0195
+        ],
+        [
+          456,
+          0.0026,
+          0.001
+        ],
+        [
+          457,
+          0.0018,
+          0.0183
+        ],
+        [
+          458,
+          0.0018,
+          0.03
+        ],
+        [
+          459,
+          0.0018,
+          0.035
+        ],
+        [
+          460,
+          0.0018,
+          0.0319
+        ],
+        [
+          461,
+          0.0018,
+          0.0335
+        ],
+        [
+          462,
+          0.0018,
+          0.0251
+        ],
+        [
+          463,
+          0.0018,
+          0.0097
+        ],
+        [
+          464,
+          0.0018,
+          0.0048
+        ],
+        [
+          465,
+          0.0018,
+          0.0113
+        ],
+        [
+          466,
+          0.0018,
+          0.003
+        ],
+        [
+          467,
+          0.0018,
+          0.0074
+        ],
+        [
+          468,
+          0.0018,
+          0.0155
+        ],
+        [
+          469,
+          0.0018,
+          0.0159
+        ],
+        [
+          470,
+          0.0018,
+          0.0023
+        ],
+        [
+          471,
+          0.0018,
+          0.0025
+        ],
+        [
+          472,
+          0.0023,
+          0.001
+        ],
+        [
+          473,
+          0.003,
+          0.001
+        ],
+        [
+          474,
+          0.0035,
+          0.001
+        ],
+        [
+          475,
+          0.0044,
+          0.001
+        ],
+        [
+          476,
+          0.0045,
+          0.001
+        ],
+        [
+          477,
+          0.0045,
+          0.001
+        ],
+        [
+          478,
+          0.0044,
+          0.001
+        ],
+        [
+          479,
+          0.0043,
+          0.001
+        ]
+      ]
+    },
+    "silver": {
+      "actor": "silver",
+      "wheels": 4,
+      "start": 307,
+      "ground": []
+    },
+    "amber": {
+      "actor": "amber",
+      "wheels": 4,
+      "start": 307,
+      "ground": []
+    },
+    "bus": {
+      "actor": "bus",
+      "wheels": 4,
+      "start": 307,
+      "ground": []
+    }
+  },
+  "retimed": 5323,
+  "rim_sets": 16,
+  "panels_and_fragments": 179,
+  "impacts_mist": 30,
+  "street": {
+    "version": 1,
+    "seed": 1261209,
+    "collection": "Cascade / cinematic avenue",
+    "triangles": 163188,
+    "batched_triangles": 143848,
+    "materials": 19,
+    "windows": 324,
+    "arches": 81,
+    "juliet_balconies": 61,
+    "storefronts": 44,
+    "awnings": 30,
+    "storefront_practicals": 44,
+    "roof_ridges": 6,
+    "gables": 26,
+    "chimneys": 38,
+    "rooflights": 58,
+    "clock_towers": 1,
+    "street_lamps": 12,
+    "benches": 6,
+    "kiosks": 2,
+    "bollards": 8,
+    "planters": 6,
+    "signs": 4,
+    "minimum_low_detail_abs_x": 11.174,
+    "vehicle_corridor_half_width": 10.85,
+    "external_files": [],
+    "limitations": [
+      "Authored geometry is based on the established fictional harbour massing, not a survey.",
+      "Shop windows remain shallow architectural layers rather than complete interiors.",
+      "No added furniture participates in collision physics."
+    ]
+  },
+  "cameras": 19,
+  "sha": "66d55e0d89bc5ba2074de9bcb58af7daf49e4f6880a5301a0947793622780e01",
+  "seconds": 84.22515658300836,
+  "stats": "Scene Collection | Drive.b2.family-sedan | Verts:2,815,072 | Faces:2,805,973 | Tris:4,213,860 | Objects:75/5,116 | Duration: 00:20+00 (Frame 1/480) | Memory: 1.08 GiB | 4.5.3",
+  "objects": 5071,
+  "external": []
+}

@@ -1,0 +1,231 @@
+{
+  "state": "success",
+  "prompt_id": "4869c68f-a398-4170-8c85-4a9413981dea",
+  "file": "h3_harbor_anchors_708a277ecc484fc0b35a062f124bb9c7_00001_.mp4",
+  "seed": 26121407,
+  "prompt_sha256": "50ebbd4a5b00282f108a26291d2e2305072c5e594e05deebe6c5536d96b125d9",
+  "sha256": "89cbc499dd92bb5421a4015792f85114e56a50fbc3448a5ed27407f3db2f7f84",
+  "bytes": 3298273,
+  "events_ms": {
+    "execution_start": 1797242536178,
+    "execution_cached": 1797242536202,
+    "execution_success": 1797242660137
+  },
+  "run_ms": 123959,
+  "workflow": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MultiNPUParallelConfig",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "clip": [
+          "2",
+          0
+        ],
+        "video_vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "npu_count": "2"
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "5",
+          1
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "prompt": "6 秒，24 帧每秒，16:9，一镜到底。严格沿用首帧和尾帧中的原创欧洲港城雨后街区、道路几何、建筑、商铺、路灯、车辆外形、颜色、数量与最终空间关系。画面是写实电影摄影。不得把车辆、建筑或道路改成卡通、玩具、低多边形或游戏画面。不得新增、复制、删除主车，不得更换车型，不得出现字幕、水印、画中画、时间线或非预期切镜。\n\n镜头从左后上方沿主街高机位平稳跟拍。潮湿沥青有粗糙度变化和浅积水，车灯、商铺暖光、阴天和建筑立面在路面、车漆与玻璃上的反射随车辆和摄影机移动。轮胎压过湿路，接地阴影稳定，轮毂按行驶距离转动。建筑、窗框、招牌、公交站和横街在整个镜头中保持同一空间，近景与远景比例自然。轻微真实的悬挂起伏和摄影机惯性可以保留，禁止突然推拉、变焦、漂移或穿墙。\n\n右侧单层城市公交从站湾平顺驶入右侧车道，红色跑车看见公交后逐渐收油并减速，刹车灯先亮。后方银色轿车保持安全距离，稍后响应并亮起刹车灯。相邻左车道的黑色 SUV 保持自身路线，从红车后方追近并完成一次清楚的超越。动作顺序必须能在正常速度下读出，公交驶出是起因，红车减速是第一反应，银车稍后制动是连带反应，黑车利用空隙超过是结果。约 0.6 秒公交开始向左并线，1.17 秒红车亮刹车灯，1.63 秒银车亮刹车灯，2.38 秒黑车追平红车，随后黑车领先。其余车辆维持各自车道和行驶方向，不围成方阵，不无故急刹、横穿或碰撞。对向与远端车流连续存在，不抢主事件。\n\n声音只包含湿路胎噪、不同距离的发动机声、公交低频、电机或柴油声、城市环境和很轻的雨后滴水声。无对白、无解说、无配乐、无警笛、无撞击、无爆炸。",
+        "width": 1344,
+        "height": 768,
+        "length": 158,
+        "first_frame": [
+          "19",
+          0
+        ],
+        "last_frame": [
+          "20",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 26121407
+      }
+    },
+    "9": {
+      "class_type": "MiniMaxH3TurboSampler",
+      "inputs": {}
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "scheduler": "beta",
+        "steps": 4,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "conditioning": [
+          "7",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "11",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "7",
+          1
+        ]
+      }
+    },
+    "13": {
+      "class_type": "MiniMaxH3VAEDecodeParallel",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          2
+        ],
+        "model": [
+          "5",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          3
+        ]
+      }
+    },
+    "15": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "13",
+          0
+        ],
+        "audio": [
+          "14",
+          0
+        ],
+        "fps": 24.0,
+        "bit_depth": 8
+      }
+    },
+    "16": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "15",
+          0
+        ],
+        "filename_prefix": "h3_harbor_anchors_708a277ecc484fc0b35a062f124bb9c7",
+        "format": "mp4",
+        "codec": "auto"
+      }
+    },
+    "19": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "h3-bridge/708a277ecc484fc0b35a062f124bb9c7/0aa536cca9e713379a9321aaf840b1358090f1a6bfd94ed60b5e95518219c26f.png"
+      }
+    },
+    "20": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "h3-bridge/708a277ecc484fc0b35a062f124bb9c7/c7cb8566b416581a74e8b76665a76ef1e1c19d18441ae64864e954378141455f.png"
+      }
+    }
+  }
+}

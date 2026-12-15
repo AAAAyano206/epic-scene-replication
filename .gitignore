@@ -1,0 +1,28 @@
+.DS_Store
+
+# 原始与生成视频不入库
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.flv
+*.m4v
+assets/source/*
+!assets/source/.gitkeep
+research/**/outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# 3D / 渲染临时产物
+*.blend1
+*.blend2
+research/**/scene/*.blend1
+
+# 本地评测模型与运行缓存
+.runtime/

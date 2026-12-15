@@ -1,0 +1,47 @@
+@lru_cache(None)
+def world():
+ # Extend the ground beyond the acquisition frustum in metric coordinates.
+ # The outer facade returns continue the industrial bay at both street ends.
+ # Each new sample is a 3D Gaussian, shared by every frame.
+ plate=load_ply(O/'viaduct.ply').reshape(941,1672,14)
+ blocks=[]
+ def reflect(col):
+  m=col%3344
+  return np.where(m<1672,m,3343-m)
+ # Constrain inverse-depth jitter to a shallow relief on the facade.
+ rows=np.arange(88,584)
+ x=np.arange(-433,2110)
+ facade=plate[rows[:,None],reflect(x)]
+ z=28.22+.012*np.minimum(19,facade[:,:,2]-25.5)
+ facade[:,:,0]=(x[None,:]+.5-836)*z/885
+ facade[:,:,1]=(rows[:,None]+.5-510)*z/885
+ facade[:,:,2]=z
+ facade[:,:,4:7]=[.023,.024,.010]
+ facade[:,:,7:11]=[1,0,0,0]
+ blocks.append(facade.reshape(-1,14))
+ for i in range(584,1220):
+  z=885*HEIGHT/(i+.5-510)
+  spacing=max(.016,z/885)
+  # Equal world spacing across street at each depth, including outside original field.
+  x=np.arange(-35,35,spacing)
+  cols=reflect(np.floor(x*885/z+836).astype(int))
+  q=plate[min(i,1881-i),cols]
+  q[:,0]=x
+  q[:,1]=HEIGHT
+  q[:,2]=z
+  q[:,4:7]=[.73*spacing,.0025,.756*z/(i-510)]
+  q[:,7:11]=[1,0,0,0]
+  blocks.append(q)
+ base=np.vstack(blocks)
+ return base
+def ground(cars,cam):
+ full=world()
+ rot=cam[:12].reshape(3,4)
+ x,y,z=full[:,:3].T
+ depth=x*rot[2,0]+y*rot[2,1]+z*rot[2,2]+rot[2,3]
+ u=x*rot[0,0]+y*rot[0,1]+z*rot[0,2]+rot[0,3]
+ v=x*rot[1,0]+y*rot[1,1]+z*rot[1,2]+rot[1,3]
+ out=full[(abs(u)<depth*((W*.5+29)/cam[12]))&(abs(v)<depth*((H*.5+32)/cam[13]))]
+ idx=np.flatnonzero(np.abs(out[:,1]-HEIGHT)<.003)
+ x,z=out[idx,0],out[idx,2]
+ shade=np.ones(len(idx),'f')

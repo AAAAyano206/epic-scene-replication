@@ -1,0 +1,86 @@
+{
+  "question": "Can a licensed professional bus preserve the established traffic interface and hold up in close views?",
+  "answer": "yes for asset/interface inspection; motion and crash integration remain separate",
+  "source": "https://tevy.dev/models/city-bus/v1/lod0.glb",
+  "source_sha256": "179db489f1b35c6413f08a676385f86d37478ae4089f204ece1c3fbfd009841c",
+  "converted_glb_sha256": "9f606789e6f99da832139c58e5cbf340212c96be6a1479d2e70638d16c7d9762",
+  "license": "CC0-1.0",
+  "blender": "4.5.3 LTS",
+  "root": "Drive.bus",
+  "package_m": {
+    "length": 10.5,
+    "width": 2.5,
+    "height": 3.15
+  },
+  "shell_bounds_m": {
+    "x": [
+      -1.2649283409118652,
+      1.348389744758606
+    ],
+    "y": [
+      -5.287187576293945,
+      6.117499828338623
+    ],
+    "z": [
+      -0.002886563539505005,
+      3.15006160736084
+    ]
+  },
+  "objects": 26,
+  "meshes": 19,
+  "polygons": 34932,
+  "wheel_pivots": [
+    {
+      "name": "Drive.bus.wheel.front-left",
+      "radius": 0.49,
+      "location": [
+        1.0499999523162842,
+        -3.299999952316284,
+        0.47999998927116394
+      ]
+    },
+    {
+      "name": "Drive.bus.wheel.front-right",
+      "radius": 0.49,
+      "location": [
+        -1.0499999523162842,
+        -3.299999952316284,
+        0.47999998927116394
+      ]
+    },
+    {
+      "name": "Drive.bus.wheel.rear-left",
+      "radius": 0.49,
+      "location": [
+        0.925000011920929,
+        2.700000047683716,
+        0.47999998927116394
+      ]
+    },
+    {
+      "name": "Drive.bus.wheel.rear-right",
+      "radius": 0.49,
+      "location": [
+        -0.925000011920929,
+        2.700000047683716,
+        0.47999998927116394
+      ]
+    }
+  ],
+  "view_sha256": {
+    "front": "4a09ee20cf6fbbf1a4d3d04bce4cb4d50d6e7f3ee8948e7c102339891a6c7b84",
+    "rear": "eeb2932abb14ada96e4f2b680a6a8dc88567548521b43a7226428729f96f2810",
+    "doors": "e02268f454690016dd07a5205fa0ad85f04baec6925ff3884a734f1aa50255eb",
+    "interior": "d26253cbf0658e2908b1fa0f122bb6ca3c60baba8aca373076e8fa14816dad59"
+  },
+  "blend": ".runtime/impact/coach-preview.blend",
+  "blend_sha256": "a3e2134f6cdde0dd2ba22a11e233ee48bd4bac613340e97798b0e52f92dd6c92",
+  "seconds": 4.397702209011186,
+  "renderer": "Blender Eevee preview, 720x480, 4 stills",
+  "generation_calls": 0,
+  "known_limits": [
+    "generic professional asset rather than OEM CAD",
+    "no passengers",
+    "not yet tested in rigid-body impact"
+  ]
+}

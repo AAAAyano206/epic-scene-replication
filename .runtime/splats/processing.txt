@@ -1,0 +1,20 @@
+def encode():
+ rows=read(L/'arcade-cameras.json')
+ assert len(rows)==192 and len(set(x['sha256'] for x in rows))==192
+ movie=O/'arcade.mp4'
+ proc=writer(movie,W,H,audio=O/'arcade.wav')
+ for i,r in enumerate(rows):
+  path=PATH/f'{i:03d}.png'
+  assert sha(path)==r['sha256']
+  pic=cv2.imread(str(path)).astype('f')/255
+  bloom=cv2.GaussianBlur(np.maximum(0,pic-.61),(0,0),6.45)
+  fade=.5+.5*np.cos(np.pi*max(0,i-179)/13.)
+  im=np.uint8(np.clip(((pic-.22)*1.054+.215+.247*bloom)*fade*255+.5,0,255))
+  proc.stdin.write(im[:,:,::-1].tobytes())
+ checks=finish(proc,movie,192)
+ checks.update(audio=sha(O/'arcade.wav'),seconds=sum(a['seconds'] for a in rows),missing_pixels=sum(a['missing'] for a in rows),source=sha(SOURCE),max_thin_fraction=max(a['thin_fraction'] for a in rows),max_dy=max(abs(r['actors']['black']['visual_dy']) for r in rows))
+ log(L/'arcade.json',checks)
+ print(checks)
+if __name__=='__main__':
+ if 'encode' in sys.argv:encode()
+ else:main()

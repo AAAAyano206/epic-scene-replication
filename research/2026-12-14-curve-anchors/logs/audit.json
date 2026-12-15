@@ -1,0 +1,51 @@
+{
+  "requests": 1,
+  "requested_seconds": 6,
+  "workflow_s": 120.427,
+  "npu_hours": 0.066904,
+  "jobs": [
+    {
+      "name": "anchors",
+      "mode": "fl2va",
+      "seed": 26121402,
+      "steps": 4,
+      "task": "7f2016ed-c874-43ec-b1b1-da469f970d27",
+      "local_inputs": [
+        {
+          "role": "first_frame",
+          "name": "000.png",
+          "sha256": "71ebbee4b6fae258ca5bde3f20ddfec55dec838a96c2b1260e3f0e64640f83f5"
+        },
+        {
+          "role": "last_frame",
+          "name": "143.png",
+          "sha256": "c7e646e39604d372ae73748d7fecefe9d8a864caefa97d4c5dd0380e77fc18d1"
+        }
+      ],
+      "inputs": [
+        "71ebbee4b6fae258ca5bde3f20ddfec55dec838a96c2b1260e3f0e64640f83f5",
+        "c7e646e39604d372ae73748d7fecefe9d8a864caefa97d4c5dd0380e77fc18d1"
+      ],
+      "processed_inputs": [
+        {
+          "role": "first_frame",
+          "input_name": "h3-bridge/d05baf7fd9fe4ddcb4cf17991aae84be/71ebbee4b6fae258ca5bde3f20ddfec55dec838a96c2b1260e3f0e64640f83f5.png",
+          "sha256": "71ebbee4b6fae258ca5bde3f20ddfec55dec838a96c2b1260e3f0e64640f83f5"
+        },
+        {
+          "role": "last_frame",
+          "input_name": "h3-bridge/d05baf7fd9fe4ddcb4cf17991aae84be/c7e646e39604d372ae73748d7fecefe9d8a864caefa97d4c5dd0380e77fc18d1.png",
+          "sha256": "c7e646e39604d372ae73748d7fecefe9d8a864caefa97d4c5dd0380e77fc18d1"
+        }
+      ],
+      "submitted": "2026-12-14T16:31:09.695+08:00",
+      "finished": "2026-12-14T16:33:10.135+08:00",
+      "run_ms": 120427,
+      "npu_count": 2,
+      "checkpoint": "minimax_h3_fl2va_int8_convrot.safetensors",
+      "source_sha256": "d9b4957109dc0b09bd5bbfd25a5f7ad15dec8af2ed89a562b6331571388b5196",
+      "display": "anchors-6s.mp4",
+      "display_sha256": "3fab6bcb634d1b49293b75ccdabdedb7453dfda1a59e7519bb1a6724aca66b87"
+    }
+  ]
+}

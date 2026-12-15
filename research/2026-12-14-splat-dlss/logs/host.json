@@ -1,0 +1,43 @@
+{
+  "os": "Linux-5.15.0-157-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "modules": {
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.12.0.88",
+    "scipy": "1.15.3",
+    "pillow": "11.3.0",
+    "plyfile": "1.1.3",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "gpus": [
+    "0, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "1, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "2, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "3, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "4, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "5, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "6, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09",
+    "7, NVIDIA GeForce RTX 5090, 32607 MiB, 580.126.09"
+  ],
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0",
+  "vk": "1.3.204",
+  "requested_vulkan_indices": {
+    "full": 7,
+    "dlaa": 7,
+    "pilot": 7,
+    "filter_pilot": 6,
+    "matched": 7
+  },
+  "sha256": {
+    "ngx": "f12333ad617e64fb6f6c58bc4765ee5e681539e6b1597787829d9eef4e0fd406",
+    "libnvidia-ngx-dlss.so.310.9.16": "30982c937afed85c96b8d313323de9a650a2eec6de1bb0f714b21750f4ce98f6",
+    "sdk/libnvsdk_ngx.a": "d3c50bb0d9624fc35e502a8e929b8fc1e2b505017ebdb84c0d5b627e11a235df",
+    ".runtime/splats/render.dylib": "2e526af1e891709c8f59cdddb537533f169ff32ea2a92dcd0a1e82a52d2698f9",
+    ".runtime/splats/tight.dylib": "5bc547568f2dd69a45476e80489186bb2d24052a7f88e9597ad26a27ed0ac685",
+    "skills/vehicle-splats/splat.cpp": "680d09529e99ade4f585b96cd8fe6e91f1db47ff176cf0d05051c7ddfbd3a540",
+    "skills/splat-dlss/ngx.cpp": "5e41c225ff3fc5239382394eeb825b266d1de20bb3dac4f5b114b4175481696b",
+    "skills/splat-dlss/input.py": "9a72cb9602c2f3742605872cec4dbb56bf0412ab7974d04ccfdbcd7f66aaf535",
+    "skills/splat-dlss/geometry.py": "a40d1d648dd00c2cb68be983f033e162c38315f7ca05fc77410f13ff9f92b96f",
+    "skills/splat-dlss/compare.py": "ab78d30a783b9f6154abfbce5309083e18976a7417f3b0c6c9d29290830e85b1"
+  }
+}

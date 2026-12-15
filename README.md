@@ -1,0 +1,123 @@
+# 大场面复刻
+
+目标是制作经得起电影镜头对照的大场面。先做多车追逐，检验车辆和场景的真实感、动作之间的因果关系、摄影机表现，再验证导演能否局部修改动作并换场景复用。以[《源起》里的四条视频](docs/06-技术资料与论文.md#参考视频)为目标参考。
+
+[技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
+
+## 当前进展
+
+**2026-12-15 · 回潮**　[60 秒正片](research/2026-12-15-night-run/outputs/film.mp4)　·　[8 秒夜弯原速](research/2026-12-15-night-run/outputs/turn.mp4)　·　[32 秒四分之一速](research/2026-12-15-night-run/outputs/quarter.mp4)　·　[实测与返工](research/2026-12-15-night-run/README.md)
+
+三车 27 个镜头。急刹、甩尾反打、追撞和侧撞的动作检查通过。轮组特写中，原速和慢放读到的停转、反转均为 0 次。车损、碎片和街区还没有达到电影实拍质感。跨模板待验证。
+
+**2026-12-15 · 低机位侧跟**　[4 秒原速](research/2026-12-15-tracking/outputs/tracking.mp4)　·　[16 秒四分之一速](research/2026-12-15-tracking/outputs/quarter.mp4)　·　[悬挂行程](research/2026-12-15-tracking/shots/travel.jpg)　·　[报告与三维工程](research/2026-12-15-tracking/README.md)
+
+**单车直路的车轮运动检查通过。** 7 张空闲显卡完成两轮 480 帧渲染，重做了车身竖纹。原速 240 帧和慢放 480 帧中的胎侧点与轮心字母均连续前转，过隆起时轮拱间隙先减小再恢复。使用半车动力学近似，未做实车标定。跨模板待验证。
+
+**2026-12-15 · 车轮复核未通过**　[原速与四分之一速对照](research/2026-12-15-wheel-review/outputs/wheel-check.mp4)　·　[四条参考片时间码与连续原帧](research/2026-12-15-wheel-review/README.md)
+
+撤回《雨港追逐》“运动通过”的判断。22.71–23.75 秒红车驶离，左后轮看起来随车壳滑动。这个镜头保留了连续原帧。整帧没有重复，仍可能出现轮子没有可信转动的情况。下一轮先验收侧跟镜头的轮速、接地和交付帧率下的观感。
+
+**2026-12-15 · 雨港追逐**　[28 秒成片](research/2026-12-14-quayside/outputs/quayside.mp4)　·　[轻量版](research/2026-12-14-quayside/outputs/quayside-screen.mp4)　·　[事故连拍](research/2026-12-14-quayside/shots/chain-reaction.jpg)　·　[夜间弯道](research/2026-12-14-quayside/outputs/gallery-wide.mp4)　·　[研究与返工](research/2026-12-14-quayside/README.md)
+
+**11 镜头，三次可见碰撞。** 14 张原创条件图、18 次 H3 生成，两次剪辑。补拍后视镜、两车避让和公交推撞，黑车翻覆后保持倒扣状态。双车追逐换到夜间弯道可用，连环碰撞跨场景仍待验证。车辆变形来自视频生成，未验证同一份可编辑街区与结构破坏仿真。
+
+**2026-12-14 · RTX 5090 上的 DLSS 对照**　[15 秒 DLSS 版](research/2026-12-14-splat-dlss/outputs/dlss-quality.mp4)　·　[三路同刻放大](research/2026-12-14-splat-dlss/outputs/comparison.mp4)　·　[原生版](research/2026-12-14-splat-dlss/outputs/native.mp4)　·　[研究报告](research/2026-12-14-splat-dlss/README.md)
+
+**可以接入，暂不默认开启。** 海港和高架下均重渲至 1920×960。修订高斯滤波后，八个超采样参考帧的平均峰值信噪比为原生 40.64 dB、Lanczos 39.79 dB、DLAA 36.81 dB、DLSS Quality 35.93 dB。DLSS 提交至同步完成中位数 1.73 毫秒，CPU 投影仍是主要耗时。当前优先保持原生输出，另保留可选模式。
+
+**2026-12-14 · 直接用三维高斯拍车**　[15 秒双场景样片](research/2026-12-14-vehicle-splats/outputs/splat-reel.mp4)　·　[离线旋转三辆实车](research/2026-12-14-vehicle-splats/outputs/inspect.html)　·　[去车对照](research/2026-12-14-vehicle-splats/shots/removal.jpg)　·　[实验报告](research/2026-12-14-vehicle-splats/README.md)
+
+**车辆与环境都能直接使用三维高斯泼溅（3D Gaussian Splatting，3DGS），电影级车损仍未通过。** 三台实拍扫描车共 165,280 个高斯。海港 7 秒分开编辑前景和街道，撞击时切换受损模型。高架下 8 秒用扫描车重放上一轮的物理姿态和压缩量，连续翻滚和落地。七次车车接触的高斯中心最近距离中位数经外观配准从 24.0 降到 1.3 厘米。没有重算撞击力。两条路共享渲染与车辆，地面和镜头仍需人工标定。
+
+**2026-12-14 · 《港城追逐 · 连锁》**　[播放 20 秒成片](research/2026-12-14-harbor-cascade/outputs/cascade.mp4)　·　[移走蓝车的半速对照](research/2026-12-14-harbor-cascade/outputs/control.mp4)　·　[补拍取舍](research/2026-12-14-harbor-cascade/shots/angles.jpg)　·　[可编辑三维工程](research/2026-12-14-harbor-cascade/outputs/final.blend)　·　[本轮报告](research/2026-12-14-harbor-cascade/README.md)
+
+**六辆周边车全部参与连环碰撞，电影级近景写实未通过。** 十车同场计算，得到 11 对直接接触。只移走蓝色 SUV，黄车再次撞到黑车晚了 0.773 个物理秒。片尾一版黑车仍然侧翻，另一版已落回四轮。新增吸能结构、梁格形变、机盖与后视镜脱落、店面和屋顶。主片 22 个镜头，局部钣金、玻璃、轮组和路人仍有动画感。只验证了一个路口。
+
+### 上一轮港城六
+
+**2026-12-14 · 《港城追逐 · 余震》**　[播放 16 秒成片](research/2026-12-14-harbor-aftershock/outputs/aftershock.mp4)　·　[新旧车与同刻对照](research/2026-12-14-harbor-aftershock/shots/vehicles.jpg)　·　[返工对照](research/2026-12-14-harbor-aftershock/shots/revisions.jpg)　·　[本轮报告](research/2026-12-14-harbor-aftershock/README.md)
+
+红车、黄车换成不同车型，黑车补做前脸和外饰。46 辆周边车辆分别计算跟车反应，其中 24 辆相对无事故对照减速超过 2 米/秒，6 辆明显避让。增加侧街店面，修订裂纹和接触件。黑车追拍和高机位的车身投影均未出画。**近景辨识度提高，电影级写实与跨模板稳定性仍未通过。** 车损依赖原有刚体接触与手工定义的表面形变，周边车流没有联立互撞。
+
+### 上一轮港城五
+
+**2026-12-14 · 《港城追逐》**　[播放 16 秒完整成片](research/2026-12-14-harbor-impact/outputs/breakaway.mp4)　·　[车辆替换前后](research/2026-12-14-harbor-impact/shots/models.jpg)　·　[碰撞与翻滚](research/2026-12-14-harbor-impact/shots/impact.jpg)　·　[实验报告](research/2026-12-14-harbor-impact/README.md)
+
+黑车、银车、公交已换为可近拍的分件模型。4 辆车参与碰撞求解，217 块碎片单独计算。移开黄车，黑车没有翻覆。修正黄车车头间隙、公交牌照穿插和黑车落地高度后补渲 38 帧。14 个镜头共用同一三维时间线，未让 H3 重绘。**单场动作成立，电影级写实与跨模板稳定性尚未通过。** 下一轮先验证换路后的二次碰撞与周边车辆独立避让。
+
+### 上一轮港城四阶段
+
+**2026-12-14 · 港城四阶段研究完成，尚未达到四条目标片的成片质量。** [18 秒连播](research/2026-12-14-harbor-motion/outputs/harbor-18s.mp4)　·　[本地审片台](research/2026-12-14-harbor-motion/screening.html)　·　[6 秒回剪版](research/2026-12-14-harbor-motion/outputs/select-6s.mp4)　·　[六个取景](research/2026-12-14-harbor-views/shots/six.jpg)
+
+1. [三维资产](research/2026-12-14-harbor-city/README.md)　搭建原创街区，36 栋临街建筑。换用有许可的红车网格，修复悬空、轮轴、车窗和裸墙。配车与远景仍显简化。
+2. [多角度复核](research/2026-12-14-harbor-views/README.md)　同一份可编辑工程输出六个取景和两个复核机位，全部有对应灰模。16 个车轮逐帧接地最大偏差 1.58 毫米。
+3. [动作与生成](research/2026-12-14-harbor-motion/README.md)　[三路同步看](research/2026-12-14-harbor-motion/outputs/methods.mp4)。三维版黑车在 2.375 秒追平。H3 整段参考丢车，多机位参考改写切点。仅取生成版低机位 1 秒剪回母版。另有[单车侧翻](research/2026-12-14-harbor-motion/outputs/incident-6s.mp4)。
+4. [迁移与复用](research/2026-12-14-harbor-transfer/README.md)　[两条道路同看](research/2026-12-14-harbor-transfer/outputs/roads.mp4) · [车辆与人群](research/2026-12-14-harbor-transfer/outputs/scale-6s.mp4)。两条直路复用主车轨迹和机位。120 车俯拍露出 120 辆，跟拍露出 40 辆。H3 4 次均返回，完整达到目标 0 次。
+
+**当时的决策**　用三维工程锁定镜头、速度和动作，只在剪辑环节选用通过复核的生成片段。新一轮已完成配车替换与四车碰撞，未做独立观众盲测。
+
+### 港城实验之前
+
+**2026-12-14 · [四条目标片分段审看与时间码](research/2026-12-14-reference-review/README.md)。** 爱丁堡和卧室两条用来核对同一场景从远到近、换机位后是否经得起细看。两条电影盘点用来核对多车反应、镜头衔接和群体尺度。优先复看[汽车雨约 00:27–00:38](https://www.bilibili.com/video/BV1mVLt6wEZx/?t=27)与[卧室工程画面约 00:33](https://www.bilibili.com/video/BV1k9yNz2E6b/?t=33)。
+
+**R03 至 R06 复核。写实大场面验收失败，6 条 H3 输出中合格 0 条。** [三车同刻对照](research/2026-12-14-curve-reference/shots/method-panel.jpg)里，首尾帧和整段参考都保留了方块车身、锥形树和折面山体。[高机位车队](research/2026-12-14-curve-scale/shots/scale-panel.jpg)增加了排数，后车没有独立反应。
+
+失败样例　[四种方法同步看](research/2026-12-14-curve-reference/outputs/method-panel.mp4) · [3、5、10、20 车同步看](research/2026-12-14-curve-scale/outputs/scale-panel.mp4) · [单看 20 车](research/2026-12-14-curve-scale/outputs/cars-20-6s.mp4)
+
+- [原创三维预演](research/2026-12-14-curve-previs/README.md)按第 72 帧追平、第 120 帧领先 4 米执行，三车 144 帧均完整。重复渲染的四类逐帧图和视频哈希相同。
+- [首尾帧](research/2026-12-14-curve-anchors/README.md)保持构图，约 1.13 秒已追平。[整段参考](research/2026-12-14-curve-reference/README.md)约 2.54 秒追平，但黑车中段被裁切。两种流程都沿用了简化模型外观。
+- [规模实验](research/2026-12-14-curve-scale/README.md)的 20 辆车在五个抽样时刻均能数清。四档都提前反超。后车只跟随，独立控制 20 辆车尚未验证。
+
+此处提出的雨后街口、三维资产和公交出站对照已经执行，结果见上方港城四阶段。
+
+### 先前进展
+
+**2026-12-14 · R02 换城市道路、弯道和夜景**
+
+**[18 秒连播](research/2026-12-14-vehicle-transfer/outputs/three-roads.mp4)** · [城市](research/2026-12-14-vehicle-transfer/outputs/city.mp4) · [弯道](research/2026-12-14-vehicle-transfer/outputs/bend-two.mp4) · [夜景](research/2026-12-14-vehicle-transfer/outputs/night.mp4)
+
+沿用 GPT-6.3-Astra 编写的正面远景调度与 MiniMax H3，三个场景首次均用 26121401，只替换环境。**三条都保住黑车，城市与夜景能看出反超，核心动作通过 2/3。** 弯道补跑两次后仍无法确认反超，银车也被双黄线隔开。选用第二条展示追赶过程。下一步先验证弯道轨迹和车道约束。
+
+[四个场景同刻对照](research/2026-12-14-vehicle-transfer/shots/compare.jpg) · [位置变化](research/2026-12-14-vehicle-transfer/shots/positions.svg) · [跨模板记录](research/2026-12-14-vehicle-transfer/README.md)
+
+**2026-12-14 · R01b 构图修复**
+
+[修复版 6 秒](research/2026-12-14-vehicle-framing/outputs/front-one.mp4) · [新旧构图对照](research/2026-12-14-vehicle-framing/shots/compare.jpg) · [六条试验记录](research/2026-12-14-vehicle-framing/README.md)
+
+GPT-6.3-Astra 把镜头改为正面远景，让摄影车逐渐拉开。MiniMax H3 重新生成后，选中片的黑车从左后方小幅反超，检测框贴边或越界预警从 94/144 降到 0/144，最窄左余量约 118 像素。车型细节和背景有变化，超车幅度也小于旧版。
+
+### 首轮基线
+
+**2026-12-14 · R01 落日公路**
+
+**[播放六秒三车追逐样片](research/2026-12-14-h3-vehicle-baseline/outputs/c-26121403-6s.mp4)**　·　[纯文本、首帧、首尾帧同刻对照](research/2026-12-14-h3-vehicle-baseline/shots/compare.jpg)
+
+GPT-6.3-Astra 设计镜头，MiniMax H3 实际生成 5 条。纯文本 3 条均未达到指定构图。用其中一条的第 0 和第 99 帧重新生成后，黑色越野车从左后方追过红色跑车，结尾三辆车都可辨认。中段黑车仍被左边缘部分裁切。**首轮未解决完整入画问题。**
+
+[首轮研究记录](research/2026-12-14-h3-vehicle-baseline/README.md)　·　[本地媒体清单](assets/manifest.md)
+
+## 怎么判断值得继续
+
+1. **能拍出来。** GPT-6.3-Astra 写原创分镜，MiniMax H3 生成。记录可播放时长、车辆身份、动作是否完成、切镜和失败样片。
+2. **能换模板。** 冻结第一次用过的工具、提示词结构和评分方法，再换道路、机位和光照。分别记录改代码和人工干预花了多长时间。
+3. **能按要求修改。** 用 Blender + Python 做独立三维预演，明确车辆身份、轨迹、遮挡、摄影机与事件。比较关键帧、整段预演和逐帧结构条件，测试局部修改。
+4. **能扩大规模。** 分别报告场景中有多少主体、成片能辨认多少主体、其中多少能按要求独立行动。逐步扩至百主体并测人群迁移。
+5. **能复现。** 记录首次制作与复用各自的步骤、耗时和失败原因，演示如何修改局部动作并重新出片。
+
+## 研究文档
+
+| 需要做的决策 | 入口 |
+| --- | --- |
+| 本月先做什么、何时扩大投入 | [研究总纲与里程碑](docs/01-研究总纲.md) |
+| 运动、资产和摄影机怎样交给模型 | [技术路线与失败分流](docs/02-技术路线.md) |
+| 哪些条件算通过、如何做留出测试 | [R01 至 R08 实验设计](docs/03-实验设计与验收标准.md) |
+| Blender 怎么接入、何时试三维高斯泼溅或自研 | [三维渲染技术选型](docs/04-三维渲染技术选型.md) |
+| 怎样跟踪耗时、失败和返工 | [实验执行记录](docs/05-实验执行记录.md) |
+| 相关试验、论文、许可与资料来源 | [技术资料与论文](docs/06-技术资料与论文.md) |
+
+## 工作方式
+
+[研究手册](AGENTS.md)列出每轮证据和收工检查。[实验索引](research/README.md)汇总输入、失败样例和返工记录。可复跑的[三车工具](skills/vehicle-chase-h3/SKILL.md)和[分镜模板](prompts/vehicle-front.md)单独维护。
+
+视频、场景工程和部分模型由 Git Large File Storage（Git LFS）保存。安装 Git LFS 后在克隆目录执行 `git lfs pull` 可取回原件。详见[素材说明](assets/README.md)和[第三方来源](third-party.md)。

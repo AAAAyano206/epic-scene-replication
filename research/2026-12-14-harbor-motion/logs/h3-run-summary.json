@@ -1,0 +1,79 @@
+{
+  "model": "MiniMax-H3",
+  "seed": 26121407,
+  "steps": 4,
+  "submitted_requests": 4,
+  "successful_requests": 4,
+  "technical_failures_after_submit": 0,
+  "automatic_retries": 0,
+  "pre_submit_validation_failures": 1,
+  "requested_generation_seconds": 24,
+  "workflow_run_ms": 565482,
+  "worker_device_count_per_request": 2,
+  "estimated_device_hours": 0.314157,
+  "content_acceptance": "Coordinator frame review complete. No complete H3 take met both target realism and timing. Human sign-off pending.",
+  "requests": [
+    {
+      "case": "default",
+      "mode": "anchors",
+      "run_ms": 123959,
+      "raw_output": "../outputs/h3-anchors.mp4",
+      "delivery_output": "../outputs/h3-anchors-6s.mp4",
+      "delivery_sha256": "0db5bf2e44914f1df9128d9e26e47ba017cc3b30699b1ca8c9afe6e5b468373c"
+    },
+    {
+      "case": "default",
+      "mode": "reference",
+      "run_ms": 161521,
+      "raw_output": "../outputs/h3-reference.mp4",
+      "delivery_output": "../outputs/h3-reference-6s.mp4",
+      "delivery_sha256": "ba5d4e0fc2d927b7b71f0725143f5624252b15f6721566a7fe7be8726c478bb6"
+    },
+    {
+      "case": "edit",
+      "mode": "reference",
+      "run_ms": 160830,
+      "raw_output": "../outputs/edit-h3/h3-reference.mp4",
+      "delivery_output": "../outputs/edit-h3/h3-reference-6s.mp4",
+      "delivery_sha256": "791b82f279f7f8f5368ff74aeeeb4adb957b56cb6b0efadf545574bf350b62ed"
+    },
+    {
+      "case": "market",
+      "mode": "anchors",
+      "run_ms": 119172,
+      "raw_output": "../../2026-12-14-harbor-transfer/outputs/market-h3/h3-anchors.mp4",
+      "delivery_output": "../../2026-12-14-harbor-transfer/outputs/market-h3/h3-anchors-6s.mp4",
+      "delivery_sha256": "11bf1f69661cf6fd267ae38e76a11e23af4b0310594e9430e051a24e9de72b83"
+    }
+  ],
+  "pre_submit_failure": {
+    "case": "default",
+    "mode": "anchors",
+    "stage": "conditioning asset preparation before POST",
+    "reason": "task scope did not satisfy the bridge's 32-hex-character contract",
+    "remote_request_created": false,
+    "evidence": "h3-anchors-submit-error.txt"
+  },
+  "accepted_full_takes": 0,
+  "selected_fragment": {
+    "case": "edit",
+    "mode": "reference",
+    "input_frames_inclusive": [
+      102,
+      125
+    ],
+    "output_frames_inclusive": [
+      52,
+      75
+    ],
+    "fps": 24,
+    "duration_s": 1,
+    "delivery": "../outputs/select-6s.mp4"
+  },
+  "reasons": {
+    "default/anchors": "Bus lane change late",
+    "default/reference": "Camera diverged and cars exited frame",
+    "edit/reference": "Two detected cuts, none of the six requested cut positions matched",
+    "market/anchors": "Merge and brake timing drifted"
+  }
+}

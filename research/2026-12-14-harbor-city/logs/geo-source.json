@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-14T17:40:00+08:00",
+  "license": "Open Data Commons Open Database License 1.0 (ODbL)",
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "projection": "local equirectangular metres, east=(lon-lon0)*111320*cos(lat0), north=(lat-lat0)*110540, then fixed Z rotation",
+  "clear_area": "abs(x)<85 and -180<y<215 is reserved for the authored hero street",
+  "sources": {
+    "harbor": {
+      "label": "Leith, Edinburgh, Scotland",
+      "center_lat_lon": [55.9765, -3.169],
+      "query_radius_m": 700,
+      "query": "[out:json][timeout:120];(way[\"building\"](around:700,55.9765,-3.169);way[\"highway\"](around:700,55.9765,-3.169););out tags geom;",
+      "download_endpoint": "https://overpass-api.de/api/interpreter",
+      "local_cache": ".runtime/harbor-map/harbor-osm.json",
+      "rotation_degrees": -10,
+      "osm_snapshot": "2026-12-14T09:39:21Z",
+      "sha256": "90acd43bbff5d41a8d41cceab83e333eb8816be2cd761cbdccb0a5ce305002fd",
+      "elements": 2688,
+      "building_ways": 1208,
+      "highway_ways": 1480,
+      "url": "https://www.openstreetmap.org/#map=16/55.9765/-3.1690"
+    },
+    "market": {
+      "label": "Delfshaven, Rotterdam, Netherlands",
+      "center_lat_lon": [51.9083, 4.442],
+      "query_radius_m": 720,
+      "query": "[out:json][timeout:90];(way[\"building\"](around:720,51.9083,4.442);way[\"highway\"](around:720,51.9083,4.442););out tags geom;",
+      "download_endpoint": "https://overpass-api.de/api/interpreter",
+      "local_cache": ".runtime/harbor-map/market-osm.json",
+      "rotation_degrees": 8,
+      "osm_snapshot": "2026-12-14T09:37:21Z",
+      "sha256": "243dcf1b0a04e569ea69ca96c3dcdcf37dc7cf343b60d7e313500a0c9f26ac37",
+      "elements": 4023,
+      "building_ways": 3079,
+      "highway_ways": 944,
+      "url": "https://www.openstreetmap.org/#map=16/51.9083/4.4420"
+    }
+  },
+  "limits": [
+    "The building outlines and road centrelines are real OpenStreetMap data.",
+    "The manually authored hero street occupies the cleared centre and is not OpenStreetMap geometry.",
+    "Where height tags are missing, deterministic procedural heights are used and must not be described as surveyed height.",
+    "The transform is for cinematic local coordinates and is not a survey-grade CRS conversion."
+  ]
+}
