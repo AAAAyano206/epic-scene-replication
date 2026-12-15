@@ -21,3 +21,9 @@
 - [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) 与 [OpenCV Zoo YOLOX](https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_yolox) 的模型文件按上游说明保留，附 [Apache License 2.0](licenses/apache-2.0.txt)。权重与配置见[深度模型](.runtime/splats/dav2/)和[车辆检测记录](skills/_shared/vehicle-visibility/SKILL.md)。
 - NVIDIA 的开发套件和编程指南查阅[固定版本与实验步骤](research/2026-12-14-splat-dlss/README.md)。第三方软件环境和安装包请从上游取得。
 - 四条外部参考影片只提供链接与时间码。项目自产的原速、慢放、失败样片与工程分别列在[素材清单](assets/manifest.md)中。
+
+## 《潮汐线》与《破浪》
+
+《潮汐线》采用原创画面和对白。九项[实车及环境参考](research/2026-12-15-redline/assets/manifest.json)只作目视研究，原图和外部影片均未放入本次归档。音轨采用[管弦乐采样](research/2026-12-15-redline/audio/SOURCES-v2.md)及[合成声线](research/2026-12-15-redline/voice/THIRD_PARTY.md)。模型权重与服务端部署不在交付范围内。
+
+《破浪》[工程](research/2026-12-15-breakwater/optics/README.md)中使用的两辆车见[固定来源和哈希](skills/harbor-impact/motors-sources.md)，场景重做了动画、灯光、材质和局部变形。声音见[分轨说明](research/2026-12-15-breakwater/audio/README.md)。工程归档副本改用相对素材路径。

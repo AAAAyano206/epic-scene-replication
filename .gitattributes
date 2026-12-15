@@ -10,3 +10,8 @@
 *.safetensors filter=lfs diff=lfs merge=lfs -text
 *.png -text -delta
 *.jpg -text -delta
+.runtime/redline/**/*.wav filter=lfs diff=lfs merge=lfs -text
+.runtime/redline-voice/**/*.wav filter=lfs diff=lfs merge=lfs -text
+.runtime/redline-music/**/*.wav filter=lfs diff=lfs merge=lfs -text
+.runtime/breakwater-audio/**/*.wav filter=lfs diff=lfs merge=lfs -text
+.runtime/breakwater/**/*.wav filter=lfs diff=lfs merge=lfs -text

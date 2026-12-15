@@ -1,0 +1,141 @@
+{
+  "title": "潮汐线",
+  "config": {
+    "path": "research/2026-12-15-redline/audio/timeline.json",
+    "sha256": "d2869b1279d0939288ef46b700ad0793c864416abdb314a2044b2282a4945793",
+    "seed": 261215
+  },
+  "origin": {
+    "music": "100% deterministic original synthesis and composition in render.py",
+    "preexisting_music": false,
+    "external_samples": [],
+    "dialogue_synthesized": false
+  },
+  "inputs": {
+    "production": null,
+    "dialogue": null
+  },
+  "mastering": {
+    "pre_master_rms_dbfs": -22.333,
+    "pre_master_peak_dbfs": -6.31,
+    "linear_master_gain_db": 3.333
+  },
+  "editorial_mix": {
+    "score_gain_db": 0.0,
+    "production_gain_db": -5.0,
+    "dialogue_gain_db": 0.0,
+    "score_duck_db": 0.0,
+    "production_duck_db": 0.0,
+    "dialogue_activity_seconds": 0.0,
+    "maximum_dialogue_activity": 0.0,
+    "safety_gain_db": 0.0
+  },
+  "outputs": {
+    "score": {
+      "path": ".runtime/redline-music/redline-score.wav",
+      "sha256": "3367ee9096868cfa49c44520e1efa8801822d94713072284fd0eee3f3ca81537",
+      "bytes": 86400044,
+      "duration_seconds": 300.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -18.5,
+      "loudness_range_lu": 6.6,
+      "true_peak_dbtp": -3.0
+    },
+    "rhythm": {
+      "path": ".runtime/redline-music/redline-rhythm.wav",
+      "sha256": "fdc15a53986274874c41d1711b3973069e58786b5b64c8236428d2c2b60758d4",
+      "bytes": 86400044,
+      "duration_seconds": 300.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -24.7,
+      "loudness_range_lu": 8.6,
+      "true_peak_dbtp": -6.1
+    },
+    "low": {
+      "path": ".runtime/redline-music/redline-low.wav",
+      "sha256": "8a1b75291ec4c0d68c8c46c81967debe9cee09c35aacbb27c777f7105f354f3d",
+      "bytes": 86400044,
+      "duration_seconds": 300.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -19.6,
+      "loudness_range_lu": 6.5,
+      "true_peak_dbtp": -12.1
+    },
+    "harmony": {
+      "path": ".runtime/redline-music/redline-harmony.wav",
+      "sha256": "793bc23b1a03eb91b7be0b5164f9dcbfb4047f1463309eb14fcbbd5a5331c526",
+      "bytes": 86400044,
+      "duration_seconds": 300.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -27.1,
+      "loudness_range_lu": 2.4,
+      "true_peak_dbtp": -15.2
+    },
+    "theme": {
+      "path": ".runtime/redline-music/redline-theme.wav",
+      "sha256": "a5384745d81781b4e28e33862db84acd0ca54475ec09030e491031cc4f259bf1",
+      "bytes": 86400044,
+      "duration_seconds": 300.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -24.5,
+      "loudness_range_lu": 19.1,
+      "true_peak_dbtp": -12.8
+    },
+    "preview": {
+      "path": ".runtime/redline-music/redline-preview.wav",
+      "sha256": "3892678737615cfe26bc0aa0a20461f6ff3cb5d81c48f76f749f5e3697eba0e3",
+      "bytes": 12096102,
+      "duration_seconds": 42.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -18.3,
+      "loudness_range_lu": 5.6,
+      "true_peak_dbtp": -4.3
+    },
+    "preview_mp3": {
+      "path": ".runtime/redline-music/redline-preview.mp3",
+      "sha256": "035d601872664ad2509c50c366ae9fcd6aa4e018fee05d3abfc61d281f99a65a",
+      "bytes": 1009197,
+      "duration_seconds": 42.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 0,
+      "integrated_lufs": -18.6,
+      "loudness_range_lu": 5.6,
+      "true_peak_dbtp": -4.6
+    },
+    "editorial_mix": {
+      "path": ".runtime/redline-music/redline-editorial-mix.wav",
+      "sha256": "28be80c5093f046d42a0410317561d930fa182fd582f562b3cf3a15e4cc27ac5",
+      "bytes": 86400044,
+      "duration_seconds": 300.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 24,
+      "integrated_lufs": -18.5,
+      "loudness_range_lu": 6.6,
+      "true_peak_dbtp": -3.0
+    }
+  },
+  "resource_report": {
+    "render_seconds": 12.122,
+    "max_resident_mb": 489.1,
+    "threads_requested": 1
+  },
+  "limitations": [
+    "The score follows the current seven narrative ranges, not a frame-locked picture edit.",
+    "Synthetic orchestration is a high-quality editorial score, not a live orchestra recording.",
+    "Dialogue ducking is active only when a dialogue-only WAV is supplied."
+  ]
+}

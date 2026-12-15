@@ -1,0 +1,54 @@
+{
+  "deployment": "existing-minimax-h3",
+  "instances_file": true,
+  "bridge": true,
+  "weights": {
+    "anchors_unet": true,
+    "anchors_lora": true,
+    "reference_unet": true,
+    "reference_lora": true,
+    "clip": true,
+    "video_vae": true,
+    "audio_vae": true
+  },
+  "weight_discovery_error": null,
+  "workers": [
+    {
+      "worker": 1,
+      "device_count": 2,
+      "reachable": true,
+      "queued_items": 1,
+      "idle": false,
+      "error": null
+    },
+    {
+      "worker": 2,
+      "device_count": 2,
+      "reachable": true,
+      "queued_items": 1,
+      "idle": false,
+      "error": null
+    },
+    {
+      "worker": 3,
+      "device_count": 2,
+      "reachable": true,
+      "queued_items": 0,
+      "idle": true,
+      "error": null
+    },
+    {
+      "worker": 4,
+      "device_count": 2,
+      "reachable": true,
+      "queued_items": 0,
+      "idle": true,
+      "error": null
+    }
+  ],
+  "ready": true,
+  "checked_ms": 1797319417924,
+  "new_jobs": 0,
+  "configured": true,
+  "local_checked_ms": 1797319417966
+}

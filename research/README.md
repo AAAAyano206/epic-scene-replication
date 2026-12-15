@@ -6,6 +6,8 @@
 
 | 日期 | 轮次 | 要回答的问题 | 对照和证据 |
 | --- | --- | --- | --- |
+| 2026-12-15 | [潮汐线 · 五分钟追逐](2026-12-15-redline/README.md) | 同一组车手能否在多机位和交叉剪辑下，连贯讲完五分钟追逐故事？ | [正片](2026-12-15-redline/outputs/film.mp4)、[轻量版](2026-12-15-redline/outputs/film-screen.mp4)、[74 镜头时间线](2026-12-15-redline/shots/timeline.jpg)和[撞击抽帧](2026-12-15-redline/shots/impact.jpg)。跨模板待验证 |
+| 2026-12-15 | [破浪 · 雨港追逐](2026-12-15-breakwater/README.md) | 车漆、玻璃、胎面接地与偏置碰撞能否在一分钟追逐和独立慢放中同时成立？ | [60 秒正片](2026-12-15-breakwater/outputs/film.mp4) · [10 秒慢放](2026-12-15-breakwater/outputs/collision.mp4) · [同步解算](2026-12-15-breakwater/outputs/telemetry.mp4) · [逐镜复核](2026-12-15-breakwater/shots/film-review.jpg) |
 | 2026-12-15 | [回潮 · 夜弯追逐](2026-12-15-night-run/README.md) | 三车转向、急刹、打滑和两次碰撞能否经受夜弯原速与四分之一速复看？ | [正片](2026-12-15-night-run/outputs/film.mp4) · [原速](2026-12-15-night-run/outputs/turn.mp4) · [慢放](2026-12-15-night-run/outputs/quarter.mp4) · [轮心实测](2026-12-15-night-run/logs/hub.json) |
 | 2026-12-15 | [四秒低机位侧跟](2026-12-15-tracking/README.md) | 前轮转动、轮胎接地和车身响应能否同时经受原速与四分之一速复看？ | [原速](2026-12-15-tracking/outputs/tracking.mp4) · [慢放](2026-12-15-tracking/outputs/quarter.mp4) · [逐帧复核](2026-12-15-tracking/logs/verification.json) |
 | 2026-12-15 | [四条参考与车轮复核](2026-12-15-wheel-review/README.md) | 红车驶离时的左后轮是否有可信的滚动感？ | [三段原速和慢放](2026-12-15-wheel-review/outputs/wheel-check.mp4) · [连续原帧](2026-12-15-wheel-review/shots/departure-native.jpg) |

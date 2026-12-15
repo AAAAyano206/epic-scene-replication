@@ -1,0 +1,90 @@
+{
+  "title": "潮汐线",
+  "duration_seconds": 300,
+  "sample_rate": 48000,
+  "channels": 2,
+  "seed": 261215,
+  "theme": {
+    "key": "D minor",
+    "motif_semitones": [0, 3, 7, 5, 2, -2, 0],
+    "motif_beats": [0.75, 0.5, 1.0, 0.5, 0.5, 0.75, 1.5]
+  },
+  "sections": [
+    {
+      "id": "auction-eve",
+      "start": 0,
+      "end": 45,
+      "bpm": 72,
+      "intensity": 0.30,
+      "label": "滨海港城豪车拍卖前夕，戏剧悬疑"
+    },
+    {
+      "id": "departure-tail",
+      "start": 45,
+      "end": 90,
+      "bpm": 96,
+      "intensity": 0.50,
+      "label": "车队出发与暗中跟踪"
+    },
+    {
+      "id": "first-pursuit",
+      "start": 90,
+      "end": 145,
+      "bpm": 128,
+      "intensity": 0.76,
+      "label": "第一场追逐"
+    },
+    {
+      "id": "tunnel-reveal",
+      "start": 145,
+      "end": 185,
+      "bpm": 104,
+      "intensity": 0.58,
+      "label": "进隧道，揭露调包"
+    },
+    {
+      "id": "intercept-crash",
+      "start": 185,
+      "end": 240,
+      "bpm": 134,
+      "intensity": 0.88,
+      "label": "分路拦截及事故"
+    },
+    {
+      "id": "bridge-sprint",
+      "start": 240,
+      "end": 275,
+      "bpm": 144,
+      "intensity": 1.00,
+      "label": "临海大桥冲刺"
+    },
+    {
+      "id": "dawn-reversal",
+      "start": 275,
+      "end": 300,
+      "bpm": 76,
+      "intensity": 0.32,
+      "label": "清晨码头温情反转与结尾"
+    }
+  ],
+  "mixing": {
+    "score_gain_db": 0.0,
+    "production_gain_db": -5.0,
+    "dialogue_gain_db": 0.0,
+    "dialogue_threshold_dbfs": -42.0,
+    "score_duck_db": -7.0,
+    "production_duck_db": -4.0,
+    "duck_attack_ms": 90,
+    "duck_release_ms": 520,
+    "master_peak_dbfs": -1.0
+  },
+  "preview_ranges": [
+    [9, 15],
+    [57, 63],
+    [106, 112],
+    [155, 161],
+    [205, 211],
+    [253, 259],
+    [284, 290]
+  ]
+}

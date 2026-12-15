@@ -1,0 +1,118 @@
+{
+  "config": {
+    "path": "research/2026-12-15-breakwater/audio/timeline.json",
+    "sha256": "fc3c8c9fbe1b11525bf2e317c7b115c80c15a5ae0dcdbdb69892274546611301",
+    "duration_seconds": 60.0,
+    "event_count": 18,
+    "rpm_track_count": 4,
+    "seed": 26121560
+  },
+  "source_audio": null,
+  "assets": [
+    {
+      "path": ".runtime/impact/sound/crash.mp3",
+      "sha256": "6587ffc83281ecea17bf41a37e461c93d73424b478759e78dad35d71310823da",
+      "license": "CC0 1.0",
+      "source": "Freesound 237375, Car Crash, squareal"
+    },
+    {
+      "path": ".runtime/impact/sound/rev.mp3",
+      "sha256": "057e4a3990606ea5bda7302f2ae5f0f05c15b4276c2fe0910c26b3f26df744ea",
+      "license": "CC0 1.0",
+      "source": "Freesound 678961, Car Go Fast!, Beetlemuse"
+    }
+  ],
+  "score": {
+    "origin": "deterministic procedural composition in mix.py",
+    "dialogue_or_vocal": false,
+    "preexisting_music": false
+  },
+  "outputs": {
+    "main": {
+      "path": ".runtime/breakwater-audio/breakwater-mix.wav",
+      "sha256": "caf4c22ef944c1d5be87c2c655955859657e636834ed1a2638e0f7200afc76ac",
+      "bytes": 17280044,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_format": "signed 24-bit little-endian PCM",
+      "frames": 2880000,
+      "duration_seconds": 60.0,
+      "mastering": {
+        "gain_db": -0.287,
+        "peak_dbfs": -1.352,
+        "rms_dbfs": -19.353
+      },
+      "loudness": {
+        "integrated_lufs": -17.3,
+        "loudness_range_lu": 5.4,
+        "true_peak_dbtp": -1.2
+      }
+    },
+    "score_stem": {
+      "path": ".runtime/breakwater-audio/breakwater-score.wav",
+      "sha256": "655fa05c6284157a996dcfcaad3328ffd473ad978d66cf17e9130de6543f3b17",
+      "bytes": 17280044,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_format": "signed 24-bit little-endian PCM",
+      "frames": 2880000,
+      "duration_seconds": 60.0,
+      "mastering": {
+        "gain_db": 1.182,
+        "peak_dbfs": -7.679,
+        "rms_dbfs": -23.0
+      },
+      "loudness": {
+        "integrated_lufs": -21.6,
+        "loudness_range_lu": 5.2,
+        "true_peak_dbtp": -7.6
+      }
+    },
+    "effects_stem": {
+      "path": ".runtime/breakwater-audio/breakwater-effects.wav",
+      "sha256": "ad017506eb62d8cc63cc0db7e67cf0c8bf69d83e1ae356ddf58586c1d4c5dcd8",
+      "bytes": 17280044,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_format": "signed 24-bit little-endian PCM",
+      "frames": 2880000,
+      "duration_seconds": 60.0,
+      "mastering": {
+        "gain_db": -1.835,
+        "peak_dbfs": -2.252,
+        "rms_dbfs": -22.518
+      },
+      "loudness": {
+        "integrated_lufs": -20.1,
+        "loudness_range_lu": 6.1,
+        "true_peak_dbtp": -2.3
+      }
+    },
+    "slow_motion": {
+      "path": ".runtime/breakwater-audio/breakwater-collision-slow.wav",
+      "sha256": "3315439c5d19e0ad31837b3b609394c3b44b09bc3a7ea1e4a5ab13cb694865e9",
+      "bytes": 4032044,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_format": "signed 24-bit little-endian PCM",
+      "frames": 672000,
+      "duration_seconds": 14.0,
+      "mastering": {
+        "gain_db": 2.495,
+        "peak_dbfs": -1.352,
+        "rms_dbfs": -21.21
+      },
+      "loudness": {
+        "integrated_lufs": -16.8,
+        "loudness_range_lu": 18.9,
+        "true_peak_dbtp": -1.4
+      }
+    }
+  },
+  "render_seconds": 1.528,
+  "limitations": [
+    "Stereo editorial mix; not an object-based theatrical Atmos master.",
+    "CC0 files are compressed web previews, layered beneath original synthesis.",
+    "Event times are provisional until the final picture edit is locked."
+  ]
+}

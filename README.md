@@ -6,6 +6,14 @@
 
 ## 当前进展
 
+**2026-12-15 · 潮汐线**　[五分钟正片](research/2026-12-15-redline/outputs/film.mp4)　·　[轻量版](research/2026-12-15-redline/outputs/film-screen.mp4)　·　[74 镜头时间线](research/2026-12-15-redline/shots/timeline.jpg)　·　[报告与返工证据](research/2026-12-15-redline/README.md)
+
+三名车手必须在渡轮离港前送出一张记录卡。五种主力车型从拍卖厅追到港口，03:19 进入隔离墩撞击，03:55 转到桥面合围。全片 74 个不同源镜头、46 句中文对白，主版 7200 帧全部解码。跨机位车损、座舱细节和口型还有变化，未做全程结构仿真。跨模板待验证。
+
+**2026-12-15 · 破浪**　[60 秒追逐正片](research/2026-12-15-breakwater/outputs/film.mp4)　·　[10 秒碰撞慢放](research/2026-12-15-breakwater/outputs/collision.mp4)　·　[前轮与结构同步慢放](research/2026-12-15-breakwater/outputs/telemetry.mp4)　·　[报告与返工证据](research/2026-12-15-breakwater/README.md)
+
+29 个镜头。先看 37.67–42.67 秒的偏置追撞和翻滚，再看 46.54 秒的公交撞击。用视频生成保留湿路、车漆与玻璃细节，给黑车前轮单独重做轮辐。初剪中重复接触和碎片形变异常的画面已删。首次接触另做 96 Hz 双机位验证，翻滚与车流仍由生成镜头呈现。尚未达到连续实车结构破坏的证据要求，电影级写实未通过人工验收。跨模板待验证。
+
 **2026-12-15 · 回潮**　[60 秒正片](research/2026-12-15-night-run/outputs/film.mp4)　·　[8 秒夜弯原速](research/2026-12-15-night-run/outputs/turn.mp4)　·　[32 秒四分之一速](research/2026-12-15-night-run/outputs/quarter.mp4)　·　[实测与返工](research/2026-12-15-night-run/README.md)
 
 三车 27 个镜头。急刹、甩尾反打、追撞和侧撞的动作检查通过。轮组特写中，原速和慢放读到的停转、反转均为 0 次。车损、碎片和街区还没有达到电影实拍质感。跨模板待验证。

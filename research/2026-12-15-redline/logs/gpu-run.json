@@ -1,0 +1,70 @@
+{
+  "model": "MiniMax-H3",
+  "gpu": "RTX 5090",
+  "task": "fl2va",
+  "steps": 4,
+  "successful": {
+    "82-baggage": {
+      "sha256": "74656d8acfae55a457cbb5b8813d53521b8882fbf851a5bb6a75ce4e0995dcb3",
+      "job": "2235a899-3944-4c71-bafd-6e1804842f54",
+      "pixel_seconds": 132.88,
+      "peak_memory_mb": 15988
+    },
+    "81-reflection": {
+      "sha256": "719bc73a81b08f8a831da2fc0e59ef3ef058de7dfac666ef8ea8fc96e13bdf78",
+      "job": "05b997d1-4b63-40f9-94e8-872b1c61ba88",
+      "pixel_seconds": 129.13,
+      "peak_memory_mb": 15988
+    },
+    "62-siren": {
+      "sha256": "1cddcbcde50287bbc7f40b0bbc754a14801fba2ac2ae00894ba6a60a1692e4f4",
+      "job": "99d00891-7db0-422b-8df1-813a87e2f33f",
+      "pixel_seconds": 136.63,
+      "peak_memory_mb": 15974
+    },
+    "63-arrive": {
+      "sha256": "177bd0151970d76f4a28e84eb068286511c25ddeb106f422488accba7b9949d7",
+      "job": "afbdc2fa-b33c-4419-873f-a616e473269a",
+      "pixel_seconds": 132.44,
+      "peak_memory_mb": 15974
+    },
+    "65-run": {
+      "sha256": "945d1429c2f0f647b81f56676857a4039bcdeec6a89c18db030a286287c2f595",
+      "job": "729e3c42-ae9c-43cf-9016-a786e6367741",
+      "pixel_seconds": 131.65,
+      "peak_memory_mb": 15974
+    },
+    "67-breath": {
+      "sha256": "7f15a002f0ba4df668a5de2f4ca7b4e3614f89b5568801e2b3d4be4473b50cdd",
+      "job": "a9236782-548e-4d72-ad79-6cb890f44440",
+      "pixel_seconds": 139.02,
+      "peak_memory_mb": 15974
+    },
+    "64-wait": {
+      "sha256": "c9e8052912d4e7d989f54103ec6953211590082ab18bcdd38c64682d6a997fad",
+      "job": "80d93494-e61a-4c7f-8ae6-2752ed730f6c",
+      "pixel_seconds": 129.07,
+      "peak_memory_mb": 15974
+    },
+    "66-pass": {
+      "sha256": "569ac5f254b47635616807ebfc52d5fc239a16e91286dde37c6286e4b1d42c13",
+      "job": "aac2aa8e-6d54-4232-ade6-b6d81be5fe60",
+      "pixel_seconds": 129.73,
+      "peak_memory_mb": 15974
+    },
+    "68-wake": {
+      "sha256": "8da5f5719420381e1470bfc150815838cea69b1e1431dfd9640140d909b6aa53",
+      "job": "b6d5558d-abb2-4d53-aaf2-3253ebbf313b",
+      "pixel_seconds": 130.16,
+      "peak_memory_mb": 15974
+    }
+  },
+  "not_generated": [
+    {
+      "take": "12-engine",
+      "job": "6f0d4786-3ad2-44d3-abc0-ca7a02d5c48c",
+      "state": "queued during TP2 warmup failure, isolated process stopped after verification, no resubmit"
+    }
+  ],
+  "confirmed_no_post": 34
+}

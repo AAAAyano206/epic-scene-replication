@@ -4,6 +4,8 @@
 
 | 日期 | 轮次 | 已验证的结果 | 耗用 | 下一步 |
 | --- | --- | --- | --- | --- |
+| 2026-12-15 | [潮汐线 · 五分钟追逐](research/2026-12-15-redline/README.md) | [正片](research/2026-12-15-redline/outputs/film.mp4)和[轻量版](research/2026-12-15-redline/outputs/film-screen.mp4)音画各 300 秒。74 个不同源镜头、五种主力车型、46 句中文对白。主版 7200 帧通过解码检查，车损跨机位仍有变化。跨模板待验证 | 96 张首帧，78 条视频请求返回 77 条，共 467.25 秒，整条弃用 3 条 | 固定声音和剪辑，用可复用的受损车身重拍撞击、翻滚和残骸镜头 |
+| 2026-12-15 | [破浪 · 偏置追撞](research/2026-12-15-breakwater/README.md) | [60 秒正片](research/2026-12-15-breakwater/outputs/film.mp4)与[10 秒半速](research/2026-12-15-breakwater/outputs/collision.mp4)已验帧。首撞做了[双机位结构复核](research/2026-12-15-breakwater/outputs/telemetry.mp4)。跨机位车损与翻滚支点仍不稳定，跨模板待验证 | H3 视频 27 次成功，162 秒，5090 两轮侧跟各 337 帧、轮胎 144 帧 | 取得同款车身分件和碰撞标定数据后复验双机位损伤与轮地支点 |
 | 2026-12-15 | [回潮 · 夜弯](research/2026-12-15-night-run/README.md) | [60 秒正片](research/2026-12-15-night-run/outputs/film.mp4)与[原速](research/2026-12-15-night-run/outputs/turn.mp4)、[慢放](research/2026-12-15-night-run/outputs/quarter.mp4)。急刹反打、追撞和侧撞动作检查通过，电影级质感未通过。跨模板待验证 | 本机 4 批 570.56 秒，含 715 个返工帧，H3 调用 0 次 | 引入分件破坏、轮胎受力和实景光照标定，留出新弯道复验 |
 | 2026-12-15 | [低机位侧跟](research/2026-12-15-tracking/README.md) | [4 秒原速](research/2026-12-15-tracking/outputs/tracking.mp4)和[四分之一速](research/2026-12-15-tracking/outputs/quarter.mp4)均通过车轮、接地与悬挂检查。轮心与胎侧无停转，修复车壳竖纹。跨模板待验证 | 7 张 5090，两个整段 277 秒及 270 秒，另 32 个试帧。H3 0 次 | 换轴距、弯道，检验无橙点的轮辐跟踪及左右轮速差 |
 | 2026-12-15 | [四条参考片与车轮复核](research/2026-12-15-wheel-review/README.md) | [3 段局部回放](research/2026-12-15-wheel-review/outputs/wheel-check.mp4)。红车保留连续原帧，左后轮仍有滑行感。撤回“运动通过”，尚无转速实测 | 新增生成 0 秒 | 直路侧跟验证轮速与接地，再换夜间弯道 |

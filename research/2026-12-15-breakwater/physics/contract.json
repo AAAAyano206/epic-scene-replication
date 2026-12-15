@@ -1,0 +1,393 @@
+{
+  "schema": "breakwater-offset-impact-v1",
+  "coordinate_system": "+X right, +Y forward, +Z up, metres and seconds",
+  "quaternion_order": "wxyz",
+  "vehicle_order": [
+    "suv",
+    "sedan"
+  ],
+  "wheel_order": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+  ],
+  "solve_rate_hz": 1920,
+  "time_range_s": [
+    -1.0,
+    2.5
+  ],
+  "contact_time_s": 0.0,
+  "initial_at_contact": {
+    "suv_com_m": [
+      -1.42,
+      -4.795,
+      0.73
+    ],
+    "sedan_com_m": [
+      0.0,
+      0.0,
+      0.56
+    ],
+    "contact_world_m": [
+      -0.74,
+      -2.34,
+      0.62
+    ],
+    "suv_contact_local_m": [
+      0.68,
+      2.455,
+      -0.11
+    ],
+    "sedan_contact_local_m": [
+      -0.74,
+      -2.34,
+      0.06
+    ]
+  },
+  "arrays": {
+    "time": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "vehicle_name": {
+      "shape": [
+        2
+      ],
+      "dtype": "<U5",
+      "time_axis": null
+    },
+    "vehicle_position": {
+      "shape": [
+        6721,
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "vehicle_quaternion_wxyz": {
+      "shape": [
+        6721,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "vehicle_linear_velocity": {
+      "shape": [
+        6721,
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "vehicle_angular_velocity": {
+      "shape": [
+        6721,
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "vehicle_acceleration": {
+      "shape": [
+        6721,
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "wheel_name": {
+      "shape": [
+        4
+      ],
+      "dtype": "<U2",
+      "time_axis": null
+    },
+    "wheel_center": {
+      "shape": [
+        6721,
+        2,
+        4,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "wheel_quaternion_wxyz": {
+      "shape": [
+        6721,
+        2,
+        4,
+        4
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "wheel_spin_radians": {
+      "shape": [
+        6721,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "tire_scale": {
+      "shape": [
+        6721,
+        2,
+        4,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "suspension_compression": {
+      "shape": [
+        6721,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "contact_force": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "contact_penetration": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "contact_closing_speed": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "contact_impulse": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "structure_element_name": {
+      "shape": [
+        5
+      ],
+      "dtype": "<U25",
+      "time_axis": null
+    },
+    "structure_plastic_crush": {
+      "shape": [
+        6721,
+        5
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "structure_plastic_energy": {
+      "shape": [
+        6721,
+        5
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "node_name": {
+      "shape": [
+        20
+      ],
+      "dtype": "<U13",
+      "time_axis": null
+    },
+    "nodes_rest": {
+      "shape": [
+        20,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": null
+    },
+    "nodes_vehicle": {
+      "shape": [
+        20
+      ],
+      "dtype": "int16",
+      "time_axis": null
+    },
+    "nodes_xyz": {
+      "shape": [
+        6721,
+        20,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "member_pairs": {
+      "shape": [
+        34,
+        2
+      ],
+      "dtype": "int16",
+      "time_axis": null
+    },
+    "member_vehicle": {
+      "shape": [
+        34
+      ],
+      "dtype": "int16",
+      "time_axis": null
+    },
+    "member_strain": {
+      "shape": [
+        6721,
+        34
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "member_damage": {
+      "shape": [
+        6721,
+        34
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "member_broken": {
+      "shape": [
+        6721,
+        34
+      ],
+      "dtype": "bool",
+      "time_axis": 0
+    },
+    "part_name": {
+      "shape": [
+        7
+      ],
+      "dtype": "<U22",
+      "time_axis": null
+    },
+    "part_vehicle": {
+      "shape": [
+        7
+      ],
+      "dtype": "int16",
+      "time_axis": null
+    },
+    "part_position": {
+      "shape": [
+        6721,
+        7,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "part_quaternion_wxyz": {
+      "shape": [
+        6721,
+        7,
+        4
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "part_detached": {
+      "shape": [
+        6721,
+        7
+      ],
+      "dtype": "bool",
+      "time_axis": 0
+    },
+    "part_detachment_time": {
+      "shape": [
+        7
+      ],
+      "dtype": "float32",
+      "time_axis": null
+    },
+    "fragment_kind": {
+      "shape": [
+        42
+      ],
+      "dtype": "<U7",
+      "time_axis": null
+    },
+    "fragment_position": {
+      "shape": [
+        6721,
+        42,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "fragment_quaternion_wxyz": {
+      "shape": [
+        6721,
+        42,
+        4
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "fragment_active": {
+      "shape": [
+        6721,
+        42
+      ],
+      "dtype": "bool",
+      "time_axis": 0
+    },
+    "linear_momentum": {
+      "shape": [
+        6721,
+        3
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "kinetic_energy": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    },
+    "contact_work": {
+      "shape": [
+        6721
+      ],
+      "dtype": "float32",
+      "time_axis": 0
+    }
+  },
+  "limitations": [
+    "Reduced-order model with assumed masses, stiffnesses, yields and damping.",
+    "Source meshes set proportions only. No manufacturer crash data was used.",
+    "Glass, panels and fragments are driven by solved damage thresholds.",
+    "Suitable for rendering, causality checks and iteration, not safety analysis."
+  ]
+}

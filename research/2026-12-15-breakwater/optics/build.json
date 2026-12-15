@@ -1,0 +1,22 @@
+{
+  "scene": "research/2026-12-15-breakwater/optics/impact-optics.blend",
+  "frames": 337,
+  "fps": 96,
+  "time_s": [
+    -1.0,
+    2.5
+  ],
+  "physics": "research/2026-12-15-breakwater/physics/impact-96.npz",
+  "coordinate_contract": "+Y forward, +X right, +Z up",
+  "cameras": [
+    "main",
+    "wheel",
+    "structure",
+    "overhead"
+  ],
+  "source_assets": {
+    "black_suv": ".runtime/impact/motors-suv-import-full.glb",
+    "silver_sedan": ".runtime/impact/motors-family-sedan-import-full.glb",
+    "environment": ".runtime/aftershock/modern_evening_street.hdr"
+  }
+}

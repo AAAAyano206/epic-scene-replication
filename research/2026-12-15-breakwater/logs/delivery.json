@@ -1,0 +1,191 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 900,
+        "avg_frame_rate": "24/1",
+        "duration": "60.000000",
+        "nb_frames": "1440"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "60.000000",
+        "nb_frames": "2814"
+      }
+    ],
+    "format": {
+      "duration": "60.000000"
+    },
+    "bytes": 187248116,
+    "sha256": "34388fc222bf4c9a4a9bc69c8ccdf90d970243e373e7b16c45afd23a0031742a",
+    "decoded": 1440,
+    "duplicates": [],
+    "black": []
+  },
+  "collision": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 900,
+        "avg_frame_rate": "24/1",
+        "duration": "10.000000",
+        "nb_frames": "240"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "10.000000",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    },
+    "bytes": 29277220,
+    "sha256": "acca776bb4544d21bfa7fb1866aadedb282cf529eab171de4b21e2d4bff1028a",
+    "decoded": 240,
+    "duplicates": [],
+    "black": []
+  },
+  "film-screen": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 600,
+        "avg_frame_rate": "24/1",
+        "duration": "60.000000",
+        "nb_frames": "1440"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "60.000000",
+        "nb_frames": "2814"
+      }
+    ],
+    "format": {
+      "duration": "60.000000"
+    },
+    "bytes": 50364329,
+    "sha256": "5839127c42588808cde30b23c3983c1cde014133ec91c7f397d4e736481d3489",
+    "decoded": 1440,
+    "duplicates": [],
+    "black": []
+  },
+  "collision-screen": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 600,
+        "avg_frame_rate": "24/1",
+        "duration": "10.000000",
+        "nb_frames": "240"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "10.000000",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    },
+    "bytes": 7566184,
+    "sha256": "8a8b6dde1cc7b6f36a951a5a61927aeafbff912f97cce5d9ae020a2794d1da90",
+    "decoded": 240,
+    "duplicates": [],
+    "black": []
+  },
+  "telemetry": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    },
+    "bytes": 6119546,
+    "sha256": "5df5283e9fc1b3a56348c8178fe7a0da5d31531865846123ecae55869ca63878",
+    "decoded": 144,
+    "duplicates": [],
+    "black": []
+  },
+  "structure-final": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1344,
+        "height": 768,
+        "avg_frame_rate": "24/1",
+        "duration": "14.000000",
+        "nb_frames": "336"
+      }
+    ],
+    "format": {
+      "duration": "14.000000"
+    },
+    "bytes": 25080670,
+    "sha256": "60a6375aedf83d18b53e4779937652e20bdd50fd5b96659ef53e292c23d371df",
+    "decoded": 336,
+    "duplicates": [],
+    "black": []
+  },
+  "tire": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1344,
+        "height": 768,
+        "avg_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    },
+    "bytes": 5805252,
+    "sha256": "dc5aa5ca7308fad516ab8c2339893e7b4b0461bc0a7c1c29495395df685895fb",
+    "decoded": 144,
+    "duplicates": [],
+    "black": []
+  },
+  "matched_frames": {
+    "method": "Compare film[904:1024] with collision[0:240:2] resized to 192x90 pixels. Separate end fade on last 5 pairs.",
+    "count": 120,
+    "mean_abs_difference_excluding_fade": 0.4552,
+    "max_excluding_fade": 0.6044
+  }
+}

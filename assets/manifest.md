@@ -1,5 +1,18 @@
 # 本地素材清单
 
+## 潮汐线与破浪 · 2026-12-15
+
+本次归档包含原创影片、未采用片段、首帧、对白、声音分轨、工程、脚本和实验记录。可用 `git lfs pull` 取回媒体。网络参考只列来源。下表列出交付版，逐条源镜头见[潮汐线回执](../research/2026-12-15-redline/logs/generation.json)与[破浪目录](../research/2026-12-15-breakwater/outputs/)。
+
+| 交付版 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| [潮汐线](../research/2026-12-15-redline/outputs/film.mp4) | 637756721 | `f9860fa3ab5ab22fa90086af77d1d6b349d4822c7d11663bc8943e0f3addbeec` |
+| [潮汐线轻量版](../research/2026-12-15-redline/outputs/film-screen.mp4) | 159742354 | `6dda874bd6a155087f4dfda1ab423f77251cafaef868db5dd2c92a51298fd66c` |
+| [破浪](../research/2026-12-15-breakwater/outputs/film.mp4) | 187248116 | `34388fc222bf4c9a4a9bc69c8ccdf90d970243e373e7b16c45afd23a0031742a` |
+| [破浪轻量版](../research/2026-12-15-breakwater/outputs/film-screen.mp4) | 50364329 | `5839127c42588808cde30b23c3983c1cde014133ec91c7f397d4e736481d3489` |
+| [破浪碰撞慢放](../research/2026-12-15-breakwater/outputs/collision.mp4) | 29277220 | `acca776bb4544d21bfa7fb1866aadedb282cf529eab171de4b21e2d4bff1028a` |
+| [破浪轮胎与结构验证](../research/2026-12-15-breakwater/outputs/telemetry.mp4) | 6119546 | `5df5283e9fc1b3a56348c8178fe7a0da5d31531865846123ecae55869ca63878` |
+
 ## 回潮 · 夜间双弯追逐 · 2026-12-15
 
 [来源与授权](../research/2026-12-15-night-run/README.md)　·　[输入、音轨与场景摘要](../research/2026-12-15-night-run/logs/media.json)　·　[交付复核](../research/2026-12-15-night-run/logs/delivery.json)　·　[母帧哈希](../research/2026-12-15-night-run/logs/frames.csv)

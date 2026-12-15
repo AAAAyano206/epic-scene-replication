@@ -1,0 +1,66 @@
+{
+  "schema": "breakwater-offset-impact-validation-v1",
+  "solver": {
+    "type": "two-rigid-body, serial elastoplastic crash structure",
+    "rate_hz": 1920,
+    "elapsed_s": 0.5058,
+    "deterministic_seed": 2026121507
+  },
+  "contact": {
+    "first_contact_s": 0.0,
+    "last_force_over_1kn_s": 0.071875,
+    "peak_force_n": 278832.469,
+    "peak_force_s": 0.035937,
+    "total_impulse_ns": 15189.764,
+    "maximum_penetration_m": 0.311334
+  },
+  "deformation": {
+    "plastic_crush_by_element_m": {
+      "suv.front_right_crash_box": 0.07706,
+      "suv.right_front_rail": 0.052581,
+      "shared_front_crossmember": 0.015194,
+      "sedan.left_rear_rail": 0.053707,
+      "sedan.rear_crossmember": 0.02324
+    },
+    "total_residual_crush_m": 0.221782,
+    "broken_members": 6,
+    "maximum_member_strain": 0.325638,
+    "detached_parts": [
+      "suv.front_bumper_right",
+      "suv.headlight_right",
+      "sedan.rear_bumper_left",
+      "sedan.tail_lamp_left"
+    ],
+    "active_fragments": 42
+  },
+  "dynamics": {
+    "suv_final_speed_mps": 14.605856,
+    "sedan_final_speed_mps": 18.100952,
+    "suv_final_yaw_deg": -29.3491,
+    "sedan_final_yaw_deg": -62.4464,
+    "minimum_tire_z_scale": 0.877,
+    "maximum_suspension_compression_m": 0.145
+  },
+  "energy_and_balance": {
+    "initial_kinetic_energy_j": 553635.0,
+    "post_contact_kinetic_energy_j": 494073.438,
+    "kinetic_energy_loss_j": 59561.562,
+    "contact_work_j": 60622.418,
+    "relative_energy_residual": 0.017811,
+    "relative_linear_momentum_drift": 0.0
+  },
+  "acceptance": {
+    "contact_started_at_zero": true,
+    "both_vehicles_receive_reaction": true,
+    "visible_permanent_crush": true,
+    "members_broke": true,
+    "fragments_activated": true,
+    "momentum_conserved": true,
+    "energy_balance_under_3_percent": true
+  },
+  "limitations": [
+    "Mass and structural properties are assumed and not vehicle measurements.",
+    "The sparse member graph is a render-driving reduced-order structure, not finite-element crash certification.",
+    "Tire flattening and suspension motion come from load-transfer equations and are not tire test data."
+  ]
+}
