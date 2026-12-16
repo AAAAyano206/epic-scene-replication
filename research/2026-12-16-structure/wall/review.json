@@ -1,0 +1,61 @@
+{
+  "source_sha256": "fdc55bf6040367f88c038bd2456d60966d8df4a2644a6fe8397dec5f9d95c987",
+  "output_sha256": "9a6783807a31c423528580b29ba6f57435dd88312b3abef0620aa17c727be7f8",
+  "comparison_sha256": "adb65bff2e649e6ada6f9274c6045beef4b81ea587117e9b5f08c59cc5d6d559",
+  "frames": [
+    90,
+    100,
+    110,
+    120,
+    130,
+    150,
+    180,
+    225
+  ],
+  "probes": {
+    "source": {
+      "width": 1344,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "9.416667",
+      "nb_frames": "226"
+    },
+    "held": {
+      "width": 1344,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "9.416667",
+      "nb_frames": "226"
+    },
+    "compare": {
+      "width": 1344,
+      "height": 384,
+      "r_frame_rate": "24/1",
+      "duration": "9.416667",
+      "nb_frames": "226"
+    }
+  },
+  "right_lower_yellow_fraction": {
+    "source": [
+      1.0,
+      1.0,
+      0.8369,
+      0.289,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "held": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "note": "coverage statistic only checks wall persistence; car protection is asserted on pre-encode frames by test_hold_wall.py"
+}
