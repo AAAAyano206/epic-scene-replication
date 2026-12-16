@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二轨 · 第六版放映室</title>
+<style>
+:root{color-scheme:dark;--ink:#ecebe5;--line:#33373b;--dark:#111315;--dim:#aaafb2;--hi:#ffd39d;--t:#89d7cd}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header,main,footer{max-width:1780px;margin:auto;padding:0 3.3vw}header,nav,.bar,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-block:23px 20px;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}h1{font:700 32px/1.2 "Songti SC",serif;letter-spacing:.15em}h2{font-size:23px;line-height:1.4;margin:6px 0 16px}h3{font-size:17px;line-height:1.52;margin-bottom:6px}p{margin:7px 0 14px}
+a{color:var(--t);text-underline-offset:4px;text-decoration-color:#497773;overflow-wrap:anywhere}a:hover{color:white}
+button,input,select{font:inherit;font-size:14px;cursor:pointer;border:1px solid #42464a;background:#202326;border-radius:5px;padding:6px 12px;color:inherit}
+button:hover,button.on,button:focus-visible{border-color:var(--hi);color:var(--hi);background:#372e25}
+button:disabled{opacity:.45;cursor:default}
+small,.muted,.meta{color:var(--dim);font-size:13px}b,.hi{color:var(--hi)}.teal{color:var(--t)}.tag,.clock,.t,small{font-variant-numeric:tabular-nums}.tag,.clock{font-family:ui-monospace,Menlo,monospace;letter-spacing:.065em}
+.tag{font-size:12px;color:var(--hi);font-weight:600}.clock{font-size:17px}.tag i{display:inline-block;width:6px;height:6px;background:var(--hi);border-radius:50%;vertical-align:2px;margin-right:8px}
+.top{display:flex;align-items:center;gap:22px}main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3.1vw;align-items:start;padding-block:24px 56px}
+#left{position:sticky;top:15px;min-width:0}video,img{width:100%;display:block;background:#090a0b;border-radius:4px}#film{aspect-ratio:32/15;margin:12px 0}
+.bar{justify-content:space-between}.btns{display:flex;gap:5px;flex-wrap:wrap}.btns button{padding:4px 10px;font-size:13px}
+#label{font-weight:600;font-size:16px;line-height:1.55;margin:15px 0 8px}
+#stripe{background:#333;display:flex;gap:1px;height:8px;margin:14px 0}#stripe i{background:#656b70;cursor:pointer}#stripe i.on{background:var(--hi)}
+#chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 14px}#chips button{line-height:1.45;text-align:left;font-size:13px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}#chips span{color:var(--hi);font:12px Menlo,monospace}
+#right{min-width:0}nav{gap:4px;position:sticky;top:0;background:var(--dark);padding-bottom:13px;z-index:2;border-bottom:1px solid var(--line)}
+nav button{padding:9px 11px;border:0;background:transparent;border-radius:3px}nav button.on{box-shadow:inset 0 -2px var(--hi)}
+article{padding:20px 0;border-bottom:1px solid var(--line)}article:last-child{border:0}section{padding-top:17px}.box{border-left:2px solid var(--hi);background:#222120;padding:12px 16px;margin:15px 0}.box p:last-child{margin-bottom:0}
+summary{cursor:pointer;color:var(--t);font-weight:600}details{margin:12px 0}details[open] summary{margin-bottom:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:14px/1.65 ui-monospace,Menlo,monospace;padding:14px;background:#191d21;border:1px solid #2d3339;border-radius:5px}
+#pick{max-width:100%;width:100%;padding:10px;margin:8px 0}#search{width:100%;cursor:text;padding:10px}
+#assets img{max-height:315px;object-fit:contain}#raw{max-height:340px;margin:10px 0}audio{width:100%;height:40px;margin-top:8px}
+.line{padding:8px 0;border-top:1px solid var(--line)}.line button{margin-right:8px;padding:3px 7px;color:var(--t);font:12px/1.6 ui-monospace,Menlo,monospace}
+.pill{border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin:12px 0}.lead{font-size:16px}.lineage{display:flex;gap:13px;flex-wrap:wrap;font-size:14px}
+footer{padding-block:15px 35px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;justify-content:space-between}
+@media(max-width:1160px){#chips{grid-template-columns:repeat(3,1fr)}nav button{padding:7px 8px}#left{position:static}main{gap:2.2vw}}
+@media(max-width:900px){main{display:block}#right{margin-top:20px}#chips{grid-template-columns:repeat(4,1fr)}header{gap:12px;padding-block:16px}#left{position:static}.clock{font-size:14px}nav{padding:8px 0}}
+@media(max-width:530px){#chips{grid-template-columns:repeat(3,1fr)}.top{gap:10px}h1{font-size:26px}button{padding:6px}.btns button{padding:4px 6px}#chips button{font-size:12px}.tag{letter-spacing:0}}
+</style>
+<header><div class="top"><h1>第二轨</h1><div><div class="tag"><i></i>DIRECTOR’S ROOM　/　06</div><div class="muted">制作追溯　 ·　 2026.12.16</div></div></div><div class="lineage"><a href="../2026-12-16-pickup/outputs/pickup-screen.mp4">五分钟放映版 ↗</a><a href="outputs/eleven-cuts.mp4">十一处对照片 ↗</a><a href="README.md">研究报告 ↗</a></div></header>
+<main><div id="left">
+<div class="bar"><span class="tag" id="shot"></span><span class="clock" id="time"></span><small>24 帧 / 秒　·　05:00</small></div>
+<video id="film" playsinline controls preload="metadata" src="../2026-12-16-pickup/outputs/pickup-screen.mp4"></video>
+<div class="bar"><div class="btns"><button id="previous">上镜</button><button id="back">−1 帧</button><button id="forward">+1 帧</button><button id="next">下镜</button></div><div class="btns"><button id="once">只播本镜</button><button id="half">半速</button><button id="all">从头放映</button></div></div>
+<div id="stripe"></div><div id="label"></div><div id="talk" class="muted"></div>
+<div class="bar" style="margin-top:20px"><div class="tag">11 NOTES　 /　定位观众反馈</div><small>点时码回到对应画面</small></div><div id="chips"></div>
+<div class="muted">上方播放的是第六版原文件。对照片按成片取样对齐，镜头页可另看未变速素材。时码末两位为帧。</div>
+</div>
+<div id="right"><nav id="nav"></nav><section id="pane"></section></div></main>
+<footer><span>仅供本机研究　·　素材、音频与成片保留在项目目录</span><div class="lineage"><a href="screenplay.md">放映台本</a><a href="storyboard.md">实画分镜</a><a href="prompts.md">生成提示词</a><a href="performance.md">声音指令</a><a href="technology.md">技术复核</a><a href="next.md">下一稿</a></div></footer>
+<script src="outputs/data.js"></script><script src="room.js"></script></html>

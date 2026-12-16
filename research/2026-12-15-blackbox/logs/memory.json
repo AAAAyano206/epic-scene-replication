@@ -1,0 +1,49 @@
+{
+  "prompt_id": "27176cad-1964-4bb1-b51c-ecf35cc8a479",
+  "seed": 22125969,
+  "submitted": 1797340440,
+  "run_seconds": 323,
+  "sha256": "f1938ba0b6f6acdd0628c195234ba6ee0705687ec7347bdf47017d04636140d9",
+  "image_sha256": "4782d10f95138fd554139802f7642405e5b2735e55ed0909dff17653174db7dd",
+  "prompt_sha256": "0e9b04721ae6acee9c26f1bcb2805d86736700e388efb6a34da283da004f7f86",
+  "model": "MiniMaxAI/MiniMax-H3",
+  "backend": "SGLang",
+  "state": "success",
+  "steps": 4,
+  "mode": "ref2va",
+  "conditions": [
+    {
+      "role": "first-frame",
+      "path": "research/2026-12-15-blackbox/outputs/frames/memory.png",
+      "sha256": "4782d10f95138fd554139802f7642405e5b2735e55ed0909dff17653174db7dd"
+    },
+    {
+      "role": "reference",
+      "path": "research/2026-12-15-blackbox/outputs/frames/father.png",
+      "sha256": "b2d1654b6b7b61e69e3f9fa9428ea21950335fbb99fc0bc776651a82d70500be"
+    },
+    {
+      "role": "reference",
+      "path": "research/2026-12-15-redline/outputs/frames/04-courier.png",
+      "sha256": "6386f12334490aaf16201c3c3d07f3731e2353216621cd569995e5ce112991e6"
+    }
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1344,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "6.583333",
+      "nb_frames": "158"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "duration": "6.575000",
+      "nb_frames": "207"
+    }
+  ]
+}

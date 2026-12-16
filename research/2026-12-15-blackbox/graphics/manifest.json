@@ -1,0 +1,61 @@
+{
+  "contract": {
+    "width": 1920,
+    "height": 900,
+    "fps": 24,
+    "mode": "RGBA",
+    "frame_naming": "zero-based absolute timeline"
+  },
+  "ranges": {
+    "three-years-ago": {
+      "first": 12,
+      "last": 71,
+      "frames": 60
+    },
+    "impact-black": {
+      "first": 228,
+      "last": 240,
+      "frames": 13
+    },
+    "incident-file": {
+      "first": 241,
+      "last": 335,
+      "frames": 95
+    },
+    "main-title": {
+      "first": 340,
+      "last": 436,
+      "frames": 97
+    },
+    "recorder-backup": {
+      "first": 750,
+      "last": 803,
+      "frames": 54
+    },
+    "pier-deadline": {
+      "first": 835,
+      "last": 928,
+      "frames": 94
+    },
+    "two-track-recorder": {
+      "first": 3360,
+      "last": 3743,
+      "frames": 384
+    },
+    "live-reveal": {
+      "first": 6750,
+      "last": 6972,
+      "frames": 223
+    }
+  },
+  "frames": 1020,
+  "total_bytes": 170387695,
+  "preview_sha256": "3726902d8d1728d44b6df880dbbfcaf95e917279150dc25d01cc6e4a6891de0f",
+  "checks": [
+    "exact sparse frame set",
+    "RGBA dimensions",
+    "opaque incident and recorder inserts",
+    "visible transparent overlays",
+    "real dialogue extract checksum and frame coverage"
+  ]
+}

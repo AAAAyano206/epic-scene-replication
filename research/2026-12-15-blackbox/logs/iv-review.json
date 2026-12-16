@@ -1,0 +1,75 @@
+{
+  "source": "second-track-screen.mp4",
+  "sha256": "e91ea221c1d580e3b08f8cbef8e2025a86fdd1e98753d384405c1a8aa553760c",
+  "decoded": 7200,
+  "adjacent_exact_duplicates": [
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241
+  ],
+  "very_dark": [
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    7198,
+    7199
+  ],
+  "measurement": "DIS optical flow on a 384x180 screen, same-shot adjacent pairs at stride 3. Exclude subtitles, 18% sky and center strip. Pixels per frame, not kilometres per hour.",
+  "flow": {
+    "54-251": {
+      "samples": 1503,
+      "median_of_p85": 3.446,
+      "p75_of_p85": 8.274,
+      "low_motion_share": 0.197
+    },
+    "67-96": {
+      "samples": 222,
+      "median_of_p85": 4.163,
+      "p75_of_p85": 8.348,
+      "low_motion_share": 0.162
+    },
+    "113-135": {
+      "samples": 167,
+      "median_of_p85": 6.088,
+      "p75_of_p85": 9.501,
+      "low_motion_share": 0.18
+    },
+    "135-180": {
+      "samples": 343,
+      "median_of_p85": 6.252,
+      "p75_of_p85": 12.368,
+      "low_motion_share": 0.195
+    },
+    "180-220": {
+      "samples": 305,
+      "median_of_p85": 2.05,
+      "p75_of_p85": 4.402,
+      "low_motion_share": 0.266
+    },
+    "220-251": {
+      "samples": 238,
+      "median_of_p85": 3.085,
+      "p75_of_p85": 6.003,
+      "low_motion_share": 0.189
+    }
+  }
+}

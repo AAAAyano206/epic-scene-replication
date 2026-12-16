@@ -1,0 +1,30 @@
+{
+  "input": "research/2026-12-15-redline/outputs/takes/07-loader.mp4",
+  "input_info": {
+    "codec": "h264",
+    "size": [
+      1344,
+      768
+    ],
+    "fps": "24/1",
+    "frames": 144,
+    "sha256": "8bfbc90e1dc5794231cd0153c9d84a2dd4abba211da3705ed0b3acf57e1c5297",
+    "bytes": 1766269
+  },
+  "original_frames": [
+    0,
+    27
+  ],
+  "filter": "crop=1344:630:0:'40*(1+cos(PI*clip((n-7)/18,0,1)))'",
+  "output": {
+    "codec": "h264",
+    "size": [
+      1344,
+      630
+    ],
+    "fps": "24/1",
+    "frames": 27,
+    "sha256": "8374228c6b876b13b57803105ea9af676271955f97dac002630101eb3f9ecf04",
+    "bytes": 6973863
+  }
+}

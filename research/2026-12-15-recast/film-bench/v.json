@@ -1,0 +1,102 @@
+{
+  "source": "research/2026-12-15-recast/outputs/recast-screen.mp4",
+  "sha256": "90ec0f5192b2a5cdb45296f3eaa134efb459718846f77e22c253a514fb430719",
+  "edit": "research/2026-12-15-recast/edit.json",
+  "edit_sha256": "19b65042184ad8169147374502c271149a7eeec0bb872faeec9b618fa7a11ba3",
+  "samples": 600,
+  "duration_s": 300,
+  "width": 1280,
+  "height": 600,
+  "frame_rate": 24,
+  "sampled_shots": 139,
+  "shots": 139,
+  "crop": [
+    304,
+    0,
+    672,
+    504
+  ],
+  "downsize": [
+    512,
+    384
+  ],
+  "sample_every": 12,
+  "first": 6,
+  "protocol_sha256": "c9eb5488c0cfcf37627dcf4ea9b2ef219ff5704902d4340eea9abed89888d290",
+  "runtime_s": 124.55,
+  "changed_crops": 547,
+  "dbcnn": {
+    "passed": true,
+    "raw": {
+      "mean": 0.5716,
+      "p10": 0.4619,
+      "median": 0.585,
+      "p90": 0.6812
+    },
+    "lowest_frames": [
+      1998,
+      990,
+      978,
+      954,
+      966,
+      3366,
+      942,
+      3342,
+      2418,
+      3786,
+      3774,
+      3390
+    ],
+    "delta": {
+      "mean": -0.0105,
+      "p10": -0.0577,
+      "median": -0.0001,
+      "p90": 0.016
+    },
+    "changed_only_delta": {
+      "mean": -0.0115,
+      "p10": -0.0673,
+      "median": -0.0007,
+      "p90": 0.0216
+    },
+    "better": 239,
+    "worse": 307
+  },
+  "brisque": {
+    "passed": false,
+    "raw": {
+      "mean": 41.5182,
+      "p10": 26.4097,
+      "median": 42.412,
+      "p90": 54.9131
+    },
+    "lowest_frames": [
+      750,
+      798,
+      762,
+      1986,
+      6402,
+      6414,
+      6426,
+      6438,
+      786,
+      774,
+      3654,
+      6306
+    ],
+    "delta": {
+      "mean": 1.0315,
+      "p10": -1.6441,
+      "median": 0.0064,
+      "p90": 6.6252
+    },
+    "changed_only_delta": {
+      "mean": 1.1314,
+      "p10": -2.1711,
+      "median": 0.0541,
+      "p90": 7.0498
+    },
+    "better": 240,
+    "worse": 307
+  }
+}

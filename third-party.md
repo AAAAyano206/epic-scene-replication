@@ -27,3 +27,5 @@
 《潮汐线》采用原创画面和对白。九项[实车及环境参考](research/2026-12-15-redline/assets/manifest.json)只作目视研究，原图和外部影片均未放入本次归档。音轨采用[管弦乐采样](research/2026-12-15-redline/audio/SOURCES-v2.md)及[合成声线](research/2026-12-15-redline/voice/THIRD_PARTY.md)。模型权重与服务端部署不在交付范围内。
 
 《破浪》[工程](research/2026-12-15-breakwater/optics/README.md)中使用的两辆车见[固定来源和哈希](skills/harbor-impact/motors-sources.md)，场景重做了动画、灯光、材质和局部变形。声音见[分轨说明](research/2026-12-15-breakwater/audio/README.md)。工程归档副本改用相对素材路径。
+
+项目原创的后续修订影片和逐镜对照使用 Git LFS 分发。外部电影、参考视频与评测数据集保留来源说明，不随项目发布。

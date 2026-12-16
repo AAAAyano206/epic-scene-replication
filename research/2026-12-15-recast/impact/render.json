@@ -1,0 +1,30 @@
+{
+  "fps": 24,
+  "size": [
+    1344,
+    768
+  ],
+  "method": "tracked split stripe, selective HSV flash restraint, wheel-face material correction",
+  "outputs": [
+    {
+      "name": "hit",
+      "input": "research/2026-12-15-blackbox/outputs/impact/hit.mp4",
+      "input_sha256": "e31ecb4b541d04b1e034a9dbcc4f47782012517033f1cf93169de3e690c007fa",
+      "output": "research/2026-12-15-recast/impact/outputs/hit.mp4",
+      "output_sha256": "8b7f34217f2f65b1346bf380b5d03df7e6e7110de6a63b69cd97f7a0a0445a3a",
+      "frames": 144,
+      "orange_pixels_modified": 0,
+      "wheel_pixels_modified": 0
+    },
+    {
+      "name": "roll",
+      "input": "research/2026-12-15-blackbox/outputs/optics/banded-roll.mp4",
+      "input_sha256": "ebd1204b41376543ae58725331ebefb92395d0ce258779290c69fee6b52811d0",
+      "output": "research/2026-12-15-recast/impact/outputs/roll.mp4",
+      "output_sha256": "c6a7e8e9ccd397916160c8c056ccdd8dfb0fd1de022bdb5eaa987f8a252fdbd4",
+      "frames": 144,
+      "orange_pixels_modified": 1236349,
+      "wheel_pixels_modified": 660786
+    }
+  ]
+}

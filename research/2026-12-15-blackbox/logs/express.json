@@ -1,0 +1,44 @@
+{
+  "prompt_id": "54ef1ecb-d338-4122-841c-cbbcc4642109",
+  "seed": 22125965,
+  "submitted": 1797340291,
+  "run_seconds": 147,
+  "sha256": "629c3dceee90c2e0b8b04b8f916505be31a746863c18ac91f0118fca0f61245e",
+  "image_sha256": "f96f241ddd028ad91fcff16982be0586f2e7ddd0ebc931bd2b01e08789522892",
+  "prompt_sha256": "b09bf0e1447c4d2db96ff364016d04e372aadcd9e106786aeef0a0941e5bea87",
+  "model": "MiniMaxAI/MiniMax-H3",
+  "backend": "SGLang",
+  "state": "success",
+  "steps": 4,
+  "mode": "ref2va",
+  "conditions": [
+    {
+      "role": "first-frame",
+      "path": "research/2026-12-15-blackbox/outputs/frames/express.png",
+      "sha256": "f96f241ddd028ad91fcff16982be0586f2e7ddd0ebc931bd2b01e08789522892"
+    },
+    {
+      "role": "reference",
+      "path": "research/2026-12-15-redline/outputs/frames/90-choice.png",
+      "sha256": "111b86ee9628f62db80d37189bb6ad2b8a9828fd64bc081005399d73b4d14169"
+    }
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1344,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "6.583333",
+      "nb_frames": "158"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "duration": "6.575000",
+      "nb_frames": "207"
+    }
+  ]
+}

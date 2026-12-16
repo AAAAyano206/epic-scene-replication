@@ -1,0 +1,73 @@
+{
+  "source": "research/2026-12-15-blackbox/outputs/second-track-screen.mp4",
+  "sha256": "e91ea221c1d580e3b08f8cbef8e2025a86fdd1e98753d384405c1a8aa553760c",
+  "edit": "research/2026-12-15-blackbox/edit.json",
+  "edit_sha256": "d2a7a9c6a73916fe8c02b726af424823587deb419b4300e0ba4b8ac9070b94ee",
+  "samples": 600,
+  "duration_s": 300,
+  "width": 1280,
+  "height": 600,
+  "frame_rate": 24,
+  "sampled_shots": 139,
+  "shots": 139,
+  "crop": [
+    304,
+    0,
+    672,
+    504
+  ],
+  "downsize": [
+    512,
+    384
+  ],
+  "sample_every": 12,
+  "first": 6,
+  "protocol_sha256": "c9eb5488c0cfcf37627dcf4ea9b2ef219ff5704902d4340eea9abed89888d290",
+  "runtime_s": 115.2,
+  "dbcnn": {
+    "passed": true,
+    "raw": {
+      "mean": 0.582,
+      "p10": 0.4758,
+      "median": 0.5913,
+      "p90": 0.6927
+    },
+    "lowest_frames": [
+      1998,
+      3366,
+      3378,
+      3786,
+      3342,
+      3774,
+      3762,
+      3390,
+      3750,
+      174,
+      3330,
+      3354
+    ]
+  },
+  "brisque": {
+    "passed": false,
+    "raw": {
+      "mean": 40.4868,
+      "p10": 26.7483,
+      "median": 41.3287,
+      "p90": 52.5757
+    },
+    "lowest_frames": [
+      750,
+      798,
+      762,
+      1986,
+      6306,
+      6570,
+      6486,
+      786,
+      3654,
+      774,
+      1998,
+      3666
+    ]
+  }
+}

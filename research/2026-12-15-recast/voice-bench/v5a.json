@@ -1,0 +1,1720 @@
+{
+  "name": "v5a",
+  "calibration_sha256": "dd0f2735745ef4037815a57e7028e21cf75bd0198bbff7c81b1ccc993efd8ac8",
+  "threshold": 0.4147795170253497,
+  "stem": {
+    "path": "research/2026-12-15-recast/outputs/dialogue.wav",
+    "sha256": "fbb5d81dde29b7e5b765b2e893b0047222f641cffc9b58d0912a046f2a4deee7"
+  },
+  "mix": {
+    "path": "research/2026-12-15-recast/outputs/mix.wav",
+    "sha256": "685d4625ef013aa018ba47b49aa5270d8b7f4234a8c64ee17213d9985562881f"
+  },
+  "tsv": {
+    "path": "research/2026-12-15-recast/captions.tsv",
+    "sha256": "35c65fec9aeed15b73229910dd625eb9d5ec6444b5b0ad1291a66ea24f96fb7a"
+  },
+  "utterances": 54,
+  "omitted": [
+    {
+      "i": 5,
+      "reason": "short",
+      "role": "拍卖师",
+      "start": 19.28
+    },
+    {
+      "i": 53,
+      "reason": "repeat",
+      "role": "父",
+      "start": 278.01
+    },
+    {
+      "i": 56,
+      "reason": "repeat",
+      "role": "父",
+      "start": 291.98
+    }
+  ],
+  "pitch": {
+    "all": {
+      "f0_hz": {
+        "n": 54,
+        "p10": 165.226,
+        "median": 248.87,
+        "p90": 306.782
+      },
+      "span_semitones": {
+        "n": 54,
+        "p10": 6.082,
+        "median": 10.68,
+        "p90": 18.517
+      }
+    },
+    "拍卖师": {
+      "f0_hz": {
+        "n": 1,
+        "p10": 247.65,
+        "median": 247.65,
+        "p90": 247.65
+      },
+      "span_semitones": {
+        "n": 1,
+        "p10": 7.1,
+        "median": 7.1,
+        "p90": 7.1
+      }
+    },
+    "灰": {
+      "f0_hz": {
+        "n": 7,
+        "p10": 141.128,
+        "median": 172.38,
+        "p90": 245.068
+      },
+      "span_semitones": {
+        "n": 7,
+        "p10": 10.754,
+        "median": 17.41,
+        "p90": 20.364
+      }
+    },
+    "父": {
+      "f0_hz": {
+        "n": 4,
+        "p10": 104.615,
+        "median": 154.5,
+        "p90": 229.767
+      },
+      "span_semitones": {
+        "n": 4,
+        "p10": 7.03,
+        "median": 9.775,
+        "p90": 18.253
+      }
+    },
+    "红": {
+      "f0_hz": {
+        "n": 15,
+        "p10": 214.866,
+        "median": 264.45,
+        "p90": 306.034
+      },
+      "span_semitones": {
+        "n": 15,
+        "p10": 5.522,
+        "median": 9.26,
+        "p90": 11.706
+      }
+    },
+    "蓝": {
+      "f0_hz": {
+        "n": 12,
+        "p10": 176.92,
+        "median": 233.425,
+        "p90": 290.436
+      },
+      "span_semitones": {
+        "n": 12,
+        "p10": 8.982,
+        "median": 16.645,
+        "p90": 19.307
+      }
+    },
+    "记者": {
+      "f0_hz": {
+        "n": 5,
+        "p10": 228.352,
+        "median": 244.34,
+        "p90": 271.722
+      },
+      "span_semitones": {
+        "n": 5,
+        "p10": 6.286,
+        "median": 10.67,
+        "p90": 11.43
+      }
+    },
+    "黄": {
+      "f0_hz": {
+        "n": 10,
+        "p10": 244.198,
+        "median": 305.745,
+        "p90": 341.63
+      },
+      "span_semitones": {
+        "n": 10,
+        "p10": 8.2,
+        "median": 10.175,
+        "p90": 11.687
+      }
+    }
+  },
+  "windows": [
+    {
+      "i": 1,
+      "role": "父",
+      "start": 0.75,
+      "end": 3.83,
+      "window_s": [
+        0.75,
+        3.7
+      ],
+      "f0_hz": 99.83,
+      "span_semitones": 5.95,
+      "pred_clean": "父",
+      "pred_release": "父"
+    },
+    {
+      "i": 2,
+      "role": "父",
+      "start": 4.46,
+      "end": 5.94,
+      "window_s": [
+        4.46,
+        5.89
+      ],
+      "f0_hz": 193.22,
+      "span_semitones": 9.55,
+      "pred_clean": "父",
+      "pred_release": "父"
+    },
+    {
+      "i": 3,
+      "role": "父",
+      "start": 6.02,
+      "end": 9.31,
+      "window_s": [
+        6.12,
+        9.12
+      ],
+      "f0_hz": 245.43,
+      "span_semitones": 10.0,
+      "pred_clean": "父",
+      "pred_release": "红"
+    },
+    {
+      "i": 4,
+      "role": "拍卖师",
+      "start": 15.45,
+      "end": 18.05,
+      "window_s": [
+        15.45,
+        17.92
+      ],
+      "f0_hz": 247.65,
+      "span_semitones": 7.1,
+      "pred_clean": null,
+      "pred_release": null
+    },
+    {
+      "i": 6,
+      "role": "红",
+      "start": 21.05,
+      "end": 23.74,
+      "window_s": [
+        21.05,
+        23.6
+      ],
+      "f0_hz": 221.25,
+      "span_semitones": 10.29,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 7,
+      "role": "蓝",
+      "start": 24.64,
+      "end": 27.15,
+      "window_s": [
+        24.64,
+        27.01
+      ],
+      "f0_hz": 176.72,
+      "span_semitones": 19.37,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 8,
+      "role": "红",
+      "start": 28.47,
+      "end": 30.34,
+      "window_s": [
+        28.47,
+        30.32
+      ],
+      "f0_hz": 289.2,
+      "span_semitones": 9.3,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 9,
+      "role": "红",
+      "start": 30.93,
+      "end": 33.69,
+      "window_s": [
+        30.93,
+        33.52
+      ],
+      "f0_hz": 241.23,
+      "span_semitones": 12.47,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 10,
+      "role": "记者",
+      "start": 35.1,
+      "end": 37.59,
+      "window_s": [
+        35.1,
+        37.43
+      ],
+      "f0_hz": 237.85,
+      "span_semitones": 8.05,
+      "pred_clean": "记者",
+      "pred_release": "记者"
+    },
+    {
+      "i": 11,
+      "role": "灰",
+      "start": 39.05,
+      "end": 41.09,
+      "window_s": [
+        39.05,
+        40.94
+      ],
+      "f0_hz": 172.38,
+      "span_semitones": 11.61,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 12,
+      "role": "黄",
+      "start": 41.71,
+      "end": 43.77,
+      "window_s": [
+        41.71,
+        43.62
+      ],
+      "f0_hz": 329.45,
+      "span_semitones": 9.13,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 13,
+      "role": "红",
+      "start": 45.19,
+      "end": 46.59,
+      "window_s": [
+        45.19,
+        46.46
+      ],
+      "f0_hz": 249.99,
+      "span_semitones": 9.97,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 14,
+      "role": "黄",
+      "start": 48.16,
+      "end": 50.43,
+      "window_s": [
+        48.16,
+        50.25
+      ],
+      "f0_hz": 245.24,
+      "span_semitones": 10.69,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 15,
+      "role": "蓝",
+      "start": 51.19,
+      "end": 52.99,
+      "window_s": [
+        51.19,
+        52.8
+      ],
+      "f0_hz": 274.16,
+      "span_semitones": 14.3,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 16,
+      "role": "灰",
+      "start": 56.65,
+      "end": 59.49,
+      "window_s": [
+        56.65,
+        59.32
+      ],
+      "f0_hz": 162.16,
+      "span_semitones": 17.41,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 17,
+      "role": "黄",
+      "start": 63.03,
+      "end": 64.91,
+      "window_s": [
+        63.03,
+        64.76
+      ],
+      "f0_hz": 263.11,
+      "span_semitones": 14.54,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 18,
+      "role": "蓝",
+      "start": 70.31,
+      "end": 71.79,
+      "window_s": [
+        70.31,
+        71.66
+      ],
+      "f0_hz": 291.27,
+      "span_semitones": 8.63,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 19,
+      "role": "红",
+      "start": 75.71,
+      "end": 76.71,
+      "window_s": [
+        75.71,
+        76.44
+      ],
+      "f0_hz": 264.45,
+      "span_semitones": 5.49,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 20,
+      "role": "红",
+      "start": 81.08,
+      "end": 82.56,
+      "window_s": [
+        81.08,
+        82.41
+      ],
+      "f0_hz": 276.09,
+      "span_semitones": 5.58,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 21,
+      "role": "黄",
+      "start": 89.77,
+      "end": 91.81,
+      "window_s": [
+        89.77,
+        91.68
+      ],
+      "f0_hz": 340.05,
+      "span_semitones": 11.01,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 22,
+      "role": "红",
+      "start": 94.13,
+      "end": 95.21,
+      "window_s": [
+        94.18,
+        95.02
+      ],
+      "f0_hz": 325.0,
+      "span_semitones": 11.87,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 23,
+      "role": "灰",
+      "start": 100.44,
+      "end": 103.43,
+      "window_s": [
+        100.44,
+        103.41
+      ],
+      "f0_hz": 227.58,
+      "span_semitones": 9.47,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 24,
+      "role": "灰",
+      "start": 104.48,
+      "end": 106.44,
+      "window_s": [
+        104.48,
+        106.27
+      ],
+      "f0_hz": 210.4,
+      "span_semitones": 23.13,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 25,
+      "role": "蓝",
+      "start": 110.94,
+      "end": 112.98,
+      "window_s": [
+        110.94,
+        112.77
+      ],
+      "f0_hz": 282.93,
+      "span_semitones": 20.96,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 26,
+      "role": "黄",
+      "start": 116.89,
+      "end": 119.0,
+      "window_s": [
+        116.89,
+        118.86
+      ],
+      "f0_hz": 304.95,
+      "span_semitones": 9.85,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 27,
+      "role": "蓝",
+      "start": 122.94,
+      "end": 124.1,
+      "window_s": [
+        122.94,
+        123.95
+      ],
+      "f0_hz": 306.67,
+      "span_semitones": 6.39,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 28,
+      "role": "蓝",
+      "start": 130.85,
+      "end": 132.33,
+      "window_s": [
+        130.85,
+        132.18
+      ],
+      "f0_hz": 178.72,
+      "span_semitones": 18.39,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 29,
+      "role": "红",
+      "start": 136.11,
+      "end": 138.63,
+      "window_s": [
+        136.11,
+        138.46
+      ],
+      "f0_hz": 292.72,
+      "span_semitones": 11.46,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 30,
+      "role": "父",
+      "start": 141.2,
+      "end": 144.6,
+      "window_s": [
+        141.325,
+        144.325
+      ],
+      "f0_hz": 115.78,
+      "span_semitones": 21.79,
+      "pred_clean": "父",
+      "pred_release": "父"
+    },
+    {
+      "i": 31,
+      "role": "灰",
+      "start": 146.17,
+      "end": 149.41,
+      "window_s": [
+        146.205,
+        149.205
+      ],
+      "f0_hz": 154.78,
+      "span_semitones": 18.42,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 32,
+      "role": "灰",
+      "start": 151.81,
+      "end": 155.03,
+      "window_s": [
+        151.835,
+        154.835
+      ],
+      "f0_hz": 120.65,
+      "span_semitones": 18.52,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 33,
+      "role": "红",
+      "start": 157.86,
+      "end": 161.01,
+      "window_s": [
+        157.865,
+        160.865
+      ],
+      "f0_hz": 304.84,
+      "span_semitones": 5.57,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 34,
+      "role": "蓝",
+      "start": 162.72,
+      "end": 164.52,
+      "window_s": [
+        162.72,
+        164.39
+      ],
+      "f0_hz": 190.36,
+      "span_semitones": 14.56,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 35,
+      "role": "红",
+      "start": 174.21,
+      "end": 176.3,
+      "window_s": [
+        174.21,
+        176.12
+      ],
+      "f0_hz": 185.8,
+      "span_semitones": 4.97,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 36,
+      "role": "黄",
+      "start": 180.87,
+      "end": 183.87,
+      "window_s": [
+        180.87,
+        183.72
+      ],
+      "f0_hz": 303.45,
+      "span_semitones": 10.5,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 37,
+      "role": "蓝",
+      "start": 186.81,
+      "end": 188.21,
+      "window_s": [
+        186.81,
+        188.04
+      ],
+      "f0_hz": 215.94,
+      "span_semitones": 18.51,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 38,
+      "role": "黄",
+      "start": 193.54,
+      "end": 195.58,
+      "window_s": [
+        193.54,
+        195.45
+      ],
+      "f0_hz": 355.85,
+      "span_semitones": 11.37,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 39,
+      "role": "蓝",
+      "start": 196.91,
+      "end": 198.31,
+      "window_s": [
+        196.91,
+        198.16
+      ],
+      "f0_hz": 250.91,
+      "span_semitones": 12.15,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 40,
+      "role": "黄",
+      "start": 209.23,
+      "end": 212.08,
+      "window_s": [
+        209.23,
+        211.9
+      ],
+      "f0_hz": 306.54,
+      "span_semitones": 8.3,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 41,
+      "role": "蓝",
+      "start": 212.94,
+      "end": 214.98,
+      "window_s": [
+        212.94,
+        214.85
+      ],
+      "f0_hz": 147.13,
+      "span_semitones": 15.19,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 42,
+      "role": "黄",
+      "start": 216.21,
+      "end": 219.08,
+      "window_s": [
+        216.21,
+        219.08
+      ],
+      "f0_hz": 332.01,
+      "span_semitones": 9.38,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 43,
+      "role": "红",
+      "start": 221.05,
+      "end": 223.12,
+      "window_s": [
+        221.05,
+        222.94
+      ],
+      "f0_hz": 210.61,
+      "span_semitones": 9.26,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 44,
+      "role": "蓝",
+      "start": 226.06,
+      "end": 228.17,
+      "window_s": [
+        226.06,
+        228.01
+      ],
+      "f0_hz": 192.51,
+      "span_semitones": 18.74,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 45,
+      "role": "黄",
+      "start": 232.08,
+      "end": 233.88,
+      "window_s": [
+        232.08,
+        233.71
+      ],
+      "f0_hz": 234.82,
+      "span_semitones": 7.3,
+      "pred_clean": "黄",
+      "pred_release": "黄"
+    },
+    {
+      "i": 46,
+      "role": "蓝",
+      "start": 236.26,
+      "end": 238.38,
+      "window_s": [
+        236.26,
+        238.25
+      ],
+      "f0_hz": 252.22,
+      "span_semitones": 18.1,
+      "pred_clean": "蓝",
+      "pred_release": "蓝"
+    },
+    {
+      "i": 47,
+      "role": "红",
+      "start": 240.18,
+      "end": 242.06,
+      "window_s": [
+        240.18,
+        241.93
+      ],
+      "f0_hz": 247.75,
+      "span_semitones": 10.85,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 48,
+      "role": "灰",
+      "start": 243.55,
+      "end": 246.14,
+      "window_s": [
+        243.55,
+        245.98
+      ],
+      "f0_hz": 271.3,
+      "span_semitones": 11.92,
+      "pred_clean": "灰",
+      "pred_release": "灰"
+    },
+    {
+      "i": 49,
+      "role": "记者",
+      "start": 251.45,
+      "end": 253.51,
+      "window_s": [
+        251.45,
+        253.38
+      ],
+      "f0_hz": 268.77,
+      "span_semitones": 11.16,
+      "pred_clean": "记者",
+      "pred_release": "记者"
+    },
+    {
+      "i": 50,
+      "role": "红",
+      "start": 259.87,
+      "end": 262.06,
+      "window_s": [
+        259.87,
+        261.92
+      ],
+      "f0_hz": 292.81,
+      "span_semitones": 6.61,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 51,
+      "role": "红",
+      "start": 270.45,
+      "end": 272.43,
+      "window_s": [
+        270.45,
+        272.28
+      ],
+      "f0_hz": 259.32,
+      "span_semitones": 7.75,
+      "pred_clean": "红",
+      "pred_release": "红"
+    },
+    {
+      "i": 52,
+      "role": "记者",
+      "start": 274.96,
+      "end": 276.9,
+      "window_s": [
+        274.96,
+        276.77
+      ],
+      "f0_hz": 244.34,
+      "span_semitones": 5.11,
+      "pred_clean": "记者",
+      "pred_release": "记者"
+    },
+    {
+      "i": 54,
+      "role": "记者",
+      "start": 281.35,
+      "end": 284.11,
+      "window_s": [
+        281.35,
+        283.98
+      ],
+      "f0_hz": 222.02,
+      "span_semitones": 10.67,
+      "pred_clean": "记者",
+      "pred_release": "记者"
+    },
+    {
+      "i": 55,
+      "role": "记者",
+      "start": 286.95,
+      "end": 289.89,
+      "window_s": [
+        286.95,
+        289.76
+      ],
+      "f0_hz": 273.69,
+      "span_semitones": 11.61,
+      "pred_clean": "记者",
+      "pred_release": "记者"
+    },
+    {
+      "i": 57,
+      "role": "红",
+      "start": 295.97,
+      "end": 299.0,
+      "window_s": [
+        295.97,
+        298.82
+      ],
+      "f0_hz": 306.83,
+      "span_semitones": 7.29,
+      "pred_clean": "红",
+      "pred_release": "红"
+    }
+  ],
+  "clean": {
+    "same": {
+      "n": 253,
+      "p10": 0.41936,
+      "median": 0.56236,
+      "p90": 0.70449
+    },
+    "different": {
+      "n": 1178,
+      "p10": 0.08662,
+      "median": 0.23041,
+      "p90": 0.39752
+    },
+    "same_accepted": 228,
+    "different_rejected": 1085,
+    "same_rate": 0.9011857707509882,
+    "different_rate": 0.9210526315789473,
+    "balanced_accuracy": 0.9111192011649678,
+    "loo_correct": 53,
+    "loo_count": 53,
+    "roles": {
+      "拍卖师": {
+        "n": 1,
+        "within": null,
+        "within_accept": null,
+        "nearest_role": "黄",
+        "nearest_centroid_cos": 0.35180772526520954,
+        "loo_hits": null
+      },
+      "灰": {
+        "n": 7,
+        "within": {
+          "n": 21,
+          "p10": 0.51941,
+          "median": 0.59699,
+          "p90": 0.74585
+        },
+        "within_accept": 1.0,
+        "nearest_role": "父",
+        "nearest_centroid_cos": 0.5452477868169691,
+        "loo_hits": 7
+      },
+      "父": {
+        "n": 4,
+        "within": {
+          "n": 6,
+          "p10": 0.28594,
+          "median": 0.42951,
+          "p90": 0.51127
+        },
+        "within_accept": 0.6666666666666666,
+        "nearest_role": "灰",
+        "nearest_centroid_cos": 0.5452477868169691,
+        "loo_hits": 4
+      },
+      "红": {
+        "n": 15,
+        "within": {
+          "n": 105,
+          "p10": 0.39192,
+          "median": 0.52032,
+          "p90": 0.65287
+        },
+        "within_accept": 0.8285714285714286,
+        "nearest_role": "黄",
+        "nearest_centroid_cos": 0.6408518906880607,
+        "loo_hits": 15
+      },
+      "蓝": {
+        "n": 12,
+        "within": {
+          "n": 66,
+          "p10": 0.43929,
+          "median": 0.64247,
+          "p90": 0.72291
+        },
+        "within_accept": 0.9242424242424242,
+        "nearest_role": "灰",
+        "nearest_centroid_cos": 0.4695512938009203,
+        "loo_hits": 12
+      },
+      "记者": {
+        "n": 5,
+        "within": {
+          "n": 10,
+          "p10": 0.50206,
+          "median": 0.6438,
+          "p90": 0.71095
+        },
+        "within_accept": 1.0,
+        "nearest_role": "红",
+        "nearest_centroid_cos": 0.5699593360185278,
+        "loo_hits": 5
+      },
+      "黄": {
+        "n": 10,
+        "within": {
+          "n": 45,
+          "p10": 0.48828,
+          "median": 0.5831,
+          "p90": 0.68843
+        },
+        "within_accept": 1.0,
+        "nearest_role": "红",
+        "nearest_centroid_cos": 0.6408518906880607,
+        "loo_hits": 10
+      }
+    },
+    "between": [
+      {
+        "roles": [
+          "红",
+          "黄"
+        ],
+        "centroid_cos": 0.6408518906880607,
+        "cross": {
+          "n": 150,
+          "p10": 0.24397,
+          "median": 0.37961,
+          "p90": 0.50695
+        },
+        "false_matches": 49
+      },
+      {
+        "roles": [
+          "红",
+          "记者"
+        ],
+        "centroid_cos": 0.5699593360185278,
+        "cross": {
+          "n": 75,
+          "p10": 0.20649,
+          "median": 0.35686,
+          "p90": 0.48311
+        },
+        "false_matches": 22
+      },
+      {
+        "roles": [
+          "灰",
+          "父"
+        ],
+        "centroid_cos": 0.5452477868169691,
+        "cross": {
+          "n": 28,
+          "p10": 0.25277,
+          "median": 0.3178,
+          "p90": 0.4339
+        },
+        "false_matches": 3
+      },
+      {
+        "roles": [
+          "记者",
+          "黄"
+        ],
+        "centroid_cos": 0.484231254904991,
+        "cross": {
+          "n": 50,
+          "p10": 0.19128,
+          "median": 0.31833,
+          "p90": 0.44896
+        },
+        "false_matches": 10
+      },
+      {
+        "roles": [
+          "灰",
+          "蓝"
+        ],
+        "centroid_cos": 0.4695512938009203,
+        "cross": {
+          "n": 84,
+          "p10": 0.20869,
+          "median": 0.30966,
+          "p90": 0.38855
+        },
+        "false_matches": 5
+      },
+      {
+        "roles": [
+          "灰",
+          "黄"
+        ],
+        "centroid_cos": 0.4433180845578153,
+        "cross": {
+          "n": 70,
+          "p10": 0.20445,
+          "median": 0.29646,
+          "p90": 0.36381
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "父",
+          "黄"
+        ],
+        "centroid_cos": 0.4411013413692373,
+        "cross": {
+          "n": 40,
+          "p10": 0.18684,
+          "median": 0.25001,
+          "p90": 0.35234
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "父",
+          "红"
+        ],
+        "centroid_cos": 0.4130338816131198,
+        "cross": {
+          "n": 60,
+          "p10": 0.12839,
+          "median": 0.23619,
+          "p90": 0.34757
+        },
+        "false_matches": 2
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "黄"
+        ],
+        "centroid_cos": 0.35180772526520954,
+        "cross": {
+          "n": 10,
+          "p10": 0.16373,
+          "median": 0.30422,
+          "p90": 0.34754
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "红"
+        ],
+        "centroid_cos": 0.3495138443259096,
+        "cross": {
+          "n": 15,
+          "p10": 0.18761,
+          "median": 0.25403,
+          "p90": 0.3367
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "灰"
+        ],
+        "centroid_cos": 0.3269224984741729,
+        "cross": {
+          "n": 7,
+          "p10": 0.14217,
+          "median": 0.30914,
+          "p90": 0.34436
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "蓝"
+        ],
+        "centroid_cos": 0.3263121657153318,
+        "cross": {
+          "n": 12,
+          "p10": 0.16256,
+          "median": 0.25722,
+          "p90": 0.32437
+        },
+        "false_matches": 1
+      },
+      {
+        "roles": [
+          "灰",
+          "红"
+        ],
+        "centroid_cos": 0.31946502431021817,
+        "cross": {
+          "n": 105,
+          "p10": 0.10412,
+          "median": 0.19899,
+          "p90": 0.2675
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "父",
+          "记者"
+        ],
+        "centroid_cos": 0.30274559644795057,
+        "cross": {
+          "n": 20,
+          "p10": 0.12599,
+          "median": 0.18479,
+          "p90": 0.24968
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "蓝",
+          "黄"
+        ],
+        "centroid_cos": 0.29768140873085847,
+        "cross": {
+          "n": 120,
+          "p10": 0.09264,
+          "median": 0.18678,
+          "p90": 0.27859
+        },
+        "false_matches": 1
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "记者"
+        ],
+        "centroid_cos": 0.2935461934989237,
+        "cross": {
+          "n": 5,
+          "p10": 0.18156,
+          "median": 0.27644,
+          "p90": 0.29482
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "灰",
+          "记者"
+        ],
+        "centroid_cos": 0.292271092845489,
+        "cross": {
+          "n": 35,
+          "p10": 0.14166,
+          "median": 0.20748,
+          "p90": 0.25765
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "父"
+        ],
+        "centroid_cos": 0.27596337162882617,
+        "cross": {
+          "n": 4,
+          "p10": 0.10907,
+          "median": 0.2031,
+          "p90": 0.30497
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "父",
+          "蓝"
+        ],
+        "centroid_cos": 0.2752772465934379,
+        "cross": {
+          "n": 48,
+          "p10": 0.09539,
+          "median": 0.15424,
+          "p90": 0.2337
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "蓝",
+          "记者"
+        ],
+        "centroid_cos": 0.21018518730648383,
+        "cross": {
+          "n": 60,
+          "p10": 0.03659,
+          "median": 0.14826,
+          "p90": 0.24
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "红",
+          "蓝"
+        ],
+        "centroid_cos": 0.17534564542894043,
+        "cross": {
+          "n": 180,
+          "p10": 0.00112,
+          "median": 0.10602,
+          "p90": 0.20876
+        },
+        "false_matches": 0
+      }
+    ]
+  },
+  "release": {
+    "same": {
+      "n": 253,
+      "p10": 0.37064,
+      "median": 0.53537,
+      "p90": 0.67506
+    },
+    "different": {
+      "n": 1178,
+      "p10": 0.04452,
+      "median": 0.19192,
+      "p90": 0.39002
+    },
+    "same_accepted": 201,
+    "different_rejected": 1088,
+    "same_rate": 0.7944664031620553,
+    "different_rate": 0.9235993208828522,
+    "balanced_accuracy": 0.8590328620224538,
+    "loo_correct": 52,
+    "loo_count": 53,
+    "roles": {
+      "拍卖师": {
+        "n": 1,
+        "within": null,
+        "within_accept": null,
+        "nearest_role": "红",
+        "nearest_centroid_cos": 0.3049289485270874,
+        "loo_hits": null
+      },
+      "灰": {
+        "n": 7,
+        "within": {
+          "n": 21,
+          "p10": 0.49861,
+          "median": 0.57932,
+          "p90": 0.68467
+        },
+        "within_accept": 0.9523809523809523,
+        "nearest_role": "父",
+        "nearest_centroid_cos": 0.4683479502802826,
+        "loo_hits": 7
+      },
+      "父": {
+        "n": 4,
+        "within": {
+          "n": 6,
+          "p10": 0.20466,
+          "median": 0.36615,
+          "p90": 0.41383
+        },
+        "within_accept": 0.0,
+        "nearest_role": "灰",
+        "nearest_centroid_cos": 0.4683479502802826,
+        "loo_hits": 3
+      },
+      "红": {
+        "n": 15,
+        "within": {
+          "n": 105,
+          "p10": 0.32734,
+          "median": 0.49016,
+          "p90": 0.64512
+        },
+        "within_accept": 0.7047619047619048,
+        "nearest_role": "黄",
+        "nearest_centroid_cos": 0.6757192635161754,
+        "loo_hits": 15
+      },
+      "蓝": {
+        "n": 12,
+        "within": {
+          "n": 66,
+          "p10": 0.40534,
+          "median": 0.5781,
+          "p90": 0.67879
+        },
+        "within_accept": 0.8787878787878788,
+        "nearest_role": "灰",
+        "nearest_centroid_cos": 0.43731977431397795,
+        "loo_hits": 12
+      },
+      "记者": {
+        "n": 5,
+        "within": {
+          "n": 10,
+          "p10": 0.37969,
+          "median": 0.63794,
+          "p90": 0.68609
+        },
+        "within_accept": 0.8,
+        "nearest_role": "红",
+        "nearest_centroid_cos": 0.5039061329687649,
+        "loo_hits": 5
+      },
+      "黄": {
+        "n": 10,
+        "within": {
+          "n": 45,
+          "p10": 0.43255,
+          "median": 0.55009,
+          "p90": 0.67409
+        },
+        "within_accept": 0.9111111111111111,
+        "nearest_role": "红",
+        "nearest_centroid_cos": 0.6757192635161754,
+        "loo_hits": 10
+      }
+    },
+    "between": [
+      {
+        "roles": [
+          "红",
+          "黄"
+        ],
+        "centroid_cos": 0.6757192635161754,
+        "cross": {
+          "n": 150,
+          "p10": 0.21137,
+          "median": 0.39546,
+          "p90": 0.52111
+        },
+        "false_matches": 63
+      },
+      {
+        "roles": [
+          "红",
+          "记者"
+        ],
+        "centroid_cos": 0.5039061329687649,
+        "cross": {
+          "n": 75,
+          "p10": 0.1729,
+          "median": 0.3018,
+          "p90": 0.43325
+        },
+        "false_matches": 10
+      },
+      {
+        "roles": [
+          "灰",
+          "父"
+        ],
+        "centroid_cos": 0.4683479502802826,
+        "cross": {
+          "n": 28,
+          "p10": 0.18212,
+          "median": 0.25447,
+          "p90": 0.35054
+        },
+        "false_matches": 2
+      },
+      {
+        "roles": [
+          "记者",
+          "黄"
+        ],
+        "centroid_cos": 0.45560363975858215,
+        "cross": {
+          "n": 50,
+          "p10": 0.14972,
+          "median": 0.29353,
+          "p90": 0.41598
+        },
+        "false_matches": 6
+      },
+      {
+        "roles": [
+          "灰",
+          "蓝"
+        ],
+        "centroid_cos": 0.43731977431397795,
+        "cross": {
+          "n": 84,
+          "p10": 0.14756,
+          "median": 0.27167,
+          "p90": 0.37269
+        },
+        "false_matches": 3
+      },
+      {
+        "roles": [
+          "父",
+          "红"
+        ],
+        "centroid_cos": 0.41040590174607294,
+        "cross": {
+          "n": 60,
+          "p10": 0.0825,
+          "median": 0.19179,
+          "p90": 0.36142
+        },
+        "false_matches": 2
+      },
+      {
+        "roles": [
+          "父",
+          "黄"
+        ],
+        "centroid_cos": 0.41029262063233707,
+        "cross": {
+          "n": 40,
+          "p10": 0.13661,
+          "median": 0.1947,
+          "p90": 0.33297
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "灰",
+          "黄"
+        ],
+        "centroid_cos": 0.40381549267784145,
+        "cross": {
+          "n": 70,
+          "p10": 0.18033,
+          "median": 0.24614,
+          "p90": 0.33155
+        },
+        "false_matches": 1
+      },
+      {
+        "roles": [
+          "灰",
+          "红"
+        ],
+        "centroid_cos": 0.3175268655615744,
+        "cross": {
+          "n": 105,
+          "p10": 0.05712,
+          "median": 0.18627,
+          "p90": 0.29787
+        },
+        "false_matches": 3
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "红"
+        ],
+        "centroid_cos": 0.3049289485270874,
+        "cross": {
+          "n": 15,
+          "p10": 0.13472,
+          "median": 0.22833,
+          "p90": 0.31092
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "灰"
+        ],
+        "centroid_cos": 0.30395747241563326,
+        "cross": {
+          "n": 7,
+          "p10": 0.16581,
+          "median": 0.25985,
+          "p90": 0.30402
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "父",
+          "记者"
+        ],
+        "centroid_cos": 0.30201241826832126,
+        "cross": {
+          "n": 20,
+          "p10": 0.09423,
+          "median": 0.15031,
+          "p90": 0.27244
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "黄"
+        ],
+        "centroid_cos": 0.2890408960737016,
+        "cross": {
+          "n": 10,
+          "p10": 0.15625,
+          "median": 0.2206,
+          "p90": 0.28126
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "蓝"
+        ],
+        "centroid_cos": 0.270065318797749,
+        "cross": {
+          "n": 12,
+          "p10": 0.1247,
+          "median": 0.21602,
+          "p90": 0.28078
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "灰",
+          "记者"
+        ],
+        "centroid_cos": 0.26595743977758185,
+        "cross": {
+          "n": 35,
+          "p10": 0.05567,
+          "median": 0.16505,
+          "p90": 0.31302
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "父"
+        ],
+        "centroid_cos": 0.25218976653291664,
+        "cross": {
+          "n": 4,
+          "p10": 0.09501,
+          "median": 0.13832,
+          "p90": 0.29173
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "拍卖师",
+          "记者"
+        ],
+        "centroid_cos": 0.24498810779083052,
+        "cross": {
+          "n": 5,
+          "p10": 0.13788,
+          "median": 0.21914,
+          "p90": 0.24434
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "父",
+          "蓝"
+        ],
+        "centroid_cos": 0.24118705016540815,
+        "cross": {
+          "n": 48,
+          "p10": 0.04455,
+          "median": 0.13062,
+          "p90": 0.20521
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "蓝",
+          "黄"
+        ],
+        "centroid_cos": 0.2186887556625963,
+        "cross": {
+          "n": 120,
+          "p10": 0.0494,
+          "median": 0.12703,
+          "p90": 0.22478
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "红",
+          "蓝"
+        ],
+        "centroid_cos": 0.12758571079660763,
+        "cross": {
+          "n": 180,
+          "p10": -0.03051,
+          "median": 0.0715,
+          "p90": 0.16453
+        },
+        "false_matches": 0
+      },
+      {
+        "roles": [
+          "蓝",
+          "记者"
+        ],
+        "centroid_cos": 0.11216762708753272,
+        "cross": {
+          "n": 60,
+          "p10": -0.01819,
+          "median": 0.07213,
+          "p90": 0.17219
+        },
+        "false_matches": 0
+      }
+    ]
+  }
+}

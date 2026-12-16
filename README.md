@@ -6,11 +6,41 @@
 
 原创虚构追逐短片，采用人工智能生成画面与声音。当前为研究剪辑，动作和连续性仍在返修。点击上方链接可在浏览器播放或下载，无需克隆项目。
 
+**产品目标是一段提示词（prompt）进来，一条可播放的视频出去。** 分镜、车辆和场地选择、生成、声音、剪辑、审片和返工由内部完成。用户也可以只提一句修改意见，系统沿用上一版已有素材和约束。
+
 目标是制作经得起电影镜头对照的大场面。先做多车追逐，检验车辆和场景的真实感、动作之间的因果关系、摄影机表现，再验证导演能否局部修改动作并换场景复用。以[《源起》里的四条视频](docs/06-技术资料与论文.md#参考视频)为目标参考。
 
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16 · 《第二轨》逐镜复盘**　[本机放映室](research/2026-12-16-directors-cut/index.html)　·　[十一处同帧对照](research/2026-12-16-directors-cut/outputs/eleven-cuts.mp4)　·　[放映台本](research/2026-12-16-directors-cut/screenplay.md)　·　[139 段分镜](research/2026-12-16-directors-cut/storyboard.md)　·　[生成原词](research/2026-12-16-directors-cut/prompts.md)　·　[复盘与新稿](research/2026-12-16-directors-cut/README.md)
+
+第六版未通过动作与连续性验收。道口交会、隧道擦碰、挤车和错过出口都缺少关键画面。已将 7,200 帧对应到 83 份入剪文件，原始制作记录与另写的待拍稿分开。此次未重拍电影。跨模板待验证。
+
+**2026-12-16 · 《第二轨》第六版**　[完整成片](research/2026-12-16-pickup/outputs/pickup-screen.mp4)　·　[三处新旧分屏](research/2026-12-16-pickup/outputs/picture-ab.mp4)　·　[同刻抽帧](research/2026-12-16-pickup/three-cuts.jpg)　·　[返修报告](research/2026-12-16-pickup/README.md)
+
+按用户时间码重剪车外提箱、双车过桥和红车下穿。三个错误底片全部撤下，原声和五分钟片长不变。第五版漏检的三处以本次复查为准。跨模板待验证。
+
+**2026-12-15 · 《第二轨》第五版**　[五分钟放映版](research/2026-12-15-recast/outputs/recast-screen.mp4)　·　[新旧对白对照](research/2026-12-15-recast/outputs/performance-ab.mp4)　·　[新旧画面分屏](research/2026-12-15-recast/outputs/picture-ab.mp4)　·　[碰撞原速与半速](research/2026-12-15-recast/outputs/impact-1x-05x.mp4)　·　[独立评测和返工](research/2026-12-15-recast/README.md)
+
+更换七个角色的配音，重剪 53 个镜头。公开普通话语料校准的声纹评测显示，异人区分率从 73.52% 升至 98.39%，同人保持率从 98.51% 降至 84.98%。父亲急喊、车损和分路空间仍有问题。未做真人试映，不能推算观众满意率。跨模板待验证。
+
+**2026-12-15 · 《第二轨》五分钟追逐第四版**　[完整放映版](research/2026-12-15-blackbox/outputs/second-track-screen.mp4)　·　[高清母版](research/2026-12-15-blackbox/outputs/second-track.mp4)　·　[碰撞原速与半速](research/2026-12-15-blackbox/outputs/impact-1x-05x.mp4)　·　[导演手记](research/2026-12-15-blackbox/director.md)　·　[实验报告](research/2026-12-15-blackbox/README.md)
+
+父亲车祸时的录音与调查文件相互矛盾。女儿要抢在渡轮离港前送出原卡。全片 139 镜，新增参考图 22 张，补拍 17 条，15 条入剪 48.708 秒。未读剧本的审片模型读出了主线。桥上分流、车型细节和连续车损仍需检验。未做真人首映，跨模板待验证。
+
+**2026-12-15 · 《潮汐线》第三版**　[五分钟放映版](research/2026-12-15-cockpit/outputs/tideline-iii-screen.mp4)　·　[新旧同刻对照](research/2026-12-15-cockpit/outputs/compare.mp4)　·　[隧道对白](research/2026-12-15-cockpit/outputs/tunnel.mp4)　·　[一句话六秒样片](research/2026-12-15-cockpit/outputs/prompt/7664586fa66ac321/film.mp4)　·　[报告](research/2026-12-15-cockpit/README.md)
+
+按固定左舵设定补拍红、灰、黄、蓝四车，复查正面座舱和车外反打。5 条新素材进入 9 镜，另调 8 镜。全片时长、对白和车序不变。一句中文已通过脚本直接生成六秒驾驶样片，五分钟修片仍有代理参与。跨模板待验证。
+
+**2026-12-15 · 《潮汐线》第二版动态试剪**　[五分钟放映版](research/2026-12-15-crossing/outputs/tideline-ii-screen.mp4)　·　[高清母版](research/2026-12-15-crossing/outputs/tideline-ii.mp4)　·　[14 秒新旧对照](research/2026-12-15-crossing/outputs/compare.mp4)　·　[36 秒分流](research/2026-12-15-crossing/outputs/passage.mp4)　·　[31 秒桥面](research/2026-12-15-crossing/outputs/bridge.mp4)
+
+实际生成 16 条动态素材。其中 61.625 秒进入五分钟剪辑。01:04 白条黑车超过红车，01:10 黑车上匝道、红车走下层，01:13 白条继续追黄车。双灯车跟蓝车的右转过程仍有缺口。[102 镜剪辑表](research/2026-12-15-crossing/timeline.md)和[复核记录](research/2026-12-15-crossing/README.md)区分了新拍、重用与跟踪合成。跨模板待验证。
+
+**2026-12-15 · 潮汐线第二稿**　[五分钟有声分镜](research/2026-12-15-continuity/board.html)　·　[剧情](research/2026-12-15-continuity/story.md)　·　[75 镜台本](research/2026-12-15-continuity/storyboard.md)　·　[导演阐述](research/2026-12-15-continuity/director.md)　·　[原版逐镜审计](research/2026-12-15-continuity/audit.md)
+
+原版第 19 镜黑车已超过红车，第 21 镜未交代去向。撤回此前对故事连续性的肯定。第二稿让白条跟黄上外环，双灯跟蓝入货场，明确各自退出点。该轮完成六车状态检查和 57 句对白试读，后续补拍见上。详见[本轮报告](research/2026-12-15-continuity/README.md)。跨模板待验证。
 
 **2026-12-15 · 潮汐线**　[五分钟正片](research/2026-12-15-redline/outputs/film.mp4)　·　[轻量版](research/2026-12-15-redline/outputs/film-screen.mp4)　·　[74 镜头时间线](research/2026-12-15-redline/shots/timeline.jpg)　·　[报告与返工证据](research/2026-12-15-redline/README.md)
 

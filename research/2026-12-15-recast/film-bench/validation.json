@@ -1,0 +1,58 @@
+{
+  "public_source": "KADID-10k",
+  "samples": 250,
+  "reference_scenes": 26,
+  "dmos_sha256": "573e2ed98fdaa2a5aed7b50ad716906e125e1001ed0e97c8e93e79d7b997ba99",
+  "scalar_range": {
+    "mean": 3.0548,
+    "p10": 1.597,
+    "median": 3.0,
+    "p90": 4.53
+  },
+  "runtime": {
+    "numpy": "1.26.4",
+    "cv2": "4.11.0",
+    "onnxruntime": "1.22.1",
+    "pillow": "13.0.0"
+  },
+  "files": {
+    "dbcnn_model.onnx": "2a679a6264bfc188e623e9a937ad214dd761f7deb9469442a37107560557bc3f",
+    "dbcnn_model.onnx.data": "ed3e6df9109aa30323bcd2006a098023aa57fbcb98bfe1d2767227fc71c5382f",
+    "brisque_range_live.yml": "a18427f4f7ad087524bd0d63389649a3899b51ca6d44a4d5f8d8171f1f914a9c",
+    "brisque_model_live.yml": "4c44c7eec9e5139830c0bb0e4a044c9cd351ba5bbc9e3798beca3243e2782ff4",
+    "protocol.md": "c9eb5488c0cfcf37627dcf4ea9b2ef219ff5704902d4340eea9abed89888d290"
+  },
+  "dbcnn": {
+    "direction": 1,
+    "raw": {
+      "mean": 0.6228,
+      "p10": 0.487,
+      "median": 0.644,
+      "p90": 0.7179
+    },
+    "srocc_with_orientation": 0.64489,
+    "ci95_by_scene": [
+      0.46262,
+      0.80206
+    ],
+    "passed": true,
+    "plcc_with_orientation": 0.65706
+  },
+  "brisque": {
+    "direction": -1,
+    "raw": {
+      "mean": 28.149,
+      "p10": 4.4246,
+      "median": 22.6014,
+      "p90": 63.0226
+    },
+    "srocc_with_orientation": 0.22421,
+    "ci95_by_scene": [
+      -0.00109,
+      0.47561
+    ],
+    "passed": false,
+    "plcc_with_orientation": 0.30657
+  },
+  "runtime_s": 40.78
+}

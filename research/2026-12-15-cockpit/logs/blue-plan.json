@@ -1,0 +1,32 @@
+{
+  "prompt": "清晨雨后的集装箱码头，一名留黑色短寸、穿橘色内衬深蓝飞行夹克的年轻东亚男车手，系着安全带驾驶浅冰蓝色保时捷911硬顶跑车。正面透过风挡看他从受惊中回神，喘一口气，盯紧前路，简短回话，湿玻璃上掠过吊机倒影。六秒写实电影镜头。",
+  "drive": "left",
+  "image_request": {
+    "model": "MiniMaxAI/MiniMax-H3-Image",
+    "prompt": "Unretouched live-action thriller still. 清晨雨后的集装箱码头，一名留黑色短寸、穿橘色内衬深蓝飞行夹克的年轻东亚男车手，系着安全带驾驶浅冰蓝色保时捷911硬顶跑车。正面透过风挡看他从受惊中回神，喘一口气，盯紧前路，简短回话，湿玻璃上掠过吊机倒影。六秒写实电影镜头。 Exterior camera braced on the hood looking back through a real two-seat car windshield. Occupant and the only steering wheel together in the RIGHT half of the image, next to the RIGHT edge of the windshield. Empty passenger bucket seat with visible headrest on the LEFT of the frame, rearview mirror and console BETWEEN the two seats. Conventional left-hand drive. Shoulder belt, real doors and pillars. Natural skin, practical lighting, 35mm cinema, no titles, no watermarks.",
+    "size": "1344x768",
+    "min_generation_area": 1032192,
+    "quality": "lossless",
+    "seed": 124142982,
+    "generator_device": "cpu",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "video_request": {
+    "model": "MiniMaxAI/MiniMax-H3",
+    "prompt": "清晨雨后的集装箱码头，一名留黑色短寸、穿橘色内衬深蓝飞行夹克的年轻东亚男车手，系着安全带驾驶浅冰蓝色保时捷911硬顶跑车。正面透过风挡看他从受惊中回神，喘一口气，盯紧前路，简短回话，湿玻璃上掠过吊机倒影。六秒写实电影镜头。 Single uninterrupted real-time car-rig shot. Keep the first-frame identity, correct wheel and occupant on the RIGHT side of the frame, empty passenger seat on the LEFT. Real moving scenery, natural breath, blinking and suspension vibration. Production vehicle sound, no cuts, no score, no captions.",
+    "seconds": 6,
+    "task": "fl2va",
+    "target": {
+      "short_edge": 768,
+      "aspect_ratio": "16:9",
+      "duration_seconds": 6.0
+    },
+    "num_outputs_per_prompt": 1,
+    "quality": "exact",
+    "num_inference_steps": 4,
+    "flow_shift": 12.0,
+    "audio_flow_shift": 3.0,
+    "seed": 124142983
+  }
+}

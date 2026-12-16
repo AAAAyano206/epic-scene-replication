@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "speed_rows": 3001,
+  "state_rows": 18006,
+  "wheel_speed_max_error_rad_s": 0.00040940220921470427,
+  "minimum_odometer_step_m": 0.0,
+  "max_curve_lateral_accel_mps2": 3.1336805555555554,
+  "max_curve_lateral_accel_context": [
+    179.8,
+    "stripe",
+    "quay-link"
+  ],
+  "minimum_estimated_bumper_gap_m": 0.2743241362865323,
+  "timeline": {
+    "launch_moving_at_66": true,
+    "no_slow_pair_at_74": true,
+    "rail_blue_continues_at_130": true,
+    "rail_amber_brakes_at_130": true,
+    "stripe_impact_entry_201": true,
+    "stripe_stopped_210": true,
+    "gray_running_246": true,
+    "gray_stopped_251": true,
+    "three_heroes_stopped_270": true
+  },
+  "previs": {
+    "streams": [
+      {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "nb_frames": "192"
+      }
+    ],
+    "format": {
+      "duration": "8.000000"
+    },
+    "decoded_frames": 192,
+    "exact_duplicate_frames": 0,
+    "centre_visible_frames": {
+      "red": 192,
+      "blue": 36,
+      "yellow": 59,
+      "gray": 192
+    }
+  },
+  "delivery": {
+    "bridge-previs.mp4": {
+      "bytes": 834771,
+      "sha256": "f618ebb0121c9b9f3f03a33346764a7c5a6bf17b34d2c6fba00d67c55f1bddff"
+    },
+    "bridge-previs.blend": {
+      "bytes": 38364332,
+      "sha256": "784f77fa929520036a2a6aa0d52567749d53e9f6c39b2081b01e78f67cdd1801"
+    },
+    "previs-evidence.json": {
+      "bytes": 224078,
+      "sha256": "6a6dc0f2ed436f757bf8dbf0bc4d78df95363226ec6046580c5913e6c6684eb9"
+    },
+    "speed.csv": {
+      "bytes": 148084,
+      "sha256": "c4b43d13c7a872a98684d4e7dc4d2e0c5f2bd669cf0e7cedb148f3fce62f1618"
+    },
+    "state.csv": {
+      "bytes": 1724562,
+      "sha256": "3885a19f5ad4e81856b699dec7ebd41c3783d43d19809cf4ba703f248abaa2dc"
+    }
+  }
+}

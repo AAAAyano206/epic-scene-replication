@@ -1,0 +1,82 @@
+{
+  "solver": "piecewise quintic C2 speed law; 100 Hz trapezoidal distance integration",
+  "duration_s": 300.0,
+  "integration_hz": 100,
+  "public_rows": 3001,
+  "detailed_rows": 18006,
+  "public_columns": [
+    "t",
+    "red",
+    "blue",
+    "yellow",
+    "gray",
+    "stripe",
+    "amber"
+  ],
+  "vehicle_extrema": {
+    "red": {
+      "max_speed_kmh": 184.00000000000003,
+      "max_accel_mps2": 6.249999999999999,
+      "min_accel_mps2": -4.282407407407407,
+      "max_abs_jerk_mps3": 4.800000000000002,
+      "distance_m": 8570.694444444449
+    },
+    "blue": {
+      "max_speed_kmh": 194.0,
+      "max_accel_mps2": 5.989583333333333,
+      "min_accel_mps2": -14.322916666666666,
+      "max_abs_jerk_mps3": 22.00000000000002,
+      "distance_m": 8426.388888888889
+    },
+    "yellow": {
+      "max_speed_kmh": 190.99999999999997,
+      "max_accel_mps2": 6.510416666666667,
+      "min_accel_mps2": -4.571759259259259,
+      "max_abs_jerk_mps3": 5.000000000000003,
+      "distance_m": 8917.777777777763
+    },
+    "gray": {
+      "max_speed_kmh": 190.0,
+      "max_accel_mps2": 7.812500000000001,
+      "min_accel_mps2": -19.583333333333336,
+      "max_abs_jerk_mps3": 12.044032000000016,
+      "distance_m": 8162.50000000003
+    },
+    "stripe": {
+      "max_speed_kmh": 184.00000000000003,
+      "max_accel_mps2": 8.4375,
+      "min_accel_mps2": -10.15625,
+      "max_abs_jerk_mps3": 13.200000000000014,
+      "distance_m": 6095.4166666666915
+    },
+    "amber": {
+      "max_speed_kmh": 148.00000000000003,
+      "max_accel_mps2": 7.812500000000001,
+      "min_accel_mps2": -12.586805555555555,
+      "max_abs_jerk_mps3": 6.456254286694101,
+      "distance_m": 2398.333333333345
+    }
+  },
+  "max_abs_regular_accel_mps2": 8.4375,
+  "max_abs_event_accel_mps2": 19.58333,
+  "minimum_same_route_same_lane_center_gap_m": 5.374324136286532,
+  "minimum_estimated_bumper_gap_m": 0.2743241362865323,
+  "minimum_gap_context": {
+    "t": 243.6,
+    "route": "bridge",
+    "vehicles": [
+      "gray",
+      "red"
+    ]
+  },
+  "route_out_of_bounds_samples": 0,
+  "road_plus_shoulder_bound_m": 6.2,
+  "notes": [
+    "speed.csv is a director/sound design input, not measured image speed",
+    "collision and emergency-exit windows are separated from normal tyre-limited acceleration",
+    "route-local gaps are not compared across split-level warehouse branches"
+  ],
+  "speed.csv_sha256": "c4b43d13c7a872a98684d4e7dc4d2e0c5f2bd669cf0e7cedb148f3fce62f1618",
+  "state.csv_sha256": "3885a19f5ad4e81856b699dec7ebd41c3783d43d19809cf4ba703f248abaa2dc",
+  "camera.csv_sha256": "a3b8fe88faa8171f7b096c60554ea6fbbecc9b4d3e6e2212848f97c9b472c0ad"
+}
