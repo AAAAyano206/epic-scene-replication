@@ -1,0 +1,48 @@
+{
+  "trajectory_sha256": "bf59e757c15a4f584a3ebdbb42cb177971ead609ca00e8419f3cb3e6649d0863",
+  "samples": 88,
+  "contact_runs": [
+    [
+      96,
+      125
+    ],
+    [
+      143,
+      151
+    ]
+  ],
+  "first_contact_surface_error_m": 0.023318105999999998,
+  "second_contact_visible_gap_range_m": [
+    -0.053,
+    0.007
+  ],
+  "outputs": {
+    "contact-diagnostic-96hz.mp4": {
+      "sha256": "85d70db859e75be66013b921f9bd83808220e99ce3877b6154d9603b2923c797",
+      "bytes": 126297,
+      "width": 1280,
+      "height": 360,
+      "r_frame_rate": "96/1",
+      "duration": "0.916667",
+      "nb_frames": "88"
+    },
+    "contact-diagnostic-48fps.mp4": {
+      "sha256": "07b790a6491cd7d20322e8e1e86a39201e6c71533983de753d10d227630743ae",
+      "bytes": 163996,
+      "width": 1280,
+      "height": 360,
+      "r_frame_rate": "48/1",
+      "duration": "1.833333",
+      "nb_frames": "88"
+    }
+  },
+  "checks": {
+    "native_96hz_window": "pass",
+    "two_contact_intervals": "pass",
+    "first_contact_surface_error_under_2cm": "fail",
+    "second_contact_visible_closure": "pass",
+    "first_contact_all_surface_errors_under_2cm": "fail",
+    "second_contact_all_surface_errors_under_2cm": "fail",
+    "complete_decode": "pass"
+  }
+}

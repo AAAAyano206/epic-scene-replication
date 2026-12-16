@@ -1,0 +1,9 @@
+{
+  "description": "首触局部补丁版本；修正前基线，保留用于回归比较",
+  "trajectory_sha256": "bf59e757c15a4f584a3ebdbb42cb177971ead609ca00e8419f3cb3e6649d0863",
+  "first_contact_visible_gap_m": 0.001,
+  "first_contact_surface_error_m": 0.009318106,
+  "all_contact_visible_gap_range_m": [-0.078, 0.106],
+  "second_contact_visible_gap_range_m": [0.028, 0.106],
+  "failure_reason": "只在首触局部纵向位置校准高斯外缘；两车沿侧面滑动至第二接触区后，补丁权重衰减，渲染外壳未闭合。"
+}

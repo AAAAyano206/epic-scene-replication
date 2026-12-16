@@ -2,6 +2,10 @@
 
 ## 观看《第二轨》
 
+**[12 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/apex-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/apex-watch.mp4)　·　[港桥追逐 35 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/reel.mp4)　·　[原生 96 帧四分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/quarter.mp4)　·　[双机位同步慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/pair.mp4)　·　[上旧下新](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/compare.mp4)
+
+从 **03:02.75** 看黄车右侧的余地。**03:11.75** 开始白条车从左后追近，抵住黄车左后轮拱，黄车贴近实线后回正。双机位共享 632 个求解时刻。爬墩和翻滚保留 24 帧底片。[原速动作](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/action.mp4) · [含插值的完整慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/whole-slow.mp4) · [全片台本](research/2026-12-16-apex/timeline.md) · [制作和审片记录](research/2026-12-16-apex/README.md)
+
 **[11.1 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/velocity-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/velocity-watch.mp4)　·　[一分钟看摄影变化](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/reel.mp4)　·　[上旧下新同步对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/compare.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/action.mp4)　·　[四分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/slow/collision-quarter.mp4)
 
 先看 **01:30**，红车从远处驶来，擦过水边的镜头，留下卷起的纸片。**02:05** 蓝车从桥下掠过，**03:37** 两车缩小到港池和吊机之间。**03:11.75** 开始的碰撞保留连续动作。慢放由每秒 24 帧的底片插值。[完整台本](research/2026-12-16-velocity/timeline.md) · [导演复查及技术记录](research/2026-12-16-velocity/README.md)
@@ -33,6 +37,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16**　[《第二轨》12 版](research/2026-12-16-apex/README.md)把港桥侧挤改为每秒 96 次独立三维投影，第一次接触、短暂卸力、再触共用同一段运动和局部损伤轨迹。原速读作一次持续侧挤，双机位不能仅凭画面确认两次碰撞。翻滚仍缺整车结构求解。跨模板待验证。
 
 **2026-12-16**　[《第二轨》11.1 版](research/2026-12-16-velocity/README.md)新增三处大远景、两种轮胎特写和掠镜后的尾流。追逐段连续同源画面的中位时长从 2.31 秒降至 1.73 秒，最后一处桥面反打已修正。四分之一速保留 430 个原始时刻，碎件来源与受力仍待核实。跨模板待验证。
 
