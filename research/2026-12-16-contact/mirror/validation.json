@@ -1,0 +1,63 @@
+{
+  "output": {
+    "path": "research/2026-12-16-contact/mirror/mirror.mp4",
+    "file_sha256": "7e77689123fbfd62b6adc97b2a3493b5d5a966e7c87a72e3fe8f0b5f2f4fce06",
+    "bytes": 7013936,
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1344,
+          "height": 768,
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "136",
+          "nb_read_frames": "136"
+        }
+      ],
+      "format": {
+        "duration": "5.666667"
+      }
+    }
+  },
+  "decoded": {
+    "frames": 136,
+    "first_frame_bgr_sha256": "a36e6a234fcaa135f8fbe8785bbbf658acfac4421a5016b8950906f377ba959c",
+    "last_frame_bgr_sha256": "df4f11cf2829f9992852fcd8a1883ec9b8269bda2c2d6ff365dffa51032cd788",
+    "first_png_sha256": "942149a74a977e17207006b3530bc4a5d93868e2d129f83c266f498cc881e883",
+    "last_png_sha256": "672f1a14b9fc0738704628c9cc175c10169f73a518cded35aea3545516f45468",
+    "minimum_consecutive_mean_abs_difference": 0.4927949451264881,
+    "maximum_consecutive_mean_abs_difference": 7.139301279865244
+  },
+  "source_comparison": {
+    "source_frames": [
+      1,
+      137
+    ],
+    "local_edit_mean_abs_difference": [
+      6.340421199798584,
+      10.745894432067871
+    ],
+    "protected_damage_band_mean_abs_difference_after_h264": [
+      1.9648141860961914,
+      2.297046422958374
+    ],
+    "outside_edit_mean_abs_difference_after_h264": [
+      2.216843605041504,
+      2.5274784564971924
+    ],
+    "note": "raw pre-encode damage band and pixels outside the local mask are asserted bit-identical in build.py; nonzero decoded differences are H.264 re-encode error"
+  },
+  "checks": {
+    "frame_count": "pass",
+    "fps": "pass",
+    "resolution": "pass",
+    "speed": "pass: one source frame per output frame",
+    "crop": "pass: full 1344x768 source composition retained",
+    "audio": "not applicable: source has no audio stream",
+    "duplicate_frames": "pass",
+    "raw_damage_guard": "pass"
+  }
+}
