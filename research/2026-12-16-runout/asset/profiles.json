@@ -1,0 +1,66 @@
+{
+  "black-suv": {
+    "source": ".runtime/structure9/rebuild/chase-suv.glb",
+    "source_name": "Tevy Mid-Size SUV v1 LOD0, structure9 derivative",
+    "source_url": "https://tevy.dev/models/suv/v1/lod0.glb",
+    "license": "CC0-1.0",
+    "axis_sign": [1, 1, 1],
+    "source_bounds": [[-0.98, -2.45, -0.62], [0.98, 2.45, 1.10]],
+    "source_axles": {"front": 1.4595, "rear": -1.4384},
+    "source_wheel_x": 0.7419,
+    "source_wheel_z": -0.2609,
+    "source_wheel_radius": 0.3591,
+    "target_bounds": [[-1.03, -2.20, 0.0], [1.03, 2.34, 1.92]],
+    "target_axles": {"front": 1.47, "rear": -1.43},
+    "target_wheel_x": 0.87,
+    "target_wheel_radius": 0.369,
+    "paint": [0.004, 0.006, 0.009, 1.0],
+    "procedural_g_shell": true,
+    "limitations": [
+      "CC0 generic SUV rebuilt toward a square off-road silhouette; not a Mercedes-Benz digital twin",
+      "wheel and body geometry are render geometry, not manufacturer crash CAD"
+    ]
+  },
+  "yellow-supercar": {
+    "source": ".runtime/aftershock/supercar-import.glb",
+    "source_name": "Tevy Supercar LOD0",
+    "source_url": "https://tevy.dev/",
+    "license": "CC0-1.0",
+    "axis_sign": [-1, -1, 1],
+    "source_bounds": [[-1.1607, -2.2498, 0.0], [1.1607, 2.3510, 1.1593]],
+    "source_axles": {"front": 1.31, "rear": -1.39},
+    "source_wheel_x": 0.855,
+    "source_wheel_z": 0.343,
+    "source_wheel_radius": 0.343,
+    "target_bounds": [[-0.95, -2.12, 0.0], [0.95, 2.18, 1.20]],
+    "target_axles": {"front": 1.35, "rear": -1.32},
+    "target_wheel_x": 0.79,
+    "target_wheel_radius": 0.329,
+    "paint": [1.0, 0.63, 0.015, 1.0],
+    "procedural_g_shell": false,
+    "limitations": ["generic unbranded supercar; not a licensed Lamborghini digital twin"]
+  },
+  "ice-blue-sports": {
+    "source": ".runtime/aftershock/hero-import.glb",
+    "source_name": "Ferrari 458 Italia by vicent091036 via Three.js, modified local derivative",
+    "source_url": "https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6",
+    "license": "CC-BY-4.0",
+    "attribution": "Ferrari 458 Italia by vicent091036 via Three.js; modified geometry, materials and scale; CC BY 4.0",
+    "axis_sign": [1, 1, 1],
+    "source_bounds": [[-1.1285, -2.2668, 0.0], [1.1286, 2.2668, 1.2359]],
+    "source_axles": {"front": 1.155, "rear": -1.496},
+    "source_wheel_x": 0.832,
+    "source_wheel_z": 0.359,
+    "source_wheel_radius": 0.359,
+    "target_bounds": [[-0.95, -2.12, 0.0], [0.95, 2.18, 1.27]],
+    "target_axles": {"front": 1.35, "rear": -1.32},
+    "target_wheel_x": 0.79,
+    "target_wheel_radius": 0.329,
+    "paint": [0.46, 0.79, 0.88, 1.0],
+    "procedural_g_shell": false,
+    "limitations": [
+      "licensed Ferrari-derived proxy for distant shots; not a Porsche model and must not be labelled as one",
+      "source has UV coordinates but no embedded image textures; PBR palette is reconstructed from source materials"
+    ]
+  }
+}

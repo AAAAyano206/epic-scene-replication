@@ -1,0 +1,76 @@
+{
+  "schema": "runout-120hz-three-car-v1",
+  "fps": 120,
+  "frames": 2150,
+  "duration_s": 17.916666666666668,
+  "integration_hz": 2400,
+  "events": [
+    {
+      "type": "yellow_side",
+      "sample": 120,
+      "time_s": 1.0,
+      "vehicle": "black"
+    },
+    {
+      "type": "yellow_side",
+      "sample": 179,
+      "time_s": 1.4916666666666667,
+      "vehicle": "black"
+    },
+    {
+      "type": "split",
+      "sample": 809,
+      "time_s": 6.741667,
+      "vehicle": "yellow"
+    },
+    {
+      "type": "barrier_left_front",
+      "sample": 1112,
+      "time_s": 9.264583,
+      "vehicle": "black"
+    },
+    {
+      "type": "bottom_edge_touch",
+      "sample": 1131,
+      "time_s": 9.427083,
+      "vehicle": "black"
+    },
+    {
+      "type": "ground_side",
+      "sample": 1212,
+      "time_s": 10.1,
+      "vehicle": "black"
+    },
+    {
+      "type": "slide",
+      "sample": 1212,
+      "time_s": 10.1,
+      "vehicle": "black"
+    },
+    {
+      "type": "ground_roof",
+      "sample": 1293,
+      "time_s": 10.777083,
+      "vehicle": "black"
+    },
+    {
+      "type": "roof_impact",
+      "sample": 1293,
+      "time_s": 10.777083,
+      "vehicle": "black"
+    },
+    {
+      "type": "rest",
+      "sample": 1622,
+      "time_s": 13.516667,
+      "vehicle": "black"
+    }
+  ],
+  "black": {
+    "maximum_roll_deg": 192.53903198242188,
+    "final_speed_mps": 0.012046712450683117,
+    "maximum_wheel_compression_m": 0.20000000298023224,
+    "maximum_contact_force_n": 112032.8671875
+  },
+  "output_sha256": "fccd323c6c92f95910546dea6bee2efa5872b7c08d349bafc183a6eda9ac5a0b"
+}

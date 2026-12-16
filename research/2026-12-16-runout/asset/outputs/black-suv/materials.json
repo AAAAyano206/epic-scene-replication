@@ -1,0 +1,487 @@
+{
+  "surfaces": [
+    {
+      "id": 0,
+      "name": "paint",
+      "atlas_uv": [
+        0.041666666666666664,
+        0.5
+      ],
+      "base_color": [
+        0.004,
+        0.006,
+        0.009,
+        1.0
+      ],
+      "metallic": 0.76,
+      "roughness": 0.14
+    },
+    {
+      "id": 1,
+      "name": "stripe",
+      "atlas_uv": [
+        0.125,
+        0.5
+      ],
+      "base_color": [
+        0.91,
+        0.93,
+        0.94,
+        1.0
+      ],
+      "metallic": 0.32,
+      "roughness": 0.24
+    },
+    {
+      "id": 2,
+      "name": "glass",
+      "atlas_uv": [
+        0.20833333333333334,
+        0.5
+      ],
+      "base_color": [
+        0.015,
+        0.028,
+        0.035,
+        0.36
+      ],
+      "metallic": 0.05,
+      "roughness": 0.055
+    },
+    {
+      "id": 3,
+      "name": "tire",
+      "atlas_uv": [
+        0.2916666666666667,
+        0.5
+      ],
+      "base_color": [
+        0.006,
+        0.007,
+        0.007,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.64
+    },
+    {
+      "id": 4,
+      "name": "rim",
+      "atlas_uv": [
+        0.375,
+        0.5
+      ],
+      "base_color": [
+        0.035,
+        0.04,
+        0.048,
+        1.0
+      ],
+      "metallic": 0.9,
+      "roughness": 0.18
+    },
+    {
+      "id": 5,
+      "name": "brake",
+      "atlas_uv": [
+        0.4583333333333333,
+        0.5
+      ],
+      "base_color": [
+        0.18,
+        0.025,
+        0.012,
+        1.0
+      ],
+      "metallic": 0.72,
+      "roughness": 0.28
+    },
+    {
+      "id": 6,
+      "name": "light_front",
+      "atlas_uv": [
+        0.5416666666666666,
+        0.5
+      ],
+      "base_color": [
+        0.88,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.08
+    },
+    {
+      "id": 7,
+      "name": "light_rear",
+      "atlas_uv": [
+        0.625,
+        0.5
+      ],
+      "base_color": [
+        0.62,
+        0.008,
+        0.004,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.12
+    },
+    {
+      "id": 8,
+      "name": "underbody",
+      "atlas_uv": [
+        0.7083333333333334,
+        0.5
+      ],
+      "base_color": [
+        0.014,
+        0.015,
+        0.017,
+        1.0
+      ],
+      "metallic": 0.62,
+      "roughness": 0.44
+    },
+    {
+      "id": 9,
+      "name": "interior",
+      "atlas_uv": [
+        0.7916666666666666,
+        0.5
+      ],
+      "base_color": [
+        0.018,
+        0.012,
+        0.01,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.48
+    },
+    {
+      "id": 10,
+      "name": "trim",
+      "atlas_uv": [
+        0.875,
+        0.5
+      ],
+      "base_color": [
+        0.012,
+        0.014,
+        0.017,
+        1.0
+      ],
+      "metallic": 0.5,
+      "roughness": 0.24
+    },
+    {
+      "id": 11,
+      "name": "metal",
+      "atlas_uv": [
+        0.9583333333333334,
+        0.5
+      ],
+      "base_color": [
+        0.22,
+        0.24,
+        0.26,
+        1.0
+      ],
+      "metallic": 0.96,
+      "roughness": 0.2
+    }
+  ],
+  "source_materials": [
+    {
+      "name": "brake_disc",
+      "base_color": [
+        0.4,
+        0.4,
+        0.4,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "caliper",
+      "base_color": [
+        0.08,
+        0.08,
+        0.085,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "glass",
+      "base_color": [
+        0.22,
+        0.24,
+        0.25,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "interior",
+      "base_color": [
+        0.018,
+        0.018,
+        0.02,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "lamp_red_body",
+      "base_color": [
+        0.28,
+        0.012,
+        0.012,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "leather",
+      "base_color": [
+        0.035,
+        0.034,
+        0.034,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_front_body",
+      "base_color": [
+        0.9,
+        0.9,
+        0.9,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_rear",
+      "base_color": [
+        0.5,
+        0.02,
+        0.02,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_rear_body",
+      "base_color": [
+        0.5,
+        0.02,
+        0.02,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "mirror_glass",
+      "base_color": [
+        0.7,
+        0.7,
+        0.72,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "paint",
+      "base_color": [
+        0.004,
+        0.007,
+        0.011,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "paint_body",
+      "base_color": [
+        0.004,
+        0.007,
+        0.011,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "panel_gap_body",
+      "base_color": [
+        0.004,
+        0.004,
+        0.004,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "reflector",
+      "base_color": [
+        0.55,
+        0.55,
+        0.56,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "reflector_body",
+      "base_color": [
+        0.55,
+        0.55,
+        0.56,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "rim_machined",
+      "base_color": [
+        0.62,
+        0.63,
+        0.64,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "rim_paint",
+      "base_color": [
+        0.3,
+        0.31,
+        0.32,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "rim_paint_body",
+      "base_color": [
+        0.3,
+        0.31,
+        0.32,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "screen",
+      "base_color": [
+        0.005,
+        0.005,
+        0.006,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "tire",
+      "base_color": [
+        0.035,
+        0.035,
+        0.037,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "trim_gloss",
+      "base_color": [
+        0.012,
+        0.012,
+        0.013,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "trim_gloss_body",
+      "base_color": [
+        0.012,
+        0.012,
+        0.013,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "trim_matte",
+      "base_color": [
+        0.022,
+        0.022,
+        0.024,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "trim_matte_body",
+      "base_color": [
+        0.022,
+        0.022,
+        0.024,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    }
+  ],
+  "merge_policy": "one VAO; surface_id selects a compact material palette; original material ids and UV0 are preserved"
+}

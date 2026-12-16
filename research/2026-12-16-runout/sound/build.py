@@ -1,0 +1,538 @@
+#!/usr/bin/env python3
+"""Build the V13 unified-runout programme and native 120 Hz slow soundtrack.
+
+The action pass is driven by the same 120 Hz state used by the picture.  The
+script accepts a small, documented set of aliases so the dynamics producer can
+refine field names without forcing hand-authored event timings into the mix.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess as sp
+from typing import Any
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
+
+import numpy as np
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+SCRATCH = ROOT / ".runtime/runout13/sound"
+MOTION = Path(os.environ.get("RUNOUT_MOTION", HERE.parent / "physics/motion.npz"))
+EVENTS = Path(os.environ.get("RUNOUT_EVENTS", HERE.parent / "physics/events.json"))
+STRUCTURE_EVENTS = Path(os.environ.get("RUNOUT_STRUCTURE_EVENTS", HERE.parent / "structure/events.json"))
+STRUCTURE_MANIFEST = Path(os.environ.get("RUNOUT_STRUCTURE_MANIFEST", HERE.parent / "structure/manifest.json"))
+BASE = ROOT / "research/2026-12-16-apex/sound/program.m4a"
+CLEAN_DIALOGUE = ROOT / "research/2026-12-16-structure/sound/outputs/dialogue.wav"
+CLEAN_VOICE_SPACE = ROOT / "research/2026-12-16-structure/sound/outputs/voice-space.flac"
+CLEAN_MUSIC = ROOT / "research/2026-12-16-structure/sound/outputs/music.flac"
+CAPTIONS = ROOT / "research/2026-12-16-contact/sync/captions.tsv"
+RATE = 48_000
+PHYSICS_RATE = 120
+PICTURE_RATE = 24
+SOURCE_FRAMES = 430
+SOURCE_SECONDS = SOURCE_FRAMES / PICTURE_RATE
+SLOW_FACTOR = 5
+SLOW_SECONDS = SOURCE_SECONDS * SLOW_FACTOR
+ABSOLUTE_START = 4602 / PICTURE_RATE
+SEED = 13_121_687
+FFMPEG = [
+    "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+    "-threads", "2", "-filter_threads", "1", "-filter_complex_threads", "1",
+]
+FFMPEG_READ = [
+    "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin",
+    "-threads", "2", "-filter_threads", "1", "-filter_complex_threads", "1",
+]
+
+
+def run(args: list[str]) -> None:
+    sp.run(args, check=True)
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def smooth(values: np.ndarray, seconds: float) -> np.ndarray:
+    width = max(1, round(seconds * RATE))
+    kernel = np.ones(width, dtype=np.float32) / width
+    return np.convolve(values, kernel, mode="same").astype(np.float32)
+
+
+def band_noise(rng: np.random.Generator, length: int, low: float, high: float) -> np.ndarray:
+    values = rng.standard_normal(length).astype(np.float32)
+    spectrum = np.fft.rfft(values)
+    hz = np.fft.rfftfreq(length, 1.0 / RATE)
+    edge_low = max(8.0, low * 0.35)
+    edge_high = max(50.0, high * 0.15)
+    response = np.zeros_like(hz)
+    response[(hz >= low) & (hz <= high)] = 1.0
+    first = (hz >= max(0.0, low - edge_low)) & (hz < low)
+    last = (hz > high) & (hz <= high + edge_high)
+    response[first] = 0.5 - 0.5 * np.cos(np.pi * (hz[first] - low + edge_low) / edge_low)
+    response[last] = 0.5 + 0.5 * np.cos(np.pi * (hz[last] - high) / edge_high)
+    filtered = np.fft.irfft(spectrum * response, n=length).astype(np.float32)
+    rms = float(np.sqrt(np.mean(filtered.astype(np.float64) ** 2)))
+    return filtered / max(rms, 1.0e-8)
+
+
+def pan(mono: np.ndarray, position: np.ndarray | float) -> np.ndarray:
+    location = np.asarray(position, dtype=np.float32)
+    if location.ndim == 0:
+        location = np.full(len(mono), location, dtype=np.float32)
+    angle = (np.clip(location, -1.0, 1.0) + 1.0) * np.pi / 4.0
+    return np.column_stack((mono * np.cos(angle), mono * np.sin(angle))).astype(np.float32)
+
+
+def aliases(data: Any, *names: str) -> np.ndarray | None:
+    for name in names:
+        if name in data:
+            return np.asarray(data[name])
+    return None
+
+
+def resample(values: np.ndarray, length: int, scale: float = 1.0) -> np.ndarray:
+    source = np.arange(len(values), dtype=np.float64) / PHYSICS_RATE
+    target = np.arange(length, dtype=np.float64) / RATE / scale
+    if values.ndim == 1:
+        return np.interp(target, source, values, left=values[0], right=values[-1]).astype(np.float32)
+    result = np.empty((length, *values.shape[1:]), dtype=np.float32)
+    for index in np.ndindex(values.shape[1:]):
+        result[(slice(None), *index)] = np.interp(
+            target, source, values[(slice(None), *index)], left=values[0][index], right=values[-1][index]
+        )
+    return result
+
+
+def normalise_signal(values: np.ndarray) -> np.ndarray:
+    peak = float(np.percentile(np.abs(values), 99.7))
+    return np.clip(values / max(peak, 1.0e-7), 0.0, 1.6).astype(np.float32)
+
+
+def load_physics() -> tuple[dict[str, np.ndarray], dict[str, Any]]:
+    if not MOTION.exists() or not EVENTS.exists():
+        raise FileNotFoundError("physics/motion.npz and physics/events.json are required")
+    with np.load(MOTION) as packed:
+        arrays = {name: packed[name] for name in packed.files}
+    events = json.loads(EVENTS.read_text(encoding="utf-8"))
+    if STRUCTURE_EVENTS.exists():
+        structure = json.loads(STRUCTURE_EVENTS.read_text(encoding="utf-8"))
+        base_events = events.setdefault("events", [])
+        extra_events = structure.get("events", structure)
+        if isinstance(base_events, list) and isinstance(extra_events, list):
+            base_events.extend(extra_events)
+    elif STRUCTURE_MANIFEST.exists():
+        # The structure pass records every shard's stable identity and first
+        # release frame. Convert only the earliest real release into the sound
+        # event interface, rather than guessing from the roof-impact label.
+        structure = json.loads(STRUCTURE_MANIFEST.read_text(encoding="utf-8"))
+        releases = [
+            int(item["release_frame"])
+            for item in structure.get("glass_shards", [])
+            if int(item.get("release_frame", -1)) >= 0
+        ]
+        if releases:
+            first = min(releases)
+            events.setdefault("events", []).append(
+                {"type": "glass", "sample": first, "time_s": first / PHYSICS_RATE}
+            )
+    pos = aliases(arrays, "pos", "vehicle_position", "positions")
+    rot = aliases(arrays, "rot", "vehicle_rotation", "rotations")
+    if pos is None or rot is None:
+        raise AssertionError("motion.npz must contain pos and rot")
+    if pos.shape != (2150, 3, 3) or rot.shape != (2150, 3, 3, 3):
+        raise AssertionError((pos.shape, rot.shape))
+    arrays["pos"] = pos
+    arrays["rot"] = rot
+    return arrays, events
+
+
+def scalar_channel(arrays: dict[str, np.ndarray], names: tuple[str, ...], default: float = 0.0) -> np.ndarray:
+    value = aliases(arrays, *names)
+    if value is None:
+        return np.full(2150, default, dtype=np.float32)
+    value = np.asarray(value, dtype=np.float32)
+    if value.ndim > 1:
+        axes = tuple(range(1, value.ndim))
+        value = np.linalg.norm(value, axis=axes) if value.shape[-1] in (2, 3) else np.sum(np.abs(value), axis=axes)
+    if value.shape != (2150,):
+        raise AssertionError((names, value.shape))
+    return value
+
+
+def modal_hit(
+    target: np.ndarray,
+    rng: np.random.Generator,
+    time_s: float,
+    amplitude: float,
+    position: float,
+    decay_s: float,
+    frequencies: tuple[float, ...],
+) -> None:
+    first = round(time_s * RATE)
+    length = min(round(max(decay_s * 5.0, 0.08) * RATE), len(target) - first)
+    if length <= 0:
+        return
+    t = np.arange(length, dtype=np.float32) / RATE
+    signal = np.zeros(length, dtype=np.float32)
+    for index, frequency in enumerate(frequencies):
+        signal += np.sin(2 * np.pi * frequency * t + index * 0.43) * np.exp(-t / (decay_s / (1 + index * 0.35))) / (1 + index * 0.5)
+    signal += band_noise(rng, length, 130, 5400) * np.exp(-t / 0.018) * 0.045
+    signal *= np.minimum(1.0, t / 0.0017) * amplitude
+    target[first:first + length] += pan(signal, position)
+
+
+def event_time(events: dict[str, Any], *names: str) -> float | None:
+    def value_time(value: Any) -> float | None:
+        if isinstance(value, (float, int)):
+            return float(value)
+        if not isinstance(value, dict):
+            return None
+        for key in ("time_s", "start_s", "at_s"):
+            if key in value:
+                return float(value[key])
+        for key in ("sample_120hz", "frame_120hz", "sample", "frame"):
+            if key in value:
+                return float(value[key]) / PHYSICS_RATE
+        return None
+
+    records = events.get("events", events)
+    if isinstance(records, dict):
+        for name in names:
+            value = records.get(name)
+            when = value_time(value)
+            if when is not None:
+                return when
+    if isinstance(records, list):
+        for record in records:
+            label = str(record.get("name", record.get("type", ""))).lower()
+            if any(name in label for name in names):
+                when = value_time(record)
+                if when is not None:
+                    return when
+    return None
+
+
+def event_records(events: dict[str, Any], *names: str) -> list[tuple[float, dict[str, Any]]]:
+    records = events.get("events", events)
+    if not isinstance(records, list):
+        return []
+    found = []
+    for record in records:
+        label = str(record.get("name", record.get("type", ""))).lower()
+        if not any(name in label for name in names):
+            continue
+        when = event_time({"events": [record]}, *names)
+        if when is not None:
+            found.append((when, record))
+    return found
+
+
+def action_sound(arrays: dict[str, np.ndarray], events: dict[str, Any], scale: float) -> tuple[np.ndarray, dict[str, Any]]:
+    duration = SOURCE_SECONDS * scale
+    length = round(duration * RATE)
+    rng = np.random.default_rng(SEED + int(scale * 100))
+    time = np.arange(length, dtype=np.float32) / RATE
+    source_time = time / scale
+    # Only world X is required for stereo placement. Keeping the full 3-D state
+    # at 4.3 million slow-motion samples would consume more than 150 MiB.
+    pos_x = resample(np.asarray(arrays["pos"], dtype=np.float32)[:, :, 0], length, scale)
+    speed120 = np.linalg.norm(np.gradient(arrays["pos"], axis=0)[:, :, :2] * PHYSICS_RATE, axis=2)
+    speed = resample(speed120.astype(np.float32), length, scale)
+    compression120 = aliases(arrays, "wheel_compression", "suspension_compression", "tire_compression")
+    if compression120 is None:
+        compression120 = np.zeros((2150, 3, 4), dtype=np.float32)
+    compression_mean120 = np.mean(np.asarray(compression120, dtype=np.float32), axis=2)
+    compression = resample(compression_mean120, length, scale)
+    tire_force120 = scalar_channel(arrays, ("tire_force", "wheel_normal_force", "suspension_force"))
+    force_vector = aliases(arrays, "contact_force")
+    contact_kind = aliases(arrays, "contact_kind")
+    dominant_force = np.linalg.norm(force_vector[:, 0], axis=1) if force_vector is not None else np.zeros(2150)
+    black_kind = contact_kind[:, 0] if contact_kind is not None else np.zeros(2150)
+    barrier120 = aliases(arrays, "barrier_force", "barrier_impulse", "curb_impulse", "ramp_impulse")
+    if barrier120 is None:
+        barrier120 = dominant_force * np.isin(black_kind, (2, 3))
+    body120 = aliases(arrays, "body_ground_force", "body_ground_impulse", "ground_impulse", "body_impulse")
+    if body120 is None:
+        body120 = dominant_force * np.isin(black_kind, (4, 5))
+    contact120 = aliases(arrays, "vehicle_contact_force", "side_contact_force", "vehicle_contact_impulse", "side_contact_impulse")
+    if contact120 is None:
+        contact120 = np.zeros(2150, dtype=np.float32)
+    scrape120 = aliases(arrays, "scrape_force", "roof_scrape_force", "sliding_force")
+    if scrape120 is None:
+        black_speed = np.linalg.norm(arrays["pos"][1:, 0, :2] - arrays["pos"][:-1, 0, :2], axis=1) * PHYSICS_RATE
+        black_speed = np.r_[black_speed[0], black_speed]
+        scrape120 = body120 * np.clip(black_speed / 20.0, 0.0, 1.5)
+    barrier120 = np.asarray(barrier120, dtype=np.float32)
+    body120 = np.asarray(body120, dtype=np.float32)
+    contact120 = np.asarray(contact120, dtype=np.float32)
+    scrape120 = np.asarray(scrape120, dtype=np.float32)
+    if barrier120.ndim > 1:
+        barrier120 = np.linalg.norm(barrier120, axis=tuple(range(1, barrier120.ndim)))
+    if body120.ndim > 1:
+        body120 = np.linalg.norm(body120, axis=tuple(range(1, body120.ndim)))
+    if contact120.ndim > 1:
+        contact120 = np.linalg.norm(contact120, axis=tuple(range(1, contact120.ndim)))
+    if scrape120.ndim > 1:
+        scrape120 = np.linalg.norm(scrape120, axis=tuple(range(1, scrape120.ndim)))
+    tire_force = normalise_signal(resample(tire_force120, length, scale))
+    barrier = normalise_signal(resample(barrier120, length, scale))
+    body = normalise_signal(resample(body120, length, scale))
+    contact = normalise_signal(resample(contact120, length, scale))
+    scrape = normalise_signal(resample(scrape120, length, scale))
+
+    # Three independent tyre/air beds. Their panning follows world-space X and
+    # their level follows actual velocity and contact load.
+    output = np.zeros((length, 2), dtype=np.float32)
+    low = band_noise(rng, length, 28, 330)
+    wet = band_noise(rng, length, 420, 3600)
+    air = band_noise(rng, length, 75, 1250)
+    for car in range(3):
+        speed_gain = np.clip(speed[:, car] / 31.0, 0.0, 1.35)
+        load = np.clip(compression[:, car] / 0.085, 0.0, 1.4)
+        panning = np.clip(pos_x[:, car] / 7.0, -0.82, 0.82)
+        tread = 0.78 + 0.22 * np.sin(2 * np.pi * (12.5 + car * 1.7) * source_time + car)
+        mono = (0.021 * low + 0.018 * wet * tread * (0.45 + 0.55 * load) + 0.017 * air) * speed_gain
+        output += pan(mono, panning)
+
+    # Continuous structures are generated from actual impulses. Slow playback
+    # uses a longer modal response but its level is not multiplied fivefold.
+    metal = band_noise(rng, length, 64, 980) * smooth(contact, 0.004 * scale) * 0.14
+    rubbing = band_noise(rng, length, 520, 5100) * smooth(contact + 0.55 * scrape, 0.003 * scale) * 0.075
+    grinding = band_noise(rng, length, 95, 2550) * smooth(scrape, 0.008 * scale) * 0.13
+    output += pan(metal + rubbing, np.clip((pos_x[:, 0] + pos_x[:, 1]) / 14.0, -0.7, 0.7))
+    output += pan(grinding, np.clip(pos_x[:, 0] / 7.0, -0.75, 0.75))
+
+    # Event times come from the physical event file. Peaks are never inferred
+    # from a cut or written as fixed film-frame numbers.
+    event_specs = [
+        (("split", "separate", "diverge"), 0.065, 0.22, 0.08, (390, 670, 1170)),
+        (("curb", "barrier", "ramp_impact"), 0.62, -0.25, 0.32, (61, 91, 142, 214)),
+        (("bottom_edge_touch", "edge_touch"), 0.12, -0.12, 0.10, (118, 207, 371, 690)),
+        (("ground_side", "side_land", "body_land", "side_impact"), 0.70, -0.10, 0.42, (48, 76, 119, 183)),
+        (("ground_roof", "roof", "roof_impact", "roof_land", "invert"), 0.76, 0.05, 0.50, (43, 68, 104, 161)),
+        (("stop", "slide_stop", "settled", "rest"), 0.10, 0.18, 0.12, (130, 233, 410)),
+    ]
+    selected: dict[str, Any] = {}
+    side_events = event_records(events, "yellow_side", "side_contact", "squeeze", "vehicle_contact")
+    if side_events:
+        selected["yellow_side"] = [at for at, _ in side_events]
+    for index, (at, _) in enumerate(side_events):
+        modal_hit(
+            output, rng, at * scale, 0.22 if index == 0 else 0.18, -0.15,
+            0.17 * math.sqrt(scale), (82 + 7 * index, 127 + 11 * index, 194 + 13 * index, 289 + 17 * index),
+        )
+    for names, amplitude, position, decay, frequencies in event_specs:
+        at = event_time(events, *names)
+        if at is None:
+            continue
+        selected[names[0]] = at
+        modal_hit(output, rng, at * scale, amplitude, position, decay * math.sqrt(scale), frequencies)
+
+    # Glass energy is tied to the structure event time. Many tiny, decaying
+    # events replace a single comic shatter sample.
+    glass_events = event_records(events, "glass", "window_failure", "windscreen")
+    if glass_events:
+        selected["glass"] = [at for at, _ in glass_events]
+    for event_index, (glass_at, record) in enumerate(glass_events):
+        released = max(1, min(14, int(record.get("released_shards", 10))))
+        source = str(record.get("source_component", ""))
+        glass_pan = 0.42 if "right" in source else -0.42 if "left" in source else 0.06
+        for index in range(released):
+            offset = index * (0.011 + 0.0017 * (index % 4))
+            modal_hit(
+                output, rng, (glass_at + offset) * scale,
+                0.014 * math.exp(-index / 10.0),
+                np.clip(glass_pan + 0.026 * (index - released / 2), -0.72, 0.72),
+                0.045 * math.sqrt(scale),
+                (
+                    1180 + 83 * event_index + 29 * index,
+                    2410 + 71 * event_index + 47 * index,
+                    4160 + 59 * event_index + 31 * index,
+                ),
+            )
+
+    component_events = event_records(events, "component_detach")
+    if component_events:
+        selected["component_detach"] = [at for at, _ in component_events]
+    for index, (at, record) in enumerate(component_events):
+        source = str(record.get("source_component", ""))
+        location = 0.30 if "right" in source else -0.30 if "left" in source else 0.0
+        modal_hit(
+            output, rng, at * scale, 0.030, location, 0.065 * math.sqrt(scale),
+            (310 + 23 * index, 690 + 37 * index, 1310 + 43 * index),
+        )
+
+    # Ensure a physical impulse is audible even when the event file uses an
+    # unfamiliar label. This does not invent timing and is fully data-driven.
+    for name, signal, amplitude, frequencies, explicit_events in (
+        ("barrier_peak", barrier, 0.30, (58, 93, 147, 229), ("curb",)),
+        ("body_peak", body, 0.36, (46, 72, 113, 174), ("ground_side", "ground_roof")),
+    ):
+        if not any(label in selected for label in explicit_events) and float(np.max(signal)) > 0.15:
+            index = int(np.argmax(signal))
+            at = index / RATE
+            selected[name] = at / scale
+            modal_hit(output, rng, at, amplitude, -0.15, 0.34 * math.sqrt(scale), frequencies)
+
+    # Fade safely at the edit boundaries. Preserve dynamics while guaranteeing
+    # headroom for the existing score and dialogue.
+    edge = round(0.12 * RATE)
+    output[:edge] *= np.linspace(0.0, 1.0, edge, dtype=np.float32)[:, None]
+    output[-edge:] *= np.linspace(1.0, 0.0, edge, dtype=np.float32)[:, None]
+    peak = float(np.max(np.abs(output)))
+    if peak > 0.69:
+        output *= 0.69 / peak
+    metrics = {
+        "duration_s": duration,
+        "scale": scale,
+        "events": selected,
+        "peak_linear": float(np.max(np.abs(output))),
+        "physics_arrays": sorted(arrays),
+        "source_speed_mps": [float(np.min(speed120)), float(np.max(speed120))],
+        "max_compression_m": float(np.max(compression120)),
+    }
+    return output, metrics
+
+
+def write_f32(path: Path, values: np.ndarray) -> None:
+    values.astype("<f4").tofile(path)
+
+
+def decode_audio(path: Path, start: float, duration: float) -> np.ndarray:
+    raw = sp.check_output(FFMPEG_READ + [
+        "-ss", f"{start:.9f}", "-t", f"{duration:.9f}", "-i", str(path),
+        "-map", "0:a:0", "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-",
+    ])
+    values = np.frombuffer(raw, dtype="<f4")
+    return values[: values.size // 2 * 2].reshape(-1, 2).copy()
+
+
+def dialogue_mask() -> np.ndarray:
+    length = round(SOURCE_SECONDS * RATE)
+    mask = np.zeros(length, dtype=np.float32)
+    with CAPTIONS.open(newline="", encoding="utf-8-sig") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            begin = float(row["start"]) - ABSOLUTE_START
+            end = float(row["end"]) - ABSOLUTE_START
+            if end <= 0 or begin >= SOURCE_SECONDS:
+                continue
+            lo = max(0, round(begin * RATE))
+            hi = min(length, round(end * RATE))
+            mask[lo:hi] = 1.0
+    return smooth(mask, 0.075)
+
+
+def main() -> None:
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    for required in (BASE, CLEAN_DIALOGUE, CLEAN_VOICE_SPACE, CLEAN_MUSIC, CAPTIONS):
+        if not required.exists():
+            raise FileNotFoundError(required)
+    arrays, events = load_physics()
+    normal, normal_metrics = action_sound(arrays, events, 1.0)
+    slow, slow_metrics = action_sound(arrays, events, SLOW_FACTOR)
+
+    # Rebuild the local programme from independent stems. No sample of V12's
+    # action effects is retained away from the two short edit crossfades. This
+    # prevents a stale collision from sounding under the new physical event.
+    base = decode_audio(BASE, ABSOLUTE_START, SOURCE_SECONDS)
+    dialogue = decode_audio(CLEAN_DIALOGUE, ABSOLUTE_START, SOURCE_SECONDS)
+    voice_space = decode_audio(CLEAN_VOICE_SPACE, ABSOLUTE_START, SOURCE_SECONDS)
+    music = decode_audio(CLEAN_MUSIC, ABSOLUTE_START, SOURCE_SECONDS)
+    expected = round(SOURCE_SECONDS * RATE)
+    stems = {"base": base, "dialogue": dialogue, "voice_space": voice_space, "music": music}
+    for name, stem in stems.items():
+        if len(stem) < expected:
+            stems[name] = np.pad(stem, ((0, expected - len(stem)), (0, 0)))
+        stems[name] = stems[name][:expected]
+    base, dialogue, voice_space, music = (stems[name] for name in ("base", "dialogue", "voice_space", "music"))
+    mask = dialogue_mask()[:, None]
+    clean_bed = music * (1.0 - 0.50 * mask) + dialogue * (10.0 ** (2.0 / 20.0)) + voice_space
+    clean_bed += normal * (1.0 - 0.26 * mask)
+
+    # Crossfade against the previous programme only at the splice boundaries.
+    # Those 180 ms windows precede/follow every new collision event.
+    crossfade_samples = round(0.18 * RATE)
+    old_gain = np.zeros(expected, dtype=np.float32)
+    old_gain[:crossfade_samples] = np.linspace(1.0, 0.0, crossfade_samples, dtype=np.float32)
+    old_gain[-crossfade_samples:] = np.linspace(0.0, 1.0, crossfade_samples, dtype=np.float32)
+    programme_action = base * old_gain[:, None] + clean_bed * (1.0 - old_gain[:, None])
+    peak = float(np.max(np.abs(programme_action)))
+    if peak > 0.82:
+        programme_action *= 0.82 / peak
+
+    normal_raw = SCRATCH / "normal.f32"
+    slow_raw = SCRATCH / "slow.f32"
+    action_raw = SCRATCH / "programme-action.f32"
+    write_f32(normal_raw, normal)
+    write_f32(slow_raw, slow)
+    write_f32(action_raw, programme_action)
+    run(FFMPEG + [
+        "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", str(action_raw),
+        "-c:a", "flac", str(HERE / "action.flac"),
+    ])
+    run(FFMPEG + [
+        "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", str(slow_raw),
+        "-af", "alimiter=limit=0.82:attack=5:release=80",
+        "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(HERE / "slow.m4a"),
+    ])
+
+    # Splice by exact sample clock. The generated action already fades to zero
+    # at both boundaries, so concatenation preserves all 14,400,000 samples.
+    action_end = ABSOLUTE_START + SOURCE_SECONDS
+    graph = (
+        f"[0:a]atrim=start_sample=0:end_sample={round(ABSOLUTE_START * RATE)},asetpts=PTS-STARTPTS[p];"
+        f"[0:a]atrim=start_sample={round(action_end * RATE)}:end_sample={300 * RATE},asetpts=PTS-STARTPTS[q];"
+        f"[p][1:a][q]concat=n=3:v=0:a=1,atrim=end_sample={300 * RATE},apad=whole_len={300 * RATE}[a]"
+    )
+    run(FFMPEG + [
+        "-i", str(BASE), "-i", str(HERE / "action.flac"),
+        "-filter_complex", graph, "-map", "[a]", "-c:a", "aac", "-b:a", "256k",
+        "-movflags", "+faststart", str(HERE / "program.m4a"),
+    ])
+
+    report = {
+        "schema": "runout-v13-120hz-sound-build-v1",
+        "seed": SEED,
+        "rate": RATE,
+        "source_frames": SOURCE_FRAMES,
+        "source_seconds": SOURCE_SECONDS,
+        "absolute_start_s": ABSOLUTE_START,
+        "slow_factor": SLOW_FACTOR,
+        "inputs": {
+            str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path): {
+                "sha256": sha256(path), "bytes": path.stat().st_size
+            }
+            for path in (
+                MOTION, EVENTS, BASE, CLEAN_DIALOGUE, CLEAN_VOICE_SPACE, CLEAN_MUSIC, CAPTIONS,
+                *([STRUCTURE_EVENTS] if STRUCTURE_EVENTS.exists() else []),
+                *([STRUCTURE_MANIFEST] if not STRUCTURE_EVENTS.exists() and STRUCTURE_MANIFEST.exists() else []),
+            )
+        },
+        "programme_bed": {
+            "old_action_mix_retained_fraction": 0.0,
+            "boundary_crossfade_s": crossfade_samples / RATE,
+            "dialogue_gain_db": 2.0,
+            "music_dialogue_duck_db": round(20 * math.log10(0.5), 3),
+        },
+        "normal": normal_metrics,
+        "slow": slow_metrics,
+        "outputs": {name: {"sha256": sha256(HERE / name), "bytes": (HERE / name).stat().st_size} for name in ("action.flac", "program.m4a", "slow.m4a")},
+    }
+    (HERE / "build.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

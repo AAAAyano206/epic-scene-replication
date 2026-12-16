@@ -1,0 +1,193 @@
+{
+  "schema": "runout-v13-120hz-sound-build-v1",
+  "seed": 13121687,
+  "rate": 48000,
+  "source_frames": 430,
+  "source_seconds": 17.916666666666668,
+  "absolute_start_s": 191.75,
+  "slow_factor": 5,
+  "inputs": {
+    "research/2026-12-16-runout/physics/motion.npz": {
+      "sha256": "fccd323c6c92f95910546dea6bee2efa5872b7c08d349bafc183a6eda9ac5a0b",
+      "bytes": 493678
+    },
+    "research/2026-12-16-runout/physics/events.json": {
+      "sha256": "95c17dddd6406ac882ad5d16076d44c64fde5d9c57211f44b490f984e736cadb",
+      "bytes": 1354
+    },
+    "research/2026-12-16-apex/sound/program.m4a": {
+      "sha256": "a84f3022018ef90d970498e70f1bc88357deb7e1ab140c08888d68461d7216e9",
+      "bytes": 9630060
+    },
+    "research/2026-12-16-structure/sound/outputs/dialogue.wav": {
+      "sha256": "4aaed935640996fab639d39de75574e96effc9cfacef0fb233b64091cd9ba24e",
+      "bytes": 86400102
+    },
+    "research/2026-12-16-structure/sound/outputs/voice-space.flac": {
+      "sha256": "e1b224256498a6664389e0cff14a6edc4eaa51cf4b67837900f946545968113e",
+      "bytes": 11246395
+    },
+    "research/2026-12-16-structure/sound/outputs/music.flac": {
+      "sha256": "ce3c23c51ab6a1b5fc6aa9424b8a257ec66f3a9830138b914e157fc1c98865b1",
+      "bytes": 48296150
+    },
+    "research/2026-12-16-contact/sync/captions.tsv": {
+      "sha256": "e323579a95ca99152b9b2f9b5cadd2756063f87f9c4f7230e15d9e475834beab",
+      "bytes": 2904
+    },
+    "research/2026-12-16-runout/structure/events.json": {
+      "sha256": "e7cad6e642237808a9696d107e2c3bbc6727b97164b6026ed9a502cc2a918482",
+      "bytes": 2498
+    }
+  },
+  "programme_bed": {
+    "old_action_mix_retained_fraction": 0.0,
+    "boundary_crossfade_s": 0.18,
+    "dialogue_gain_db": 2.0,
+    "music_dialogue_duck_db": -6.021
+  },
+  "normal": {
+    "duration_s": 17.916666666666668,
+    "scale": 1.0,
+    "events": {
+      "yellow_side": [
+        1.0,
+        1.4916666666666667
+      ],
+      "split": 6.741667,
+      "curb": 9.264583,
+      "bottom_edge_touch": 9.427083,
+      "ground_side": 10.1,
+      "ground_roof": 10.777083,
+      "stop": 13.516667,
+      "glass": [
+        1.5583333333333333,
+        9.283333333333333,
+        9.3,
+        10.775
+      ],
+      "component_detach": [
+        1.0333333333333334,
+        9.266666666666667,
+        9.275,
+        9.283333333333333,
+        10.775,
+        10.841666666666667
+      ]
+    },
+    "peak_linear": 0.690000057220459,
+    "physics_arrays": [
+      "ang_vel",
+      "axis",
+      "barrier_force",
+      "barrier_impulse",
+      "body_ground_force",
+      "body_ground_impulse",
+      "contact_force",
+      "contact_impulse",
+      "contact_kind",
+      "contact_normal",
+      "contact_point",
+      "fps",
+      "frame_count",
+      "lin_vel",
+      "pos",
+      "rot",
+      "scrape_force",
+      "scrape_impulse",
+      "steering",
+      "time",
+      "tyre_radius",
+      "vehicle_contact_force",
+      "vehicle_contact_impulse",
+      "vehicle_names",
+      "wheel_centres",
+      "wheel_compression",
+      "wheel_phase"
+    ],
+    "source_speed_mps": [
+      0.011836512014269829,
+      27.50244140625
+    ],
+    "max_compression_m": 0.20000000298023224
+  },
+  "slow": {
+    "duration_s": 89.58333333333334,
+    "scale": 5,
+    "events": {
+      "yellow_side": [
+        1.0,
+        1.4916666666666667
+      ],
+      "split": 6.741667,
+      "curb": 9.264583,
+      "bottom_edge_touch": 9.427083,
+      "ground_side": 10.1,
+      "ground_roof": 10.777083,
+      "stop": 13.516667,
+      "glass": [
+        1.5583333333333333,
+        9.283333333333333,
+        9.3,
+        10.775
+      ],
+      "component_detach": [
+        1.0333333333333334,
+        9.266666666666667,
+        9.275,
+        9.283333333333333,
+        10.775,
+        10.841666666666667
+      ]
+    },
+    "peak_linear": 0.6899999976158142,
+    "physics_arrays": [
+      "ang_vel",
+      "axis",
+      "barrier_force",
+      "barrier_impulse",
+      "body_ground_force",
+      "body_ground_impulse",
+      "contact_force",
+      "contact_impulse",
+      "contact_kind",
+      "contact_normal",
+      "contact_point",
+      "fps",
+      "frame_count",
+      "lin_vel",
+      "pos",
+      "rot",
+      "scrape_force",
+      "scrape_impulse",
+      "steering",
+      "time",
+      "tyre_radius",
+      "vehicle_contact_force",
+      "vehicle_contact_impulse",
+      "vehicle_names",
+      "wheel_centres",
+      "wheel_compression",
+      "wheel_phase"
+    ],
+    "source_speed_mps": [
+      0.011836512014269829,
+      27.50244140625
+    ],
+    "max_compression_m": 0.20000000298023224
+  },
+  "outputs": {
+    "action.flac": {
+      "sha256": "b211608c09afa4ea6d4aba2e079b0f3b7323d162bab6df19d8935f73edb98686",
+      "bytes": 2983407
+    },
+    "program.m4a": {
+      "sha256": "f738d4e06a7580febf128864f5316e4dcfd591fafcaf3daf9817a68fa37d63bd",
+      "bytes": 9632577
+    },
+    "slow.m4a": {
+      "sha256": "210bee926bde352c335285b8d4ecb37fc76e2b1906bc385491f5e8d0f6601aa2",
+      "bytes": 2868347
+    }
+  }
+}

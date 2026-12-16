@@ -1,0 +1,103 @@
+{
+  "schema": "runout-road-v1",
+  "axis": "world +X right, +Y forward, +Z up",
+  "main_deck_x_m": [
+    -5.12,
+    3.8
+  ],
+  "split_begin_y_m": 169.0,
+  "right_branch_x_m": [
+    -0.5,
+    19.0
+  ],
+  "right_branch_centreline_x_m": 16.9,
+  "yellow_centreline_yx_m": [
+    [
+      164.78,
+      0.61
+    ],
+    [
+      171.55,
+      0.57
+    ],
+    [
+      180.27,
+      0.59
+    ],
+    [
+      188.95,
+      1.01
+    ],
+    [
+      199.72,
+      2.4
+    ],
+    [
+      210.36,
+      4.51
+    ],
+    [
+      220.96,
+      6.89
+    ],
+    [
+      231.58,
+      9.25
+    ],
+    [
+      242.21,
+      11.52
+    ],
+    [
+      252.87,
+      13.69
+    ],
+    [
+      274.39,
+      16.6
+    ],
+    [
+      306.97,
+      16.91
+    ],
+    [
+      339.5,
+      16.89
+    ],
+    [
+      381.73,
+      16.9
+    ],
+    [
+      450.66,
+      16.9
+    ]
+  ],
+  "separator_wall_end_y_m": 234.5,
+  "separator_visual_taper_end_y_m": 236.5,
+  "runout_clear_zone_xy_m": [
+    [
+      -6.0,
+      234.5
+    ],
+    [
+      0.0,
+      275.0
+    ]
+  ],
+  "barrier": {
+    "left_wall_x_m": -5.12,
+    "nose_start_y_m": 227.1,
+    "ramp_end_y_m": 232.5,
+    "height_m": 0.9,
+    "ramp_inner_x_m": -4.44
+  },
+  "contact_kind": {
+    "1": "tyre/road or tyre/ramp support",
+    "2": "separator ramp",
+    "3": "separator vertical face",
+    "4": "body side/ground",
+    "5": "roof/ground",
+    "6": "vehicle/vehicle"
+  }
+}

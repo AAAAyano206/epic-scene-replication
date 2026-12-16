@@ -1,0 +1,86 @@
+{
+  "schema": "runout-v13-120hz-sound-validation-v1",
+  "passed": true,
+  "programme": {
+    "duration_s": 300.0,
+    "integrated_lufs": -16.4,
+    "true_peak_dbtp": -1.4,
+    "sha256": "f738d4e06a7580febf128864f5316e4dcfd591fafcaf3daf9817a68fa37d63bd"
+  },
+  "slow": {
+    "duration_s": 89.583333,
+    "integrated_lufs": -26.4,
+    "true_peak_dbtp": -1.5,
+    "sha256": "210bee926bde352c335285b8d4ecb37fc76e2b1906bc385491f5e8d0f6601aa2"
+  },
+  "action": {
+    "duration_s": 17.916667,
+    "sha256": "b211608c09afa4ea6d4aba2e079b0f3b7323d162bab6df19d8935f73edb98686"
+  },
+  "outside_target_correlation": [
+    {
+      "start_s": 20.0,
+      "correlation": 0.9999966
+    },
+    {
+      "start_s": 100.0,
+      "correlation": 0.9999586
+    },
+    {
+      "start_s": 170.0,
+      "correlation": 0.9999991
+    },
+    {
+      "start_s": 250.0,
+      "correlation": 0.9999973
+    }
+  ],
+  "dialogue_correlation": [
+    {
+      "start_s": 192.083333,
+      "end_s": 194.114333,
+      "correlation": 0.6923594
+    },
+    {
+      "start_s": 194.416667,
+      "end_s": 195.848667,
+      "correlation": 0.8545472
+    },
+    {
+      "start_s": 209.23,
+      "end_s": 209.666,
+      "correlation": 0.9459611
+    }
+  ],
+  "event_sync": {
+    "yellow_side": [
+      1.0,
+      1.4916666666666667
+    ],
+    "split": 6.741667,
+    "curb": 9.264583,
+    "bottom_edge_touch": 9.427083,
+    "ground_side": 10.1,
+    "ground_roof": 10.777083,
+    "stop": 13.516667,
+    "glass": [
+      1.5583333333333333,
+      9.283333333333333,
+      9.3,
+      10.775
+    ],
+    "component_detach": [
+      1.0333333333333334,
+      9.266666666666667,
+      9.275,
+      9.283333333333333,
+      10.775,
+      10.841666666666667
+    ]
+  },
+  "target_delta_dbfs": -17.312,
+  "boundary_derivative_ratios": {
+    "191.750000": 2.7747,
+    "209.666667": 0.7723
+  }
+}
