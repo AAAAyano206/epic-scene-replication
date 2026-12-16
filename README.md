@@ -2,6 +2,10 @@
 
 ## 观看《第二轨》
 
+**[《第二轨》五分钟复剪版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/watch.mp4)**　·　[一分钟重点片段](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/revision-minute.mp4)　·　[高清播放版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/revision-screen.mp4)
+
+原创虚构短片，采用人工智能生成画面与声音，可直接播放或下载。当前为研究剪辑，车损延续和翻滚受力仍未达到实拍标准。
+
 **[五分钟完整影片 · 第六版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-pickup/outputs/pickup-screen.mp4)**　·　[十一处同帧对照 · 88 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-directors-cut/outputs/eleven-cuts.mp4)
 
 原创虚构追逐短片，采用人工智能生成画面与声音。当前为研究剪辑，动作和连续性仍在返修。点击上方链接可在浏览器播放或下载，无需克隆项目。
