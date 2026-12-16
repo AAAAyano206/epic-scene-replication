@@ -34,7 +34,7 @@ output = apply(previous_bgr, current_bgr, next_bgr, "pass", 1.25)
 
 ## 实测和复跑
 
-输入是 [V10.2 高码率母版](../../2026-12-16-contact/outputs/guard.mp4)，SHA-256 为 `6f9e1e8d5365138c08611cad4f14bc926a87f0b1e2b359d99ad650e524f73990`。抽查格为 4584、4616、4774 和 4926。前后格按解码序号精确读取，包含一格带字幕样例和三格无字幕动作样例。完整时延和画面差值见 [`metrics.json`](metrics.json)。
+输入是 V10.2 高码率母版 `guard.mp4`，可通过[分卷索引](../../2026-12-16-rail/masters/index.json)还原，SHA-256 为 `6f9e1e8d5365138c08611cad4f14bc926a87f0b1e2b359d99ad650e524f73990`。抽查格为 4584、4616、4774 和 4926。前后格按解码序号精确读取，包含一格带字幕样例和三格无字幕动作样例。完整时延和画面差值见 [`metrics.json`](metrics.json)。
 
 ```sh
 cd research/2026-12-16-velocity/optics

@@ -2,6 +2,10 @@
 
 ## 观看《第二轨》
 
+**[11.1 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/velocity-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/velocity-watch.mp4)　·　[一分钟看摄影变化](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/reel.mp4)　·　[上旧下新同步对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/compare.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/action.mp4)　·　[四分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/slow/collision-quarter.mp4)
+
+先看 **01:30**，红车从远处驶来，擦过水边的镜头，留下卷起的纸片。**02:05** 蓝车从桥下掠过，**03:37** 两车缩小到港池和吊机之间。**03:11.75** 开始的碰撞保留连续动作。慢放由每秒 24 帧的底片插值。[完整台本](research/2026-12-16-velocity/timeline.md) · [导演复查及技术记录](research/2026-12-16-velocity/README.md)
+
 **[10.2 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/guard-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/guard-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-action.mp4)　·　[逐帧半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-half.mp4)　·　[9.4 和 10.2 同刻对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-compare.mp4)
 
 从 **03:09** 看蓝车抢先冲出，白条车撞到黄车左后，黄车挣脱，白条车爬上黄墩侧翻。**03:12.75** 能看到两车首次接触。红车靠岸时后窗百叶始终可见，尾翼挡住了玻璃下缘。[全片 121 镜与对白](research/2026-12-16-contact/guard-timeline.md) · [导演复核、返工与失败样例](research/2026-12-16-contact/README.md)
@@ -29,6 +33,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16**　[《第二轨》11.1 版](research/2026-12-16-velocity/README.md)新增三处大远景、两种轮胎特写和掠镜后的尾流。追逐段连续同源画面的中位时长从 2.31 秒降至 1.73 秒，最后一处桥面反打已修正。四分之一速保留 430 个原始时刻，碎件来源与受力仍待核实。跨模板待验证。
 
 **2026-12-16**　[《第二轨》10.2 版](research/2026-12-16-contact/README.md)把黄车的预警移到接触前 16 帧，按两次擦碰重混金属声。第 87 镜连续拍到逼近、接触、脱离。翻滚保留连续 226 帧。第 108 镜修掉了尾翼支座上一闪而过的黑痕。车底脱落的黑色碎件仍不能对应到原始安装点，俯拍仍有渲染感。跨模板待验证。
 

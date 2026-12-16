@@ -57,3 +57,6 @@ change(94,view(94,0,23,'先看两台车的尾灯，左蓝右黄'),
     take('wide-b',30,77,'拉到吊臂上空，远处还有整条码头，蓝黄两车沿泊位离开',102,53,count=77,style='wide',power=.93))
 # Preserve the round blue headlights and the fixed roofs throughout the three-lane pass.
 change(100,take('block',8,71,'正面反打，蓝车从画右、黄车从画左越过灰车，灰车落在中间车道',113,203,count=97,flip=True,style='pass',power=1.20,events=[[40,4,2,-.07,3.6],[56,-5,3,.08,2.6]]))
+# The last reverse must not reintroduce both foreground flanks on the wrong sides.
+# Start after they clear the active crop. The central chase car continues to recede.
+change(103,orig(103,first=93,count=60,beat='蓝黄两车已驶出画框，灰车独自留在主桥中央，逐渐落远',style='wide'))

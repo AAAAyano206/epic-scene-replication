@@ -39,6 +39,16 @@ if (tmp/'rollover.mp4').exists():
     assert sequence==picture[4602:5032], [k for k,(a,b) in enumerate(zip(sequence,picture[4602:5032]))if a!=b][:10]
     evidence.update(quarter_speed_input_sha256=sha(tmp/'rollover.mp4'),matched_collision_packets=len(sequence))
     assert evidence['quarter_speed_input_sha256'] in (d/'slow/README.md').read_text()
+if (tmp/'review.mp4').exists():
+    review=dump(tmp/'review.mp4')
+    changed=[i for i,(u,v) in enumerate(zip(review,picture)) if u!=v]
+    assert len(review)==len(picture) and changed==list(range(5981,6041))
+    evidence.update(before_reverse_sha256=sha(tmp/'review.mp4'),changed_only=[5981,6041],unchanged_frames=7140)
+def soundhash(f):
+    return sp.check_output(['ffmpeg','-nostdin','-v','error','-i',f,'-map','0:a:0','-c','copy','-f','hash','-hash','sha256','-'],text=True).strip()
+hashes={soundhash(f) for f in [master,d/'sound/program.m4a',d/'outputs/velocity-screen.mp4',d/'outputs/velocity-watch.mp4']}
+assert len(hashes)==1, hashes
+evidence['identical_audio_payload']=hashes.pop()
 print(evidence,flush=True)
 prints=[('outputs/velocity',7200,True),('outputs/velocity-screen',7200,True),('outputs/velocity-watch',7200,True),
         ('outputs/reel',1440,True),('outputs/compare',1440,False),('outputs/action',430,True),('slow/collision-quarter',1720,False)]
