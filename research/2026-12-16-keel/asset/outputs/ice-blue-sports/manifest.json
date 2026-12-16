@@ -1,0 +1,675 @@
+{
+  "name": "ice-blue-sports",
+  "source": ".runtime/aftershock/hero-import.glb",
+  "source_name": "Ferrari 458 Italia by vicent091036 via Three.js, modified local derivative",
+  "source_url": "https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6",
+  "source_sha256": "9af9cbc7eb3d45de5dcbd39a3dc91bb764610a3d7b7390a59e2d9acf2dad1341",
+  "license": "CC-BY-4.0",
+  "attribution": "Ferrari 458 Italia by vicent091036 via Three.js; modified geometry, materials and scale; CC BY 4.0",
+  "coordinate_convention": "+X right,+Y front,+Z up; metres; ground z=0",
+  "target": {
+    "bounds": [
+      [
+        -0.95,
+        -2.12,
+        0.0
+      ],
+      [
+        0.95,
+        2.18,
+        1.27
+      ]
+    ],
+    "axles": {
+      "front": 1.35,
+      "rear": -1.32
+    },
+    "wheel_x": 0.79,
+    "wheel_radius": 0.329,
+    "wheel_centers": {
+      "fl": [
+        -0.79,
+        1.35,
+        0.329
+      ],
+      "fr": [
+        0.79,
+        1.35,
+        0.329
+      ],
+      "rl": [
+        -0.79,
+        -1.32,
+        0.329
+      ],
+      "rr": [
+        0.79,
+        -1.32,
+        0.329
+      ]
+    }
+  },
+  "mesh": {
+    "vertices": 1076364,
+    "triangles": 358788,
+    "bounds": [
+      [
+        -0.949999988079071,
+        -2.1199982166290283,
+        0.0
+      ],
+      [
+        0.9499891400337219,
+        2.179994583129883,
+        1.2699912786483765
+      ]
+    ],
+    "uv_coverage": 0.2662519370770483,
+    "surfaces": {
+      "trim": 45420,
+      "paint": 241698,
+      "brake": 44064,
+      "glass": 108864,
+      "rim": 197202,
+      "interior": 338586,
+      "metal": 71736,
+      "tire": 23358,
+      "light_front": 5436
+    },
+    "damage_zones": {
+      "rigid": 202795,
+      "roof": 99330,
+      "side_left": 83052,
+      "front_crush": 138057,
+      "side_right": 77428,
+      "rear_crush": 233326,
+      "wheel_rr": 53880,
+      "wheel_rl": 53880,
+      "wheel_fl": 53880,
+      "wheel_fr": 53880,
+      "glass": 26856
+    },
+    "parts": [
+      {
+        "id": 0,
+        "name": "blue",
+        "wheel": null,
+        "vertex_start": 0,
+        "vertex_count": 216,
+        "surface_triangles": {
+          "trim": 72
+        }
+      },
+      {
+        "id": 1,
+        "name": "body",
+        "wheel": null,
+        "vertex_start": 216,
+        "vertex_count": 241698,
+        "surface_triangles": {
+          "paint": 80566
+        }
+      },
+      {
+        "id": 2,
+        "name": "brake",
+        "wheel": "rr",
+        "vertex_start": 241914,
+        "vertex_count": 11016,
+        "surface_triangles": {
+          "brake": 3672
+        }
+      },
+      {
+        "id": 3,
+        "name": "brake.001",
+        "wheel": "rl",
+        "vertex_start": 252930,
+        "vertex_count": 11016,
+        "surface_triangles": {
+          "brake": 3672
+        }
+      },
+      {
+        "id": 4,
+        "name": "brake.002",
+        "wheel": "fl",
+        "vertex_start": 263946,
+        "vertex_count": 11016,
+        "surface_triangles": {
+          "brake": 3672
+        }
+      },
+      {
+        "id": 5,
+        "name": "brake.003",
+        "wheel": "fr",
+        "vertex_start": 274962,
+        "vertex_count": 11016,
+        "surface_triangles": {
+          "brake": 3672
+        }
+      },
+      {
+        "id": 6,
+        "name": "brakes",
+        "wheel": null,
+        "vertex_start": 285978,
+        "vertex_count": 42516,
+        "surface_triangles": {
+          "glass": 14172
+        }
+      },
+      {
+        "id": 7,
+        "name": "carbon fibre",
+        "wheel": null,
+        "vertex_start": 328494,
+        "vertex_count": 3444,
+        "surface_triangles": {
+          "trim": 1148
+        }
+      },
+      {
+        "id": 8,
+        "name": "carbon_fibre_trim",
+        "wheel": null,
+        "vertex_start": 331938,
+        "vertex_count": 29268,
+        "surface_triangles": {
+          "rim": 9756
+        }
+      },
+      {
+        "id": 9,
+        "name": "carpet",
+        "wheel": null,
+        "vertex_start": 361206,
+        "vertex_count": 1572,
+        "surface_triangles": {
+          "interior": 524
+        }
+      },
+      {
+        "id": 10,
+        "name": "centre",
+        "wheel": "rr",
+        "vertex_start": 362778,
+        "vertex_count": 168,
+        "surface_triangles": {
+          "rim": 56
+        }
+      },
+      {
+        "id": 11,
+        "name": "centre.001",
+        "wheel": "rl",
+        "vertex_start": 362946,
+        "vertex_count": 168,
+        "surface_triangles": {
+          "rim": 56
+        }
+      },
+      {
+        "id": 12,
+        "name": "centre.002",
+        "wheel": "fl",
+        "vertex_start": 363114,
+        "vertex_count": 168,
+        "surface_triangles": {
+          "rim": 56
+        }
+      },
+      {
+        "id": 13,
+        "name": "centre.003",
+        "wheel": "fr",
+        "vertex_start": 363282,
+        "vertex_count": 168,
+        "surface_triangles": {
+          "rim": 56
+        }
+      },
+      {
+        "id": 14,
+        "name": "chrome",
+        "wheel": null,
+        "vertex_start": 363450,
+        "vertex_count": 55704,
+        "surface_triangles": {
+          "metal": 18568
+        }
+      },
+      {
+        "id": 15,
+        "name": "glass",
+        "wheel": null,
+        "vertex_start": 419154,
+        "vertex_count": 26856,
+        "surface_triangles": {
+          "glass": 8952
+        }
+      },
+      {
+        "id": 16,
+        "name": "grills",
+        "wheel": null,
+        "vertex_start": 446010,
+        "vertex_count": 4704,
+        "surface_triangles": {
+          "tire": 1568
+        }
+      },
+      {
+        "id": 17,
+        "name": "interior_dark",
+        "wheel": null,
+        "vertex_start": 450714,
+        "vertex_count": 59817,
+        "surface_triangles": {
+          "interior": 19939
+        }
+      },
+      {
+        "id": 18,
+        "name": "interior_light",
+        "wheel": null,
+        "vertex_start": 510531,
+        "vertex_count": 157602,
+        "surface_triangles": {
+          "interior": 52534
+        }
+      },
+      {
+        "id": 19,
+        "name": "leather",
+        "wheel": null,
+        "vertex_start": 668133,
+        "vertex_count": 65880,
+        "surface_triangles": {
+          "interior": 21960
+        }
+      },
+      {
+        "id": 20,
+        "name": "leds",
+        "wheel": null,
+        "vertex_start": 734013,
+        "vertex_count": 5436,
+        "surface_triangles": {
+          "light_front": 1812
+        }
+      },
+      {
+        "id": 21,
+        "name": "lights",
+        "wheel": null,
+        "vertex_start": 739449,
+        "vertex_count": 1920,
+        "surface_triangles": {
+          "glass": 640
+        }
+      },
+      {
+        "id": 22,
+        "name": "lights_red",
+        "wheel": null,
+        "vertex_start": 741369,
+        "vertex_count": 36060,
+        "surface_triangles": {
+          "glass": 12020
+        }
+      },
+      {
+        "id": 23,
+        "name": "metal",
+        "wheel": null,
+        "vertex_start": 777429,
+        "vertex_count": 16032,
+        "surface_triangles": {
+          "metal": 5344
+        }
+      },
+      {
+        "id": 24,
+        "name": "nuts",
+        "wheel": "rr",
+        "vertex_start": 793461,
+        "vertex_count": 1266,
+        "surface_triangles": {
+          "rim": 422
+        }
+      },
+      {
+        "id": 25,
+        "name": "nuts.001",
+        "wheel": "rl",
+        "vertex_start": 794727,
+        "vertex_count": 1266,
+        "surface_triangles": {
+          "rim": 422
+        }
+      },
+      {
+        "id": 26,
+        "name": "nuts.002",
+        "wheel": "fl",
+        "vertex_start": 795993,
+        "vertex_count": 1266,
+        "surface_triangles": {
+          "rim": 422
+        }
+      },
+      {
+        "id": 27,
+        "name": "nuts.003",
+        "wheel": "fr",
+        "vertex_start": 797259,
+        "vertex_count": 1266,
+        "surface_triangles": {
+          "rim": 422
+        }
+      },
+      {
+        "id": 28,
+        "name": "plastic_gray",
+        "wheel": null,
+        "vertex_start": 798525,
+        "vertex_count": 41760,
+        "surface_triangles": {
+          "trim": 13920
+        }
+      },
+      {
+        "id": 29,
+        "name": "rim_fl",
+        "wheel": "fl",
+        "vertex_start": 840285,
+        "vertex_count": 10470,
+        "surface_triangles": {
+          "rim": 3490
+        }
+      },
+      {
+        "id": 30,
+        "name": "rim_fr",
+        "wheel": "fr",
+        "vertex_start": 850755,
+        "vertex_count": 10470,
+        "surface_triangles": {
+          "rim": 3490
+        }
+      },
+      {
+        "id": 31,
+        "name": "rim_rl",
+        "wheel": "rl",
+        "vertex_start": 861225,
+        "vertex_count": 10470,
+        "surface_triangles": {
+          "rim": 3490
+        }
+      },
+      {
+        "id": 32,
+        "name": "rim_rr",
+        "wheel": "rr",
+        "vertex_start": 871695,
+        "vertex_count": 10470,
+        "surface_triangles": {
+          "rim": 3490
+        }
+      },
+      {
+        "id": 33,
+        "name": "steering_carbon",
+        "wheel": null,
+        "vertex_start": 882165,
+        "vertex_count": 16896,
+        "surface_triangles": {
+          "interior": 5632
+        }
+      },
+      {
+        "id": 34,
+        "name": "steering_centre",
+        "wheel": null,
+        "vertex_start": 899061,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "rim": 108
+        }
+      },
+      {
+        "id": 35,
+        "name": "steering_column",
+        "wheel": null,
+        "vertex_start": 899385,
+        "vertex_count": 12330,
+        "surface_triangles": {
+          "interior": 4110
+        }
+      },
+      {
+        "id": 36,
+        "name": "steering_leather",
+        "wheel": null,
+        "vertex_start": 911715,
+        "vertex_count": 24432,
+        "surface_triangles": {
+          "interior": 8144
+        }
+      },
+      {
+        "id": 37,
+        "name": "steering_metal",
+        "wheel": null,
+        "vertex_start": 936147,
+        "vertex_count": 57,
+        "surface_triangles": {
+          "interior": 19
+        }
+      },
+      {
+        "id": 38,
+        "name": "steering_red_lights",
+        "wheel": null,
+        "vertex_start": 936204,
+        "vertex_count": 1512,
+        "surface_triangles": {
+          "glass": 504
+        }
+      },
+      {
+        "id": 39,
+        "name": "steering_trim",
+        "wheel": null,
+        "vertex_start": 937716,
+        "vertex_count": 138,
+        "surface_triangles": {
+          "rim": 46
+        }
+      },
+      {
+        "id": 40,
+        "name": "tire",
+        "wheel": "rr",
+        "vertex_start": 937854,
+        "vertex_count": 3600,
+        "surface_triangles": {
+          "tire": 1200
+        }
+      },
+      {
+        "id": 41,
+        "name": "tire.001",
+        "wheel": "rl",
+        "vertex_start": 941454,
+        "vertex_count": 3600,
+        "surface_triangles": {
+          "tire": 1200
+        }
+      },
+      {
+        "id": 42,
+        "name": "tire.002",
+        "wheel": "fl",
+        "vertex_start": 945054,
+        "vertex_count": 3600,
+        "surface_triangles": {
+          "tire": 1200
+        }
+      },
+      {
+        "id": 43,
+        "name": "tire.003",
+        "wheel": "fr",
+        "vertex_start": 948654,
+        "vertex_count": 3600,
+        "surface_triangles": {
+          "tire": 1200
+        }
+      },
+      {
+        "id": 44,
+        "name": "trim",
+        "wheel": null,
+        "vertex_start": 952254,
+        "vertex_count": 9762,
+        "surface_triangles": {
+          "rim": 3254
+        }
+      },
+      {
+        "id": 45,
+        "name": "wheel",
+        "wheel": "rr",
+        "vertex_start": 962016,
+        "vertex_count": 27360,
+        "surface_triangles": {
+          "rim": 9120
+        }
+      },
+      {
+        "id": 46,
+        "name": "wheel.001",
+        "wheel": "rl",
+        "vertex_start": 989376,
+        "vertex_count": 27360,
+        "surface_triangles": {
+          "rim": 9120
+        }
+      },
+      {
+        "id": 47,
+        "name": "wheel.002",
+        "wheel": "fl",
+        "vertex_start": 1016736,
+        "vertex_count": 27360,
+        "surface_triangles": {
+          "rim": 9120
+        }
+      },
+      {
+        "id": 48,
+        "name": "wheel.003",
+        "wheel": "fr",
+        "vertex_start": 1044096,
+        "vertex_count": 27360,
+        "surface_triangles": {
+          "rim": 9120
+        }
+      },
+      {
+        "id": 49,
+        "name": "wipers",
+        "wheel": null,
+        "vertex_start": 1071456,
+        "vertex_count": 4254,
+        "surface_triangles": {
+          "tire": 1418
+        }
+      },
+      {
+        "id": 50,
+        "name": "yellow_trim",
+        "wheel": null,
+        "vertex_start": 1075710,
+        "vertex_count": 654,
+        "surface_triangles": {
+          "rim": 218
+        }
+      }
+    ]
+  },
+  "semantic_tables": {
+    "surface": [
+      "paint",
+      "stripe",
+      "glass",
+      "tire",
+      "rim",
+      "brake",
+      "light_front",
+      "light_rear",
+      "underbody",
+      "interior",
+      "trim",
+      "metal"
+    ],
+    "damage_zone": [
+      "rigid",
+      "front_crush",
+      "rear_crush",
+      "side_left",
+      "side_right",
+      "roof",
+      "glass",
+      "wheel_fl",
+      "wheel_fr",
+      "wheel_rl",
+      "wheel_rr",
+      "right_front_corner",
+      "left_front_corner",
+      "front_bumper",
+      "left_sill",
+      "roof_left",
+      "windscreen"
+    ]
+  },
+  "structure_interface": {
+    "cage_bounds": null,
+    "undertray_z": null,
+    "binding": "damage_zone_id is stable per render vertex; cage weights are owned by the structure stage"
+  },
+  "shader_overlays": {
+    "twin_white_stripes": {
+      "enabled": false,
+      "local_x_centers": [
+        -0.145,
+        0.145
+      ],
+      "width_m": 0.13,
+      "material_surface": "stripe",
+      "note": "actual hood and roof stripe geometry is also included"
+    }
+  },
+  "limitations": [
+    "licensed Ferrari-derived proxy for distant shots; not a Porsche model and must not be labelled as one",
+    "source has UV coordinates but no embedded image textures; PBR palette is reconstructed from source materials"
+  ],
+  "outputs": {
+    "render-mesh.npz": {
+      "bytes": 7349993,
+      "sha256": "5b8a7bcc571d3ca3daf409041631d4711be1a4825191e9ec0c0da294d08d8d8d"
+    },
+    "pbr-palette.png": {
+      "bytes": 153,
+      "sha256": "6368cfc9aa938a7d9d37450cb1ef1c30debeb859d42f0d8d40f871bf3814ec2c"
+    },
+    "materials.json": {
+      "bytes": 6714,
+      "sha256": "d47126b37753bfdc58a0698d2a2127970b2f765cc4e90838242ac7be8ba9052b"
+    }
+  }
+}
