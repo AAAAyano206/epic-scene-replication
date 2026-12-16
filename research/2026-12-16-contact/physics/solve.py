@@ -89,7 +89,7 @@ class Instant:
     normal_force_n: float
     normal_impulse_ns: float
     dissipated_j: float
-    anchor_distance_m: float
+    centre_distance_m: float
 
 
 @dataclass
@@ -376,7 +376,7 @@ def _snapshot(
         normal_force_n=float(details["force"]),
         normal_impulse_ns=float(details["impulse"]),
         dissipated_j=float(details["dissipated"]),
-        anchor_distance_m=float(details["distance"]),
+        centre_distance_m=float(details["distance"]),
     )
 
 
@@ -430,4 +430,3 @@ def solve(dt: float = 1.0 / 2400.0, frames: int = 158, fps: float = 24.0) -> Res
         events.append({"type": "contact_open_at_end", "time_s": total_steps * dt})
     events.append({"type": "peak_force", "time_s": peak_time, "force_n": peak_force})
     return Result(samples, events, dt)
-

@@ -70,7 +70,7 @@ def _frame_payload(index: int, instant: Instant, black: Any, yellow: Any, prior_
         "contact": {
             "active": instant.contact_active,
             "geometry": contact_geometry,
-            "centre_distance_m": _number(instant.anchor_distance_m),
+            "centre_distance_m": _number(instant.centre_distance_m),
             "penetration_m": _number(instant.penetration_m),
             "elastic_crush_m": _number(instant.elastic_crush_m),
             "permanent_crush_m": {
@@ -191,4 +191,3 @@ if __name__ == "__main__":
     payload = export(result)
     validate(payload)
     print(json.dumps(payload["summary"], ensure_ascii=False, indent=2))
-

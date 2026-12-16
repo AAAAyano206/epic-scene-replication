@@ -46,6 +46,11 @@ class ContactPhysicsTests(unittest.TestCase):
         self.assertGreater(black.contact_anchor_local_m[1], 0.0)
         self.assertLess(yellow.contact_anchor_local_m[0], 0.0)
         self.assertLess(yellow.contact_anchor_local_m[1], 0.0)
+        first = next(sample for sample in self.result.samples if sample.contact_active)
+        self.assertGreater(first.black_contact_local_m[0], 0.90)
+        self.assertGreater(first.black_contact_local_m[1], 1.80)
+        self.assertLess(first.yellow_contact_local_m[0], -0.85)
+        self.assertLess(first.yellow_contact_local_m[1], -1.10)
 
     def test_yellow_escapes_forward_without_crossing_lanes(self) -> None:
         last = self.result.samples[-1]
@@ -85,4 +90,3 @@ class ContactPhysicsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
