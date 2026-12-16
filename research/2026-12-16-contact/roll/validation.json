@@ -1,0 +1,42 @@
+{
+  "output_sha256": "a951d61f48dc22541b1f756681d72ca31f9564cddad57919fd758d67a767ca3d",
+  "reference_sha256": "4c0d23a10bddb624394b70db25a73e5773be408fa380f202f5a1b8277932feac",
+  "pass1_sha256": "37920381f342572b8dbe66acb67584a998104cb3a933cdb526a37349846cf5e9",
+  "probes": {
+    "roll-wide.mp4": {
+      "width": 1638,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "9.416667",
+      "nb_frames": "226"
+    },
+    "pass1.mp4": {
+      "width": 1638,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "9.416667",
+      "nb_frames": "226"
+    },
+    "roll.mp4": {
+      "width": 1638,
+      "height": 768,
+      "r_frame_rate": "24/1",
+      "duration": "9.416667",
+      "nb_frames": "226"
+    }
+  },
+  "decoded_frames": 226,
+  "first_frame_psnr_db": 99.0,
+  "pre_repair_min_psnr_db": 45.0182,
+  "pre_repair_mean_psnr_db": 86.7318,
+  "protected_car_min_psnr_db": 41.7762,
+  "late_wall_cyan_pixels_peak": {
+    "pass1": 8011,
+    "final": 5508
+  },
+  "late_wall_cyan_pixels_mean": {
+    "pass1": 4998.511,
+    "final": 3867.011
+  },
+  "interpretation": "PSNR differences before frame 96 are H.264 generation differences. Final late-wall cyan is measured against pass 1 to catch foreground streaks pasted onto concrete."
+}

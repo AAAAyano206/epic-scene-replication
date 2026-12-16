@@ -1,0 +1,79 @@
+{
+  "question": "Can shot 89 retain a fixed, thick yellow barrier and trace debris to observed contact without changing time?",
+  "pass": 1,
+  "source": "research/2026-12-16-structure/outputs/impact-held.mp4",
+  "source_sha256": "a9a0b27ee27f0bf86826793ed8f78ff7501c78b81a62ef96ff7c0bad07f82ce9",
+  "wide_reference_sha256": "4c0d23a10bddb624394b70db25a73e5773be408fa380f202f5a1b8277932feac",
+  "fragment_config_sha256": "4e043a0d1daf13ffd8e0ed192feb865531df54a77788349813c4ff1d410534f4",
+  "structure_log_sha256": "5624adf3494dc3c3c751d1015b3b150fffb78f66d778933eba636df595b96d7e",
+  "output": "pass1.mp4",
+  "output_sha256": "37920381f342572b8dbe66acb67584a998104cb3a933cdb526a37349846cf5e9",
+  "probe": {
+    "width": 1638,
+    "height": 768,
+    "r_frame_rate": "24/1",
+    "duration": "9.416667",
+    "nb_frames": "226"
+  },
+  "active_first": 96,
+  "full_repair": 108,
+  "geometry": "fixed barrier face, top bevel, return plane and road-contact shadow reconstructed from opening frames",
+  "composite": "same-frame vehicle foreground restored over the wall; prior structure deformation and contact-seeded debris retained",
+  "not_claimed": "no shell fracture, concrete fracture, tyre model or new material-break simulation",
+  "samples": [
+    {
+      "frame": 0,
+      "temporal": 0.0,
+      "wall_pixels": 0.0,
+      "foreground_pixels": 0.0
+    },
+    {
+      "frame": 95,
+      "temporal": 0.0,
+      "wall_pixels": 0.0,
+      "foreground_pixels": 0.0
+    },
+    {
+      "frame": 96,
+      "temporal": 0.0,
+      "wall_pixels": 0.0,
+      "foreground_pixels": 0.0
+    },
+    {
+      "frame": 103,
+      "temporal": 0.6238,
+      "wall_pixels": 127041.0,
+      "foreground_pixels": 2909.0
+    },
+    {
+      "frame": 108,
+      "temporal": 1.0,
+      "wall_pixels": 127160.0,
+      "foreground_pixels": 2892.0
+    },
+    {
+      "frame": 120,
+      "temporal": 1.0,
+      "wall_pixels": 127160.0,
+      "foreground_pixels": 3858.0
+    },
+    {
+      "frame": 129,
+      "temporal": 1.0,
+      "wall_pixels": 127160.0,
+      "foreground_pixels": 3546.0
+    },
+    {
+      "frame": 160,
+      "temporal": 1.0,
+      "wall_pixels": 127160.0,
+      "foreground_pixels": 17867.0
+    },
+    {
+      "frame": 225,
+      "temporal": 1.0,
+      "wall_pixels": 127160.0,
+      "foreground_pixels": 15327.0
+    }
+  ]
+}
