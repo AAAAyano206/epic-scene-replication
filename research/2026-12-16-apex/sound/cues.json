@@ -1,0 +1,48 @@
+{
+  "schema": "apex-v12-contact-sound-v1",
+  "picture_fps": 24,
+  "sample_rate": 48000,
+  "programme_duration_frames": 7200,
+  "base_programme": "research/2026-12-16-velocity/sound/program.m4a",
+  "clean_contact_mix": ".runtime/contact10/audio/mix.wav",
+  "physics_96hz": "research/2026-12-16-apex/physics/shot-087-96hz.json",
+  "events": [
+    {
+      "name": "yellow-onboard-drain",
+      "absolute_frame": 4386,
+      "duration_frames": 24,
+      "kind": "shoulder-drain",
+      "seam_local_frame": 13,
+      "pan_start": 0.08,
+      "pan_end": 0.42,
+      "gain_db": -17.5
+    },
+    {
+      "name": "shot-087-body-squeeze",
+      "shot": 87,
+      "absolute_frame": 4602,
+      "duration_frames": 158,
+      "kind": "physics-contact",
+      "physics_fps": 96,
+      "expected_active_intervals_96hz": [[96, 125], [143, 151]],
+      "main_contact_local_frames": [24, 31],
+      "secondary_contact_local_frames": [36, 37],
+      "gain_db": -12.0,
+      "dialogue_duck_db": {"low": -4.0, "mid_high": -9.0}
+    }
+  ],
+  "quarter_speed": {
+    "source_event": "shot-087-body-squeeze",
+    "time_scale": 4,
+    "duration_frames_at_24fps": 632,
+    "duration_seconds": 26.333333333,
+    "dialogue": false
+  },
+  "constraints": {
+    "max_threads": 2,
+    "true_peak_target_dbtp": -1.5,
+    "no_external_assets": true,
+    "preserve_programme_duration_seconds": 300,
+    "preserve_dialogue_timing": true
+  }
+}

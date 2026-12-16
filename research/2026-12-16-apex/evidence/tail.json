@@ -1,0 +1,185 @@
+{
+  "source": {
+    "path": "research/2026-12-16-apex/outputs/apex.mp4",
+    "sha256": "d61f5e7448bc8e26495598bd9a0e130fd262ab3c1acf08dcfb166314f4073257",
+    "frames": 7200,
+    "fps": "24/1",
+    "size": [
+      1920,
+      900
+    ]
+  },
+  "source_ranges_inclusive": [
+    [
+      4760,
+      4805
+    ],
+    [
+      4806,
+      5031
+    ]
+  ],
+  "source_timeline_offset": 0,
+  "source_local_ranges_inclusive": [
+    [
+      4760,
+      4805
+    ],
+    [
+      4806,
+      5031
+    ]
+  ],
+  "source_selected_frames": 272,
+  "output": {
+    "path": ".runtime/apex12/tail.mp4",
+    "sha256": "cea8c07696006b370941dccaad5699b1ad1f0949ec0253d8ae4480b87de8c2d6",
+    "frames": 1088,
+    "fps": "24/1",
+    "duration_s": 45.333333,
+    "size": [
+      1920,
+      900
+    ],
+    "audio": false
+  },
+  "method": {
+    "name": "OpenCV DIS bidirectional dense optical flow",
+    "flow_size": [
+      960,
+      450
+    ],
+    "render_size": [
+      1920,
+      900
+    ],
+    "intermediate_times": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "occlusion_weight": "forward-backward consistency confidence",
+    "cut_policy": "no interpolation across cuts; hold each terminal source frame for four output frames",
+    "encoder": "libx264 slow CRF 14 yuv420p"
+  },
+  "elapsed_s": 146.044,
+  "sampled_pair_metrics": [
+    {
+      "shot": 87,
+      "source_pair": [
+        4776,
+        4777
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 83.8219,
+      "forward_backward_confidence_mean": 0.6637
+    },
+    {
+      "shot": 87,
+      "source_pair": [
+        4800,
+        4801
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 5.4268,
+      "forward_backward_confidence_mean": 0.9356
+    },
+    {
+      "shot": 87,
+      "source_pair": [
+        4804,
+        4805
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 6.8913,
+      "forward_backward_confidence_mean": 0.9177
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4824,
+        4825
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 7.9339,
+      "forward_backward_confidence_mean": 0.8013
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4848,
+        4849
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 10.0672,
+      "forward_backward_confidence_mean": 0.7228
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4872,
+        4873
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 4.9432,
+      "forward_backward_confidence_mean": 0.8263
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4896,
+        4897
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 5.2548,
+      "forward_backward_confidence_mean": 0.814
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4920,
+        4921
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 19.0478,
+      "forward_backward_confidence_mean": 0.6612
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4944,
+        4945
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 5.3671,
+      "forward_backward_confidence_mean": 0.8331
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4968,
+        4969
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 1.1907,
+      "forward_backward_confidence_mean": 0.9435
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        4992,
+        4993
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 4.4948,
+      "forward_backward_confidence_mean": 0.8279
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        5016,
+        5017
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 0.7637,
+      "forward_backward_confidence_mean": 0.9698
+    },
+    {
+      "shot": 88,
+      "source_pair": [
+        5030,
+        5031
+      ],
+      "flow_magnitude_p95_low_resolution_pixels": 1.2373,
+      "forward_backward_confidence_mean": 0.9573
+    }
+  ]
+}

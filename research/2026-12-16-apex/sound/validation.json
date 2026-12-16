@@ -1,0 +1,55 @@
+{
+  "schema": "apex-v12-contact-sound-validation-v1",
+  "passed": true,
+  "programme": {
+    "duration_s": 300.0,
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "integrated_lufs": -16.1,
+    "true_peak_dbtp": -1.4,
+    "sha256": "a84f3022018ef90d970498e70f1bc88357deb7e1ab140c08888d68461d7216e9"
+  },
+  "quarter": {
+    "duration_s": 26.333333,
+    "sha256": "722c3d8eba8b61bdb0ff1ef3fe7ff2ecfaa6ae076a700afd5e4d19b8bdaad43f"
+  },
+  "ab": {
+    "duration_s": 13.166667,
+    "sha256": "b0e5ddbc9049fc97b76eea8493f0ae8e21aa5ed1751a7af50bb81685b04d9a4f"
+  },
+  "outside_target_correlation": [
+    {
+      "start_s": 20.0,
+      "correlation": 0.9999988
+    },
+    {
+      "start_s": 100.0,
+      "correlation": 0.9999878
+    },
+    {
+      "start_s": 250.0,
+      "correlation": 0.9999912
+    }
+  ],
+  "target_delta_dbfs": {
+    "drain": -33.525,
+    "shot_087": -30.981
+  },
+  "dialogue_rms_margin_db": [
+    15.43,
+    21.517
+  ],
+  "contact_effect_peak_time_s": 1.017187,
+  "secondary_contact_over_late_bed_db": 8.207,
+  "energy_above_8khz_db_relative": {
+    "contact": -81.193,
+    "drain": -62.608
+  },
+  "boundary_derivative_ratios": {
+    "182.750000": 0.4784,
+    "183.750000": 0.631,
+    "191.750000": 0.7543,
+    "198.333333": 0.9203
+  }
+}

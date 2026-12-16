@@ -1,0 +1,102 @@
+{
+  "schema": "apex-v12-contact-sound-build-v1",
+  "seed": 12121687,
+  "threads": 2,
+  "inputs": {
+    "base_programme": {
+      "path": "research/2026-12-16-velocity/sound/program.m4a",
+      "sha256": "741d3b558623e9f6961669df7865bab3a32f7e5350262d5b9b81752e4e16e357"
+    },
+    "clean_contact_mix": {
+      "path": ".runtime/contact10/audio/mix.wav",
+      "available": true,
+      "sha256": "b4bed5ec2d22993247c4b77da59089d889b8101bbd693e60b7561d69c2770208"
+    },
+    "clean_local_beds": [
+      {
+        "path": "research/2026-12-16-apex/sound/drain-clean-base.flac",
+        "sha256": "076eebe3dab82cd94d5e47844fab173da95e15e18911ac1c5544c2fa4b66061a"
+      },
+      {
+        "path": "research/2026-12-16-apex/sound/shot87-clean-base.flac",
+        "sha256": "873cd3b30c612b17ae6ae7d81a680f81dda42fbeecef52e2a20c8a3f271077b4"
+      }
+    ],
+    "physics_96hz": {
+      "path": "research/2026-12-16-apex/physics/shot-087-96hz.json",
+      "sha256": "bf59e757c15a4f584a3ebdbb42cb177971ead609ca00e8419f3cb3e6649d0863"
+    },
+    "cues": {
+      "path": "research/2026-12-16-apex/sound/cues.json",
+      "sha256": "c833f876802abba42c243df6f9c5ce4c9d94fdad41cf530b1059722517ddc2db"
+    }
+  },
+  "timing": {
+    "drain_absolute_frames": [
+      4386,
+      4409
+    ],
+    "shot_087_absolute_frames": [
+      4602,
+      4759
+    ],
+    "first_contact_absolute_seconds": 192.744583333,
+    "second_contact_absolute_seconds": 193.237083333,
+    "quarter_first_contact_seconds": 3.978333332
+  },
+  "render": {
+    "drain": {
+      "duration_s": 1.0,
+      "seam_s": 0.5416666666666666,
+      "rms_dbfs": -34.932,
+      "peak_dbfs": -16.275
+    },
+    "contact": {
+      "duration_s": 6.583333333333333,
+      "time_scale": 1.0,
+      "first_contact_s": 0.994583333,
+      "second_contact_s": 1.487083333,
+      "peak_force_n": 29131.9765625,
+      "rms_dbfs": -37.406,
+      "peak_dbfs": -11.0,
+      "physics_samples": 632
+    },
+    "quarter": {
+      "duration_s": 26.333333333333332,
+      "time_scale": 4.0,
+      "first_contact_s": 3.978333332,
+      "second_contact_s": 5.948333332,
+      "peak_force_n": 29131.9765625,
+      "rms_dbfs": -32.687,
+      "peak_dbfs": -5.583,
+      "physics_samples": 632
+    }
+  },
+  "outputs": [
+    {
+      "path": "research/2026-12-16-apex/sound/program.m4a",
+      "sha256": "a84f3022018ef90d970498e70f1bc88357deb7e1ab140c08888d68461d7216e9",
+      "bytes": 9630060
+    },
+    {
+      "path": "research/2026-12-16-apex/sound/ab.mp4",
+      "sha256": "b0e5ddbc9049fc97b76eea8493f0ae8e21aa5ed1751a7af50bb81685b04d9a4f",
+      "bytes": 7422128
+    },
+    {
+      "path": "research/2026-12-16-apex/sound/contact-sfx.flac",
+      "sha256": "a43155cd842af32f9e7345736c348ca3722bd3529d58265fa80c12ad0052a88e",
+      "bytes": 378006
+    },
+    {
+      "path": "research/2026-12-16-apex/sound/drain-sfx.flac",
+      "sha256": "35955bca845ecc541465fa65a9a7a2c838248e1b5e8ed9ae13cd7ac04f7eb4e9",
+      "bytes": 117280
+    },
+    {
+      "path": "research/2026-12-16-apex/sound/contact-quarter.m4a",
+      "sha256": "722c3d8eba8b61bdb0ff1ef3fe7ff2ecfaa6ae076a700afd5e4d19b8bdaad43f",
+      "bytes": 847132
+    }
+  ]
+}
