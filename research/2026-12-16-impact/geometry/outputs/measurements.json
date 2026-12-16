@@ -1,0 +1,50 @@
+{
+  "classification": "deterministic kinematic 3DGS previs, not finite-element analysis",
+  "frames": 144,
+  "fps": 24,
+  "duration_seconds": 6.0,
+  "resolution": [
+    1344,
+    756
+  ],
+  "row_counts": {
+    "static": 16024,
+    "body": 53692,
+    "stripe": 490,
+    "wheels": 196,
+    "glass": 340,
+    "debris": 72
+  },
+  "total_rows": 70814,
+  "events": {
+    "front_wheel_curb_contact": 28,
+    "body_debris_release": 47,
+    "glass_release": 52,
+    "roof_contact": 78,
+    "settled_inverted_slide": 112
+  },
+  "contact": {
+    "curb_height_m": 0.22,
+    "front_outer_wheel_radius_m": 0.39,
+    "wheel_to_curb_edge_lateral_delta_m": 0.12349999999999994,
+    "roll_degrees_at_contact": 0.0,
+    "roll_degrees_at_roof_contact": 180.0
+  },
+  "damage_at_last_frame": {
+    "front_crush": 1.0,
+    "side_crush": 1.0,
+    "roof_crush": 1.0
+  },
+  "ground": {
+    "ground_y_m": 1.72,
+    "maximum_penetration_m": 0.0
+  },
+  "raster_safety": {
+    "near_plane_m": 1.5,
+    "minimum_depth_for_points_visible_in_both_frames_m": 11.779719352722168,
+    "maximum_visible_projected_gaussian_radius_px": 53.28065490722656,
+    "maximum_visible_current_to_previous_motion_px": 212.3462371826172,
+    "worst_motion_frame": 71,
+    "scan_covariance_axis_limit_m": 0.3
+  }
+}
