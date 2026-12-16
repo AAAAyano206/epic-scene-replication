@@ -6,6 +6,7 @@
 
 | 日期 | 轮次 | 要回答的问题 | 对照和证据 |
 | --- | --- | --- | --- |
+| 2026-12-16 | [第二轨 · 第七版复剪](2026-12-16-rail/README.md) | 蓝车过轨、机车占道和双灯刹停能否在一个静音主镜中看懂？ | [五分钟](2026-12-16-rail/outputs/watch.mp4) · [一分钟](2026-12-16-rail/outputs/revision-minute.mp4) · [逐镜记录](2026-12-16-rail/timeline.md)。过轨顺序可读，急停未证实。跨模板待验证 |
 | 2026-12-16 | [第二轨 · 放映室与逐镜核查](2026-12-16-directors-cut/README.md) | 能否沿实际输入、提示词、剪辑与对白解释十一处成片反馈？ | [放映室](2026-12-16-directors-cut/index.html) · [同帧对照片](2026-12-16-directors-cut/outputs/eleven-cuts.mp4) · [分镜](2026-12-16-directors-cut/storyboard.md) · [技术复核](2026-12-16-directors-cut/technology.md)。时间线全覆盖，部分上游记录缺失，追逐动作未通过。跨模板待验证 |
 | 2026-12-16 | [第二轨 · 三处穿帮返修](2026-12-16-pickup/README.md) | 能否保留原声和片长，修掉头穿车顶、硬箱变包和红车穿墙？ | [成片](2026-12-16-pickup/outputs/pickup-screen.mp4) · [分屏](2026-12-16-pickup/outputs/picture-ab.mp4) · [逐帧范围核验](2026-12-16-pickup/logs/release.json)。跨模板待验证 |
 | 2026-12-15 | [第二轨 · 七人对白和连续性复查](2026-12-15-recast/README.md) | 公开数据校准的声纹和画质评分能否帮助修正同音色与穿帮？ | [五分钟成片](2026-12-15-recast/outputs/recast-screen.mp4) · [95.5 秒同段对照](2026-12-15-recast/outputs/performance-ab.mp4) · [声纹](2026-12-15-recast/voice-bench/README.md) · [画质](2026-12-15-recast/film-bench/README.md) · [场记复核](2026-12-15-recast/continuity/README.md)。异人区分上升，同人保持下降。跨模板待验证 |

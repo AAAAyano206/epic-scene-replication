@@ -1,0 +1,221 @@
+{
+  "question": "Can thresholds calibrated on one HEE recording flag injected temporal skips and one-frame lateral shifts in a held-out recording?",
+  "input": {
+    "path": ".runtime/rail-data/hee-sample.csv",
+    "sha256": "140f0d84318daa26cb2c5bea970fe58cc97953833f9451b38200b34be23e3217",
+    "bytes": 47999986,
+    "rows": 662238,
+    "tracks": 1095,
+    "malformed_rows": 0,
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://github.com/boschresearch/hee_dataset",
+    "full_source_lfs_bytes": 575280866,
+    "sample_note": "Deterministic first-byte sample ending at the last complete row; source observations are noisy."
+  },
+  "split": {
+    "calibration_video": 2,
+    "held_out_video": 3,
+    "calibration_windows": 160,
+    "held_out_windows": 160,
+    "frames_per_window": 144
+  },
+  "timing": {
+    "median_observed_period_s": 0.039921482996225666,
+    "inferred_fps": 25.049169643686433,
+    "movie_fps": 24.0
+  },
+  "detector": {
+    "calibration_quantile": 0.999,
+    "thresholds": {
+      "pace": 0.34567751505030075,
+      "acceleration": 0.3333333330267979
+    },
+    "event_merge_gap_frames": 2,
+    "match_tolerance_frames": 2,
+    "clean_held_out": {
+      "flagged_frames": 89,
+      "total_frames": 23040,
+      "frame_false_positive_rate": 0.0038628472222222224,
+      "events": 14
+    },
+    "skip_one_source_frame_each_second": {
+      "true_positive": 800,
+      "false_negative": 0,
+      "false_positive": 14,
+      "recall": 1.0,
+      "precision": 0.9828009828009828
+    },
+    "single_frame_lateral_shift_0_75_m": {
+      "true_positive": 320,
+      "false_negative": 0,
+      "false_positive": 14,
+      "recall": 1.0,
+      "precision": 0.9580838323353293
+    }
+  },
+  "injections": {
+    "skip_frames": [
+      24,
+      48,
+      72,
+      96,
+      120
+    ],
+    "skip_mapping": "source_index = output_index + floor(output_index / 24)",
+    "lateral_shift_frames": [
+      48,
+      96
+    ],
+    "lateral_shift_m": 0.75
+  },
+  "world_interface": {
+    "path": ".runtime/rail-data/world-track.json",
+    "sha256": "92a4567495e7ca3f90c8ac54c038f2661bbd4ebf531ffd5e4043043a4d522298",
+    "frames": 144,
+    "track": {
+      "dataset": "HEE",
+      "video": 3,
+      "object": 323
+    },
+    "median_speed_kmh": 90.7074
+  },
+  "checked_world": {
+    "path": ".runtime/rail-data/world-track.json",
+    "sha256": "92a4567495e7ca3f90c8ac54c038f2661bbd4ebf531ffd5e4043043a4d522298",
+    "frames": 144,
+    "flagged_events": [],
+    "passes_no_discontinuity_gate": true
+  },
+  "examples": [
+    {
+      "track": {
+        "video": 3,
+        "object": 2
+      },
+      "clean_events": [],
+      "skip_events": [
+        [
+          24,
+          25
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          72,
+          73
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          120,
+          121
+        ]
+      ],
+      "lateral_events": [
+        [
+          48,
+          49,
+          50
+        ],
+        [
+          96,
+          97,
+          98
+        ]
+      ]
+    },
+    {
+      "track": {
+        "video": 3,
+        "object": 10
+      },
+      "clean_events": [],
+      "skip_events": [
+        [
+          24,
+          25
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          72,
+          73
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          120,
+          121
+        ]
+      ],
+      "lateral_events": [
+        [
+          48,
+          49,
+          50
+        ],
+        [
+          96,
+          97,
+          98
+        ]
+      ]
+    },
+    {
+      "track": {
+        "video": 3,
+        "object": 13
+      },
+      "clean_events": [],
+      "skip_events": [
+        [
+          24,
+          25
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          72,
+          73
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          120,
+          121
+        ]
+      ],
+      "lateral_events": [
+        [
+          48,
+          49,
+          50
+        ],
+        [
+          96,
+          97,
+          98
+        ]
+      ]
+    }
+  ],
+  "limitations": [
+    "HEE positions and map are explicitly described by the publisher as partially noisy or distorted.",
+    "The detector is a continuity triage tool, not a collision, force, tire-slip, or camera-motion estimator.",
+    "Injected defects are controlled synthetic edits and do not estimate failure prevalence in generated video.",
+    "Only recordings 2 and 3 from a partial deterministic sample were used; cross-template performance is pending."
+  ],
+  "wall_seconds": 0.7768535840004915
+}

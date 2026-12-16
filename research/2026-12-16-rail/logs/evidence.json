@@ -1,0 +1,1023 @@
+{
+ "shots": 132,
+ "delivered_frames": 7200,
+ "ngxs": {
+  "rail-ngx.log": 144,
+  "signal-result.log": 36
+ },
+ "psnr_dB": {
+  "native": 55.778,
+  "lanczos": 51.017,
+  "dlss": 52.007
+ },
+ "reference_frames": [
+  0,
+  36,
+  52,
+  61,
+  65,
+  69,
+  75,
+  85,
+  110,
+  143
+ ],
+ "black_brake": {
+  "start": 29,
+  "hold": 75,
+  "initial_m_s": 11.04,
+  "monotonic": true
+ },
+ "trials": [
+  {
+   "name": "rail-a",
+   "kind": "video",
+   "seed": 16121101,
+   "seconds": 132,
+   "sha256": "76aee40af606ace8338625b6535075cc6341fa9d9742a3821cc596ea715dc677",
+   "prompt": "director/rail-a.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "rail-b",
+   "kind": "video",
+   "seed": 16121102,
+   "seconds": 131,
+   "sha256": "7153e30003810a1704dfd9292710bc7c7dfa6c5f757d612699c770a529d913cc",
+   "prompt": "director/rail-b.txt",
+   "source_frames_used": 138
+  },
+  {
+   "name": "rail-c",
+   "kind": "video",
+   "seed": 16121103,
+   "seconds": 131,
+   "sha256": "b92c3f91edc8d6c1418da03c3295da5ace0ed3f6e582286a7c87556a1e1521ad",
+   "prompt": "prompts/rail-c.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "rail-d",
+   "kind": "video",
+   "seed": 16121104,
+   "seconds": 131,
+   "sha256": "23c93f7513e47aa3a036946c57162ca95f10482ac1d1ec59c9d23dd9a1cd7e24",
+   "prompt": "prompts/rail-d.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "split",
+   "kind": "video",
+   "seed": 16121113,
+   "seconds": 131,
+   "sha256": "207ade9f9d91f899b831caf3b12bd0f1591e7d9fd39791ba1ee9a2aeed5a6902",
+   "prompt": "director/split.txt",
+   "source_frames_used": 148
+  },
+  {
+   "name": "wedge-b",
+   "kind": "video",
+   "seed": 16121201,
+   "seconds": 131,
+   "sha256": "13a84b7926907f9f24b9b8ca80180fc376fcb61da55a84afab41755c6d501c84",
+   "prompt": "prompts/wedge-b.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "arrival",
+   "kind": "video",
+   "seed": 16121206,
+   "seconds": 131,
+   "sha256": "dd1dda78c3b21cbf73e4cb054880f275903c01c738d1300bf7262e0b66a67411",
+   "prompt": "prompts/arrival.txt",
+   "source_frames_used": 133
+  },
+  {
+   "name": "crush",
+   "kind": "video",
+   "seed": 16121202,
+   "seconds": 131,
+   "sha256": "6987dc91066641f41920cf8fe411860c32912cd2a8129fcc64180e29c5edde5b",
+   "prompt": "prompts/crush.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "tv-b",
+   "kind": "video",
+   "seed": 16121116,
+   "seconds": 131,
+   "sha256": "d66ec6923eb5c3b503f7eca6219d9577c1bbd09aaa0e273cdd2f118f54d588c0",
+   "prompt": "prompts/tv-b.txt",
+   "source_frames_used": 44
+  },
+  {
+   "name": "shear-b",
+   "kind": "video",
+   "seed": 16121205,
+   "seconds": 131,
+   "sha256": "ede024b13a514a97445c20bb3ef459135484cb93738ac51ab912dc6f66ac50b0",
+   "prompt": "prompts/shear-b.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "cab-b",
+   "kind": "video",
+   "seed": 16121209,
+   "seconds": 133,
+   "sha256": "a93aa759a0c4d4ff42cdc28539001472a5fd684afae013d1772b8018dbdce533",
+   "prompt": "prompts/cab-b.txt",
+   "source_frames_used": 54
+  },
+  {
+   "name": "rail-f",
+   "kind": "video",
+   "seed": 16121112,
+   "seconds": 133,
+   "sha256": "4c63c0540ea2babda2d6f3f6cb8dc92557155e186ffea6d010b152e580cde64b",
+   "prompt": "prompts/rail-f.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "cab-c",
+   "kind": "video",
+   "seed": 16122209,
+   "seconds": 129,
+   "sha256": "a2b50e6505fba4f3a4f0a6478291b37e007ff3f1bb93cb1b413d0fb770ad356b",
+   "prompt": "prompts/cab-c.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "wedge",
+   "kind": "video",
+   "seed": 16122200,
+   "seconds": 131,
+   "sha256": "3a7de9db5e345c116150283c7b20dc96548154689fcf3faf400064c521074dff",
+   "prompt": "prompts/wedge.txt",
+   "source_frames_used": 65
+  },
+  {
+   "name": "shear",
+   "kind": "video",
+   "seed": 16122204,
+   "seconds": 129,
+   "sha256": "ad3dd78fe0920d6c2a3cc3409fa434a72bedfa31c3e1c0190f3015ccc9b77d6e",
+   "prompt": "prompts/shear.txt",
+   "source_frames_used": 67
+  },
+  {
+   "name": "crush-b",
+   "kind": "video",
+   "seed": 16122203,
+   "seconds": 131,
+   "sha256": "4affc61984603a8a73a41fd5c89ffa90ca7ade9e7642bbf0cdf551a0028eb48a",
+   "prompt": "prompts/crush-b.txt",
+   "source_frames_used": 0
+  },
+  {
+   "name": "rail-a",
+   "kind": "image",
+   "seed": 16120101,
+   "seconds": 6,
+   "sha256": "7f57930beae36f1d8a6c87d3e09429602a7667c6867d2a3e32b87ebb00ee4d13",
+   "prompt": "director/rail-a-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "rail-b",
+   "kind": "image",
+   "seed": 16120102,
+   "seconds": 6,
+   "sha256": "7fbea5bda890f27d9de56050f293daee21c8259b8c86e0b312f0d0c382e729ad",
+   "prompt": "director/rail-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "rail-c",
+   "kind": "image",
+   "seed": 16120103,
+   "seconds": 5,
+   "sha256": "3aee68afab2ff96c15ace63dd762b8852899fd47dbc0d9b8a994d14c6f6029e2",
+   "prompt": "prompts/rail-c-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "rail-d",
+   "kind": "image",
+   "seed": 16120104,
+   "seconds": 5,
+   "sha256": "c1f00b7bfb4c34b72889d8808e253fdb36aa6e137f5bc40da7eced926834b969",
+   "prompt": "prompts/rail-d-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "rail-establish",
+   "kind": "image",
+   "seed": 16120110,
+   "seconds": 7,
+   "sha256": "a94bff500d23f6fd9c29cac17fe087fb0891e81d202344b89929211b4dcb473b",
+   "prompt": "director/rail-establish-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "rail-e",
+   "kind": "image",
+   "seed": 16120111,
+   "seconds": 6,
+   "sha256": "be6eda15c019fbe02c49cb95f91b77ae0bd5a63ab1eb1208f42442477369f2d4",
+   "prompt": "director/rail-e-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "rail-f",
+   "kind": "image",
+   "seed": 16120112,
+   "seconds": 6,
+   "sha256": "77431040621fa2c16ec025ca3fb37324db63545371d40ed75bc211417a71a107",
+   "prompt": "prompts/rail-f-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "split",
+   "kind": "image",
+   "seed": 16120113,
+   "seconds": 7,
+   "sha256": "44c877899e6ebb95c177e7166620a3488214ef7242067c819f9997a474e8fce0",
+   "prompt": "director/split-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "tv",
+   "kind": "image",
+   "seed": 16120114,
+   "seconds": 7,
+   "sha256": "c0e14b75c06c1ee7f5671cfa7ea76354dce078157358cd36553f06be4f434f4b",
+   "prompt": "director/tv-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "split-b",
+   "kind": "image",
+   "seed": 16120115,
+   "seconds": 6,
+   "sha256": "484b07abf30aafeb5f4fcd733f2d352f15c9d73be94d195bb95af3d6d64b9689",
+   "prompt": "prompts/split-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "tv-b",
+   "kind": "image",
+   "seed": 16120116,
+   "seconds": 6,
+   "sha256": "e724eca157b22050214b2872017ba4a0e07f9bad09312f791bdf74b3fd2a8eaa",
+   "prompt": "prompts/tv-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "wedge",
+   "kind": "image",
+   "seed": 16120200,
+   "seconds": 7,
+   "sha256": "6529b5ae9a62d5c692d1cce33e5f0d33d0c1c21d48139234076dcd139083f8f2",
+   "prompt": "prompts/wedge-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "wedge-b",
+   "kind": "image",
+   "seed": 16120201,
+   "seconds": 6,
+   "sha256": "6e7fbde1fb3f98792480cc2c1113aa1cf0350ad6444fb3cc915daf153e602b9b",
+   "prompt": "prompts/wedge-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "crush",
+   "kind": "image",
+   "seed": 16120202,
+   "seconds": 7,
+   "sha256": "cc2657244112ffa472f3f31c7c72df7b140ba0bf733f889d3633c862b3ded44e",
+   "prompt": "prompts/crush-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "crush-b",
+   "kind": "image",
+   "seed": 16120203,
+   "seconds": 6,
+   "sha256": "d717aa565cfe326020d448d89d66b79b46ab8b498e9f87586869e4bcecd6e230",
+   "prompt": "prompts/crush-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "shear",
+   "kind": "image",
+   "seed": 16120204,
+   "seconds": 6,
+   "sha256": "21cbf089632c36da51ca6b838f6e7165373334e4985d0e92912794cb9663fb4d",
+   "prompt": "prompts/shear-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "shear-b",
+   "kind": "image",
+   "seed": 16120205,
+   "seconds": 5,
+   "sha256": "cab2bd09e6363bcaf2e15385cfa618dfe375f3d453f63c5d3b2f6b9332adbe52",
+   "prompt": "prompts/shear-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "arrival",
+   "kind": "image",
+   "seed": 16120206,
+   "seconds": 6,
+   "sha256": "773d12cccd62d549e6c78d47ff2478720a9d258ab540d7ae06d0ce79e197e75e",
+   "prompt": "prompts/arrival-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "arrival-b",
+   "kind": "image",
+   "seed": 16120207,
+   "seconds": 5,
+   "sha256": "a8493d9bffc48af03984b80202398dbf06b93c1717a091f5f5659ecae281b8da",
+   "prompt": "prompts/arrival-b-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "cab",
+   "kind": "image",
+   "seed": 16120208,
+   "seconds": 6,
+   "sha256": "36760aeec9360baeb5a2b0637471e0da524fa9ddc2e4b533f03cff74a9c1cb1b",
+   "prompt": "prompts/cab-image.txt",
+   "source_frames_used": null
+  },
+  {
+   "name": "cab-b",
+   "kind": "image",
+   "seed": 16120209,
+   "seconds": 6,
+   "sha256": "ba127dcaf1809af92af2d31b6af9a0dfd8ed263f92053b4ed81e3826392edf27",
+   "prompt": "prompts/cab-b-image.txt",
+   "source_frames_used": null
+  }
+ ],
+ "files": {
+  "arrival.mp4": {
+   "file": "outputs/arrival.mp4",
+   "bytes": 2131701,
+   "sha256": "dd1dda78c3b21cbf73e4cb054880f275903c01c738d1300bf7262e0b66a67411",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "cab-b.mp4": {
+   "file": "outputs/cab-b.mp4",
+   "bytes": 752684,
+   "sha256": "a93aa759a0c4d4ff42cdc28539001472a5fd684afae013d1772b8018dbdce533",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "cab-c.mp4": {
+   "file": "outputs/cab-c.mp4",
+   "bytes": 539622,
+   "sha256": "a2b50e6505fba4f3a4f0a6478291b37e007ff3f1bb93cb1b413d0fb770ad356b",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "crush-b.mp4": {
+   "file": "outputs/crush-b.mp4",
+   "bytes": 2375561,
+   "sha256": "4affc61984603a8a73a41fd5c89ffa90ca7ade9e7642bbf0cdf551a0028eb48a",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "crush.mp4": {
+   "file": "outputs/crush.mp4",
+   "bytes": 2004174,
+   "sha256": "6987dc91066641f41920cf8fe411860c32912cd2a8129fcc64180e29c5edde5b",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "dlss.mp4": {
+   "file": "outputs/dlss.mp4",
+   "bytes": 573693,
+   "sha256": "06908c3c9858dfa9b5d026f725ad01cbd2a0bce24764ea7b71ce1bff65c01333",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "24/1",
+     "duration": "6.000000",
+     "nb_frames": "144"
+    }
+   ]
+  },
+  "lanczos.mp4": {
+   "file": "outputs/lanczos.mp4",
+   "bytes": 502061,
+   "sha256": "f10e96053a0180f45c90c97dabbac7a24177a95f12a2464499fe46adfe474c70",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "24/1",
+     "duration": "6.000000",
+     "nb_frames": "144"
+    }
+   ]
+  },
+  "minute.mp4": {
+   "file": "outputs/minute.mp4",
+   "bytes": 24556808,
+   "sha256": "e7155432925922be64aa20c1625489f64ebd2088d0f952fc7025eb1396a088d9",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1280,
+     "height": 600,
+     "r_frame_rate": "24/1",
+     "duration": "60.000000",
+     "nb_frames": "1440"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "60.000000",
+     "nb_frames": "2814"
+    }
+   ]
+  },
+  "native.mp4": {
+   "file": "outputs/native.mp4",
+   "bytes": 498323,
+   "sha256": "395db99b77cc6afbe4decbf345242db05e69b96491651222958295ea625fdd45",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "24/1",
+     "duration": "6.000000",
+     "nb_frames": "144"
+    }
+   ]
+  },
+  "rail-a.mp4": {
+   "file": "outputs/rail-a.mp4",
+   "bytes": 1412837,
+   "sha256": "76aee40af606ace8338625b6535075cc6341fa9d9742a3821cc596ea715dc677",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "rail-b.mp4": {
+   "file": "outputs/rail-b.mp4",
+   "bytes": 2521793,
+   "sha256": "7153e30003810a1704dfd9292710bc7c7dfa6c5f757d612699c770a529d913cc",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "rail-c.mp4": {
+   "file": "outputs/rail-c.mp4",
+   "bytes": 3487323,
+   "sha256": "b92c3f91edc8d6c1418da03c3295da5ace0ed3f6e582286a7c87556a1e1521ad",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "rail-d.mp4": {
+   "file": "outputs/rail-d.mp4",
+   "bytes": 2449280,
+   "sha256": "23c93f7513e47aa3a036946c57162ca95f10482ac1d1ec59c9d23dd9a1cd7e24",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "rail-f.mp4": {
+   "file": "outputs/rail-f.mp4",
+   "bytes": 3168983,
+   "sha256": "4c63c0540ea2babda2d6f3f6cb8dc92557155e186ffea6d010b152e580cde64b",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "rail-screen.mp4": {
+   "file": "outputs/rail-screen.mp4",
+   "bytes": 142554463,
+   "sha256": "e0b5a3458c43eb4418f554a94e5c33e22ae75810699cbbda544fb21aaad9c311",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1280,
+     "height": 600,
+     "r_frame_rate": "24/1",
+     "duration": "300.000000",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "300.000000",
+     "nb_frames": "14064"
+    }
+   ]
+  },
+  "rail.mp4": {
+   "file": "outputs/rail.mp4",
+   "bytes": 560841156,
+   "sha256": "e2bfc6cd1934573317207afaa5cc081f4ef8e50b305096ee311e5b10ca70674b",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 900,
+     "r_frame_rate": "24/1",
+     "duration": "299.999674",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "300.000000",
+     "nb_frames": "14064"
+    }
+   ]
+  },
+  "revision-minute.mp4": {
+   "file": "outputs/revision-minute.mp4",
+   "bytes": 24407326,
+   "sha256": "053908e58de218b264018836c33ef819b2456c5fb2f8a7327025139c25272b8d",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1280,
+     "height": 600,
+     "r_frame_rate": "24/1",
+     "duration": "60.000000",
+     "nb_frames": "1440"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "60.000000",
+     "nb_frames": "2814"
+    }
+   ]
+  },
+  "revision-screen.mp4": {
+   "file": "outputs/revision-screen.mp4",
+   "bytes": 143123977,
+   "sha256": "b3f4ef7e233b42fb1ab075ef34ef16b2812673cb1ab6df835adebc942a751a11",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1280,
+     "height": 600,
+     "r_frame_rate": "24/1",
+     "duration": "300.000000",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "300.000000",
+     "nb_frames": "14064"
+    }
+   ]
+  },
+  "revision.mp4": {
+   "file": "outputs/revision.mp4",
+   "bytes": 563404714,
+   "sha256": "be16132c43486aac9f6a0f71e79fa9398a3d333bcf056f7bcdafd9d71d8932d0",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 900,
+     "r_frame_rate": "24/1",
+     "duration": "299.999674",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "300.000000",
+     "nb_frames": "14064"
+    }
+   ]
+  },
+  "shear-b.mp4": {
+   "file": "outputs/shear-b.mp4",
+   "bytes": 2391484,
+   "sha256": "ede024b13a514a97445c20bb3ef459135484cb93738ac51ab912dc6f66ac50b0",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "shear.mp4": {
+   "file": "outputs/shear.mp4",
+   "bytes": 1362476,
+   "sha256": "ad3dd78fe0920d6c2a3cc3409fa434a72bedfa31c3e1c0190f3015ccc9b77d6e",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "signal.mp4": {
+   "file": "outputs/signal.mp4",
+   "bytes": 1395009,
+   "sha256": "4c533b13ad4e8bd06b817e45e6f5ee5c625e2de5f7a87444ecfc67e5304bfdac",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "24/1",
+     "duration": "1.500000",
+     "nb_frames": "36"
+    }
+   ]
+  },
+  "split.mp4": {
+   "file": "outputs/split.mp4",
+   "bytes": 1760532,
+   "sha256": "207ade9f9d91f899b831caf3b12bd0f1591e7d9fd39791ba1ee9a2aeed5a6902",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "tunnel.mp4": {
+   "file": "outputs/tunnel.mp4",
+   "bytes": 4769204,
+   "sha256": "a0424f93415e7b03a636fe3005237eb004239b0a3c8b363bc07346b5b1f1b872",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    }
+   ]
+  },
+  "tv-b.mp4": {
+   "file": "outputs/tv-b.mp4",
+   "bytes": 637050,
+   "sha256": "d66ec6923eb5c3b503f7eca6219d9577c1bbd09aaa0e273cdd2f118f54d588c0",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "watch.mp4": {
+   "file": "outputs/watch.mp4",
+   "bytes": 62831646,
+   "sha256": "8336608966eaa5b08f5e4890ada77c30c27c51bd3fe9c4021c065062424efa59",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1024,
+     "height": 480,
+     "r_frame_rate": "24/1",
+     "duration": "300.000000",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "300.000000",
+     "nb_frames": "14064"
+    }
+   ]
+  },
+  "wedge-b.mp4": {
+   "file": "outputs/wedge-b.mp4",
+   "bytes": 1999674,
+   "sha256": "13a84b7926907f9f24b9b8ca80180fc376fcb61da55a84afab41755c6d501c84",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  },
+  "wedge.mp4": {
+   "file": "outputs/wedge.mp4",
+   "bytes": 2752045,
+   "sha256": "3a7de9db5e345c116150283c7b20dc96548154689fcf3faf400064c521074dff",
+   "streams": [
+    {
+     "codec_name": "h264",
+     "codec_type": "video",
+     "width": 1344,
+     "height": 768,
+     "r_frame_rate": "24/1",
+     "duration": "6.583333",
+     "nb_frames": "158"
+    },
+    {
+     "codec_name": "aac",
+     "codec_type": "audio",
+     "sample_rate": "32000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "6.575000",
+     "nb_frames": "207"
+    }
+   ]
+  }
+ }
+}

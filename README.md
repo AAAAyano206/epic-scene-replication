@@ -18,6 +18,8 @@
 
 ## 当前进展
 
+**2026-12-16　[第二轨第七版复剪](research/2026-12-16-rail/README.md)**　132 个剪辑段、300 秒。道口、侧窗、分流和采访已返修。[逐镜表](research/2026-12-16-rail/timeline.md)涵盖全片，[独立初剪审片](research/2026-12-16-rail/director/feature-review.md)保留失败原因。
+
 **2026-12-16 · 《第二轨》逐镜复盘**　[本机放映室](research/2026-12-16-directors-cut/index.html)　·　[十一处同帧对照](research/2026-12-16-directors-cut/outputs/eleven-cuts.mp4)　·　[放映台本](research/2026-12-16-directors-cut/screenplay.md)　·　[139 段分镜](research/2026-12-16-directors-cut/storyboard.md)　·　[生成原词](research/2026-12-16-directors-cut/prompts.md)　·　[复盘与新稿](research/2026-12-16-directors-cut/README.md)
 
 第六版未通过动作与连续性验收。道口交会、隧道擦碰、挤车和错过出口都缺少关键画面。已将 7,200 帧对应到 83 份入剪文件，原始制作记录与另写的待拍稿分开。此次未重拍电影。跨模板待验证。

@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "deliverable": {
+    "path": "research/2026-12-16-rail/sound/outputs/mix.wav",
+    "sha256": "ac5f551bedf5c5f17b70d494a32feea9973f69426fb9a5c070e7a39ac9d4c756",
+    "bytes": 86400102,
+    "codec": "pcm_s24le",
+    "bits_per_sample": 24,
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_seconds": 300.0
+  },
+  "loudness": {
+    "integrated_lufs": -16.59,
+    "loudness_range_lu": 4.8,
+    "true_peak_dbtp": -1.49
+  },
+  "caption_count": 58,
+  "cue_count": 11,
+  "dialogue_window_rms_dbfs": {
+    "red_safe_174.62": -21.03,
+    "blue_safe_212.94": -22.38,
+    "yellow_relief_216.28": -21.11,
+    "missed_exit_245.22": -22.15,
+    "supervisor_284.30": -21.06,
+    "reporter_288.00": -20.84
+  },
+  "rejected_dialogue_window_rms_dbfs": {
+    "red_rejected_lead": -180.0,
+    "rescue_clause": -51.69,
+    "premature_exit_line": -180.0
+  },
+  "programme_window_rms_dbfs": {
+    "train_122.3": -17.96,
+    "tunnel_scrape_170.12": -14.45,
+    "squeeze_193.86": -14.33,
+    "glass_204.12": -19.18,
+    "supervisor_284.30": -15.9
+  },
+  "checks": [
+    "300 秒、48 kHz、双声道、24-bit PCM",
+    "字幕无重叠，弃用对白不再出现在字幕",
+    "列车、擦碰、挤压、玻璃和第二轨主管时码锁定",
+    "节目响度及真峰值通过"
+  ]
+}

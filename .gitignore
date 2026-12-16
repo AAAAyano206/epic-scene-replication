@@ -1,6 +1,6 @@
 .DS_Store
 
-# 原始与生成视频不入库
+# 外部片源和未筛选的缓存保留在本地。公开原创影片按轮次显式纳入。
 *.mp4
 *.mov
 *.mkv
@@ -11,6 +11,9 @@
 assets/source/*
 !assets/source/.gitkeep
 research/**/outputs/
+!research/2026-12-16-rail/outputs/
+!research/2026-12-16-rail/geometry/outputs/
+!research/2026-12-16-rail/sound/outputs/
 
 # Python
 __pycache__/

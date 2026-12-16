@@ -1,0 +1,141 @@
+{
+  "baseline": "V6 picture / V5 retained soundtrack stems",
+  "seconds": 300.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "source_sha256": {
+    "score": "0568f0aedfdb580a23bd44f6f890fb22f1b30301d6a2f075066dd29724e67fca",
+    "production": "0c494dc20108889255f41a2e198d85baade75236f5ead9e925e1000c8ae9b6c5",
+    "dialogue": "3b147f3150ea2d5fdf8132a1ee1b252b73a24f0330e3712f505a884294f9eef9",
+    "room": "18e03c96c20684fd551154d13d23d7cec9e6887af423680eee9bc3753ee0bbd9"
+  },
+  "dialogue_edits": [
+    {
+      "id": "red-safe",
+      "source_start": 175.52,
+      "source_end": 176.42,
+      "target_start": 174.62,
+      "role": "红",
+      "text": "我没事。"
+    },
+    {
+      "id": "yellow-relief",
+      "source_start": 217.72,
+      "source_end": 219.1,
+      "target_start": 216.28,
+      "role": "黄",
+      "text": "吓死我了。"
+    },
+    {
+      "id": "missed-exit-after-picture",
+      "source_start": 243.4,
+      "source_end": 246.4,
+      "target_start": 245.22,
+      "role": "灰",
+      "text": "该死！错过出口了！"
+    },
+    {
+      "id": "supervisor-track-two",
+      "source_start": 151.75,
+      "source_end": 155.2,
+      "target_start": 284.3,
+      "role": "灰",
+      "text": "这段删了。报告就写，车手失误。"
+    },
+    {
+      "id": "reporter-resume",
+      "source_start": 286.9,
+      "source_end": 290.08,
+      "target_start": 288.0,
+      "role": "记者",
+      "text": "车手踩了刹车。失灵的是制动系统。"
+    }
+  ],
+  "muted_ranges": [
+    [
+      174.1,
+      176.55
+    ],
+    [
+      213.68,
+      214.7
+    ],
+    [
+      216.1,
+      219.2
+    ],
+    [
+      243.4,
+      246.4
+    ],
+    [
+      286.8,
+      290.25
+    ]
+  ],
+  "picture_cues": [
+    {
+      "seconds": 122.3,
+      "cue": "train-crossing",
+      "note": "列车轮轨主瞬态；蓝车已通过报话在 122.940 秒之后"
+    },
+    {
+      "seconds": 170.12,
+      "cue": "tunnel-scrape",
+      "note": "隧道短促擦碰可见接触起点"
+    },
+    {
+      "seconds": 170.74,
+      "cue": "mirror-break",
+      "note": "后视镜折断的塑料/金属断裂与少量玻璃"
+    },
+    {
+      "seconds": 174.62,
+      "cue": "red-safe",
+      "note": "只保留原声“我没事”，已删除“差一点儿”"
+    },
+    {
+      "seconds": 193.86,
+      "cue": "side-squeeze",
+      "note": "两车挤压接触，连续金属摩擦"
+    },
+    {
+      "seconds": 204.12,
+      "cue": "first-glass",
+      "note": "第一处可见玻璃破裂后 120 毫秒内起声"
+    },
+    {
+      "seconds": 212.94,
+      "cue": "blue-safe",
+      "note": "只保留原声“我没事儿”，删除救护车内容"
+    },
+    {
+      "seconds": 216.28,
+      "cue": "yellow-relief",
+      "note": "原声“吓死我了”移至应答镜头开头"
+    },
+    {
+      "seconds": 245.22,
+      "cue": "missed-exit",
+      "note": "画面越过出口后才说“错过出口”"
+    },
+    {
+      "seconds": 284.3,
+      "cue": "supervisor-track-two",
+      "note": "第二轨主管录音，接在首句记者播报之后"
+    },
+    {
+      "seconds": 288.0,
+      "cue": "reporter-resume",
+      "note": "记者第二句延后恢复，避开主管录音"
+    }
+  ],
+  "caption_count": 58,
+  "sfx_patch_stats": {
+    "peak_dbfs": -7.97,
+    "rms_dbfs": -43.15
+  },
+  "output_sha256": "ac5f551bedf5c5f17b70d494a32feea9973f69426fb9a5c070e7a39ac9d4c756",
+  "elapsed_seconds": 10.374,
+  "new_voice_generation": false
+}
