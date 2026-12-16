@@ -1,0 +1,44 @@
+{
+  "output_file_sha256": "59e2d1d7baf52f1cd92bd1e39b01f6d11e43dacb5ca1f6a6144e0a42389c5483",
+  "decoded_first_bgr_sha256": "26cfed4d11a7d8c937e626ae8202699a58908263d2fc0f780fbbbc32d86c2ec3",
+  "decoded_last_bgr_sha256": "0b6f1d3a33a3fbd7e23e081dae7f489fccf06afeb5d88795480d86c718311ee3",
+  "first_png_sha256": "a928fe125419411fdec0217c44246dba2c26d158c6db10de8f54e5235e1382bf",
+  "last_png_sha256": "1540f93e64b74eaf7252449a0e038265b59a0ca41a0cea8823ea2fbf87f193b1",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1344,
+        "height": 768,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "136"
+      }
+    ],
+    "format": {
+      "duration": "5.666667"
+    }
+  },
+  "minimum_consecutive_mean_abs_difference": 0.4916191302910053,
+  "protected_regions_after_h264": {
+    "right_mirror_mean_abs_difference": [
+      2.434859275817871,
+      2.923274040222168
+    ],
+    "door_mean_abs_difference": [
+      1.8416111469268799,
+      2.2353761196136475
+    ],
+    "note": "build.py asserts both regions are bit-identical before H.264 encoding"
+  },
+  "checks": {
+    "frames": "pass",
+    "fps": "pass",
+    "resolution": "pass",
+    "speed": "pass",
+    "crop": "pass",
+    "no_frozen_frame": "pass",
+    "raw_right_mirror_guard": "pass",
+    "raw_door_guard": "pass"
+  }
+}

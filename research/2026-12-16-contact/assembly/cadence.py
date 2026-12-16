@@ -1,11 +1,12 @@
 """Compare each frame of both viewing extracts to the exact decoded feature ordinal."""
 from pathlib import Path
+from edition import timed,file as version,captions,programme
 import cv2 as cv,json,numpy as np
 w=Path(__file__).resolve().parents[1]
 d=w/'outputs'
 cv.setNumThreads(1)
 def video(n):
- c=cv.VideoCapture(str(d/(n+'.mp4')),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,1])
+ c=cv.VideoCapture(str(d/version(n+'.mp4')),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,1])
  assert c.isOpened()
  return c
 def frame(c):
@@ -33,10 +34,10 @@ for k in range(496):
  prev=f
 for c in [a,h,b]:assert not c.read()[0];c.release()
 src.release()
-cv.imwrite(str(w/'review/window.jpg'),np.vstack([np.hstack(samples[j:j+4]) for j in range(0,len(samples),4)]),[1,95])
+cv.imwrite(str(w/'review'/version('window.jpg')),np.vstack([np.hstack(samples[j:j+4]) for j in range(0,len(samples),4)]),[1,95])
 e=np.array(errs);gap=np.array(gain)
 stats=dict(range_inclusive=[4536,5031],n=496,columns=['action','half_even','half_odd','comparison_lower'],mean_absolute_byte_error=e.mean(axis=0).tolist(),maximum=e.max(axis=0).tolist(),pairs_mae_max=max(dupes),tested_distinct_pairs=len(gap),wins_over_previous=(gap>0).sum(axis=0).tolist(),edges=cuts)
-(w/'logs/cadence.json').write_text(json.dumps(stats,indent=1)+'\n')
+(w/'logs'/version('cadence.json')).write_text(json.dumps(stats,indent=1)+'\n')
 print({k:v for k,v in stats.items() if k not in ['edges']})
 assert (e[:,:3].max()<2.2) and e[:,3].max()<4.7
 assert np.all(gap>0)

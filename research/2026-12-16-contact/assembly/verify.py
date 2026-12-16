@@ -1,5 +1,6 @@
 """Check the final picture splice and the decoded feature, including both audio channels."""
 from pathlib import Path
+from edition import timed,file as version,captions,programme
 import json,hashlib,subprocess as s
 base=Path(__file__).resolve().parents[1]; d=base/'outputs'
 def run(*v):
@@ -18,13 +19,13 @@ def packets(name):
  assert len(v)==7200
  v=dict(enumerate(sorted(v.items())))
  return v,run(*cmd,'-map','0:a','-c','copy','-f','hash','-hash','sha256','-').strip()
-a,u=packets(base.parent/'2026-12-16-structure/outputs/film.mp4'); b,v=packets(d/'contact.mp4')
+a,u=packets(base.parent/'2026-12-16-structure/outputs/film.mp4'); b,v=packets(d/version('contact.mp4'))
 delta=[k for k in range(7200) if a[k]!=b[k]]
 print('video packet changes',len(delta),min(delta),max(delta),'identical audio',u==v,flush=True)
-assert delta==list(range(4536,5032))+list(range(6307,6443)) and u==v
-report={'master_changed_picture_pts_frames':delta,'unchanged_audio_stream':u,'files':{}}
+assert delta==list(range(4536,5032))+list(range(6307,6443)) and (u!=v if timed else u==v)
+report={'master_changed_picture_pts_frames':delta,'reference_audio_stream':u,'output_audio_stream':v,'files':{}}
 for name in ['contact','contact-screen','watch','action','half','compare']:
- p=d/(name+'.mp4')
+ p=d/version(name+'.mp4')
  info=json.loads(run('ffprobe','-v','error','-show_streams','-of','json',p))['streams']
  x=info[0]
  frames={'action':496,'half':992,'compare':496}.get(name,7200)
@@ -35,6 +36,6 @@ for name in ['contact','contact-screen','watch','action','half','compare']:
  lines=run(*cmd).splitlines()
  assert lines[-1]=='progress=end'
  n=int([v.split('=')[1] for v in lines if v.startswith('frame=')][-1]);assert n==frames
- report['files'][name]=dict(sha256=digest(p),bytes=p.stat().st_size,decoded=n,size=[x['width'],x['height']],video_s=x['duration'],audio_s=info[1]['duration'] if len(info)>1 else None)
+ report['files'][version(name)]=dict(sha256=digest(p),bytes=p.stat().st_size,decoded=n,size=[x['width'],x['height']],video_s=x['duration'],audio_s=info[1]['duration'] if len(info)>1 else None)
  print(name,n,flush=True)
-(base/'logs/playback.json').write_text(json.dumps(report,indent=1)+'\n')
+(base/'logs'/version('playback.json')).write_text(json.dumps(report,indent=1)+'\n')

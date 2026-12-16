@@ -2,6 +2,10 @@
 
 ## 观看《第二轨》
 
+**[10.1 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-action.mp4)　·　[逐帧半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-half.mp4)　·　[9.4 和 10.1 同刻对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-compare.mp4)
+
+从 **03:09** 看蓝车抢先冲出，白条车撞到黄车左后，黄车挣脱，白条车爬上黄墩侧翻。**03:12.75** 能看到两车首次接触。后窗百叶已提前出现，避免红车停车时突然变样。[全片 121 镜与对白](research/2026-12-16-contact/final-timeline.md) · [导演复核、返工与失败样例](research/2026-12-16-contact/README.md)
+
 **[9.4 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-watch.mp4)　·　[蓝车掠过至翻滚 · 原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/impact-sound.mp4)　·　[逐帧半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/collision-half.mp4)　·　[01:00 同画幅半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/paint-half.mp4)　·　[01:00 白条车光影](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/lighting.mp4)　·　[碰撞接点新旧对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/junction.mp4)　·　[导演台本与返工证据](research/2026-12-16-structure/README.md)
 
 先看 **01:00** 的机盖与路面灯影，再看 **03:18** 蓝车掠过后，白条车怎样撞上黄墩。七个角色已重录，道口、剐蹭和翻滚三处音效已重新混音。整片仍有黑黄首触不可见、碎片出处与停车时镜壳角度不一致等问题。
@@ -25,6 +29,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16**　[《第二轨》10.1 版](research/2026-12-16-contact/README.md)把黄车的预警移到接触前 16 帧，按两次擦碰重混金属声。第 87 镜连续拍到逼近、接触、脱离。翻滚保留连续 226 帧。车底脱落的黑色碎件仍不能对应到原始安装点，俯拍仍有渲染感。跨模板待验证。
 
 **2026-12-16　[第二轨 9.4 版](research/2026-12-16-structure/README.md)**　同一港口机位衔接 46 帧接近与 226 帧连续翻滚。附[121 镜来源和对白](research/2026-12-16-structure/timeline.md)、[车辆结构试验](research/2026-12-16-structure/solver/README.md)、[三维场景](research/2026-12-16-structure/scene/README.md)和[七人录音](research/2026-12-16-structure/sound/README.md)。实时动作和逐帧半速均已解码检查。跨模板待验证。
 

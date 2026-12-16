@@ -1,25 +1,28 @@
 """Publish a readable frame-accurate scenario with source ranges and sanitized take receipts."""
 import csv,hashlib,json,os,subprocess as sp,sys
 from pathlib import Path
+from edition import timed,file as version,captions,programme
 w=Path(__file__).resolve().parents[1];root=w.parents[1]
 old=w.parent/'2026-12-16-structure'
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def code(i):return f'{i//1440:02}:{i//24%60:02}:{i%24:02}'
 def timeline():
- edit=json.loads((w/'assembly/edit.json').read_text())
- sound=list(csv.DictReader((old/'sound/captions.tsv').open(),delimiter='\t'))
- out=['# 《第二轨》10 版放映台本','','时码取分、秒和帧，每秒 24 帧，出点和源区间末端不含在内。对白归在它开口的镜头。★ 表示旧素材存在时长映射。本轮五处替换均为一源帧对应一格。画面一栏写剪辑意图，实际通过情况见[审片结论](README.md)。','','| 镜号 | 入点–出点 | 帧数 | 画面 | 对白 | 源片与帧区间 |','| ---: | --- | ---: | --- | --- | --- |']
+ edit=json.loads((w/'assembly'/version('edit.json')).read_text())
+ notes=json.loads((w/'assembly/shot-notes.json').read_text())
+ sound=list(csv.DictReader(captions.open(),delimiter='\t'))
+ out=['# 《第二轨》'+('10.1' if timed else '10')+' 版放映台本','','时码取分、秒和帧，每秒 24 帧，出点和源区间末端不含在内。对白归在它开口的镜头。★ 表示旧素材存在时长映射。本轮五处替换均为一源帧对应一格。画面一栏写剪辑意图，实际通过情况见[审片结论](README.md)。','','| 镜号 | 入点–出点 | 帧数 | 画面 | 对白 | 源片与帧区间 |','| ---: | --- | ---: | --- | --- | --- |']
  for i,row in enumerate(edit,1):
   a=row['at'];b=a+row['frames'];src=root/row['source']
   assert src.is_file()
   text=' / '.join(v['role']+'「'+v['text']+'」' for v in sound if a<=round(float(v['start'])*24)<b)
   tag=' ★' if row['count']!=row['frames'] else ''
   rev='，翻转' if row.get('flip') else ''
-  beat=row.get('beat') or row['take']
+  beat=notes.get(str(i)) or row.get('beat')
+  assert beat and beat!=row['take'], i
   out.append(f"| {i} | {code(a)}–{code(b)} | {b-a}{tag} | {beat} | {text} | [{row['take']}]({os.path.relpath(src,w)}) {row['first']}–{row['first']+row['count']}{rev} |")
  assert b==7200
- (w/'timeline.md').write_text('\n'.join(out)+'\n')
+ (w/version('timeline.md')).write_text('\n'.join(out)+'\n')
 def inventory():
  d=w/'takes';items=[]
  tasks=['b04df89c-a24c-42af-8bd4-0e66d83f791f','c08511c1-5bed-4d76-881c-bd1c6f3b0151','c4856cce-0cc9-4959-a85f-a2400b267b6e']
