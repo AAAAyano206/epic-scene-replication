@@ -71,4 +71,3 @@ def render(case: str) -> Path:
 if __name__ == "__main__":
     for name in ("nominal", "severe", "rollover"):
         print(render(name))
-

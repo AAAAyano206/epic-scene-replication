@@ -201,4 +201,3 @@ def critical_time_step(model: VehicleModel) -> float:
     stiffness = model.youngs_modulus * model.areas / length
     effective_mass = model.mass[ia] * model.mass[ib] / (model.mass[ia] + model.mass[ib])
     return float(2.0 * np.sqrt(effective_mass / stiffness).min())
-

@@ -2,6 +2,10 @@
 
 ## 观看《第二轨》
 
+**[9.3 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/quay-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/quay-watch.mp4)　·　[蓝车掠过至翻滚 · 原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/collision.mp4)　·　[逐帧半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/collision-half.mp4)　·　[01:00 白条车光影](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/lighting.mp4)　·　[碰撞接点新旧对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/junction.mp4)　·　[导演台本与返工证据](research/2026-12-16-structure/README.md)
+
+先看 **01:00** 的机盖与路面灯影，再看 **03:18** 蓝车掠过后，白条车怎样撞上黄墩。七个角色已重录。整片仍有黑黄首触不可见、碎片出处与停车时镜壳角度不一致等问题。
+
 **[第八版 · 五分钟完整影片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/watch.mp4)**　·　[高清播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/impact-screen.mp4)　·　[动作原速 · 43 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/action.mp4)　·　[逐帧半速 · 86 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/half.mp4)　·　[新旧版同帧对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/compare.mp4)　·　[导演审片与返工记录](research/2026-12-16-impact/README.md)
 
 先看 **03:20** 的翻滚。前轮碰墩、车身侧落和车顶着地共用一条连续的 226 帧素材。可在半速版检查受力与碎片，玻璃破坏和跨镜车损仍有误差。
@@ -21,6 +25,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16　[第二轨 9.3 版](research/2026-12-16-structure/README.md)**　同一港口机位衔接 46 帧接近与 226 帧连续翻滚。附[121 镜来源和对白](research/2026-12-16-structure/timeline.md)、[车辆结构试验](research/2026-12-16-structure/solver/README.md)、[三维场景](research/2026-12-16-structure/scene/README.md)和[七人录音](research/2026-12-16-structure/sound/README.md)。实时动作和逐帧半速均已解码检查。跨模板待验证。
 
 **2026-12-16　[第二轨第八版连续动作复剪](research/2026-12-16-impact/README.md)**　121 段，300 秒。道口、擦碰、挤压、侧翻、分流各留一条连续主镜，另跟踪桥面、码头的红车右门。附[五处逐镜审片](research/2026-12-16-impact/director/lock-review.md)和[动作声时点](research/2026-12-16-impact/sound/cues.tsv)。
 

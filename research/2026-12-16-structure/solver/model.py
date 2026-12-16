@@ -130,4 +130,3 @@ def build_vehicle() -> VehicleModel:
         labels=tuple(labels),
         member_groups=tuple(groups),
     )
-

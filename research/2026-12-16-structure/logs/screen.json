@@ -1,0 +1,215 @@
+{
+  "files": {
+    "structure-screen": {
+      "bytes": 148497979,
+      "sha256": "3eb1b2a49d7db872074b6160633f755dec935b0bc14623cb842414c40125ea67",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 600,
+          "r_frame_rate": "24/1",
+          "duration": "300.000000",
+          "nb_frames": "7200"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "300.000000",
+          "nb_frames": "14064"
+        }
+      ]
+    },
+    "structure": {
+      "bytes": 587903719,
+      "sha256": "d229bc5a36a858a9dadd1a07c99b888b92b051532a046ad837623450d2bbea14",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 900,
+          "r_frame_rate": "24/1",
+          "duration": "299.999674",
+          "nb_frames": "7200"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "300.000000",
+          "nb_frames": "14064"
+        }
+      ]
+    },
+    "action": {
+      "bytes": 62405919,
+      "sha256": "3c75a45d8bd76b467eb2434d6797e2f38c78876879a3cc4ede1332a5b706de5f",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 900,
+          "r_frame_rate": "24/1",
+          "duration": "43.166667",
+          "nb_frames": "1036"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "43.166667",
+          "nb_frames": "2025"
+        }
+      ]
+    },
+    "half": {
+      "bytes": 67904581,
+      "sha256": "ce6ef633c0eee314b02841335e5ad39e02101719b0732215532d92e33877d700",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 900,
+          "r_frame_rate": "24/1",
+          "duration": "86.333333",
+          "nb_frames": "2072"
+        }
+      ]
+    }
+  },
+  "decoded_frames": 7200,
+  "near_static_indices": [
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    315,
+    327,
+    328,
+    332,
+    334,
+    802,
+    803,
+    3010,
+    3011,
+    5021
+  ],
+  "focus": {
+    "crossing": {
+      "first": 2874,
+      "end_exclusive": 3012,
+      "source": "research/2026-12-16-impact/crossing/brake-v4.mp4",
+      "source_sha256": "466cbedc68258ba4ecf023eba76d1b28f3fba7bfa9dcece3d6b39438997bfe4f",
+      "source_first": 0,
+      "length": 138,
+      "source_step": 1,
+      "largest_delta": [
+        2950,
+        17.41
+      ],
+      "median_delta": 5.191
+    },
+    "scrape": {
+      "first": 4048,
+      "end_exclusive": 4206,
+      "source": "research/2026-12-16-impact/damage/grind-corrected.mp4",
+      "source_sha256": "485c9a7f31c6c85151cd323b7542640c2ed23edbfe8a62867597c057ba7faa82",
+      "source_first": 0,
+      "length": 158,
+      "source_step": 1,
+      "largest_delta": [
+        4122,
+        5.121
+      ],
+      "median_delta": 2.478
+    },
+    "squeeze": {
+      "first": 4602,
+      "end_exclusive": 4760,
+      "source": "research/2026-12-16-impact/press/push-held.mp4",
+      "source_sha256": "b7c88283faaf55818e771d67dee0d6ad281b03518a9c396ddc02786634a2f196",
+      "source_first": 0,
+      "length": 158,
+      "source_step": 1,
+      "largest_delta": [
+        4720,
+        16.901
+      ],
+      "median_delta": 8.615
+    },
+    "roll": {
+      "first": 4806,
+      "end_exclusive": 5032,
+      "source": "research/2026-12-16-structure/outputs/roll-wide.mp4",
+      "source_sha256": "4c0d23a10bddb624394b70db25a73e5773be408fa380f202f5a1b8277932feac",
+      "source_first": 0,
+      "length": 226,
+      "source_step": 1,
+      "largest_delta": [
+        4858,
+        5.857
+      ],
+      "median_delta": 2.789
+    },
+    "bridge": {
+      "first": 5291,
+      "end_exclusive": 5363,
+      "source": "research/2026-12-16-impact/outputs/span-c.mp4",
+      "source_sha256": "3bb7b262052557bcbb3dacbf283e4832edfea1b47d951b7f9435b58186c7b842",
+      "source_first": 0,
+      "length": 72,
+      "source_step": 1,
+      "largest_delta": [
+        5356,
+        10.127
+      ],
+      "median_delta": 4.952
+    },
+    "fork": {
+      "first": 5759,
+      "end_exclusive": 5907,
+      "source": "research/2026-12-16-impact/mirror/divide-held.mp4",
+      "source_sha256": "809e97ea99ef1add2842bb15bb5c337f0bb455844779bf84c96a4624d7e4c1d2",
+      "source_first": 0,
+      "length": 148,
+      "source_step": 1,
+      "largest_delta": [
+        5883,
+        16.092
+      ],
+      "median_delta": 5.407
+    },
+    "quay": {
+      "first": 6307,
+      "end_exclusive": 6443,
+      "source": "research/2026-12-16-impact/damage/quay-held.mp4",
+      "source_sha256": "411b5db14719c7851a4ec88489eb993ed0ca659be6dfa9d9e4d8d1e353fbca20",
+      "source_first": 1,
+      "length": 136,
+      "source_step": 1,
+      "largest_delta": [
+        6336,
+        4.949
+      ],
+      "median_delta": 3.245
+    }
+  }
+}
