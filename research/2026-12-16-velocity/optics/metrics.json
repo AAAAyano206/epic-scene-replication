@@ -1,0 +1,123 @@
+{
+  "source": {
+    "path": "research/2026-12-16-contact/outputs/guard.mp4",
+    "sha256": "6f9e1e8d5365138c08611cad4f14bc926a87f0b1e2b359d99ad650e524f73990",
+    "frames": 7200,
+    "fps": 24,
+    "size": [
+      1920,
+      900
+    ]
+  },
+  "opencv": "4.11.0",
+  "threads": 2,
+  "samples": [
+    {
+      "frame": 4584,
+      "timecode_24fps": "03:11:00",
+      "style": "pass",
+      "strength": 1.25,
+      "description": "无字幕／追近",
+      "elapsed_ms_cold": 63.684,
+      "mean_absolute_change": 0.1186,
+      "subtitle_region_mean_absolute_change": 0.1185,
+      "bright_subtitle_pixel_change": 0.5667
+    },
+    {
+      "frame": 4616,
+      "timecode_24fps": "03:12:08",
+      "style": "follow",
+      "strength": 1.1,
+      "description": "有字幕／挤压前",
+      "elapsed_ms_cold": 48.475,
+      "mean_absolute_change": 0.0399,
+      "subtitle_region_mean_absolute_change": 0.0055,
+      "bright_subtitle_pixel_change": 0.0
+    },
+    {
+      "frame": 4774,
+      "timecode_24fps": "03:18:22",
+      "style": "wheel",
+      "strength": 1.5,
+      "description": "无字幕／轮毂掠镜",
+      "elapsed_ms_cold": 55.741,
+      "mean_absolute_change": 1.1307,
+      "subtitle_region_mean_absolute_change": 0.8717,
+      "bright_subtitle_pixel_change": null
+    },
+    {
+      "frame": 4926,
+      "timecode_24fps": "03:25:06",
+      "style": "impact",
+      "strength": 1.1,
+      "description": "无字幕／翻滚",
+      "elapsed_ms_cold": 53.401,
+      "mean_absolute_change": 0.1027,
+      "subtitle_region_mean_absolute_change": 0.0637,
+      "bright_subtitle_pixel_change": null
+    }
+  ],
+  "benchmark": {
+    "follow": {
+      "milliseconds": [
+        48.204,
+        48.208,
+        49.156,
+        48.495,
+        50.083
+      ],
+      "median_ms": 48.495,
+      "mean_absolute_change": 0.0354
+    },
+    "pass": {
+      "milliseconds": [
+        54.412,
+        54.902,
+        54.641,
+        54.624,
+        53.671
+      ],
+      "median_ms": 54.624,
+      "mean_absolute_change": 0.0676
+    },
+    "wheel": {
+      "milliseconds": [
+        58.493,
+        56.814,
+        57.229,
+        56.825,
+        56.996
+      ],
+      "median_ms": 56.996,
+      "mean_absolute_change": 0.0798
+    },
+    "wide": {
+      "milliseconds": [
+        40.066,
+        39.991,
+        39.921,
+        39.992,
+        39.868
+      ],
+      "median_ms": 39.991,
+      "mean_absolute_change": 0.0099
+    },
+    "impact": {
+      "milliseconds": [
+        54.079,
+        54.49,
+        54.656,
+        54.352,
+        54.601
+      ],
+      "median_ms": 54.49,
+      "mean_absolute_change": 0.0885
+    }
+  },
+  "checks": {
+    "exact_source_ordinals": "pass",
+    "output_shape_and_type": "pass",
+    "five_to_nine_sample_continuous_shutter": "pass",
+    "agent_visual_review": "pass: no detached double body or smeared subtitle in comparison.jpg"
+  }
+}
