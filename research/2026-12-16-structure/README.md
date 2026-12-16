@@ -1,10 +1,12 @@
 # 《第二轨》9.4 版 · 港口追击
 
-**[五分钟高清放映](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-screen.mp4)**　·　[流畅播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-watch.mp4)　·　[从蓝车掠过到翻车的原速](outputs/impact-sound.mp4)　·　[半速](outputs/collision-half.mp4)　·　[01:00 光影对照](outputs/lighting.mp4)　·　[碰撞前后衔接对照](outputs/junction.mp4)
+**[五分钟高清放映](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-screen.mp4)**　·　[流畅播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-watch.mp4)　·　[从蓝车掠过到翻车的原速](outputs/impact-sound.mp4)　·　[半速](outputs/collision-half.mp4)　·　[01:00 正片光影对照](outputs/lighting.mp4)　·　[同画幅左右半速](outputs/paint-half.mp4)　·　[碰撞前后衔接对照](outputs/junction.mp4)
 
 **接点已改善，整片仍未达到真人实拍标准。** 01:00 机盖上的两道白漆与路面灯影随车移动。03:18 起蓝车冲出，远处的白条车沿同一道黄墩驶来，翻车以后不再切镜掩盖落地。父亲、黄车和蓝车的喜剧式读法重新录制。撞前的黑黄首触、翻后碎片来源和停车时红车的右镜仍经不起慢放核对。
 
 ![左为旧版，右为新版。机盖两条白漆转过前唇，雨地出现两道白灯影](shots/lights-final.jpg)
+
+[同画幅半速](outputs/paint-half.mp4)左侧为重做前，右侧为最终灯光。两边都读取源片第 62 至 126 帧、同一块 720×564 区域，每帧显示两次。它隔离了取景变化。正片另按原剪辑单将这 65 格映射到 42 格。[脚本](finish/light-proof.py) · [检查回执](finish/inspect.json)
 
 ## 从一句要求到影片
 
