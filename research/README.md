@@ -1,11 +1,12 @@
 # 实验索引
 
-每轮一个可以判定的问题。按下表打开报告，视频需要同机的本地副本。规划中的实验见[完整设计](../docs/03-实验设计与验收标准.md)，只把有真实执行回执的轮次计入结果。
+每轮一个可以判定的问题。下表可打开报告，带有播放链接的版本可以在线查看，分卷母版需要先还原。规划中的实验见[完整设计](../docs/03-实验设计与验收标准.md)，只把有真实执行回执的轮次计入结果。
 
 [四条参考片与现有结果对照](2026-12-14-reference-review/README.md)收录分段审看时间码、画面证据和下一项原创镜头建议。审片未新增生成轮次。
 
 | 日期 | 轮次 | 要回答的问题 | 对照和证据 |
 | --- | --- | --- | --- |
+| 2026-12-16 | [第二轨 · 连续动作复剪](2026-12-16-impact/README.md) | 五处动作能否在同一机位看清原因和后果，受损车辆能否保持原伤？ | [完整播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/watch.mp4) · [半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/half.mp4) · [逐段证据](2026-12-16-impact/logs/screen.json)。动作顺序更清楚，损伤形状与构件破坏仍不稳定。跨模板待验证 |
 | 2026-12-16 | [第二轨 · 第七版复剪](2026-12-16-rail/README.md) | 蓝车过轨、机车占道和双灯刹停能否在一个静音主镜中看懂？ | [五分钟](2026-12-16-rail/outputs/watch.mp4) · [一分钟](2026-12-16-rail/outputs/revision-minute.mp4) · [逐镜记录](2026-12-16-rail/timeline.md)。过轨顺序可读，急停未证实。跨模板待验证 |
 | 2026-12-16 | [第二轨 · 放映室与逐镜核查](2026-12-16-directors-cut/README.md) | 能否沿实际输入、提示词、剪辑与对白解释十一处成片反馈？ | [放映室](2026-12-16-directors-cut/index.html) · [同帧对照片](2026-12-16-directors-cut/outputs/eleven-cuts.mp4) · [分镜](2026-12-16-directors-cut/storyboard.md) · [技术复核](2026-12-16-directors-cut/technology.md)。时间线全覆盖，部分上游记录缺失，追逐动作未通过。跨模板待验证 |
 | 2026-12-16 | [第二轨 · 三处穿帮返修](2026-12-16-pickup/README.md) | 能否保留原声和片长，修掉头穿车顶、硬箱变包和红车穿墙？ | [成片](2026-12-16-pickup/outputs/pickup-screen.mp4) · [分屏](2026-12-16-pickup/outputs/picture-ab.mp4) · [逐帧范围核验](2026-12-16-pickup/logs/release.json)。跨模板待验证 |

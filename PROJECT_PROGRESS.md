@@ -4,6 +4,7 @@
 
 | 日期 | 轮次 | 已验证的结果 | 耗用 | 下一步 |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | [第二轨 · 第八版连续动作复剪](research/2026-12-16-impact/README.md) | [五分钟影片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/watch.mp4) · [半速审片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/half.mp4)。五处动作全程保留，翻滚 226 帧，右门损伤补到码头。受力、镜壳和挤压接触面仍有疑点 | 41 张图，27 条动态共 4,606 帧，6 条取用。实付未知 | 用同车多视角几何固定每块损伤，跨模板待验证 |
 | 2026-12-16 | [第二轨 · 第七版复剪](research/2026-12-16-rail/README.md) | [五分钟播放版](research/2026-12-16-rail/outputs/watch.mp4) · [一分钟重点片段](research/2026-12-16-rail/outputs/revision-minute.mp4)。132 段、7,200 帧。红灯实渲 36 帧，过轨可读，双灯急停与翻滚受力仍不合格 | 21 张首帧、16 条动态、三次完整导出，生成动态合计 105.33 秒 | 用同车同场的接触、翻转、残骸连续镜头复核。跨模板待验证 |
 | 2026-12-16 | [第二轨 · 第六版逐镜追溯](research/2026-12-16-directors-cut/README.md) | [放映室](research/2026-12-16-directors-cut/index.html) · [十一处对照](research/2026-12-16-directors-cut/outputs/eleven-cuts.mp4)。139 段共 7,200 帧，83 份输入，82 份动态词、80 份图像词可查。四个关键追逐动作未通过，撤回出口、碰撞已讲清的判断 | 新增模型请求 0，分屏两次导出 51.07 和 50.37 秒 | 先静音验道口、挤压、翻滚和分流，再接全片。改稿未拍，跨模板待验证 |
 | 2026-12-16 | [第二轨 · 第六版](research/2026-12-16-pickup/README.md) | [五分钟成片](research/2026-12-16-pickup/outputs/pickup-screen.mp4) · [同刻对照](research/2026-12-16-pickup/outputs/picture-ab.mp4)。第 44、66、92 秒三处穿帮已换镜，母版其余 6,706 帧和全片音轨编码数据一致。跨模板待验证 | 两轮本地合成，10 个镜位共 494 帧，未新增生成 | 获得同箱同车的座舱镜头或连续分流视角后复核 |

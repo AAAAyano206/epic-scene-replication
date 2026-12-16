@@ -2,7 +2,11 @@
 
 ## 观看《第二轨》
 
-**[《第二轨》五分钟复剪版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/watch.mp4)**　·　[一分钟重点片段](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/revision-minute.mp4)　·　[高清播放版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/revision-screen.mp4)
+**[第八版 · 五分钟完整影片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/watch.mp4)**　·　[高清播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/impact-screen.mp4)　·　[动作原速 · 43 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/action.mp4)　·　[逐帧半速 · 86 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/half.mp4)　·　[新旧版同帧对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/compare.mp4)　·　[导演审片与返工记录](research/2026-12-16-impact/README.md)
+
+先看 **03:20** 的翻滚。前轮碰墩、车身侧落和车顶着地共用一条连续的 226 帧素材。可在半速版检查受力与碎片，玻璃破坏和跨镜车损仍有误差。
+
+**[第七版 · 五分钟复剪](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/watch.mp4)**　·　[一分钟重点片段](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/revision-minute.mp4)　·　[高清播放版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-rail/outputs/revision-screen.mp4)
 
 原创虚构短片，采用人工智能生成画面与声音，可直接播放或下载。当前为研究剪辑，车损延续和翻滚受力仍未达到实拍标准。
 
@@ -17,6 +21,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16　[第二轨第八版连续动作复剪](research/2026-12-16-impact/README.md)**　121 段，300 秒。道口、擦碰、挤压、侧翻、分流各留一条连续主镜，另跟踪桥面、码头的红车右门。附[五处逐镜审片](research/2026-12-16-impact/director/lock-review.md)和[动作声时点](research/2026-12-16-impact/sound/cues.tsv)。
 
 **2026-12-16　[第二轨第七版复剪](research/2026-12-16-rail/README.md)**　132 个剪辑段、300 秒。道口、侧窗、分流和采访已返修。[逐镜表](research/2026-12-16-rail/timeline.md)涵盖全片，[独立初剪审片](research/2026-12-16-rail/director/feature-review.md)保留失败原因。
 

@@ -1,0 +1,39 @@
+{
+  "description": "Each video decoded to EOF. Mean absolute error on 256x120 BGR frames, compared by exact frame index. Audio tracks decoded separately. These comparisons check export integrity only.",
+  "screen_sha256": "a362b90ab0c778d94db21b8f500c55df0cc512a9fdf45da7a6751a7aa7e1030b",
+  "watch_sha256": "2c40678a7d4412b575f5f621a493e3a595f434cbab036ccfea604ed14aa671e4",
+  "results": {
+    "master_to_watch": {
+      "samples": 7200,
+      "worst_index_and_error": [
+        387,
+        3.3648
+      ],
+      "mean_error": 1.27747
+    },
+    "master_to_action": {
+      "samples": 1036,
+      "worst_index_and_error": [
+        2956,
+        0.6495
+      ],
+      "mean_error": 0.44492
+    },
+    "action_to_slow_even": {
+      "samples": 1036,
+      "worst_index_and_error": [
+        5906,
+        0.6003
+      ],
+      "mean_error": 0.38952
+    },
+    "action_to_slow_odd": {
+      "samples": 1036,
+      "worst_index_and_error": [
+        5906,
+        0.6084
+      ],
+      "mean_error": 0.3875
+    }
+  }
+}
