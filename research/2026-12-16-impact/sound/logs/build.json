@@ -1,0 +1,124 @@
+{
+  "baseline": "V7 retained dialogue, room, score and production stems",
+  "seconds": 300,
+  "picture_fps": 24,
+  "sample_rate": 48000,
+  "samples_per_frame": 2000,
+  "source_sha256": {
+    "score": "0568f0aedfdb580a23bd44f6f890fb22f1b30301d6a2f075066dd29724e67fca",
+    "production": "0c494dc20108889255f41a2e198d85baade75236f5ead9e925e1000c8ae9b6c5",
+    "dialogue": "3b147f3150ea2d5fdf8132a1ee1b252b73a24f0330e3712f505a884294f9eef9",
+    "room": "18e03c96c20684fd551154d13d23d7cec9e6887af423680eee9bc3753ee0bbd9"
+  },
+  "cue_sha256": "3f25a764eaa60eac8fcf4d3fb6ba7853c2007fca0340a8086496ea43c8a51f21",
+  "cues": [
+    {
+      "cue": "train-approach",
+      "frame": 2861,
+      "duration_frames": 173,
+      "seconds": 119.20833333333333,
+      "duration_seconds": 7.208333333333333,
+      "gain_db": -19.0,
+      "pan_start": -0.72,
+      "pan_end": 0.74,
+      "picture_alignment": "列车进入画面前的低频接近声，可随道口主镜整体微调"
+    },
+    {
+      "cue": "train-crossing",
+      "frame": 2935,
+      "duration_frames": 123,
+      "seconds": 122.29166666666667,
+      "duration_seconds": 5.125,
+      "gain_db": -13.0,
+      "pan_start": -0.72,
+      "pan_end": 0.7,
+      "picture_alignment": "首个可见轮组进入道口的画格"
+    },
+    {
+      "cue": "tunnel-scrape",
+      "frame": 4122,
+      "duration_frames": 24,
+      "seconds": 171.75,
+      "duration_seconds": 1.0,
+      "gain_db": -9.5,
+      "pan_start": 0.52,
+      "pan_end": -0.18,
+      "picture_alignment": "红车与灰车首次可见持续接触"
+    },
+    {
+      "cue": "mirror-break",
+      "frame": 4131,
+      "duration_frames": 10,
+      "seconds": 172.125,
+      "duration_seconds": 0.4166666666666667,
+      "gain_db": -11.5,
+      "pan_start": 0.34,
+      "pan_end": 0.34,
+      "picture_alignment": "折镜断开画格，必须晚于擦碰开始"
+    },
+    {
+      "cue": "side-squeeze",
+      "frame": 4626,
+      "duration_frames": 62,
+      "seconds": 192.75,
+      "duration_seconds": 2.5833333333333335,
+      "gain_db": -11.0,
+      "pan_start": -0.05,
+      "pan_end": 0.54,
+      "picture_alignment": "两车面板持续受压的第一格"
+    },
+    {
+      "cue": "roll-curb-contact",
+      "frame": 4825,
+      "duration_frames": 14,
+      "seconds": 201.04166666666666,
+      "duration_seconds": 0.5833333333333334,
+      "gain_db": -15.0,
+      "pan_start": 0.34,
+      "pan_end": 0.34,
+      "picture_alignment": "前轮首次压上斜面，只用较轻的轮胎和悬挂瞬态"
+    },
+    {
+      "cue": "roll-side-impact",
+      "frame": 4867,
+      "duration_frames": 26,
+      "seconds": 202.79166666666666,
+      "duration_seconds": 1.0833333333333333,
+      "gain_db": -8.7,
+      "pan_start": 0.1,
+      "pan_end": 0.1,
+      "picture_alignment": "车身第一次侧面触地"
+    },
+    {
+      "cue": "roll-roof-impact",
+      "frame": 4935,
+      "duration_frames": 34,
+      "seconds": 205.625,
+      "duration_seconds": 1.4166666666666667,
+      "gain_db": -8.2,
+      "pan_start": -0.08,
+      "pan_end": -0.08,
+      "picture_alignment": "车顶第二次触地，晚于侧面触地并延续倒扣滑行"
+    },
+    {
+      "cue": "missed-exit",
+      "frame": 5885,
+      "duration_frames": 72,
+      "seconds": 245.20833333333334,
+      "duration_seconds": 3.0,
+      "gain_db": 0.0,
+      "pan_start": 0.0,
+      "pan_end": 0.0,
+      "picture_alignment": "追兵越过出口后再说台词"
+    }
+  ],
+  "production_duck_expression": "(if(lt(t,169.790000),1,if(lt(t,169.950000),(169.950000-t)/0.160000,if(lt(t,172.775000),0,if(lt(t,172.935000),(t-172.775000)/0.16,1)))))*(if(lt(t,192.590000),1,if(lt(t,192.750000),(192.750000-t)/0.160000,if(lt(t,194.800000),0,if(lt(t,194.960000),(t-194.800000)/0.16,1)))))*(if(lt(t,200.240000),1,if(lt(t,200.400000),(200.400000-t)/0.160000,if(lt(t,208.225000),0,if(lt(t,208.385000),(t-208.225000)/0.16,1)))))",
+  "caption_count": 58,
+  "sfx_patch_stats": {
+    "peak_dbfs": -9.77,
+    "rms_dbfs": -41.84
+  },
+  "output_sha256": "fb10b59f3e93baf6fd134222812f3a4fdf72fef45b491edd119eba7e4c7e38a1",
+  "elapsed_seconds": 10.465,
+  "new_voice_generation": false
+}

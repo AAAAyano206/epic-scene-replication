@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "deliverable": {
+    "path": "research/2026-12-16-impact/sound/outputs/mix.wav",
+    "sha256": "fb10b59f3e93baf6fd134222812f3a4fdf72fef45b491edd119eba7e4c7e38a1",
+    "bytes": 86400102,
+    "codec": "pcm_s24le",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bits_per_sample": 24,
+    "duration_seconds": 300.0
+  },
+  "picture_fps": 24,
+  "samples_per_frame": 2000,
+  "cue_count": 9,
+  "caption_count": 58,
+  "roll_contact_frames": [
+    4825,
+    4867,
+    4935
+  ],
+  "transient_onsets": {
+    "tunnel-scrape": {
+      "before_dbfs": -180.0,
+      "after_dbfs": -23.65
+    },
+    "side-squeeze": {
+      "before_dbfs": -180.0,
+      "after_dbfs": -24.47
+    },
+    "roll-curb-contact": {
+      "before_dbfs": -180.0,
+      "after_dbfs": -31.85
+    },
+    "roll-side-impact": {
+      "before_dbfs": -180.0,
+      "after_dbfs": -17.46
+    },
+    "roll-roof-impact": {
+      "before_dbfs": -180.0,
+      "after_dbfs": -15.55
+    }
+  },
+  "dialogue_window_rms_dbfs": {
+    "missed-exit": -22.15,
+    "supervisor": -21.06,
+    "reporter": -20.84
+  },
+  "loudness": {
+    "integrated_lufs": -16.61,
+    "loudness_range_lu": 5.0,
+    "true_peak_dbtp": -1.49
+  },
+  "checks": [
+    "300 秒、48 kHz、双声道、24-bit PCM",
+    "每个 24 fps 画格精确对应 2,000 个音频采样",
+    "擦碰、挤压、前轮接触和第一次侧面落地前无提前碰撞瞬态",
+    "翻滚依次为前轮接触、侧面落地和车顶落地",
+    "错过出口对白由同一个画格提示控制",
+    "节目响度和真峰值通过"
+  ]
+}
