@@ -1,0 +1,113 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "mix_seconds": 300.0,
+  "cue_count": 58,
+  "generated_take_count": 55,
+  "archival_reuse_count": 3,
+  "retakes_selected": {
+    "v01": "f01",
+    "v02": "f02",
+    "v03": "f03",
+    "v04": "r04",
+    "v12": "r12",
+    "v14": "y14",
+    "v15": "b15",
+    "v40": "r40",
+    "v49": "r49",
+    "v50": "r50"
+  },
+  "voice_models": {
+    "primary": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "final_repair_model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "final_repair_ids": [
+      "f01",
+      "f02",
+      "f03",
+      "y14",
+      "b15"
+    ],
+    "rejected_cpu_model": "hexgrad/Kokoro-82M-v1.1-zh sherpa-onnx int8",
+    "rejected_cpu_sample": "audition-cpu-failed.flac"
+  },
+  "tempo": {
+    "median": 1.0,
+    "over_1_10": 11,
+    "maximum": 1.28141
+  },
+  "loudness": {
+    "integrated_lufs": -16.21,
+    "loudness_range_lu": 7.3,
+    "true_peak_dbtp": -1.45
+  },
+  "source_sha256": {
+    "score": "0568f0aedfdb580a23bd44f6f890fb22f1b30301d6a2f075066dd29724e67fca",
+    "production": "0c494dc20108889255f41a2e198d85baade75236f5ead9e925e1000c8ae9b6c5",
+    "sfx": "75b8187e00175c79b82082d11ce39011a41ec465c8830cc916ea7f6b7f584f82",
+    "old_mix": "fb10b59f3e93baf6fd134222812f3a4fdf72fef45b491edd119eba7e4c7e38a1"
+  },
+  "captions_sha256": "5c394c696fa6c5e64466ae1633d42c9cd0cb0e514256d4bc178767008e1b86d3",
+  "outputs": {
+    "dialogue.wav": {
+      "seconds": 300.0,
+      "sha256": "4aaed935640996fab639d39de75574e96effc9cfacef0fb233b64091cd9ba24e"
+    },
+    "voice-space.flac": {
+      "seconds": 300.0,
+      "sha256": "e1b224256498a6664389e0cff14a6edc4eaa51cf4b67837900f946545968113e"
+    },
+    "music.flac": {
+      "seconds": 300.0,
+      "sha256": "ce3c23c51ab6a1b5fc6aa9424b8a257ec66f3a9830138b914e157fc1c98865b1"
+    },
+    "effects.flac": {
+      "seconds": 300.0,
+      "sha256": "a4aed7af8fc0871ae466296031bab798d14157a1a8c437c1e29d2c72fab1168d"
+    },
+    "mix.wav": {
+      "seconds": 300.0,
+      "sha256": "c4a6d832ac30932bc4d58e6a9235fdd7c2ed249a58785927f2bd0bcc71be8f86"
+    },
+    "audition-old.wav": {
+      "seconds": 71.35,
+      "sha256": "6e538b32e0f443adc286b0af4c279091761d9f0b8c70bda11b905623071f1cd7"
+    },
+    "audition-new.wav": {
+      "seconds": 71.35,
+      "sha256": "35013b0ee7b9250ec54557809f8b260862a91e5f3aae5273faaf6f078a0033c5"
+    },
+    "audition-cpu-failed.flac": {
+      "seconds": 11.169917,
+      "sha256": "49a896a44e55a38f778347f37dcc52f0e3a8acc8f2a6db99f81074d555b63a17"
+    },
+    "voice-拍卖师.flac": {
+      "seconds": 300.0,
+      "sha256": "583efd1d04fa92bef8cd334af0e3629e00aa8557742a5dd241b785fe4f5ecc14"
+    },
+    "voice-灰.flac": {
+      "seconds": 300.0,
+      "sha256": "f89f8bdb96ea87405944cc0d66ffca152195d4b5c0e5b52fa5e88501e332d3d5"
+    },
+    "voice-父.flac": {
+      "seconds": 300.0,
+      "sha256": "66866027089298c8485329b5bd4a86fc6eb9763e10f2e39d6275462d30f6b875"
+    },
+    "voice-红.flac": {
+      "seconds": 300.0,
+      "sha256": "dc5c1b5430b00d9dbc87bb5550365ce8f60be4d3e3d96beca9e081e816575931"
+    },
+    "voice-蓝.flac": {
+      "seconds": 300.0,
+      "sha256": "0ea2b39c4b75b5869bd3dc5b1c5be5fc30433ee1e291a091735bed23b2f72e42"
+    },
+    "voice-记者.flac": {
+      "seconds": 300.0,
+      "sha256": "bfade185bccd2b5ef15c5baec64b62d3948259ebae9cb928b7a3f61a5f5d0971"
+    },
+    "voice-黄.flac": {
+      "seconds": 300.0,
+      "sha256": "d598093d8d1b7927550f79fda61f33ae7fb5c86c83267ff7441a1408864b090a"
+    }
+  },
+  "elapsed_seconds": 26.144
+}

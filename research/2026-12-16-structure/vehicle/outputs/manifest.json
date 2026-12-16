@@ -1,0 +1,86 @@
+{
+  "source": ".runtime/impact/motors-suv.glb",
+  "source_import_derivative": ".runtime/impact/motors-suv-import-full.glb",
+  "source_url": "https://tevy.dev/models/suv/v1/lod0.glb",
+  "source_sha256": "f18997c19ba8220f0870456eda66c788b48db29b221113ee75fc57dc56771e41",
+  "source_import_sha256": "c2a95d7c8762d9f8b69e418f9c47a41934443ae2e7219e8cfd1d00f5b9564290",
+  "source_license": "CC0-1.0",
+  "source_name": "Tevy Mid-Size SUV v1 LOD0",
+  "source_triangles": 44605,
+  "topology_refinement": {
+    "triangles_before": 44605,
+    "triangles_after": 125992,
+    "objects_refined": 9
+  },
+  "coordinate_convention": "+X right,+Y front,+Z up; metres",
+  "bounds_m": {
+    "lower": [
+      -0.9800000190734863,
+      -2.450000047683716,
+      -0.6200000047683716
+    ],
+    "upper": [
+      0.9800000190734863,
+      2.450000047683716,
+      1.100000023841858
+    ],
+    "extent": [
+      1.9600000381469727,
+      4.900000095367432,
+      1.7200000286102295
+    ]
+  },
+  "mesh": {
+    "vertices": 81239,
+    "triangles": 125992,
+    "parts": 19,
+    "roles": {
+      "body": 1,
+      "wheel": 8,
+      "glass": 4,
+      "interior": 2,
+      "mirror": 2,
+      "roof": 1,
+      "rear": 1
+    },
+    "damage_zones": {
+      "front_crush": 15910,
+      "side_left": 12792,
+      "cabin": 7041,
+      "side_right": 12792,
+      "rear_crush": 16117,
+      "roof": 3123,
+      "wheel": 8832,
+      "glass": 4632
+    },
+    "material_roles": {
+      "paint": 53952,
+      "trim": 44300,
+      "lamp_clear": 2104,
+      "metal": 5752,
+      "lamp_red": 2968,
+      "glass": 5744,
+      "interior": 4772,
+      "tire": 6400
+    }
+  },
+  "limitations": [
+    "generic unbranded crossover, not a licensed G-Class digital twin",
+    "simple subdivision increases deformation samples but does not add captured surface detail",
+    "no manufacturer crash material, weld or tyre constitutive data"
+  ],
+  "outputs": {
+    "chase-suv.blend": {
+      "bytes": 11986858,
+      "sha256": "f7adc6a60c76bb884f96dc246c0fe3535ac324de5192582dd93f37264f5e427f"
+    },
+    "chase-suv.glb": {
+      "bytes": 4968708,
+      "sha256": "bc0c60c7b9aaf35445e669bf0b1b2bc1de07f2297525466ba6eebafdcd31fe6e"
+    },
+    "canonical-mesh.npz": {
+      "bytes": 1145539,
+      "sha256": "7d74c9ac9763a8a47ecdeaa839a2f63d6311bad8571c5f426e9fcb8b45a5a2e4"
+    }
+  }
+}
