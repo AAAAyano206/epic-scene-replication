@@ -1,0 +1,131 @@
+[
+  {
+    "name": "force",
+    "id": "021134d6-02db-4201-ba08-f5d8461a201e",
+    "model": "MiniMax-H3",
+    "mode": "ref2va",
+    "seed": 16169301,
+    "requested_seconds": 7,
+    "prompt": "press.txt",
+    "first": "frames/press.png",
+    "reference": "frames/roll-b.png",
+    "end": null,
+    "elapsed_seconds": null,
+    "selected_frames": 0,
+    "status": "cancelled_no_decode",
+    "input_sha256": {
+      "frames/press.png": "7c5ee8dba1e7cee85e606bbbcf83d2808c1af6642ec03cf93d7030a66dd3d128",
+      "frames/roll-b.png": "84adb1252ca530b39e75e55b4bf355770a62762333a09247719a34c7169a1e9d",
+      "press.txt": "03e4057e9ea9128b5c54c46e704552657f550dbe566808819c06c433770eb5cb"
+    }
+  },
+  {
+    "name": "land",
+    "id": "768ea182-e038-4bd7-a55d-d97526ccd895",
+    "model": "MiniMax-H3",
+    "mode": "ref2va",
+    "seed": 16169303,
+    "requested_seconds": 6,
+    "prompt": "quay.txt",
+    "first": "frames/quay.png",
+    "reference": "land-ref1.png",
+    "end": null,
+    "elapsed_seconds": 143,
+    "selected_frames": 0,
+    "status": "content_rejected",
+    "input_sha256": {
+      "frames/quay.png": "e53639dccc396c044a8273734e67d3d9637a8277be8f76aa060cb485dd90248b",
+      "land-ref1.png": "120cd90a49ae537974d2cf9261c95dab9280e02fd41f11bf9af04edb3c508a32",
+      "quay.txt": "c3d9fd05401575f755aa8e265f68e7a7e650aa59a1ef96f347df910bc2dad71d"
+    },
+    "result": {
+      "file": "../outputs/land.mp4",
+      "sha256": "ed83525779aaf3ae6639f31e117d24c9be084d08e0ddf596dca79f4293f104cd",
+      "frames": 158,
+      "dimensions": [
+        1344,
+        768
+      ],
+      "rate": "24/1"
+    }
+  },
+  {
+    "name": "tunnel",
+    "id": "1ac56b3d-650f-4b26-811d-4b3883cabad7",
+    "model": "MiniMax-H3",
+    "mode": "fl2va",
+    "seed": 16169304,
+    "requested_seconds": 7,
+    "prompt": "scrape.txt",
+    "first": "frames/scrape-b.png",
+    "reference": null,
+    "end": null,
+    "elapsed_seconds": null,
+    "selected_frames": 0,
+    "status": "cancelled_no_decode",
+    "input_sha256": {
+      "frames/scrape-b.png": "d4609091138fc2236c287f967518164c051d3586e8290189e4a4b9c24671a033",
+      "scrape.txt": "273be1f7ac8e1f5512f1be28c772dc20a1c08c9be021ea360128be9227c2242e"
+    }
+  },
+  {
+    "name": "grounded",
+    "id": "b75fba51-1868-40c2-a6b8-caa31812ef40",
+    "model": "MiniMax-H3",
+    "mode": "fl2va",
+    "seed": 16169311,
+    "requested_seconds": 9,
+    "prompt": "roll.txt",
+    "first": "frames/roll-b.png",
+    "reference": null,
+    "end": "grounded-end.png",
+    "elapsed_seconds": 234,
+    "selected_frames": 0,
+    "status": "content_rejected",
+    "input_sha256": {
+      "frames/roll-b.png": "84adb1252ca530b39e75e55b4bf355770a62762333a09247719a34c7169a1e9d",
+      "grounded-end.png": "f1ef78f75031de373c5f2de37bac7305882968b19c28c75ade675824171cd054",
+      "roll.txt": "b6992dc839d6070c42de2421070b4855181ea60321c9fc12bb2f45e96fe41afc"
+    },
+    "result": {
+      "file": "../outputs/grounded.mp4",
+      "sha256": "ecc40869f152a425ed0fb0f707575979fb3b4e3671b90f5ec524580f347bfc4a",
+      "frames": 226,
+      "dimensions": [
+        1344,
+        768
+      ],
+      "rate": "24/1"
+    }
+  },
+  {
+    "name": "settle",
+    "id": "cc8f70bb-fb10-40cb-9da8-522a947f32b3",
+    "model": "MiniMax-H3",
+    "mode": "fl2va",
+    "seed": 16169312,
+    "requested_seconds": 9,
+    "prompt": "roll.txt",
+    "first": "frames/roll-b.png",
+    "reference": null,
+    "end": "grounded-end.png",
+    "elapsed_seconds": 229,
+    "selected_frames": 0,
+    "status": "content_rejected",
+    "input_sha256": {
+      "frames/roll-b.png": "84adb1252ca530b39e75e55b4bf355770a62762333a09247719a34c7169a1e9d",
+      "grounded-end.png": "f1ef78f75031de373c5f2de37bac7305882968b19c28c75ade675824171cd054",
+      "roll.txt": "b6992dc839d6070c42de2421070b4855181ea60321c9fc12bb2f45e96fe41afc"
+    },
+    "result": {
+      "file": "../outputs/settle.mp4",
+      "sha256": "89ee9f117343d797848aa280b31fdbfed3625e2c579af0c3bea61c8b8995bdc8",
+      "frames": 226,
+      "dimensions": [
+        1344,
+        768
+      ],
+      "rate": "24/1"
+    }
+  }
+]
