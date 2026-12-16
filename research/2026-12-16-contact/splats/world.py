@@ -143,4 +143,3 @@ def scene(i: int, view: str | None = None):
     vertices = np.vstack((env, current)).astype("f")
     old_vertices = np.vstack((env[:, :3], prior[:, :3])).astype("f")
     return view, _camera(i, view), 1344, 756, vertices, old_vertices, _camera(previous, view), i == 0
-
