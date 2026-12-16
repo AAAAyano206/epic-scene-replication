@@ -1,0 +1,707 @@
+{
+  "checks": [
+    {
+      "evidence": "resolved 9 of 9 requested one-based shot numbers",
+      "id": "target-shots-present",
+      "status": "pass"
+    },
+    {
+      "evidence": "[[4536, 4601], [4602, 4759], [4760, 4805], [4806, 5031]]",
+      "id": "edit-ranges-86-89",
+      "status": "pass"
+    },
+    {
+      "evidence": "log=[4536, 4601], edit=[4536, 4601]",
+      "id": "approach-master-range",
+      "status": "pass"
+    },
+    {
+      "evidence": "log=909b860c6731208fa579a76572f55c51f62569ead1b65d1f32b5195a51d22439, actual=909b860c6731208fa579a76572f55c51f62569ead1b65d1f32b5195a51d22439",
+      "id": "approach-output-hash",
+      "status": "pass"
+    },
+    {
+      "evidence": "log=226, edit=226",
+      "id": "impact-frame-count",
+      "status": "pass"
+    },
+    {
+      "evidence": "log=ab58c244bf623884426d4053e24d99f9056f0547380686086f05cb230710d4b4, actual=ab58c244bf623884426d4053e24d99f9056f0547380686086f05cb230710d4b4",
+      "id": "impact-solver-hash",
+      "status": "pass"
+    },
+    {
+      "evidence": "impact.json pins upstream impact-held=a9a0b27ee27f0bf86826793ed8f78ff7501c78b81a62ef96ff7c0bad07f82ce9; edit uses roll-wide=4c0d23a10bddb624394b70db25a73e5773be408fa380f202f5a1b8277932feac; no supplied log pins that derivative",
+      "id": "impact-output-vs-edited-source",
+      "status": "fail"
+    },
+    {
+      "evidence": "{\"structure_body_matrix\": {\"dtype\": \"<f4\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [144, 4, 4]}, \"structure_nodes_rest\": {\"dtype\": \"<f4\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [36, 3]}, \"structure_nodes_xyz\": {\"dtype\": \"<f4\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [144, 36, 3]}, \"wheel_matrix\": {\"dtype\": \"<f4\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [144, 4, 4, 4]}}",
+      "id": "solver-contract",
+      "status": "pass"
+    },
+    {
+      "evidence": "{\"triangle_material\": {\"dtype\": \"<U20\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [125992]}, \"triangles\": {\"dtype\": \"<i4\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [125992, 3]}, \"vertices\": {\"dtype\": \"<f4\", \"fortran_order\": false, \"npy_version\": \"1.0\", \"shape\": [81239, 3]}}",
+      "id": "vehicle-contract",
+      "status": "pass"
+    },
+    {
+      "evidence": "release-review contains all five quoted observation anchors",
+      "id": "review-evidence-markers",
+      "status": "pass"
+    },
+    {
+      "evidence": "剪辑帧连续，但蓝车让位没有拍到，追近状态不能直接推出下一镜黑黄并排。",
+      "id": "visual-transition-86-87",
+      "status": "fail"
+    },
+    {
+      "evidence": "黄车挣脱和蓝车掠过均可读，传力首格被尾部和水雾遮挡。",
+      "id": "visual-transition-87-88",
+      "status": "partial"
+    },
+    {
+      "evidence": "4805→4806 多个车辆和环境特征同时改变；结构主镜内部连续，但入镜接点断档。",
+      "id": "visual-transition-88-89",
+      "status": "fail"
+    },
+    {
+      "evidence": "右侧擦碰后，后续可见同侧损伤；中间大量镜头未由统一三维状态覆盖。",
+      "id": "visual-transition-78-95",
+      "status": "partial"
+    },
+    {
+      "evidence": "两镜取自同一 span-c 源片的 0–71 与 72–225 连续区间，中间仅插入座舱切镜。",
+      "id": "visual-transition-95-97",
+      "status": "pass"
+    },
+    {
+      "evidence": "分路镜距离过远，无法从已审画面确认镜壳与损伤细节。",
+      "id": "visual-transition-97-101",
+      "status": "unknown"
+    },
+    {
+      "evidence": "停车时保留同侧损伤，但第101镜镜角不可判且第108镜擦带厚度改变。",
+      "id": "visual-transition-101-108",
+      "status": "partial"
+    },
+    {
+      "evidence": "release review observes wheel rise, side landing, roof landing and slide-stop inside frames 4806–5031",
+      "id": "rollover-internal-sequence",
+      "status": "pass"
+    },
+    {
+      "evidence": "tail and spray occlude the first force-transfer frame",
+      "id": "collision-force-onset-visible",
+      "status": "fail"
+    },
+    {
+      "evidence": "frames 4909–4935 still read as a flat occluding patch",
+      "id": "wall-volume-visible",
+      "status": "fail"
+    },
+    {
+      "evidence": "review cannot trace detached black fragments to their source parts",
+      "id": "fragment-origin-visible",
+      "status": "fail"
+    },
+    {
+      "evidence": "tyre compression and suspension travel were not verified",
+      "id": "tyre-suspension-visible",
+      "status": "unknown"
+    }
+  ],
+  "evidence_policy": "intent_only is copied from edit metadata and is never treated as a visual observation",
+  "inputs": {
+    "research/2026-12-16-structure/director/release-review.md": {
+      "bytes": 3337,
+      "sha256": "795298e3f9705f7d2d44ea30ad06c3d33f61fb8a005db92507d7455831db4875"
+    },
+    "research/2026-12-16-structure/finish/edit.json": {
+      "bytes": 39566,
+      "sha256": "33e417796f06551a926b8ab674b2d3a95ebf29d3c0987c36dd1c70a1854e4f7b"
+    },
+    "research/2026-12-16-structure/logs/approach.json": {
+      "bytes": 11897,
+      "sha256": "d6df2bd0a00f8dfe4aed2a1b14200f279901c8ce469cc89fb558cfd63271e74c"
+    },
+    "research/2026-12-16-structure/logs/impact.json": {
+      "bytes": 39149,
+      "sha256": "5624adf3494dc3c3c751d1015b3b150fffb78f66d778933eba636df595b96d7e"
+    },
+    "research/2026-12-16-structure/solver/outputs/rollover.npz": {
+      "bytes": 198989,
+      "sha256": "ab58c244bf623884426d4053e24d99f9056f0547380686086f05cb230710d4b4"
+    },
+    "research/2026-12-16-structure/vehicle/outputs/canonical-mesh.npz": {
+      "bytes": 1145539,
+      "sha256": "7d74c9ac9763a8a47ecdeaa839a2f63d6311bad8571c5f426e9fcb8b45a5a2e4"
+    }
+  },
+  "npz_contracts": {
+    "solver": {
+      "axis": {
+        "dtype": "<U31",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": []
+      },
+      "frame_time": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144
+        ]
+      },
+      "member_area": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          112
+        ]
+      },
+      "member_fracture_plastic_strain": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          112
+        ]
+      },
+      "member_group": {
+        "dtype": "<U11",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          112
+        ]
+      },
+      "member_yield_stress": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          112
+        ]
+      },
+      "node_label": {
+        "dtype": "<U10",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          36
+        ]
+      },
+      "structure_body_matrix": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          4,
+          4
+        ]
+      },
+      "structure_contact_force": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          36
+        ]
+      },
+      "structure_contact_impulse": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          3
+        ]
+      },
+      "structure_member_active": {
+        "dtype": "|b1",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          112
+        ]
+      },
+      "structure_member_force": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          112
+        ]
+      },
+      "structure_member_plastic_strain": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          112
+        ]
+      },
+      "structure_member_rest_length": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          112
+        ]
+      },
+      "structure_members": {
+        "dtype": "<i4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          112,
+          2
+        ]
+      },
+      "structure_nodes_rest": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          36,
+          3
+        ]
+      },
+      "structure_nodes_velocity": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          36,
+          3
+        ]
+      },
+      "structure_nodes_xyz": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          36,
+          3
+        ]
+      },
+      "wheel_centres_rest": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          4,
+          3
+        ]
+      },
+      "wheel_matrix": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          144,
+          4,
+          4,
+          4
+        ]
+      },
+      "wheel_matrix_role": {
+        "dtype": "<U110",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": []
+      }
+    },
+    "vehicle": {
+      "coordinate_convention": {
+        "dtype": "<U31",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": []
+      },
+      "part_name": {
+        "dtype": "<U80",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          19
+        ]
+      },
+      "part_role": {
+        "dtype": "<U24",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          19
+        ]
+      },
+      "part_vertex_start": {
+        "dtype": "<i4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          19
+        ]
+      },
+      "triangle_material": {
+        "dtype": "<U20",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          125992
+        ]
+      },
+      "triangle_part": {
+        "dtype": "<i2",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          125992
+        ]
+      },
+      "triangle_zone": {
+        "dtype": "<U20",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          125992
+        ]
+      },
+      "triangles": {
+        "dtype": "<i4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          125992,
+          3
+        ]
+      },
+      "vertex_part": {
+        "dtype": "<i2",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          81239
+        ]
+      },
+      "vertex_zone": {
+        "dtype": "<U20",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          81239
+        ]
+      },
+      "vertices": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "npy_version": "1.0",
+        "shape": [
+          81239,
+          3
+        ]
+      }
+    }
+  },
+  "numbering": "shot numbers in this audit are one-based; edit.json keys are zero-based",
+  "schema": 1,
+  "scope": "V9.1 one-based shots 86/87/88/89 and red-car shots 78/95/97/101/108",
+  "shots": [
+    {
+      "edit_frames": 158,
+      "edit_index_zero_based": 77,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "右镜擦过灰车，红车修正后两车重新分开",
+      "master_frames": [
+        4048,
+        4205
+      ],
+      "shot": 78,
+      "source": "research/2026-12-16-impact/damage/grind-corrected.mp4",
+      "source_count": 158,
+      "source_first": 0,
+      "source_sha256": "485c9a7f31c6c85151cd323b7542640c2ed23edbfe8a62867597c057ba7faa82",
+      "take": "grind-corrected",
+      "visual_observation": {
+        "frames": [
+          4048,
+          4205
+        ],
+        "not_observed": "本镜不足以单独证明后续所有镜头使用完全相同的红车网格。",
+        "observed": "4122–4150 灰车从红车右边贴过。"
+      }
+    },
+    {
+      "edit_frames": 66,
+      "edit_index_zero_based": 85,
+      "flip": false,
+      "hash_status": "verified_by_approach_log",
+      "intent_only": "白条车从蓝、黄两车身后缩短距离，车灯反射沿中线靠近",
+      "master_frames": [
+        4536,
+        4601
+      ],
+      "shot": 86,
+      "source": "research/2026-12-16-structure/outputs/approach.mp4",
+      "source_count": 66,
+      "source_first": 0,
+      "source_sha256": "909b860c6731208fa579a76572f55c51f62569ead1b65d1f32b5195a51d22439",
+      "take": "approach",
+      "visual_observation": {
+        "frames": [
+          4536,
+          4601
+        ],
+        "not_observed": "下一镜前蓝车如何让位没有拍到。",
+        "observed": "白条车在两车之间明显变大，车灯和路面倒影沿虚线逼近；最后七格仍在两车后方。"
+      }
+    },
+    {
+      "edit_frames": 158,
+      "edit_index_zero_based": 86,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "黄车遭到右向挤压，两车脱离",
+      "master_frames": [
+        4602,
+        4759
+      ],
+      "shot": 87,
+      "source": "research/2026-12-16-impact/press/push-held.mp4",
+      "source_count": 158,
+      "source_first": 0,
+      "source_sha256": "b7c88283faaf55818e771d67dee0d6ad281b03518a9c396ddc02786634a2f196",
+      "take": "push-held",
+      "visual_observation": {
+        "frames": [
+          4602,
+          4759
+        ],
+        "not_observed": "无法确认哪一格开始传力，黑黄挤压的首触未通过。",
+        "observed": "黄车向前挣脱可读。黄车左尾和水雾遮住黑车右前角。"
+      }
+    },
+    {
+      "edit_frames": 46,
+      "edit_index_zero_based": 87,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "蓝车从追车前冲过，白条车正对隔离墩",
+      "master_frames": [
+        4760,
+        4805
+      ],
+      "shot": 88,
+      "source": "research/2026-12-16-impact/stripe/link-final.mp4",
+      "source_count": 46,
+      "source_first": 0,
+      "source_sha256": "71116afb3b02124193357a020128bd620869e1a73c190fcf6f9d7fd763eb216e",
+      "take": "link-final",
+      "visual_observation": {
+        "frames": [
+          4760,
+          4805
+        ],
+        "not_observed": "蓝车从追近位置到让出碰撞通道的完整过程没有连续展示。",
+        "observed": "4760 蓝车掠过，4781 已露出追兵白条。"
+      }
+    },
+    {
+      "edit_frames": 226,
+      "edit_index_zero_based": 88,
+      "flip": false,
+      "hash_status": "edited_derivative_unpinned_upstream_only",
+      "intent_only": "白条车爬墩、侧面落地，前部支撑变形，倒扣滑停，保留整条226帧",
+      "master_frames": [
+        4806,
+        5031
+      ],
+      "shot": 89,
+      "source": "research/2026-12-16-structure/outputs/roll-wide.mp4",
+      "source_count": 226,
+      "source_first": 0,
+      "source_sha256": "4c0d23a10bddb624394b70db25a73e5773be408fa380f202f5a1b8277932feac",
+      "take": "roll-held",
+      "visual_observation": {
+        "frames": [
+          4806,
+          5031
+        ],
+        "not_observed": "4805 到 4806 灯圈、牌照、路面水花和护栏一起变样；墙根仍像平面遮片，碎片来源、轮胎压缩和悬架行程未证实。",
+        "observed": "主镜内连续看到前轮上升、右侧着地、车顶着地和滑停。"
+      }
+    },
+    {
+      "edit_frames": 72,
+      "edit_index_zero_based": 94,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "右门剐痕随车过桥，灰车仍在追",
+      "master_frames": [
+        5291,
+        5362
+      ],
+      "shot": 95,
+      "source": "research/2026-12-16-impact/outputs/span-c.mp4",
+      "source_count": 72,
+      "source_first": 0,
+      "source_sha256": "3bb7b262052557bcbb3dacbf283e4832edfea1b47d951b7f9435b58186c7b842",
+      "take": "span-c",
+      "visual_observation": {
+        "frames": [
+          5291,
+          5362
+        ],
+        "not_observed": "单一帧位观察不能证明镜壳角度在所有中间镜头保持一致。",
+        "observed": "5291 可见红车同侧损伤。"
+      }
+    },
+    {
+      "edit_frames": 154,
+      "edit_index_zero_based": 96,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "从受损的右门退到后尾灯，红车继续沿高架驶向码头",
+      "master_frames": [
+        5439,
+        5592
+      ],
+      "shot": 97,
+      "source": "research/2026-12-16-impact/outputs/span-c.mp4",
+      "source_count": 154,
+      "source_first": 72,
+      "source_sha256": "3bb7b262052557bcbb3dacbf283e4832edfea1b47d951b7f9435b58186c7b842",
+      "take": "span-c",
+      "visual_observation": {
+        "frames": [
+          5439,
+          5592
+        ],
+        "not_observed": "跨过座舱切镜后的绝对三维状态没有独立结构记录。",
+        "observed": "5440 可见与第95镜同侧的损伤；与第95镜来自 span-c 的连续后段。"
+      }
+    },
+    {
+      "edit_frames": 148,
+      "edit_index_zero_based": 100,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "红车右转入匝道，灰车在分隔墩前回正",
+      "master_frames": [
+        5759,
+        5906
+      ],
+      "shot": 101,
+      "source": "research/2026-12-16-impact/mirror/divide-held.mp4",
+      "source_count": 148,
+      "source_first": 0,
+      "source_sha256": "809e97ea99ef1add2842bb15bb5c337f0bb455844779bf84c96a4624d7e4c1d2",
+      "take": "divide-held",
+      "visual_observation": {
+        "frames": [
+          5759,
+          5906
+        ],
+        "not_observed": "分路距离太远，后视镜角度不可判。",
+        "observed": "红车与灰车分路。"
+      }
+    },
+    {
+      "edit_frames": 136,
+      "edit_index_zero_based": 107,
+      "flip": false,
+      "hash_status": "captured_actual_unpinned",
+      "intent_only": "红车在系船柱边停下，右门保留同侧剐痕",
+      "master_frames": [
+        6307,
+        6442
+      ],
+      "shot": 108,
+      "source": "research/2026-12-16-impact/damage/quay-held.mp4",
+      "source_count": 136,
+      "source_first": 1,
+      "source_sha256": "411b5db14719c7851a4ec88489eb993ed0ca659be6dfa9d9e4d8d1e353fbca20",
+      "take": "quay-held",
+      "visual_observation": {
+        "frames": [
+          6307,
+          6442
+        ],
+        "not_observed": "擦带比桥面镜头更厚；轮毂细节也变化，不能据此确认轮速正确。",
+        "observed": "红车停车时同侧仍有损伤，右镜向外伸；6310–6321、6349–6360 后轮辐条相对轮拱发生变化。"
+      }
+    }
+  ],
+  "summary": {
+    "blocking_failures": [
+      "impact-output-vs-edited-source",
+      "visual-transition-86-87",
+      "visual-transition-88-89",
+      "collision-force-onset-visible",
+      "wall-volume-visible",
+      "fragment-origin-visible"
+    ],
+    "counts": {
+      "fail": 6,
+      "partial": 3,
+      "pass": 11,
+      "unknown": 2
+    },
+    "release_ready": false
+  },
+  "transitions": [
+    {
+      "from": 86,
+      "observed": "剪辑帧连续，但蓝车让位没有拍到，追近状态不能直接推出下一镜黑黄并排。",
+      "status": "fail",
+      "to": 87
+    },
+    {
+      "from": 87,
+      "observed": "黄车挣脱和蓝车掠过均可读，传力首格被尾部和水雾遮挡。",
+      "status": "partial",
+      "to": 88
+    },
+    {
+      "from": 88,
+      "observed": "4805→4806 多个车辆和环境特征同时改变；结构主镜内部连续，但入镜接点断档。",
+      "status": "fail",
+      "to": 89
+    },
+    {
+      "from": 78,
+      "observed": "右侧擦碰后，后续可见同侧损伤；中间大量镜头未由统一三维状态覆盖。",
+      "status": "partial",
+      "to": 95
+    },
+    {
+      "from": 95,
+      "observed": "两镜取自同一 span-c 源片的 0–71 与 72–225 连续区间，中间仅插入座舱切镜。",
+      "status": "pass",
+      "to": 97
+    },
+    {
+      "from": 97,
+      "observed": "分路镜距离过远，无法从已审画面确认镜壳与损伤细节。",
+      "status": "unknown",
+      "to": 101
+    },
+    {
+      "from": 101,
+      "observed": "停车时保留同侧损伤，但第101镜镜角不可判且第108镜擦带厚度改变。",
+      "status": "partial",
+      "to": 108
+    }
+  ]
+}
