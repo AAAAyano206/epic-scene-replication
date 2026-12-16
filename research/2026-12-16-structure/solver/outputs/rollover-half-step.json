@@ -1,0 +1,181 @@
+{
+  "case": "rollover-half-step",
+  "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+  "configuration": {
+    "duration": 6.0,
+    "time_step": 6.25e-05,
+    "output_fps": 240.0,
+    "initial_roll_degrees": 75.0,
+    "roll_rate": 6.2,
+    "vertical_velocity": -5.0,
+    "forward_velocity": 12.0,
+    "gravity": 9.81,
+    "contact_stiffness": 2000000.0,
+    "contact_damping": 30000.0,
+    "friction": 0.22,
+    "friction_speed": 0.4,
+    "member_damping_ratio": 0.018,
+    "ground_y": 0.0,
+    "clearance": 0.045,
+    "name": "rollover-half-step"
+  },
+  "elapsed_seconds": 4.6433,
+  "nodes": 36,
+  "members": 112,
+  "critical_linear_time_step_seconds": 0.0010721252655734148,
+  "time_step_to_critical_ratio": 0.058295426856275555,
+  "output_samples": 1433,
+  "peak_contact_force_newtons": 166941.640625,
+  "peak_contact_time_seconds": 1.4195625,
+  "peak_member_force_newtons": 303229.4375,
+  "peak_member_force_time_seconds": 0.0335,
+  "ground_impulse_newton_seconds": [
+    -28.561358538951552,
+    -29026.70773170908,
+    154705.0399410074
+  ],
+  "peak_absolute_plastic_strain": 0.0330517441034317,
+  "members_yielded": 15,
+  "members_fractured": [
+    {
+      "member": 107,
+      "group": "brace",
+      "nodes": [
+        29,
+        33
+      ]
+    }
+  ],
+  "maximum_residual_node_displacement_m": 0.6676374906323239,
+  "maximum_permanent_member_length_change_m": 0.08713720857049534,
+  "initial_total_energy_joules": 271615.18903666124,
+  "final_total_energy_joules": 41570.55983381085,
+  "plastic_work_joules": 20544.526635693135,
+  "energy_reduction_fraction": 0.8469505332847941,
+  "contact_sequence": {
+    "floor": {
+      "first_time_seconds": 0.0125625,
+      "peak_force_newtons": 96163.1640625
+    },
+    "belt": {
+      "first_time_seconds": 0.0125625,
+      "peak_force_newtons": 150967.34375
+    },
+    "roof": {
+      "first_time_seconds": 0.0544375,
+      "peak_force_newtons": 166941.640625
+    }
+  },
+  "events": [
+    {
+      "type": "contact-begin",
+      "step": 176,
+      "time": 0.011,
+      "nodes": 4
+    },
+    {
+      "type": "contact-end",
+      "step": 1404,
+      "time": 0.08775000000000001
+    },
+    {
+      "type": "member-fracture",
+      "step": 4340,
+      "time": 0.27125,
+      "member": 107,
+      "group": "brace"
+    },
+    {
+      "type": "contact-begin",
+      "step": 10266,
+      "time": 0.641625,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 10794,
+      "time": 0.674625
+    },
+    {
+      "type": "contact-begin",
+      "step": 10992,
+      "time": 0.687,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 11278,
+      "time": 0.704875
+    },
+    {
+      "type": "contact-begin",
+      "step": 11410,
+      "time": 0.713125,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 14651,
+      "time": 0.9156875
+    },
+    {
+      "type": "contact-begin",
+      "step": 14717,
+      "time": 0.9198125,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 16265,
+      "time": 1.0165625
+    },
+    {
+      "type": "contact-begin",
+      "step": 16360,
+      "time": 1.0225,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 20530,
+      "time": 1.283125
+    },
+    {
+      "type": "contact-begin",
+      "step": 21055,
+      "time": 1.3159375,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 25708,
+      "time": 1.6067500000000001
+    },
+    {
+      "type": "contact-begin",
+      "step": 25893,
+      "time": 1.6183125,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 32645,
+      "time": 2.0403125
+    },
+    {
+      "type": "contact-begin",
+      "step": 33089,
+      "time": 2.0680625,
+      "nodes": 1
+    }
+  ],
+  "gross_roll_degrees": {
+    "initial": 74.99999966468722,
+    "maximum": 205.50638997305705,
+    "final": 185.60082565460593
+  },
+  "final_roof_normal_error_from_down_degrees": 15.872211011486609,
+  "final_centre_of_mass_speed_metres_per_second": 0.10286449335713257,
+  "npz": "outputs/rollover-half-step.npz",
+  "npz_sha256": "1a6235c440f8ee0bbad6cb31f22d25e7fd86e985d4d4982862a397cec05e7d8d"
+}

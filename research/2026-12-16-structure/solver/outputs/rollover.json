@@ -1,0 +1,203 @@
+{
+  "case": "rollover",
+  "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+  "configuration": {
+    "duration": 6.0,
+    "time_step": 0.000125,
+    "output_fps": 240.0,
+    "initial_roll_degrees": 75.0,
+    "roll_rate": 6.2,
+    "vertical_velocity": -5.0,
+    "forward_velocity": 12.0,
+    "gravity": 9.81,
+    "contact_stiffness": 2000000.0,
+    "contact_damping": 30000.0,
+    "friction": 0.22,
+    "friction_speed": 0.4,
+    "member_damping_ratio": 0.018,
+    "ground_y": 0.0,
+    "clearance": 0.045,
+    "name": "rollover"
+  },
+  "elapsed_seconds": 2.3741,
+  "nodes": 36,
+  "members": 112,
+  "critical_linear_time_step_seconds": 0.0010721252655734148,
+  "time_step_to_critical_ratio": 0.11659085371255111,
+  "output_samples": 1455,
+  "peak_contact_force_newtons": 214525.890625,
+  "peak_contact_time_seconds": 0.68475,
+  "peak_member_force_newtons": 304966.46875,
+  "peak_member_force_time_seconds": 0.033,
+  "ground_impulse_newton_seconds": [
+    12.33843693622848,
+    -29040.70448549294,
+    154401.89395353702
+  ],
+  "peak_absolute_plastic_strain": 0.031660325825214386,
+  "members_yielded": 11,
+  "members_fractured": [
+    {
+      "member": 107,
+      "group": "brace",
+      "nodes": [
+        29,
+        33
+      ]
+    }
+  ],
+  "maximum_residual_node_displacement_m": 0.6607646229946059,
+  "maximum_permanent_member_length_change_m": 0.08821641026879856,
+  "initial_total_energy_joules": 271615.18903666124,
+  "final_total_energy_joules": 40075.18270004224,
+  "plastic_work_joules": 18810.016795801766,
+  "energy_reduction_fraction": 0.8524560322190483,
+  "contact_sequence": {
+    "floor": {
+      "first_time_seconds": 0.012375,
+      "peak_force_newtons": 99233.5234375
+    },
+    "belt": {
+      "first_time_seconds": 0.012375,
+      "peak_force_newtons": 152852.203125
+    },
+    "roof": {
+      "first_time_seconds": 0.053625,
+      "peak_force_newtons": 214525.890625
+    }
+  },
+  "events": [
+    {
+      "type": "contact-begin",
+      "step": 88,
+      "time": 0.011,
+      "nodes": 4
+    },
+    {
+      "type": "contact-end",
+      "step": 702,
+      "time": 0.08775000000000001
+    },
+    {
+      "type": "member-fracture",
+      "step": 2171,
+      "time": 0.27137500000000003,
+      "member": 107,
+      "group": "brace"
+    },
+    {
+      "type": "contact-begin",
+      "step": 5139,
+      "time": 0.642375,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 5430,
+      "time": 0.67875
+    },
+    {
+      "type": "contact-begin",
+      "step": 5466,
+      "time": 0.68325,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 5620,
+      "time": 0.7025
+    },
+    {
+      "type": "contact-begin",
+      "step": 5695,
+      "time": 0.711875,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 5857,
+      "time": 0.732125
+    },
+    {
+      "type": "contact-begin",
+      "step": 5887,
+      "time": 0.7358750000000001,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 8035,
+      "time": 1.004375
+    },
+    {
+      "type": "contact-begin",
+      "step": 8204,
+      "time": 1.0255,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 8373,
+      "time": 1.046625
+    },
+    {
+      "type": "contact-begin",
+      "step": 8549,
+      "time": 1.068625,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 9083,
+      "time": 1.135375
+    },
+    {
+      "type": "contact-begin",
+      "step": 9252,
+      "time": 1.1565,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 9834,
+      "time": 1.22925
+    },
+    {
+      "type": "contact-begin",
+      "step": 9881,
+      "time": 1.235125,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 10390,
+      "time": 1.29875
+    },
+    {
+      "type": "contact-begin",
+      "step": 10705,
+      "time": 1.338125,
+      "nodes": 1
+    },
+    {
+      "type": "contact-end",
+      "step": 12907,
+      "time": 1.613375
+    },
+    {
+      "type": "contact-begin",
+      "step": 13029,
+      "time": 1.628625,
+      "nodes": 1
+    }
+  ],
+  "gross_roll_degrees": {
+    "initial": 74.99999966468722,
+    "maximum": 205.64341766494508,
+    "final": 186.41272808050428
+  },
+  "final_roof_normal_error_from_down_degrees": 15.849706729742623,
+  "final_centre_of_mass_speed_metres_per_second": 0.03585750277162271,
+  "npz": "outputs/rollover.npz",
+  "npz_sha256": "ab58c244bf623884426d4053e24d99f9056f0547380686086f05cb230710d4b4"
+}

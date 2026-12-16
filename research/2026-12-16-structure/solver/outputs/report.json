@@ -1,0 +1,1146 @@
+{
+  "schema": "vehicle-structure-solver-v1",
+  "axis": "asset +X right, +Y front, +Z up",
+  "frame_contract": {
+    "fps": 24,
+    "frames": 144,
+    "duration_seconds": 6.0
+  },
+  "visual_timing_reference": {
+    "path": "research/2026-12-16-impact/outputs/pin.mp4",
+    "sha256": "8353244581102f2ddd7ae33a6dfa937dcfe7376319b21b1cefb9af9d45d8a414",
+    "probe": {
+      "streams": [
+        {
+          "width": 1344,
+          "height": 768,
+          "r_frame_rate": "24/1",
+          "duration": "9.416667",
+          "nb_frames": "226"
+        }
+      ]
+    },
+    "role": "timing and shot intent only; video pixels and the prior keyed damage curves do not drive structural forces"
+  },
+  "cases": {
+    "nominal": {
+      "case": "nominal",
+      "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+      "configuration": {
+        "duration": 6.0,
+        "time_step": 0.000125,
+        "output_fps": 240.0,
+        "initial_roll_degrees": 62.0,
+        "roll_rate": 5.0,
+        "vertical_velocity": -5.0,
+        "forward_velocity": -9.5,
+        "gravity": 9.81,
+        "contact_stiffness": 2000000.0,
+        "contact_damping": 30000.0,
+        "friction": 0.58,
+        "friction_speed": 0.4,
+        "member_damping_ratio": 0.018,
+        "ground_y": 0.0,
+        "clearance": 0.045,
+        "name": "nominal"
+      },
+      "elapsed_seconds": 4.4877,
+      "nodes": 36,
+      "members": 112,
+      "critical_linear_time_step_seconds": 0.0010721252655734148,
+      "time_step_to_critical_ratio": 0.11659085371255111,
+      "output_samples": 1455,
+      "peak_contact_force_newtons": 196307.28125,
+      "peak_contact_time_seconds": 0.033,
+      "peak_member_force_newtons": 281978.40625,
+      "peak_member_force_time_seconds": 0.061875,
+      "ground_impulse_newton_seconds": [
+        105.30424032983989,
+        22882.657553625264,
+        154554.14208955035
+      ],
+      "peak_absolute_plastic_strain": 0.016670526936650276,
+      "members_yielded": 11,
+      "members_fractured": [],
+      "maximum_residual_node_displacement_m": 0.7382248786886005,
+      "maximum_permanent_member_length_change_m": 0.029002208367317595,
+      "initial_total_energy_joules": 191246.329933933,
+      "final_total_energy_joules": 19319.34541474167,
+      "plastic_work_joules": 10693.472060095031,
+      "energy_reduction_fraction": 0.8989818762984072,
+      "contact_sequence": {
+        "floor": {
+          "first_time_seconds": 0.012375,
+          "peak_force_newtons": 122824.703125
+        },
+        "belt": {
+          "first_time_seconds": 0.033,
+          "peak_force_newtons": 196307.28125
+        },
+        "roof": {
+          "first_time_seconds": 0.210375,
+          "peak_force_newtons": 61390.4140625
+        }
+      },
+      "events": [
+        {
+          "type": "contact-begin",
+          "step": 71,
+          "time": 0.008875000000000001,
+          "nodes": 4
+        },
+        {
+          "type": "contact-end",
+          "step": 854,
+          "time": 0.10675
+        },
+        {
+          "type": "contact-begin",
+          "step": 952,
+          "time": 0.11900000000000001,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 1044,
+          "time": 0.1305
+        },
+        {
+          "type": "contact-begin",
+          "step": 1674,
+          "time": 0.20925,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 2307,
+          "time": 0.288375
+        },
+        {
+          "type": "contact-begin",
+          "step": 2409,
+          "time": 0.30112500000000003,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 2670,
+          "time": 0.33375
+        },
+        {
+          "type": "contact-begin",
+          "step": 4300,
+          "time": 0.5375,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 4732,
+          "time": 0.5915
+        },
+        {
+          "type": "contact-begin",
+          "step": 5078,
+          "time": 0.63475,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 6504,
+          "time": 0.8130000000000001
+        },
+        {
+          "type": "contact-begin",
+          "step": 6530,
+          "time": 0.81625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 8104,
+          "time": 1.0130000000000001
+        },
+        {
+          "type": "contact-begin",
+          "step": 8170,
+          "time": 1.02125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 8545,
+          "time": 1.068125
+        },
+        {
+          "type": "contact-begin",
+          "step": 9514,
+          "time": 1.18925,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 10526,
+          "time": 1.31575
+        },
+        {
+          "type": "contact-begin",
+          "step": 10864,
+          "time": 1.358,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 11553,
+          "time": 1.444125
+        },
+        {
+          "type": "contact-begin",
+          "step": 12421,
+          "time": 1.552625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 12936,
+          "time": 1.617
+        },
+        {
+          "type": "contact-begin",
+          "step": 12945,
+          "time": 1.618125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 13818,
+          "time": 1.72725
+        },
+        {
+          "type": "contact-begin",
+          "step": 14012,
+          "time": 1.7515,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 14063,
+          "time": 1.757875
+        },
+        {
+          "type": "contact-begin",
+          "step": 14216,
+          "time": 1.7770000000000001,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 14257,
+          "time": 1.782125
+        },
+        {
+          "type": "contact-begin",
+          "step": 15573,
+          "time": 1.946625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 16087,
+          "time": 2.010875
+        },
+        {
+          "type": "contact-begin",
+          "step": 16150,
+          "time": 2.01875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 17549,
+          "time": 2.193625
+        },
+        {
+          "type": "contact-begin",
+          "step": 18260,
+          "time": 2.2825,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 19484,
+          "time": 2.4355
+        },
+        {
+          "type": "contact-begin",
+          "step": 19540,
+          "time": 2.4425,
+          "nodes": 1
+        }
+      ],
+      "gross_roll_degrees": {
+        "initial": 61.999999388196194,
+        "maximum": 92.67042790076609,
+        "final": 7.588098899853397
+      },
+      "final_roof_normal_error_from_down_degrees": 169.280548230961,
+      "final_centre_of_mass_speed_metres_per_second": 0.06791797982155516,
+      "npz": "outputs/nominal.npz",
+      "npz_sha256": "7b28c3f916805659bd58d2d53edc6e0122070b7acb74b50d415d4a6894d7c456"
+    },
+    "severe": {
+      "case": "severe",
+      "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+      "configuration": {
+        "duration": 6.0,
+        "time_step": 0.000125,
+        "output_fps": 240.0,
+        "initial_roll_degrees": 62.0,
+        "roll_rate": 9.0,
+        "vertical_velocity": -11.0,
+        "forward_velocity": -15.0,
+        "gravity": 9.81,
+        "contact_stiffness": 2000000.0,
+        "contact_damping": 30000.0,
+        "friction": 0.58,
+        "friction_speed": 0.4,
+        "member_damping_ratio": 0.018,
+        "ground_y": 0.0,
+        "clearance": 0.045,
+        "name": "severe"
+      },
+      "elapsed_seconds": 2.4392,
+      "nodes": 36,
+      "members": 112,
+      "critical_linear_time_step_seconds": 0.0010721252655734148,
+      "time_step_to_critical_ratio": 0.11659085371255111,
+      "output_samples": 1455,
+      "peak_contact_force_newtons": 397836.375,
+      "peak_contact_time_seconds": 0.0165,
+      "peak_member_force_newtons": 319873.5,
+      "peak_member_force_time_seconds": 0.020625,
+      "ground_impulse_newton_seconds": [
+        2.892156761521071,
+        36291.909394525115,
+        169033.8072887188
+      ],
+      "peak_absolute_plastic_strain": 0.03409232571721077,
+      "members_yielded": 34,
+      "members_fractured": [
+        {
+          "member": 74,
+          "group": "brace",
+          "nodes": [
+            3,
+            7
+          ]
+        },
+        {
+          "member": 107,
+          "group": "brace",
+          "nodes": [
+            29,
+            33
+          ]
+        }
+      ],
+      "maximum_residual_node_displacement_m": 0.8275078140474574,
+      "maximum_permanent_member_length_change_m": 0.0862229925289304,
+      "initial_total_energy_joules": 535780.564146515,
+      "final_total_energy_joules": 85588.9420735599,
+      "plastic_work_joules": 67851.27522584968,
+      "energy_reduction_fraction": 0.8402537385619784,
+      "contact_sequence": {
+        "floor": {
+          "first_time_seconds": 0.004125,
+          "peak_force_newtons": 326396.03125
+        },
+        "belt": {
+          "first_time_seconds": 0.0165,
+          "peak_force_newtons": 397836.375
+        },
+        "roof": {
+          "first_time_seconds": 1.1343750000000001,
+          "peak_force_newtons": 198627.28125
+        }
+      },
+      "events": [
+        {
+          "type": "contact-begin",
+          "step": 32,
+          "time": 0.004,
+          "nodes": 4
+        },
+        {
+          "type": "member-fracture",
+          "step": 226,
+          "time": 0.02825,
+          "member": 107,
+          "group": "brace"
+        },
+        {
+          "type": "contact-end",
+          "step": 710,
+          "time": 0.08875
+        },
+        {
+          "type": "contact-begin",
+          "step": 9060,
+          "time": 1.1325,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 10066,
+          "time": 1.25825
+        },
+        {
+          "type": "contact-begin",
+          "step": 13347,
+          "time": 1.668375,
+          "nodes": 1
+        },
+        {
+          "type": "member-fracture",
+          "step": 14124,
+          "time": 1.7655,
+          "member": 74,
+          "group": "brace"
+        },
+        {
+          "type": "contact-end",
+          "step": 14194,
+          "time": 1.77425
+        },
+        {
+          "type": "contact-begin",
+          "step": 14292,
+          "time": 1.7865,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 14308,
+          "time": 1.7885
+        },
+        {
+          "type": "contact-begin",
+          "step": 14719,
+          "time": 1.8398750000000001,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 15508,
+          "time": 1.9385000000000001
+        },
+        {
+          "type": "contact-begin",
+          "step": 15524,
+          "time": 1.9405000000000001,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 15967,
+          "time": 1.995875
+        },
+        {
+          "type": "contact-begin",
+          "step": 16027,
+          "time": 2.003375,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 16230,
+          "time": 2.02875
+        },
+        {
+          "type": "contact-begin",
+          "step": 16319,
+          "time": 2.039875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 17131,
+          "time": 2.141375
+        },
+        {
+          "type": "contact-begin",
+          "step": 17271,
+          "time": 2.158875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 17461,
+          "time": 2.1826250000000003
+        },
+        {
+          "type": "contact-begin",
+          "step": 17516,
+          "time": 2.1895000000000002,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 17680,
+          "time": 2.21
+        },
+        {
+          "type": "contact-begin",
+          "step": 17723,
+          "time": 2.215375,
+          "nodes": 1
+        }
+      ],
+      "gross_roll_degrees": {
+        "initial": 61.999999388196194,
+        "maximum": 192.90997852357748,
+        "final": 170.95603024754914
+      },
+      "final_roof_normal_error_from_down_degrees": 21.761045518854353,
+      "final_centre_of_mass_speed_metres_per_second": 0.011324164342208662,
+      "npz": "outputs/severe.npz",
+      "npz_sha256": "014b13b3d483e97832fa558e463257b5dae0f5fdb77744a26f49e3ad39bc8b10"
+    },
+    "nominal-half-step": {
+      "case": "nominal-half-step",
+      "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+      "configuration": {
+        "duration": 6.0,
+        "time_step": 6.25e-05,
+        "output_fps": 240.0,
+        "initial_roll_degrees": 62.0,
+        "roll_rate": 5.0,
+        "vertical_velocity": -5.0,
+        "forward_velocity": -9.5,
+        "gravity": 9.81,
+        "contact_stiffness": 2000000.0,
+        "contact_damping": 30000.0,
+        "friction": 0.58,
+        "friction_speed": 0.4,
+        "member_damping_ratio": 0.018,
+        "ground_y": 0.0,
+        "clearance": 0.045,
+        "name": "nominal-half-step"
+      },
+      "elapsed_seconds": 5.22,
+      "nodes": 36,
+      "members": 112,
+      "critical_linear_time_step_seconds": 0.0010721252655734148,
+      "time_step_to_critical_ratio": 0.058295426856275555,
+      "output_samples": 1433,
+      "peak_contact_force_newtons": 179065.59375,
+      "peak_contact_time_seconds": 0.0335,
+      "peak_member_force_newtons": 281206.4375,
+      "peak_member_force_time_seconds": 0.06281250000000001,
+      "ground_impulse_newton_seconds": [
+        -93.35220532175502,
+        23090.010107490772,
+        154392.1255003118
+      ],
+      "peak_absolute_plastic_strain": 0.016659995540976524,
+      "members_yielded": 13,
+      "members_fractured": [],
+      "maximum_residual_node_displacement_m": 0.8149610984890313,
+      "maximum_permanent_member_length_change_m": 0.028872985497444548,
+      "initial_total_energy_joules": 191246.329933933,
+      "final_total_energy_joules": 20539.23849316575,
+      "plastic_work_joules": 11717.874830295033,
+      "energy_reduction_fraction": 0.8926032279926044,
+      "contact_sequence": {
+        "floor": {
+          "first_time_seconds": 0.0125625,
+          "peak_force_newtons": 122448.6953125
+        },
+        "belt": {
+          "first_time_seconds": 0.0335,
+          "peak_force_newtons": 179065.59375
+        },
+        "roof": {
+          "first_time_seconds": 0.21356250000000002,
+          "peak_force_newtons": 60934.80078125
+        }
+      },
+      "events": [
+        {
+          "type": "contact-begin",
+          "step": 141,
+          "time": 0.008812500000000001,
+          "nodes": 4
+        },
+        {
+          "type": "contact-end",
+          "step": 1710,
+          "time": 0.106875
+        },
+        {
+          "type": "contact-begin",
+          "step": 1901,
+          "time": 0.1188125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 2094,
+          "time": 0.130875
+        },
+        {
+          "type": "contact-begin",
+          "step": 3352,
+          "time": 0.2095,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 4655,
+          "time": 0.2909375
+        },
+        {
+          "type": "contact-begin",
+          "step": 4929,
+          "time": 0.3080625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 5278,
+          "time": 0.32987500000000003
+        },
+        {
+          "type": "contact-begin",
+          "step": 8578,
+          "time": 0.536125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 9797,
+          "time": 0.6123125
+        },
+        {
+          "type": "contact-begin",
+          "step": 10085,
+          "time": 0.6303125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 11321,
+          "time": 0.7075625
+        },
+        {
+          "type": "contact-begin",
+          "step": 11817,
+          "time": 0.7385625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 13044,
+          "time": 0.81525
+        },
+        {
+          "type": "contact-begin",
+          "step": 13232,
+          "time": 0.8270000000000001,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 15945,
+          "time": 0.9965625
+        },
+        {
+          "type": "contact-begin",
+          "step": 16163,
+          "time": 1.0101875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 17200,
+          "time": 1.075
+        },
+        {
+          "type": "contact-begin",
+          "step": 19040,
+          "time": 1.19,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 19359,
+          "time": 1.2099375
+        },
+        {
+          "type": "contact-begin",
+          "step": 20375,
+          "time": 1.2734375,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 21680,
+          "time": 1.355
+        },
+        {
+          "type": "contact-begin",
+          "step": 23467,
+          "time": 1.4666875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 24508,
+          "time": 1.53175
+        },
+        {
+          "type": "contact-begin",
+          "step": 24718,
+          "time": 1.544875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 26074,
+          "time": 1.629625
+        },
+        {
+          "type": "contact-begin",
+          "step": 31754,
+          "time": 1.984625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 34429,
+          "time": 2.1518125
+        },
+        {
+          "type": "contact-begin",
+          "step": 36119,
+          "time": 2.2574375,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 37318,
+          "time": 2.332375
+        },
+        {
+          "type": "contact-begin",
+          "step": 38590,
+          "time": 2.411875,
+          "nodes": 1
+        }
+      ],
+      "gross_roll_degrees": {
+        "initial": 61.999999388196194,
+        "maximum": 92.47466449185674,
+        "final": 6.726489114904438
+      },
+      "final_roof_normal_error_from_down_degrees": 170.43884079242488,
+      "final_centre_of_mass_speed_metres_per_second": 0.0627643887343412,
+      "npz": "outputs/nominal-half-step.npz",
+      "npz_sha256": "f628a5eae17d4b5ef16480c159d0ccf79290911bf9db14eba8d6babc0a7600dd"
+    },
+    "rollover": {
+      "case": "rollover",
+      "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+      "configuration": {
+        "duration": 6.0,
+        "time_step": 0.000125,
+        "output_fps": 240.0,
+        "initial_roll_degrees": 75.0,
+        "roll_rate": 6.2,
+        "vertical_velocity": -5.0,
+        "forward_velocity": 12.0,
+        "gravity": 9.81,
+        "contact_stiffness": 2000000.0,
+        "contact_damping": 30000.0,
+        "friction": 0.22,
+        "friction_speed": 0.4,
+        "member_damping_ratio": 0.018,
+        "ground_y": 0.0,
+        "clearance": 0.045,
+        "name": "rollover"
+      },
+      "elapsed_seconds": 2.3741,
+      "nodes": 36,
+      "members": 112,
+      "critical_linear_time_step_seconds": 0.0010721252655734148,
+      "time_step_to_critical_ratio": 0.11659085371255111,
+      "output_samples": 1455,
+      "peak_contact_force_newtons": 214525.890625,
+      "peak_contact_time_seconds": 0.68475,
+      "peak_member_force_newtons": 304966.46875,
+      "peak_member_force_time_seconds": 0.033,
+      "ground_impulse_newton_seconds": [
+        12.33843693622848,
+        -29040.70448549294,
+        154401.89395353702
+      ],
+      "peak_absolute_plastic_strain": 0.031660325825214386,
+      "members_yielded": 11,
+      "members_fractured": [
+        {
+          "member": 107,
+          "group": "brace",
+          "nodes": [
+            29,
+            33
+          ]
+        }
+      ],
+      "maximum_residual_node_displacement_m": 0.6607646229946059,
+      "maximum_permanent_member_length_change_m": 0.08821641026879856,
+      "initial_total_energy_joules": 271615.18903666124,
+      "final_total_energy_joules": 40075.18270004224,
+      "plastic_work_joules": 18810.016795801766,
+      "energy_reduction_fraction": 0.8524560322190483,
+      "contact_sequence": {
+        "floor": {
+          "first_time_seconds": 0.012375,
+          "peak_force_newtons": 99233.5234375
+        },
+        "belt": {
+          "first_time_seconds": 0.012375,
+          "peak_force_newtons": 152852.203125
+        },
+        "roof": {
+          "first_time_seconds": 0.053625,
+          "peak_force_newtons": 214525.890625
+        }
+      },
+      "events": [
+        {
+          "type": "contact-begin",
+          "step": 88,
+          "time": 0.011,
+          "nodes": 4
+        },
+        {
+          "type": "contact-end",
+          "step": 702,
+          "time": 0.08775000000000001
+        },
+        {
+          "type": "member-fracture",
+          "step": 2171,
+          "time": 0.27137500000000003,
+          "member": 107,
+          "group": "brace"
+        },
+        {
+          "type": "contact-begin",
+          "step": 5139,
+          "time": 0.642375,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 5430,
+          "time": 0.67875
+        },
+        {
+          "type": "contact-begin",
+          "step": 5466,
+          "time": 0.68325,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 5620,
+          "time": 0.7025
+        },
+        {
+          "type": "contact-begin",
+          "step": 5695,
+          "time": 0.711875,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 5857,
+          "time": 0.732125
+        },
+        {
+          "type": "contact-begin",
+          "step": 5887,
+          "time": 0.7358750000000001,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 8035,
+          "time": 1.004375
+        },
+        {
+          "type": "contact-begin",
+          "step": 8204,
+          "time": 1.0255,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 8373,
+          "time": 1.046625
+        },
+        {
+          "type": "contact-begin",
+          "step": 8549,
+          "time": 1.068625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 9083,
+          "time": 1.135375
+        },
+        {
+          "type": "contact-begin",
+          "step": 9252,
+          "time": 1.1565,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 9834,
+          "time": 1.22925
+        },
+        {
+          "type": "contact-begin",
+          "step": 9881,
+          "time": 1.235125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 10390,
+          "time": 1.29875
+        },
+        {
+          "type": "contact-begin",
+          "step": 10705,
+          "time": 1.338125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 12907,
+          "time": 1.613375
+        },
+        {
+          "type": "contact-begin",
+          "step": 13029,
+          "time": 1.628625,
+          "nodes": 1
+        }
+      ],
+      "gross_roll_degrees": {
+        "initial": 74.99999966468722,
+        "maximum": 205.64341766494508,
+        "final": 186.41272808050428
+      },
+      "final_roof_normal_error_from_down_degrees": 15.849706729742623,
+      "final_centre_of_mass_speed_metres_per_second": 0.03585750277162271,
+      "npz": "outputs/rollover.npz",
+      "npz_sha256": "ab58c244bf623884426d4053e24d99f9056f0547380686086f05cb230710d4b4"
+    },
+    "rollover-half-step": {
+      "case": "rollover-half-step",
+      "classification": "corotational axial-truss structural submodel with bilinear elastoplastic return mapping, member deletion and penalty contact",
+      "configuration": {
+        "duration": 6.0,
+        "time_step": 6.25e-05,
+        "output_fps": 240.0,
+        "initial_roll_degrees": 75.0,
+        "roll_rate": 6.2,
+        "vertical_velocity": -5.0,
+        "forward_velocity": 12.0,
+        "gravity": 9.81,
+        "contact_stiffness": 2000000.0,
+        "contact_damping": 30000.0,
+        "friction": 0.22,
+        "friction_speed": 0.4,
+        "member_damping_ratio": 0.018,
+        "ground_y": 0.0,
+        "clearance": 0.045,
+        "name": "rollover-half-step"
+      },
+      "elapsed_seconds": 4.6433,
+      "nodes": 36,
+      "members": 112,
+      "critical_linear_time_step_seconds": 0.0010721252655734148,
+      "time_step_to_critical_ratio": 0.058295426856275555,
+      "output_samples": 1433,
+      "peak_contact_force_newtons": 166941.640625,
+      "peak_contact_time_seconds": 1.4195625,
+      "peak_member_force_newtons": 303229.4375,
+      "peak_member_force_time_seconds": 0.0335,
+      "ground_impulse_newton_seconds": [
+        -28.561358538951552,
+        -29026.70773170908,
+        154705.0399410074
+      ],
+      "peak_absolute_plastic_strain": 0.0330517441034317,
+      "members_yielded": 15,
+      "members_fractured": [
+        {
+          "member": 107,
+          "group": "brace",
+          "nodes": [
+            29,
+            33
+          ]
+        }
+      ],
+      "maximum_residual_node_displacement_m": 0.6676374906323239,
+      "maximum_permanent_member_length_change_m": 0.08713720857049534,
+      "initial_total_energy_joules": 271615.18903666124,
+      "final_total_energy_joules": 41570.55983381085,
+      "plastic_work_joules": 20544.526635693135,
+      "energy_reduction_fraction": 0.8469505332847941,
+      "contact_sequence": {
+        "floor": {
+          "first_time_seconds": 0.0125625,
+          "peak_force_newtons": 96163.1640625
+        },
+        "belt": {
+          "first_time_seconds": 0.0125625,
+          "peak_force_newtons": 150967.34375
+        },
+        "roof": {
+          "first_time_seconds": 0.0544375,
+          "peak_force_newtons": 166941.640625
+        }
+      },
+      "events": [
+        {
+          "type": "contact-begin",
+          "step": 176,
+          "time": 0.011,
+          "nodes": 4
+        },
+        {
+          "type": "contact-end",
+          "step": 1404,
+          "time": 0.08775000000000001
+        },
+        {
+          "type": "member-fracture",
+          "step": 4340,
+          "time": 0.27125,
+          "member": 107,
+          "group": "brace"
+        },
+        {
+          "type": "contact-begin",
+          "step": 10266,
+          "time": 0.641625,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 10794,
+          "time": 0.674625
+        },
+        {
+          "type": "contact-begin",
+          "step": 10992,
+          "time": 0.687,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 11278,
+          "time": 0.704875
+        },
+        {
+          "type": "contact-begin",
+          "step": 11410,
+          "time": 0.713125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 14651,
+          "time": 0.9156875
+        },
+        {
+          "type": "contact-begin",
+          "step": 14717,
+          "time": 0.9198125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 16265,
+          "time": 1.0165625
+        },
+        {
+          "type": "contact-begin",
+          "step": 16360,
+          "time": 1.0225,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 20530,
+          "time": 1.283125
+        },
+        {
+          "type": "contact-begin",
+          "step": 21055,
+          "time": 1.3159375,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 25708,
+          "time": 1.6067500000000001
+        },
+        {
+          "type": "contact-begin",
+          "step": 25893,
+          "time": 1.6183125,
+          "nodes": 1
+        },
+        {
+          "type": "contact-end",
+          "step": 32645,
+          "time": 2.0403125
+        },
+        {
+          "type": "contact-begin",
+          "step": 33089,
+          "time": 2.0680625,
+          "nodes": 1
+        }
+      ],
+      "gross_roll_degrees": {
+        "initial": 74.99999966468722,
+        "maximum": 205.50638997305705,
+        "final": 185.60082565460593
+      },
+      "final_roof_normal_error_from_down_degrees": 15.872211011486609,
+      "final_centre_of_mass_speed_metres_per_second": 0.10286449335713257,
+      "npz": "outputs/rollover-half-step.npz",
+      "npz_sha256": "1a6235c440f8ee0bbad6cb31f22d25e7fd86e985d4d4982862a397cec05e7d8d"
+    }
+  },
+  "convergence": {
+    "peak_contact_relative_difference": 0.09628699259820817,
+    "plastic_strain_absolute_difference": 1.0531395673751831e-05,
+    "residual_displacement_relative_difference": 0.09415936532762438
+  },
+  "rollover_convergence": {
+    "terminal_roll_absolute_difference_degrees": 0.8119024258983529,
+    "ground_normal_impulse_relative_difference": 0.001959509448340978,
+    "plastic_strain_absolute_difference": 0.0013914182782173157,
+    "terminal_speed_absolute_difference_metres_per_second": 0.06700699058550987
+  }
+}
