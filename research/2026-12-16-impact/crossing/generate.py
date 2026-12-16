@@ -160,7 +160,12 @@ def _foreground_mask(frame: np.ndarray, reference: np.ndarray) -> np.ndarray:
     corridor = np.abs(xx - centre) < 120.0 + 0.75 * yy
     raw = np.uint8((difference > 23.0) & corridor) * 255
     raw = cv2.morphologyEx(raw, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(raw)
+    # Train and source SUV touch for a few late frames.  Erode the thresholded
+    # foreground before component selection so the narrow contact bridge is
+    # broken, then restore the selected train component to its original edge.
+    separation = np.ones((15, 15), np.uint8)
+    separated = cv2.erode(raw, separation)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(separated)
     kept = np.zeros_like(raw)
     core = np.abs(xx - centre) < 75.0 + 0.22 * yy
     for label in range(1, count):
@@ -169,6 +174,16 @@ def _foreground_mask(frame: np.ndarray, reference: np.ndarray) -> np.ndarray:
         component = labels == label
         if np.any(component & core):
             kept[component] = 255
+    # Difference thresholding leaves small holes in the similarly coloured
+    # brown roof.  Closing and a three-pixel safety dilation keep the train a
+    # solid foreground occluder instead of exposing pieces of the SUV through
+    # its roof.
+    kept = cv2.dilate(kept, separation)
+    kept = cv2.morphologyEx(kept, cv2.MORPH_CLOSE, np.ones((31, 31), np.uint8))
+    # Extend the recovered occluder slightly beyond its thresholded silhouette.
+    # This hides wheels and bumper pixels that would otherwise peek through the
+    # soft roof edge during frames 90..101.
+    kept = cv2.dilate(kept, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
     return cv2.GaussianBlur(kept, (5, 5), 0.8)
 
 
@@ -314,7 +329,10 @@ def main() -> None:
         left = int(round(target_front - (REF_FRONT_X - x0)))
         _composite(clean, moving, moving_alpha, left, REF_Y)
 
-        foreground = _foreground_mask(frame, frames[-1])
+        # Before frame 70 the train and blue car do not intersect the revised
+        # SUV.  Applying a broad foreground-difference mask there cut away the
+        # headlamps and wheel arch, so preserve the complete vehicle instead.
+        foreground = _foreground_mask(frame, frames[-1]) if index >= 70 else np.zeros(frame.shape[:2], np.uint8)
         blend = foreground.astype(np.float32) / 255.0
         clean = np.uint8(frame * blend[..., None] + clean * (1.0 - blend[..., None]))
         output.append(clean)
