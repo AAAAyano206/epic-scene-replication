@@ -2,6 +2,11 @@
 
 ## 观看《第二轨》
 
+**[14 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/breakwater-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/breakwater-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/action.mp4)　·　[五分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/slow.mp4)　·　[车窗破裂](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/window.mp4)　·　[轮胎上坡](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/tyre.mp4)　·　[另一机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/detail.mp4)
+
+从 **03:11.750** 看黑车右前角如何碰到黄车。摄影机升高，黄车走右岔，黑车上了左侧坡鼻。右侧先落地，车身继续滚到车顶，滑过桥缝停下。全段没有切镜，保留每秒 120 次原生采样的[底片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/screen/native.mp4)。[同刻返工对照](research/2026-12-16-breakwater/evidence/sill.jpg) · [分镜台本](research/2026-12-16-breakwater/timeline.md) · [制作与复审](research/2026-12-16-breakwater/README.md)
+
+
 **[13 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/runout-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/runout-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/action.mp4)　·　[五分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/slow.mp4)　·　[轮胎与着地点近看](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/detail.mp4)　·　[上旧下新](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/compare.mp4)
 
 从 **03:11.75** 开始看。黄车从右支路脱身，白条黑车偏左爬上坡鼻，翻到车顶后滑停。同一机位走完 **17.92 秒**。第二机位可单独看前轮和车顶如何落地。[分镜台本](research/2026-12-16-runout/timeline.md) · [制作与审片](research/2026-12-16-runout/README.md)
@@ -42,6 +47,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-16**　[《第二轨》14 版](research/2026-12-16-breakwater/README.md)接入双向耦合车架和四块可分离侧窗，重建港桥两岸，修正脚踏板穿轮和脱落件穿坡。全片保留 6,770 格，改拍 430 格。复审仍能辨认规则碎块和偏直的门框，实拍质感未通过。港区使用合成多视图，跨模板待验证。
 
 **2026-12-16**　[《第二轨》13 版](research/2026-12-16-runout/README.md)将侧挤到倒扣滑停改为一个连续镜头。2,150 个时刻单独渲染，正片每秒 24 帧，另有两条五分之一速回看。车身结构采用简化弹塑性模型，车顶和道路接触另做几何约束。尚未达到实拍验收，跨模板待验证。
 

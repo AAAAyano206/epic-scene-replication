@@ -1,0 +1,1155 @@
+{
+  "surfaces": [
+    {
+      "id": 0,
+      "name": "paint",
+      "atlas_uv": [
+        0.041666666666666664,
+        0.5
+      ],
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13
+    },
+    {
+      "id": 1,
+      "name": "stripe",
+      "atlas_uv": [
+        0.125,
+        0.5
+      ],
+      "base_color": [
+        0.91,
+        0.93,
+        0.94,
+        1.0
+      ],
+      "metallic": 0.32,
+      "roughness": 0.24
+    },
+    {
+      "id": 2,
+      "name": "glass",
+      "atlas_uv": [
+        0.20833333333333334,
+        0.5
+      ],
+      "base_color": [
+        0.015,
+        0.028,
+        0.035,
+        0.36
+      ],
+      "metallic": 0.05,
+      "roughness": 0.055
+    },
+    {
+      "id": 3,
+      "name": "tire",
+      "atlas_uv": [
+        0.2916666666666667,
+        0.5
+      ],
+      "base_color": [
+        0.006,
+        0.007,
+        0.007,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.64
+    },
+    {
+      "id": 4,
+      "name": "rim",
+      "atlas_uv": [
+        0.375,
+        0.5
+      ],
+      "base_color": [
+        0.035,
+        0.04,
+        0.048,
+        1.0
+      ],
+      "metallic": 0.9,
+      "roughness": 0.18
+    },
+    {
+      "id": 5,
+      "name": "brake",
+      "atlas_uv": [
+        0.4583333333333333,
+        0.5
+      ],
+      "base_color": [
+        0.18,
+        0.025,
+        0.012,
+        1.0
+      ],
+      "metallic": 0.72,
+      "roughness": 0.28
+    },
+    {
+      "id": 6,
+      "name": "light_front",
+      "atlas_uv": [
+        0.5416666666666666,
+        0.5
+      ],
+      "base_color": [
+        0.88,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.08
+    },
+    {
+      "id": 7,
+      "name": "light_rear",
+      "atlas_uv": [
+        0.625,
+        0.5
+      ],
+      "base_color": [
+        0.62,
+        0.008,
+        0.004,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.12
+    },
+    {
+      "id": 8,
+      "name": "underbody",
+      "atlas_uv": [
+        0.7083333333333334,
+        0.5
+      ],
+      "base_color": [
+        0.014,
+        0.015,
+        0.017,
+        1.0
+      ],
+      "metallic": 0.62,
+      "roughness": 0.44
+    },
+    {
+      "id": 9,
+      "name": "interior",
+      "atlas_uv": [
+        0.7916666666666666,
+        0.5
+      ],
+      "base_color": [
+        0.018,
+        0.012,
+        0.01,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.48
+    },
+    {
+      "id": 10,
+      "name": "trim",
+      "atlas_uv": [
+        0.875,
+        0.5
+      ],
+      "base_color": [
+        0.012,
+        0.014,
+        0.017,
+        1.0
+      ],
+      "metallic": 0.5,
+      "roughness": 0.24
+    },
+    {
+      "id": 11,
+      "name": "metal",
+      "atlas_uv": [
+        0.9583333333333334,
+        0.5
+      ],
+      "base_color": [
+        0.22,
+        0.24,
+        0.26,
+        1.0
+      ],
+      "metallic": 0.96,
+      "roughness": 0.2
+    }
+  ],
+  "source_materials": [
+    {
+      "name": "Black_Parts",
+      "base_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Caliper_Color",
+      "base_color": [
+        0.509434,
+        0.509434,
+        0.509434,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Chrome",
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Chrome_0",
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Glass_Parts",
+      "base_color": [
+        0.209968,
+        0.209968,
+        0.209968,
+        0.467811
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Gloss_Black",
+      "base_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Huracan_EVO_Paint",
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13,
+      "use_nodes": true
+    },
+    {
+      "name": "light_front_amber_lens",
+      "base_color": [
+        1.0,
+        0.423988,
+        0.0,
+        0.466667
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_front_MeshesledsPossiblement1Mat",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_front_Meshesmeshesperformantespyderlightdiffuse0131mtlobj",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_front_Meshesperformantespyderlightdiffuse0211_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_rear_light_rear_0021_DarkRed_2",
+      "base_color": [
+        0.62,
+        0.002,
+        0.001,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.11,
+      "use_nodes": true
+    },
+    {
+      "name": "light_rear_Red_Lens",
+      "base_color": [
+        0.62,
+        0.002,
+        0.001,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.11,
+      "use_nodes": true
+    },
+    {
+      "name": "light_rear_Rli1Mat",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "light_rear_v14_yellow_lens",
+      "base_color": [
+        0.72,
+        0.002,
+        0.001,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.12,
+      "use_nodes": true
+    },
+    {
+      "name": "Ln1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "material",
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesalcnt0011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesalcnt0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesalcnt0031_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesalcnt0041_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesalcnt1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesalcntcust11_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesbelt2dif1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesblack0111_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesblack0211_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesblack1Mat",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshescaliper0011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshescaliper0031_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshescarbontranslucidecar1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshescarundersideal1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesgrey0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesgrey0041_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesgrey1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesgrille2diff1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesgrille5diff1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesgrille6diff1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Mesheshuracanevodif0011_diff",
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13,
+      "use_nodes": true
+    },
+    {
+      "name": "Mesheshuracanevodif1_diff",
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesintdetails0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Mesheslambadge044diff1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherdark20011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherdark21_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherdarkdif0011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherdarkdif0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherdarkdif0031_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherdarkdif1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesleatherwht1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesmeshescaliper0021mtlobj1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesmeshescaliper1mtlobj0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespyderbadgediff0011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespyderbadgediff0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespyderbadgediff0041_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespyderbadgediff1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespyderenginedif1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespydergrille40011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespydergrille40021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesperformantespydergrille41_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesptngrillhexagon002dif0011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesptngrillhexagon002dif0021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesptngrillhexagon002dif0031_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesptngrillhexagon002dif1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb1001_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb201_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb80011_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb80021_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb80031_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb80041_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb80051_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesrgb81_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshesstickersdiff1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "MeshesstitchingCust1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshessuedeblack1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Meshestyremichelind1_diff",
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Metal",
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "use_nodes": true
+    },
+    {
+      "name": "Paint20Mat",
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13,
+      "use_nodes": true
+    },
+    {
+      "name": "Paint22Mat",
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13,
+      "use_nodes": true
+    },
+    {
+      "name": "Paint23Mat",
+      "base_color": [
+        1.0,
+        0.61,
+        0.008,
+        1.0
+      ],
+      "metallic": 0.74,
+      "roughness": 0.13,
+      "use_nodes": true
+    },
+    {
+      "name": "v14_yellow_tail_trim",
+      "base_color": [
+        0.008,
+        0.01,
+        0.012,
+        1.0
+      ],
+      "metallic": 0.5,
+      "roughness": 0.24,
+      "use_nodes": true
+    }
+  ],
+  "merge_policy": "V13-compatible one-VAO palette; source material ids, UV0 and extracted texture bindings remain available",
+  "stable_ids": {
+    "glass": 2,
+    "tire": 3,
+    "rim": 4,
+    "brake": 5,
+    "light_front": 6,
+    "light_rear": 7
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema": "breakwater-v14-120hz-sound-build-v2",
+  "seed": 14121687,
+  "rate": 48000,
+  "source_frames": 430,
+  "source_seconds": 17.916666666666668,
+  "absolute_start_s": 191.75,
+  "slow_factor": 5,
+  "inputs": {
+    "research/2026-12-16-breakwater/physics/motion.npz": {
+      "sha256": "6e82f0ed5a23f82fe8e7a6729ae1f1376e6a6daec14caa145cf5d9673fe9ab9c",
+      "bytes": 2940289
+    },
+    "research/2026-12-16-breakwater/physics/events.json": {
+      "sha256": "112c55f53a291b31560d5cf60a3cafc6ed22f7633d22e366d0dac46b1001cef5",
+      "bytes": 1207
+    },
+    "research/2026-12-16-runout/sound/program.m4a": {
+      "sha256": "f738d4e06a7580febf128864f5316e4dcfd591fafcaf3daf9817a68fa37d63bd",
+      "bytes": 9632577
+    },
+    "research/2026-12-16-structure/sound/outputs/dialogue.wav": {
+      "sha256": "4aaed935640996fab639d39de75574e96effc9cfacef0fb233b64091cd9ba24e",
+      "bytes": 86400102
+    },
+    "research/2026-12-16-structure/sound/outputs/voice-space.flac": {
+      "sha256": "e1b224256498a6664389e0cff14a6edc4eaa51cf4b67837900f946545968113e",
+      "bytes": 11246395
+    },
+    "research/2026-12-16-structure/sound/outputs/music.flac": {
+      "sha256": "ce3c23c51ab6a1b5fc6aa9424b8a257ec66f3a9830138b914e157fc1c98865b1",
+      "bytes": 48296150
+    },
+    "research/2026-12-16-contact/sync/captions.tsv": {
+      "sha256": "e323579a95ca99152b9b2f9b5cadd2756063f87f9c4f7230e15d9e475834beab",
+      "bytes": 2904
+    },
+    "research/2026-12-16-breakwater/structure/events.json": {
+      "sha256": "06b370697e11478c5896dc2f7c0468ba9ec33f16d74d8888985ff584e918fca1",
+      "bytes": 3028
+    },
+    "research/2026-12-16-breakwater/structure/glass-120hz.npz": {
+      "sha256": "3d14ef8528f0bc166b755a1ee3536a4dba5623b4959f7e37ecb306dc5f8fa1ae",
+      "bytes": 71900296
+    }
+  },
+  "structure_state": {
+    "present": true,
+    "sha256": "3d14ef8528f0bc166b755a1ee3536a4dba5623b4959f7e37ecb306dc5f8fa1ae",
+    "arrays": [
+      "cage_damage",
+      "cage_displacement_local",
+      "cage_edge_broken",
+      "cage_edges",
+      "cage_local",
+      "cage_plastic_local",
+      "cage_rest_local",
+      "component_faces",
+      "component_release_frame",
+      "component_state",
+      "component_vertices_world",
+      "fps",
+      "frames",
+      "laminated_crack_alpha",
+      "laminated_crack_segments_world",
+      "laminated_delamination",
+      "laminated_faces",
+      "laminated_retained",
+      "laminated_vertices_world",
+      "side_aperture_hole",
+      "side_intact_faces",
+      "side_intact_vertices_world",
+      "side_piece_crack",
+      "side_piece_crack_threshold",
+      "side_piece_face_count",
+      "side_piece_faces",
+      "side_piece_panel",
+      "side_piece_release_frame",
+      "side_piece_rest_local",
+      "side_piece_state",
+      "side_piece_uv_centroid",
+      "side_piece_vertex_count",
+      "side_piece_vertices_world"
+    ],
+    "derived_events": 65,
+    "derived_labels": []
+  },
+  "programme_bed": {
+    "old_action_mix_retained_fraction": 0.0,
+    "boundary_crossfade_s": 0.18,
+    "dialogue_gain_db": 2.0,
+    "music_dialogue_duck_db": -6.021
+  },
+  "normal": {
+    "duration_s": 17.916666666666668,
+    "scale": 1.0,
+    "events": {
+      "yellow_side": [
+        1.0,
+        1.4916666666666667
+      ],
+      "split": 6.741666666666666,
+      "curb": 9.266666666666667,
+      "bottom_edge_touch": 9.425,
+      "ground_side": 10.1,
+      "ground_roof": 10.775,
+      "stop": 15.066666666666666,
+      "side_window_crack": [
+        1.0,
+        1.0083333333333333,
+        1.0166666666666666,
+        1.1666666666666667
+      ],
+      "glass": [
+        1.2416666666666667,
+        1.2416666666666667,
+        1.2583333333333333,
+        1.2833333333333334,
+        1.5666666666666667,
+        1.575,
+        9.291666666666666,
+        9.291666666666666,
+        9.3,
+        9.308333333333334,
+        9.316666666666666,
+        9.316666666666666,
+        9.325,
+        9.333333333333334,
+        9.341666666666667,
+        9.35,
+        9.358333333333333,
+        9.366666666666667,
+        9.375,
+        9.383333333333333,
+        9.391666666666667,
+        9.4,
+        9.408333333333333,
+        9.416666666666666,
+        9.425,
+        9.433333333333334,
+        9.441666666666666,
+        9.45,
+        9.458333333333334,
+        9.466666666666667,
+        9.475,
+        10.1,
+        10.1,
+        10.108333333333333,
+        10.775,
+        10.783333333333333,
+        10.791666666666666,
+        10.8,
+        10.808333333333334,
+        10.816666666666666
+      ],
+      "laminated_crack": [
+        1.0,
+        1.0083333333333333,
+        1.0416666666666667,
+        1.0833333333333333,
+        1.125,
+        1.1666666666666667,
+        1.2083333333333333,
+        1.25,
+        1.2916666666666667,
+        1.4916666666666667,
+        1.5333333333333334,
+        1.575,
+        9.266666666666667,
+        9.308333333333334,
+        9.35,
+        9.391666666666667,
+        9.433333333333334,
+        9.475,
+        9.516666666666667,
+        9.525,
+        9.558333333333334,
+        9.6,
+        10.775,
+        10.816666666666666
+      ],
+      "laminated_delamination": [
+        1.0,
+        9.525
+      ],
+      "component_detach": [
+        1.0333333333333334,
+        9.283333333333333,
+        9.291666666666666,
+        9.375,
+        10.95,
+        11.691666666666666
+      ],
+      "cage_edge_break": [
+        13.375,
+        13.908333333333333,
+        15.25,
+        16.958333333333332,
+        17.266666666666666
+      ]
+    },
+    "peak_linear": 0.6899999976158142,
+    "physics_arrays": [
+      "ang_vel",
+      "axis",
+      "barrier_force",
+      "barrier_impulse",
+      "body_ground_force",
+      "body_ground_impulse",
+      "cage_damage",
+      "cage_displacement_local",
+      "cage_edge_broken",
+      "cage_edges",
+      "cage_plastic_local",
+      "cage_rest_local",
+      "contact_force",
+      "contact_impulse",
+      "contact_kind",
+      "contact_normal",
+      "contact_point",
+      "coupled_cage_local",
+      "fps",
+      "frame_count",
+      "lin_vel",
+      "pos",
+      "rot",
+      "scrape_force",
+      "scrape_impulse",
+      "steering",
+      "time",
+      "tyre_radius",
+      "vehicle_contact_force",
+      "vehicle_contact_impulse",
+      "vehicle_names",
+      "wheel_centres",
+      "wheel_compression",
+      "wheel_phase"
+    ],
+    "source_speed_mps": [
+      0.003164378460496664,
+      28.200294494628906
+    ],
+    "max_compression_m": 0.20000000298023224
+  },
+  "slow": {
+    "duration_s": 89.58333333333334,
+    "scale": 5,
+    "events": {
+      "yellow_side": [
+        1.0,
+        1.4916666666666667
+      ],
+      "split": 6.741666666666666,
+      "curb": 9.266666666666667,
+      "bottom_edge_touch": 9.425,
+      "ground_side": 10.1,
+      "ground_roof": 10.775,
+      "stop": 15.066666666666666,
+      "side_window_crack": [
+        1.0,
+        1.0083333333333333,
+        1.0166666666666666,
+        1.1666666666666667
+      ],
+      "glass": [
+        1.2416666666666667,
+        1.2416666666666667,
+        1.2583333333333333,
+        1.2833333333333334,
+        1.5666666666666667,
+        1.575,
+        9.291666666666666,
+        9.291666666666666,
+        9.3,
+        9.308333333333334,
+        9.316666666666666,
+        9.316666666666666,
+        9.325,
+        9.333333333333334,
+        9.341666666666667,
+        9.35,
+        9.358333333333333,
+        9.366666666666667,
+        9.375,
+        9.383333333333333,
+        9.391666666666667,
+        9.4,
+        9.408333333333333,
+        9.416666666666666,
+        9.425,
+        9.433333333333334,
+        9.441666666666666,
+        9.45,
+        9.458333333333334,
+        9.466666666666667,
+        9.475,
+        10.1,
+        10.1,
+        10.108333333333333,
+        10.775,
+        10.783333333333333,
+        10.791666666666666,
+        10.8,
+        10.808333333333334,
+        10.816666666666666
+      ],
+      "laminated_crack": [
+        1.0,
+        1.0083333333333333,
+        1.0416666666666667,
+        1.0833333333333333,
+        1.125,
+        1.1666666666666667,
+        1.2083333333333333,
+        1.25,
+        1.2916666666666667,
+        1.4916666666666667,
+        1.5333333333333334,
+        1.575,
+        9.266666666666667,
+        9.308333333333334,
+        9.35,
+        9.391666666666667,
+        9.433333333333334,
+        9.475,
+        9.516666666666667,
+        9.525,
+        9.558333333333334,
+        9.6,
+        10.775,
+        10.816666666666666
+      ],
+      "laminated_delamination": [
+        1.0,
+        9.525
+      ],
+      "component_detach": [
+        1.0333333333333334,
+        9.283333333333333,
+        9.291666666666666,
+        9.375,
+        10.95,
+        11.691666666666666
+      ],
+      "cage_edge_break": [
+        13.375,
+        13.908333333333333,
+        15.25,
+        16.958333333333332,
+        17.266666666666666
+      ]
+    },
+    "peak_linear": 0.6899999976158142,
+    "physics_arrays": [
+      "ang_vel",
+      "axis",
+      "barrier_force",
+      "barrier_impulse",
+      "body_ground_force",
+      "body_ground_impulse",
+      "cage_damage",
+      "cage_displacement_local",
+      "cage_edge_broken",
+      "cage_edges",
+      "cage_plastic_local",
+      "cage_rest_local",
+      "contact_force",
+      "contact_impulse",
+      "contact_kind",
+      "contact_normal",
+      "contact_point",
+      "coupled_cage_local",
+      "fps",
+      "frame_count",
+      "lin_vel",
+      "pos",
+      "rot",
+      "scrape_force",
+      "scrape_impulse",
+      "steering",
+      "time",
+      "tyre_radius",
+      "vehicle_contact_force",
+      "vehicle_contact_impulse",
+      "vehicle_names",
+      "wheel_centres",
+      "wheel_compression",
+      "wheel_phase"
+    ],
+    "source_speed_mps": [
+      0.003164378460496664,
+      28.200294494628906
+    ],
+    "max_compression_m": 0.20000000298023224
+  },
+  "outputs": {
+    "action.flac": {
+      "sha256": "19ed12e318a4c7512cd9945ea712bb8b66fc394eeb2fce9393b385b997f0dd2a",
+      "bytes": 2994763
+    },
+    "program.m4a": {
+      "sha256": "f18e0bf136dc12bda5601381c705ca55f7dcfa2953f0ce11b1acbba48212da88",
+      "bytes": 9632582
+    },
+    "slow.m4a": {
+      "sha256": "b5bc19c337fd9ec1c7a7169835c7bc827258545f24e27a3a60a8c69596b696a6",
+      "bytes": 2886041
+    }
+  }
+}

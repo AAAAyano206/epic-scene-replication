@@ -1,0 +1,110 @@
+{
+  "images": {
+    "body_ao": {
+      "path": "textures/000-body_ao.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 431156,
+      "sha256": "9dfcf9446dcb905c72c299ce78f34d6d1a510ac32835ea20bc5fad4a773e1203"
+    },
+    "tire_normal": {
+      "path": "textures/001-tire_normal.png",
+      "width": 256,
+      "height": 1024,
+      "bytes": 18491,
+      "sha256": "2f4dac3db00f3d45f522880a4da21221088e64b351d0cf94cd89ffdbf06e8772"
+    }
+  },
+  "bindings": [
+    {
+      "source_material_id": 4,
+      "material": "lamp_red_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 6,
+      "material": "light_front_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 8,
+      "material": "light_rear_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 11,
+      "material": "paint_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 12,
+      "material": "panel_gap_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 14,
+      "material": "reflector_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 17,
+      "material": "rim_paint_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 19,
+      "material": "tire",
+      "image": "tire_normal",
+      "file": "textures/001-tire_normal.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 21,
+      "material": "trim_gloss_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    },
+    {
+      "source_material_id": 23,
+      "material": "trim_matte_body",
+      "image": "body_ao",
+      "file": "textures/000-body_ao.png",
+      "targets": [
+        "Color"
+      ]
+    }
+  ]
+}
