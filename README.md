@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 观看《第二轨》
+
+**[五分钟完整影片 · 第六版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-pickup/outputs/pickup-screen.mp4)**　·　[十一处同帧对照 · 88 秒](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-directors-cut/outputs/eleven-cuts.mp4)
+
+原创虚构追逐短片，采用人工智能生成画面与声音。当前为研究剪辑，动作和连续性仍在返修。点击上方链接可在浏览器播放或下载，无需克隆项目。
+
 目标是制作经得起电影镜头对照的大场面。先做多车追逐，检验车辆和场景的真实感、动作之间的因果关系、摄影机表现，再验证导演能否局部修改动作并换场景复用。以[《源起》里的四条视频](docs/06-技术资料与论文.md#参考视频)为目标参考。
 
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
