@@ -1,7 +1,7 @@
 """Publish a readable frame-accurate scenario with source ranges and sanitized take receipts."""
 import csv,hashlib,json,os,subprocess as sp,sys
 from pathlib import Path
-from edition import timed,file as version,captions,programme
+from edition import guarded,timed,file as version,captions,programme
 w=Path(__file__).resolve().parents[1];root=w.parents[1]
 old=w.parent/'2026-12-16-structure'
 def sha(p):
@@ -11,7 +11,7 @@ def timeline():
  edit=json.loads((w/'assembly'/version('edit.json')).read_text())
  notes=json.loads((w/'assembly/shot-notes.json').read_text())
  sound=list(csv.DictReader(captions.open(),delimiter='\t'))
- out=['# 《第二轨》'+('10.1' if timed else '10')+' 版放映台本','','时码取分、秒和帧，每秒 24 帧，出点和源区间末端不含在内。对白归在它开口的镜头。★ 表示旧素材存在时长映射。本轮五处替换均为一源帧对应一格。画面一栏写剪辑意图，实际通过情况见[审片结论](README.md)。','','| 镜号 | 入点–出点 | 帧数 | 画面 | 对白 | 源片与帧区间 |','| ---: | --- | ---: | --- | --- | --- |']
+ out=['# 《第二轨》'+('10.2' if guarded else '10.1' if timed else '10')+' 版放映台本','','时码取分、秒和帧，每秒 24 帧，出点和源区间末端不含在内。对白归在它开口的镜头。★ 表示旧素材存在时长映射。本轮五处替换均为一源帧对应一格。画面一栏写剪辑意图，实际通过情况见[审片结论](README.md)。','','| 镜号 | 入点–出点 | 帧数 | 画面 | 对白 | 源片与帧区间 |','| ---: | --- | ---: | --- | --- | --- |']
  for i,row in enumerate(edit,1):
   a=row['at'];b=a+row['frames'];src=root/row['source']
   assert src.is_file()

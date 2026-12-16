@@ -1,6 +1,6 @@
-# 《第二轨》10.1 版 · 先听到预警，再看到车身贴上
+# 《第二轨》10.2 版 · 先听到预警，再看到车身贴上
 
-**[五分钟高清放映](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-watch.mp4)　·　[碰撞原速带声](outputs/final-action.mp4)　·　[逐帧半速](outputs/final-half.mp4)　·　[上方 9.4、下方 10.1](outputs/final-compare.mp4)
+**[五分钟高清放映](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/guard-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/guard-watch.mp4)　·　[碰撞原速带声](outputs/final-action.mp4)　·　[逐帧半速](outputs/final-half.mp4)　·　[上方 9.4、下方 10.2](outputs/final-compare.mp4)
 
 从 **03:09** 开始看。蓝车冲出，白条车追到黄车左后。下一镜里，黑车右前角贴住黄车左后轮拱，黄车向路肩一偏，反打后重新拉开。蓝车从机位前掠过，后面的白条车撞上黄墩侧翻。首触能在镜头内辨认，侧翻也保留到了滑停。**动作关系比 9.4 清楚。真实车体破坏、跨机位损伤与摄影质感仍未通过实拍级验收。**
 
@@ -16,14 +16,14 @@
 
 | 环节 | 可以直接看的内容 |
 | --- | --- |
-| 需求、剧本与镜头 | [原始记录](../../docs/00-源起.md) · [121 镜完整台本和每句对白](final-timeline.md) · [导演的五镜设计](director/README.md) · [实际剪辑表](assembly/final-edit.json) |
+| 需求、剧本与镜头 | [原始记录](../../docs/00-源起.md) · [121 镜完整台本和每句对白](guard-timeline.md) · [导演的五镜设计](director/README.md) · [实际剪辑表](assembly/guard-edit.json) |
 | 提示词与生成 | [完整方法](technique.md) · [首帧接触表](review/photos.jpg) · [三车追近词](takes/advance.txt) · [首尾帧动态词](takes/squeeze.txt) · [全部调用与文件哈希](takes/jobs.json) |
 | 接触、反应与破坏 | [双车动力学](physics/README.md) · [连续渲染](screen/sampled.mp4) · [黄漆延续](transfer/README.md) · [翻滚返工](roll/README.md) · [黑色碎件溯源](fracture/README.md) |
 | 视觉检查 | [旧版问题](director/baseline.jpg) · [两种生成候选](technique.md) · [三维高斯双机位诊断](splats/contact-diagnostic.mp4) · [正片 DLSS 记录](screen/ngx.log) |
 | 停车与声音 | [第一次折镜失败](mirror/README.md) · [镜面修订](hinge/comparison.jpg) · [后窗连续性](louvers/README.md) · [新对白表](sync/captions.tsv) · [完整声音](sync/program.m4a) |
-| 版本和复核 | [10 版完整放映](outputs/contact-screen.mp4) · [独立导演对 10 版的复核](director/final.md) · [10.1 版同格核对](check/result.json) · [成片解码](logs/final-playback.json) · [半速校验](logs/final-cadence.json) |
+| 版本和复核 | [10 版完整放映](outputs/contact-screen.mp4) · [独立导演对 10 版的复核](director/final.md) · [10.1 版同格核对](check/result.json) · [成片解码](logs/guard-playback.json) · [半速校验](logs/guard-cadence.json) |
 
-### 两轮之间实际改了什么
+### 三版之间实际改了什么
 
 **10 版**将第 86–89、108 镜全部替换，五处共 632 帧，其他镜头与 9.4 版视频包相同，音频直接复用。生成片 [contact-c](takes/contact-c.mp4) 改变黄车后窗和发动机盖，[squeeze](takes/squeeze.mp4) 令尾部融化，均未采用。第 87 镜改由双车数值模拟驱动，独立部件和车壳取材于 H3 图像，湿路从世界坐标渲染。独立导演在整片里发现两句指令都慢于画面。
 
@@ -39,6 +39,10 @@
 ![两组对白在 10 版和 10.1 版的时机](check/lines.jpg)
 
 ![后窗在同一角度的对照](check/glass.jpg)
+
+**10.2 版**只返修了红车抵达时的尾翼。独立导演模型在[10.1 版](outputs/final-screen.mp4)上确认了对白和百叶的时序，又指出尾翼支座出现了短黑痕。复查发现后窗最下方的百叶盖到了前景的红漆上。[按实际尾翼轮廓遮挡](wing/README.md)后，完整母版有 136 帧变化，另外 7064 帧和声音原样保留。前一版的碰撞片与最新版对应段完全相同。以下是同一帧的上旧下新对照。
+
+![停车时的支座与玻璃](wing/print.jpg)
 
 ## 计算和观感分开看
 
@@ -63,6 +67,6 @@
 
 独立 GPT-6.3-Astra 参与分镜、提示词及模型审片。MiniMax H3 使用 RTX 5090。新图 **11/11** 返回，合计请求用时 705 秒，含备选与复用同词不同种子。新视频 **3/3** 返回，请求 4、7、7 秒，实际 107、175、175 帧共 457 帧，24 帧每秒合 19.042 秒。三次请求分别耗时 243、370、197 秒，部分并行。采用 66 帧约 2.75 秒，另两条内容退回。生成请求技术失败 0。基础设施另有一次端口冲突，换端口再启动，一路额外进程在预热阶段释放。双机位第一次封装缺少动态库，从封装续跑。无实付记录，金额未知。
 
-10 版改动 632 帧，10.1 版同一五镜区间长 26.333 秒。完整影片 **121 镜、7200 帧**。慢放把第 4536 至 5031 格各显示两次，无插值、无音轨。第一遍抽取因拼接时基丢了首格，修订后按解码图像逐格核过。原速、半速取自合成母版。10.1 版先从同一批前四镜的合成中提取片段，再以最终母版逐格复核，末镜停车的后续返工不在该区间内。母版可用[分卷恢复程序](../2026-12-16-rail/masters/README.md)还原，路径为 `research/2026-12-16-contact/outputs/final.mp4`，SHA-256 为 `6027ce10d31fbb68d712e33267bd669838ffd29c30ae6638c4c08a1723fe5d73`。
+10 版改动 632 帧，10.1 和 10.2 版同一五镜区间长 26.333 秒。完整影片 **121 镜、7200 帧**。慢放把第 4536 至 5031 格各显示两次，无插值、无音轨。第一遍抽取因拼接时基丢了首格，修订后按解码图像逐格核过。原速、半速取自合成母版。10.1 版先从同一批前四镜的合成中提取片段，再以最终母版逐格复核，末镜停车的后续返工不在该区间内。母版可用[分卷恢复程序](../2026-12-16-rail/masters/README.md)还原，路径为 `research/2026-12-16-contact/outputs/guard.mp4`，SHA-256 为 `6f9e1e8d5365138c08611cad4f14bc926a87f0b1e2b359d99ad650e524f73990`。
 
 上述观感归于模型审片。本轮没有新增人工试映、公开数据集打分或真实车型破坏试验。实拍级人工确认秒数为 **0**，没有观众满意度数据。继续改善需要能在翻滚前后对上的可拆件连接与断裂记录，同一可变形外壳的近景、远景和多个机位，以及能和车身一起变化的港区反射环境。**跨模板待验证。**

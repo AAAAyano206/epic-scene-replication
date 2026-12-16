@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 import json
 import subprocess
 from pathlib import Path
@@ -15,7 +16,21 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SOURCE = ROOT / "research/2026-12-16-contact/hinge/arrival.mp4"
-OUTPUT = HERE / "arrival.mp4"
+GUARD = "--guard" in sys.argv
+FOLDER = HERE.parent / "wing" if GUARD else HERE
+FOLDER.mkdir(exist_ok=True)
+OUTPUT = FOLDER / "arrival.mp4"
+
+
+def spoiler(index):
+    """Top edge of the foreground wing at x=342, measured on the clean plate."""
+    y = np.interp(index, (0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44),
+                  (341, 340, 339, 337, 335, 333, 329, 330, 330, 330, 330, 329))
+    yy, xx = np.ogrid[0:768, 0:1344]
+    # The projected edge crosses the lower-left end of the louver mask.
+    # Keep the wing and its support from the current frame, including the highlight.
+    return np.clip((y + .222 * (xx-342) - yy - 1) / 2., 0., 1.).astype(np.float32)
+
 FPS = 24
 COUNT = 136
 SIZE = (1344, 768)
@@ -108,6 +123,8 @@ def main() -> None:
                 region_takeover = 0.94 if index <= 35 else 0.94 * (44 - index) / 9.0
                 alpha = np.maximum(alpha, region * region_takeover)
             alpha = np.clip(alpha, 0.0, 1.0)
+            if GUARD:
+                alpha *= spoiler(index)
             result = np.uint8(frame.astype(np.float32) * (1.0 - alpha[..., None]) + texture.astype(np.float32) * alpha[..., None] + 0.5)
             active = alpha > 0.001
             result[~active] = frame[~active]
@@ -120,6 +137,9 @@ def main() -> None:
             raise RuntimeError(f"right mirror changed at {index}")
         if not np.array_equal(result[390:540, 560:1080], frame[390:540, 560:1080]):
             raise RuntimeError(f"door changed at {index}")
+        if GUARD and index < 44:
+            protected = spoiler(index) == 0
+            assert np.array_equal(frame[protected], result[protected]), index
         process.stdin.write(np.ascontiguousarray(result).tobytes())
         if index in selected:
             before[index], after[index] = frame.copy(), result.copy()
@@ -138,13 +158,13 @@ def main() -> None:
             cv2.putText(crop, f"{label} {index:03d}", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (245, 245, 245), 1, cv2.LINE_AA)
             cells.append(crop)
         rows.append(np.hstack(cells))
-    cv2.imwrite(str(HERE / "review.jpg"), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 95])
-    (HERE / "metrics.json").write_text(json.dumps({
+    cv2.imwrite(str(FOLDER / "review.jpg"), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 95])
+    (FOLDER / "metrics.json").write_text(json.dumps({
         "source": {"path": SOURCE.relative_to(ROOT).as_posix(), "sha256": sha(SOURCE)},
         "output": {"path": OUTPUT.relative_to(ROOT).as_posix(), "sha256": sha(OUTPUT), "frames": COUNT, "fps": FPS, "size": list(SIZE)},
         "reference_frame": REFERENCE_FRAME,
         "method": "same-car frame-44 dark louver texture, manual window homography, original reflection preserved outside slat alpha",
-        "protected": ["right mirror", "right door and damage"],
+        "protected": ["right mirror", "right door and damage"] + (["spoiler and support"] if GUARD else []),
         "frames": records,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

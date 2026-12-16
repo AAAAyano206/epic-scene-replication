@@ -40,3 +40,5 @@
 3. 第 89 镜先执行 [墙体返修](roll/README.md)，再执行[漆痕延续](transfer/README.md)。停车镜读取前一轮镜体追踪结果，执行 `python hinge/retain.py`。使用留存的候选可跳过生成与修复。
 4. 调用 `python assembly/render.py` 和 `python assembly/cuts.py`。完整复剪需已有历史素材、字体、字幕图层和图形层，缓存只用于复用内容。公开仓库支持直接[还原母版](../2026-12-16-rail/masters/README.md)，未在全新环境独立复建全部历史生成服务。
 5. 运行 `python assembly/verify.py`、`python assembly/cadence.py` 和 `python assembly/index.py`。10.1 版从合成开始给每个脚本传入 `--timed`，另需先执行 `python sync/early.py` 和 `python louvers/build.py`。下游审片取整片序号，不凭播放器的四舍五入时码判断同一帧。
+
+10.2 版沿用 10.1 版的预警和擦碰声，另保护后窗前方的尾翼与支座。[遮挡修订与复跑顺序](wing/README.md)列出了从合成到母版核对的全部命令。
