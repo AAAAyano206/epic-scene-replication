@@ -1,0 +1,48 @@
+{
+  "source_sha256": "c373a29a55bf8feac48c737fe86fb050124fad6114824192e1f26c88ef766cb8",
+  "output_sha256": "47adeb4afe8a724c915f2dbc21262c212c58786239823ffa4fed827cb0726639",
+  "comparison_sha256": "4179551957d7be35c250e23ba260b120f299ad81b855c439df8800ff3b2c2891",
+  "frames": [
+    62,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    126
+  ],
+  "source_probe": {
+    "width": 1344,
+    "height": 768,
+    "r_frame_rate": "24/1",
+    "duration": "6.583333",
+    "nb_frames": "158"
+  },
+  "output_probe": {
+    "width": 1344,
+    "height": 768,
+    "r_frame_rate": "24/1",
+    "duration": "6.583333",
+    "nb_frames": "158"
+  },
+  "comparison_probe": {
+    "width": 1344,
+    "height": 384,
+    "r_frame_rate": "24/1",
+    "duration": "6.583333",
+    "nb_frames": "158"
+  },
+  "mean_sampled_road_luma": {
+    "source": 4.519,
+    "relit": 11.37
+  },
+  "mean_sampled_hood_blue_minus_red": {
+    "source": 42.534,
+    "relit": 36.494
+  },
+  "limits": [
+    "road luminance is only a coarse region statistic, not a photometric calibration",
+    "stripe chroma includes adjacent black paint and is used only as a same-frame directional check"
+  ]
+}
