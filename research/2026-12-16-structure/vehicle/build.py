@@ -259,6 +259,12 @@ def main() -> None:
     canonical = args.output_dir / "canonical-mesh.npz"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(blend.resolve()))
+    # Blender may store the file browser's last folder in the uncompressed screen block.
+    # Clear this exact, null-terminated home field without changing any block lengths.
+    data = blend.read_bytes()
+    folder = str(Path.home()).encode() + b"\0"
+    if data.startswith(b"BLENDER") and folder in data:
+        blend.write_bytes(data.replace(folder, b"//".ljust(len(folder), b"\0")))
     bpy.ops.export_scene.gltf(filepath=str(glb.resolve()), export_format="GLB", export_extras=True)
     mesh = export_solver_mesh(objects, canonical)
     result = {

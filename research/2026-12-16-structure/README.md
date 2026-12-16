@@ -1,6 +1,6 @@
-# 《第二轨》9.3 版 · 港口追击
+# 《第二轨》9.4 版 · 港口追击
 
-**[五分钟高清放映](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/quay-screen.mp4)**　·　[流畅播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/quay-watch.mp4)　·　[从蓝车掠过到翻车的原速](outputs/collision.mp4)　·　[半速](outputs/collision-half.mp4)　·　[01:00 光影对照](outputs/lighting.mp4)　·　[碰撞前后衔接对照](outputs/junction.mp4)
+**[五分钟高清放映](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-screen.mp4)**　·　[流畅播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-watch.mp4)　·　[从蓝车掠过到翻车的原速](outputs/impact-sound.mp4)　·　[半速](outputs/collision-half.mp4)　·　[01:00 光影对照](outputs/lighting.mp4)　·　[碰撞前后衔接对照](outputs/junction.mp4)
 
 **接点已改善，整片仍未达到真人实拍标准。** 01:00 机盖上的两道白漆与路面灯影随车移动。03:18 起蓝车冲出，远处的白条车沿同一道黄墩驶来，翻车以后不再切镜掩盖落地。父亲、黄车和蓝车的喜剧式读法重新录制。撞前的黑黄首触、翻后碎片来源和停车时红车的右镜仍经不起慢放核对。
 
@@ -17,9 +17,9 @@
 | 提示词与返回 | [静帧、视频、首尾图和种子](model/README.md) · [逐项任务回执](model/jobs.json) · [逐句演出指令](sound/session.tsv) |
 | 资产与运动 | [车辆](vehicle/README.md) · [结构求解](solver/README.md) · [三维场景与合成](scene/README.md) · [车辆状态核对](continuity/README.md) |
 | 合成与声音 | [湿路灯影](light/README.md) · [白条局部](finish/panels.jpg) · [近墙](wall/README.md) · [撞前机位](pass/README.md) · [录音和分轨](sound/README.md) |
-| 成片与对照 | [高清版](outputs/quay-screen.mp4) · [原速动作集](outputs/action.mp4) · [七段半速](outputs/half.mp4) · [声音旧版](sound/outputs/audition-old.wav) · [声音新版](sound/outputs/audition-new.wav) · [哈希与片长](files.md) |
+| 成片与对照 | [高清版](outputs/film-screen.mp4) · [原速动作集](outputs/action.mp4) · [七段半速](outputs/half.mp4) · [声音旧版](sound/outputs/audition-old.wav) · [声音新版](sound/outputs/audition-new.wav) · [哈希与片长](files.md) |
 
-本轮由代理执行。首帧选择、车体接触点、蓝车轮廓、台词取舍和剪辑都发生在流程内部。未验证任意新提示词一次运行即能达到同样结果。动作集沿用第九版，只包含各轮未再变动的七个区段。它不含 01:00 和撞前第 88 镜，检查这两处需打开上面的专项对照或整片。
+本轮由代理执行。首帧选择、车体接触点、蓝车轮廓、台词取舍和剪辑都发生在流程内部。未验证任意新提示词一次运行即能达到同样结果。动作集沿用第九版的画面和旧混音，核对碰撞声请用 9.4 版原速短片。它不含 01:00 和撞前第 88 镜，检查这两处需打开上面的专项对照或整片。
 
 ## 如何判断
 
@@ -35,21 +35,22 @@
 | [9.1](outputs/release-screen.mp4) | 只替换第 29 镜的 42 帧，母版音轨相同 | 原白条内部有黑洞，像发亮数字。11 个标定时刻随转向重投影双漆带和前唇折线。[逐格复核](director/paint-review.md) · [整片核验](logs/release-playback.json)。漆带稍哑，港池相邻夜桥色温不同。 |
 | [9.2](outputs/port-screen.mp4) | 只换第 88 镜 46 帧。蓝车沿用动态原片的 27 帧轮廓，后方车使用第 89 镜首格的分层投影 | [复核](director/port-review.md)确认车灯、白线和墩头对齐。第 4779 帧尾翼仍有旧灯环，轮下路面过软。[失败对照](pass/cut.jpg) |
 | [9.3](outputs/quay-screen.mp4) | 只修上一步尾翼遮挡、旧灯残光、轮胎接地阴影和路面颗粒 | [六个时点](tail/cut.jpg)与[18 格连续图](tail/strip.jpg)。两段合成的 4805→4806 全帧三通道平均绝对差从 50.97 降至 6.85，取值 0–255。全片音轨与 9.1 相同，接点后的 226 帧与 9.1 母版逐格解码相同。[派生链](logs/quay-cut.json) · [成片解码](logs/quay-playback.json) |
+| [9.4](outputs/film-screen.mp4) | 锁定 9.3 画面，重做道口后刹车、红车剐蹭和黑黄挤压至侧翻三段效果声，再做整体响度处理 | [三处替换与旧版试听](foley/README.md) · [三种规格的画面和新音轨核验](logs/film-playback.json)。原速有声，半速沿用相同画面，无声。 |
 
-![原速动作的十六个间隔画格与两帧收尾](tail/strip.jpg)
+![从蓝车入画到白条车滑停的十八个画格](tail/strip.jpg)
 
 第 88、89 镜仍由两份源片合成，画面在同一位置接续。接点帧差只说明跳变变小。没有把这 272 帧算作一条完整的物理仿真。第 89 镜的 226 格从触墩前到倒扣滑停不穿插别的画面。半速的 544 格按原 272 格各显示两次，检查按原序逐对比较。
 
 ## 导演、模型和证据边界
 
-独立 GPT-6.3-Astra 导演负责分镜、原始提示词和画面抽查。主审重新打开四条 B 站样片，并据独立导演反馈处理 9.3 尾翼。9.3 最后一步为主审抽帧及自动核验。未逐格人工观看五分钟，没有开展观众试映。本轮没有重跑公开数据集的人群偏好测试。早先[音色区分](../2026-12-15-recast/voice-bench/README.md)和[画质评估](../2026-12-15-recast/film-bench/README.md)不能给本轮背书。
+独立 GPT-6.3-Astra 导演负责分镜、原始提示词和画面抽查。主审重新打开四条 B 站样片，并据独立导演反馈处理 9.3 尾翼。9.3 最后一步为主审抽帧及自动核验。9.4 另做[独立声画复审](director/final-review.md)，逐格查过尾翼和灯影，听过两段碰撞前后声音。未逐格人工观看五分钟，没有开展观众试映。本轮没有重跑公开数据集的人群偏好测试。早先[音色区分](../2026-12-15-recast/voice-bench/README.md)和[画质评估](../2026-12-15-recast/film-bench/README.md)不能给本轮背书。
 
 - **结构。** 36 个节点、112 根杆件，弹塑性、重力、摩擦接触及构件失效数值积分。初态已侧倾 75°。11 根屈服，1 根斜撑断裂，最大滚转 205.64°，静止附近 186.41°。时间步减半后终角差 0.812°。这些数字描述代理结构，未标定到真实车型，不能用作整车碰撞试验数据。
 - **网格和场景。** 使用 Tevy 通用车型的 19 个独立物体，原始 44,605 个三角面，局部细分后 125,992 个三角面。网格绑定结构场，轮组刚性挂接。进入正片的是底板、支柱变形和机位合成。新做的[三维高斯泼溅（3D Gaussian Splatting，3DGS）与深度学习超级采样（Deep Learning Super Sampling，DLSS）验证](scene/outputs/dlss.mp4)在 RTX 5090 上执行了 144 帧，仍显渲染感，单独展示。影片没有全片采用这条渲染路径。
-- **对白。** 七个固定角色，55 条独立演出，档案原音复用 3 次。父亲更换声线，黄车改说“箱子是空的。我引开他们。”，蓝车重新压低语气。综合响度 −16.21 LUFS，真峰值 −1.45 dBTP。11 句适配超过 1.10 倍，最大 1.28141 倍，局部语速仍可能偏紧。
+- **对白。** 七个固定角色，55 条独立演出，档案原音复用 3 次。父亲更换声线，黄车改说“箱子是空的。我引开他们。”，蓝车重新压低语气。9.3 版无损终混综合响度 −16.21 LUFS，真峰值 −1.45 dBTP。9.4 版成片音轨分别是 −16.16 LUFS、−1.42 dBTP。11 句适配超过 1.10 倍，最大 1.28141 倍，局部语速仍可能偏紧。
 
 ## 执行记录和重开条件
 
-MiniMax-H3-Image 静帧 12 次全返回。MiniMax-H3 视频 5 次请求共 38 秒，其中 2 次技术失败，3 次返回共 610 帧、25.417 秒，三条均因画面退回，新增纯生成动态入剪 0 秒。三条成功任务耗时之和约 606 秒，非墙钟时长。本轮声音 Qwen3-TTS 成功 55＋8＋5 条，另有一批技术中断和 5 条弃用的 CPU 试制。五分钟成片中相对第八版调整画面的片段共 380 帧、15.833 秒，含先前 H3 画面。三次后续修正只计最终使用区间一次。达到真人实拍门槛的独立合格时长未确认。费用实付未知。四轮合成时间单列在 [9](logs/finish.json)、[9.1](logs/release.json)、[9.2](logs/port.json)、[9.3](logs/quay.json) 中。音画投入同时改变，不能将整片感受归因给单个变量。
+MiniMax-H3-Image 静帧 12 次全返回。MiniMax-H3 视频 5 次请求共 38 秒，其中 2 次技术失败，3 次返回共 610 帧、25.417 秒，三条均因画面退回，新增纯生成动态入剪 0 秒。三条成功任务耗时相加约 606 秒，部分并行。本轮声音 Qwen3-TTS 成功 55＋8＋5 条，另有一批技术中断和 5 条弃用的 CPU 试制。五分钟成片中相对第八版调整画面的片段共 380 帧、15.833 秒，含先前 H3 画面。后续修正只计最终使用区间一次。9.4 单独更换效果声的区间总计 27.74 秒。达到真人实拍门槛的独立合格时长未确认。费用实付未知。四次画面合成的时间单列在 [9](logs/finish.json)、[9.1](logs/release.json)、[9.2](logs/port.json)、[9.3](logs/quay.json) 中。音画投入同时改变，不能将整片感受归因给单个变量。
 
 下一次优先取得能看见蓝车让位和黑黄首次接触的同场多视角输入。把后视镜铰链、轮胎压缩、玻璃与覆盖件的分离状态交给同车几何，关联每片飞散物与破口。当前 86→87 让位、黑黄首触、4909–4935 黄墙厚度、碎件来源和第 108 镜右镜角度仍未通过。跨模板待验证。

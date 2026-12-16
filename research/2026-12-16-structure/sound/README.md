@@ -2,6 +2,8 @@
 
 [五分钟终混](outputs/mix.wav)　·　[新版试听](outputs/audition-new.wav)　·　[旧版同段](outputs/audition-old.wav)　·　[CPU 失败试听](outputs/audition-cpu-failed.flac)　·　[实际字幕](captions.tsv)　·　[逐句表演要求](session.tsv)
 
+这里保存 9.0 至 9.3 的录音、分轨和混音。9.4 沿用这批对白，并[重做三段效果声与整体响度](../foley/README.md)。最终文件见[9.4 放映版](../outputs/film-screen.mp4)。
+
 ## 结论
 
 第八版的夸张表演已被实际重录替换，**技术交付通过，主观听感仍需锁片前实听确认**。终混为 **300.000 秒、48 kHz、双声道、24 位 PCM**，综合响度 **−16.21 LUFS**，真峰值 **−1.45 dBTP**。七个角色均有独立可复剪分轨，音乐、车辆与碰撞效果、对白空间声也分别保留。
