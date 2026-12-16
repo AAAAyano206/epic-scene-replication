@@ -51,3 +51,10 @@ PYTHONPATH=research/2026-12-16-impact/damage \
 - [`grind-tracking.json`](grind-tracking.json) 记录逐帧可见像素和投影范围。
 - [`grind-compare-slow.mp4`](evidence/grind-compare-slow.mp4) 以 0.5 倍速度并排播放原片和修复片。
 - [`grind-compare.jpg`](evidence/grind-compare.jpg) 对照接触、遮挡解除和镜头末帧。
+
+独立导演复核旧版后发现，第 126–129 帧和第 154–157 帧的擦带前端越过前轮拱，进入前灯上方。旧版 `grind-held.mp4` 留作失败证据。修正版 [`grind-corrected.mp4`](grind-corrected.mp4) 使用双重约束。
+
+1. 新的车损四边形只覆盖前轮后缘以后的侧围可见带。
+2. 另一块独立侧围遮罩硬性截断前轮、前灯和机盖，即使投影锚点有偏差也不会把灰条画到这些区域。
+
+修正前后对照见 [`grind-corrected.jpg`](evidence/grind-corrected.jpg)。逐帧边界和有效像素见 [`grind-corrected-tracking.json`](grind-corrected-tracking.json)。

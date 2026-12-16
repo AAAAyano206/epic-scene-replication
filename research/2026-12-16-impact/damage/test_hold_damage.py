@@ -7,6 +7,7 @@ import numpy as np
 
 import hold_damage as subject
 import hold_grind
+import hold_grind_corrected
 
 
 HERE = Path(__file__).resolve().parent
@@ -54,6 +55,16 @@ class DamageHoldTest(unittest.TestCase):
         self.assertTrue(all(row["visible_damage_pixels"] == 0 for row in report["frames"][:98]))
         self.assertGreater(report["frames"][120]["visible_damage_pixels"], 700)
         self.assertLess(report["frames"][120]["visible_damage_pixels"], 1800)
+
+    def test_corrected_grind_never_reaches_headlamp_or_bonnet(self):
+        report = json.loads((HERE / "grind-corrected-tracking.json").read_text())
+        visible = [row for row in report["frames"] if row["bbox"]]
+        self.assertTrue(visible)
+        self.assertTrue(all(row["bbox"][2] <= 802 for row in visible))
+        self.assertTrue(all(row["bbox"][3] <= 395 for row in visible))
+        self.assertTrue(all(row["visible_damage_pixels"] < 600 for row in visible))
+        self.assertTrue((HERE / "grind-held.mp4").is_file())
+        self.assertTrue((HERE / "grind-corrected.mp4").is_file())
 
 
 if __name__ == "__main__":
