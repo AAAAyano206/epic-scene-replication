@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-17",
+  "question": "Can the Cycles Combined, Z and Vector passes drive a real NVIDIA NGX DLSS Quality run at 120 fps without reversing motion?",
+  "input": {
+    "frames": [6252, 6253, 6254, 6255, 6256, 6257, 6258, 6259, 6260],
+    "frame_count": 9,
+    "duration_seconds": 0.075,
+    "resolution": [1280, 560],
+    "fps": 120,
+    "format": "OpenEXR MultiLayer",
+    "passes": ["Combined.RGBA", "Depth.Z", "Vector.XYZW"],
+    "motion_blur": false
+  },
+  "ngx": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "vulkan_device_index": 6,
+    "sdk_runtime": "310.9.16",
+    "output_resolution": [1920, 840],
+    "mode": "quality",
+    "dlss_available": true,
+    "optimal_input": [1280, 560],
+    "feature_create_result": "0x1",
+    "successful_frames": 9,
+    "failed_frames": 0,
+    "steady_frame_gpu_wait_median_ms": 0.4835,
+    "steady_frame_gpu_wait_range_ms": [0.467, 0.491]
+  },
+  "motion_validation": {
+    "tested_pairs": 8,
+    "chosen_direction_wins": 8,
+    "high_motion_pairs": 8,
+    "high_motion_direction_wins": 8,
+    "convention": "current pixel to previous pixel, input-pixel units, projection jitter removed"
+  },
+  "temporal_comparison": {
+    "pairs": 8,
+    "dlss_motion_compensated_residual_mean": 0.0013415830981102772,
+    "lanczos_motion_compensated_residual_mean": 0.004022210341645405,
+    "dlss_laplacian_sharpness_mean": 0.0003105238154401175,
+    "lanczos_laplacian_sharpness_mean": 0.0008703536392810444
+  },
+  "findings": [
+    "The actual NGX path completed every pilot frame and the Blender motion-vector direction passed both full-frame and high-motion checks.",
+    "DLSS reduced the measured motion-compensated temporal residual but produced a visibly softer and numerically less sharp image than the same-input Lanczos control.",
+    "The first AgX export was vertically inverted because Blender Image pixels use bottom-to-top row order. The exporter now flips NGX rows before save_render.",
+    "Nine frames are sufficient for the interface gate but not for judging collision ghosting, disocclusion stability or final image quality."
+  ],
+  "acceptance": "NGX integration passed. Visual quality remains pending a longer held-out sequence and native-resolution reference."
+}

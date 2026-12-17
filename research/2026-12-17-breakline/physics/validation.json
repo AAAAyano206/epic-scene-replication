@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "checks": {
+    "schema": true,
+    "identity_order": true,
+    "finite": true,
+    "frozen_prefix": true,
+    "rope_extension_bounded": true,
+    "contact_penetration_bounded": true,
+    "settled_without_ground_overlap": true,
+    "police8_real_rollover": true,
+    "police9_real_rollover": true,
+    "both_wrecks_settled": true,
+    "police8_airtime_bounded": true,
+    "two_vault_contacts": true,
+    "trip_geometries_clear_protagonists": true
+  },
+  "metrics": {
+    "state_shape": [
+      7681,
+      13,
+      11
+    ],
+    "tension_shape": [
+      7681,
+      2
+    ],
+    "hz": 120,
+    "names": [
+      "gold",
+      "blue",
+      "vault",
+      "police0",
+      "police1",
+      "police2",
+      "police3",
+      "police4",
+      "police5",
+      "police6",
+      "police7",
+      "police8",
+      "police9"
+    ],
+    "finite": true,
+    "prefix_sha256": "fba9f1217d9e90f8b09814dd6941db41e27f0a76393788171f9777eb5ff86df1",
+    "rope_distance_max_m": [
+      4.97822,
+      5.22794
+    ],
+    "collision_geom_min_z_m": -0.02183,
+    "collision_geom_final_min_z_m": 0.00088,
+    "police8_roll_range_deg": 196.695,
+    "police9_roll_range_deg": 185.352,
+    "police8_final_roll_deg": 180.0,
+    "police9_final_roll_deg": -180.0,
+    "police8_final_speed_mps": 0.0,
+    "police9_final_speed_mps": 0.0,
+    "police8_longest_origin_above_2m_s": 0.0,
+    "vault_police8_impulse_ns": 3160.77,
+    "vault_police9_impulse_ns": 80975.87,
+    "trip_p9_ramp_protagonist_clearance_m": 0.709,
+    "trip_p8_protagonist_clearance_m": 0.6611
+  }
+}

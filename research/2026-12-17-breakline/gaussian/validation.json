@@ -1,0 +1,31 @@
+{
+  "schema": "breakline-helsinki-3dgs-validation-v1",
+  "source_sha256": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016",
+  "source_gaussians": {
+    "helsinki_aerial_survey": 1185143,
+    "pandaset_019_street_cameras": 145044,
+    "pandaset_024_street_cameras": 164302,
+    "total": 1494489
+  },
+  "placed_gaussians": 1292138,
+  "retained_fraction": 0.864602,
+  "world_extent_m": {
+    "minimum": [
+      -399.2835998535156,
+      614.7673950195312,
+      -1.25
+    ],
+    "maximum": [
+      386.6787109375,
+      1680.449951171875,
+      61.98870086669922
+    ]
+  },
+  "protected_road_half_width_m": 18.0,
+  "camera_convention": "OpenCV +Z forward, +X right, +Y down",
+  "test_parallax_pixels": [
+    32.81999969482422,
+    22.45599937438965
+  ],
+  "cuda_raster": "not run on the local Mac; run render.py in the gsplat CUDA environment"
+}

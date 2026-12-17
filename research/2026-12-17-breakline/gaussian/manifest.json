@@ -1,0 +1,46 @@
+{
+  "schema": "breakline-helsinki-3dgs-manifest-v1",
+  "asset": "research/2026-12-16-keel/city/district.npz",
+  "sha256": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016",
+  "gaussians": 1185143,
+  "source": {
+    "name": "City of Helsinki, Helsinki 3D+ 2017 mesh",
+    "page": "https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d",
+    "archive": "https://3d.hel.ninja/data/mesh/Helsinki3D-MESH_2017_OBJ_2km-250m_ZIP/Helsinki3D_2017_OBJ_672496x2.zip",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "street_camera_facades": [
+    {
+      "asset": "research/2026-12-17-slipstream/street/019.npz",
+      "sha256": "223f56b31230d4f3aaf693af10fccfb48a613b7e8da5ee8a960956a3514be44d",
+      "gaussians": 145044,
+      "source": "PandaSet sequence 019, right and front_right cameras",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset": "research/2026-12-17-slipstream/street/024.npz",
+      "sha256": "5b321bb103792d297763862b21f19fa976aeffb11798b84d7e99067407894d19",
+      "gaussians": 164302,
+      "source": "PandaSet sequence 024, right and front_right cameras",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "training": {
+    "renderer": "gsplat 1.5.3",
+    "steps": 8700,
+    "seed": 4478,
+    "held_out_views": 24,
+    "held_out_mean_psnr_db": 27.661208333333335,
+    "held_out_mean_iou": 0.99457625
+  },
+  "placement": {
+    "coordinate_system": "+Y travel, +X right, +Z up, metres",
+    "y_offset_m": 1000.0,
+    "left_x_offset_m": -45.0,
+    "right_x_offset_m": 20.0,
+    "skyline_inner_edge_m": 75.0,
+    "protected_road_half_width_m": 18.0,
+    "maximum_gaussian_axis_m": 1.2
+  }
+}

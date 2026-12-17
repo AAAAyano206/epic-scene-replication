@@ -1,0 +1,83 @@
+{
+  "schema": "breakline-3dgs-gpu-validation-v1",
+  "tested_at": "2026-12-17T15:20:00+08:00",
+  "device": "NVIDIA GeForce RTX 5090",
+  "gpu_index": 3,
+  "software": {
+    "python": "3.10.12",
+    "torch": "2.14.1+cu130",
+    "gsplat": "1.5.3",
+    "cuda_toolkit": "13.0.88",
+    "architecture": "sm_120"
+  },
+  "placed_gaussians": 1292138,
+  "formal_camera_test": {
+    "camera_packets": 1536,
+    "rendered_back_half": [
+      768,
+      1535
+    ],
+    "width": 1152,
+    "height": 504,
+    "rgba_frames": 768,
+    "depth_frames": [
+      768,
+      1152,
+      1535
+    ],
+    "final_placement_review_frames": [
+      1323,
+      1331,
+      1339,
+      1347
+    ],
+    "final_placement_rerendered_frames": [
+      1100,
+      1535
+    ],
+    "review": "The initial inward skyline placement produced near-camera blobs and was rejected. The final placement keeps aerial-survey splats outside 75 m and street-camera facades outside about 35 m. Every frame from 1100 through 1535 was rerendered with the final placement."
+  },
+  "aerial_camera_test": {
+    "requested_frames": [
+      930,
+      994
+    ],
+    "width": 1536,
+    "height": 672,
+    "rgba_frames": 65,
+    "depth_frames": [
+      930,
+      962,
+      994
+    ],
+    "usable_observation": "Frame 930 contains a broad measured skyline, but its camera packet is not aerial. Frames 932 onward are aerial and intentionally leave the road centre transparent for the foreground ground layer. Coverage decays from 65657 pixels at frame 932 to 1536 pixels at frame 994.",
+    "rejected_conditions": [
+      "Frames 930 and 931 have eye height 0.49 m, then frame 932 jumps to 107.95 m.",
+      "The tail after about frame 970 leaves the reconstructed district and becomes too sparse for a city-establishing shot."
+    ]
+  },
+  "final_aerial_camera": {
+    "camera_directory": "gs/skycam2",
+    "output_directory": "gs/sky2",
+    "frames": [
+      930,
+      994
+    ],
+    "width": 1536,
+    "height": 672,
+    "rgba_frames": 65,
+    "depth_frames": 65,
+    "gaussians": 982792,
+    "street_camera_facades_enabled": false,
+    "alpha_pixels_first": 286763,
+    "alpha_pixels_last": 256537,
+    "review": "The 164 to 136 metre, 20 mm aerial path is continuous. Helsinki buildings stay on both sides while the road centre remains transparent for the independent ground, road and fleet foreground layers."
+  },
+  "storage": {
+    "remote_tree_after_tests": "1.1 GB",
+    "limit": "3 GB",
+    "depth_policy": "sparse exploratory checkpoints and dense 65-frame final pass"
+  },
+  "result": "renderer_and_skycam2_pass",
+  "gpu_released": true
+}

@@ -4,6 +4,7 @@
 
 | 日期 | 轮次 | 已验证的结果 | 耗用 | 下一步 |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | [双索·破阵](research/2026-12-17-breakline/README.md) | [64 秒剪辑](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/breakline.mp4) · [连续长镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/master.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/crash.mp4) · 通过分绕与受撞连续性，未通过一甩双翻和实拍观感 | H3 两条、四张首帧，两个碰撞窗口共 834 次曝光，实付未知 | 第二辆拦截车与钢索净空、车身薄板破裂、近景街面，跨模板待验证 |
 | 2026-12-17 | [双索 · 统一三维长镜](research/2026-12-17-twinspan/README.md) | [64 秒主片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/twinspan.mp4) · 同场 13 刚体、2 根钢索、8 次接触，连续性通过，实拍质感未通过 | 2,902 张含试拍与返工，3 条原生 120 帧慢放，实付未知 | 同车型车壳破坏、实拍街区与反射，跨模板待验证 |
 | 2026-12-17 | [双索 · 双车牵引](research/2026-12-17-crosshaul/README.md) | [《双索》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-crosshaul/outputs/crosshaul.mp4) · 64.00 秒 · 25 镜，独立设计场面与声音，未做原片相似度打分 | 35 张首帧、28 条动态，实付未知 | 验证钢索和金库统一动力学，跨模板待验证 |
 | 2026-12-17 | [越线之前 · 港区救险](research/2026-12-17-runaway/README.md) | [《越线之前》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-runaway/outputs/before-the-line.mp4) · 30.00 秒 · 16 镜，独立设计场面与声音，未做原片相似度打分 | 25 张首帧、19 条动态，实付未知 | 用统一道路与车轴约束复验，跨模板待验证 |

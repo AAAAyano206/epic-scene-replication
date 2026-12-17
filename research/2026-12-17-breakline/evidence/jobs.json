@@ -1,0 +1,122 @@
+[
+  {
+    "take": "gold",
+    "request": "image",
+    "id": "gold-image",
+    "server_id": false,
+    "model": "MiniMax-H3-Image",
+    "task": "text_to_image",
+    "steps": 6,
+    "seed": 391202,
+    "input": null,
+    "request_s": null,
+    "actual_frames": 1,
+    "elapsed_seconds": 7,
+    "size": [
+      1344,
+      768
+    ],
+    "sha256": "ae97936241f110401b393adda7b25452972ac2936c44170e25cb6676985bf453",
+    "used": false
+  },
+  {
+    "take": "intercept",
+    "request": "image",
+    "id": "intercept-image",
+    "server_id": false,
+    "model": "MiniMax-H3-Image",
+    "task": "text_to_image",
+    "steps": 6,
+    "seed": 391201,
+    "input": null,
+    "request_s": null,
+    "actual_frames": 1,
+    "elapsed_seconds": 7,
+    "size": [
+      1344,
+      768
+    ],
+    "sha256": "46a103aebc5b3a001ad2db2a01f00896ac729198ca2de09f7c193e17e8583f3f",
+    "used": true
+  },
+  {
+    "take": "intercept",
+    "request": "video",
+    "id": "c4b9a490-34e1-4dab-914e-26b5ea89fc9b",
+    "server_id": true,
+    "model": "MiniMax-H3",
+    "task": "fl2va",
+    "steps": 4,
+    "seed": 457861,
+    "input": "intercept",
+    "request_s": 4,
+    "actual_frames": 107,
+    "elapsed_seconds": 73,
+    "size": [
+      1344,
+      768
+    ],
+    "sha256": "efec8e92aab9efaf51c2045b2f2c177d8337dee9dff8c0b3b2cfa33cebc58e5a",
+    "used": true
+  },
+  {
+    "take": "iron",
+    "request": "image",
+    "id": "iron-image",
+    "server_id": false,
+    "model": "MiniMax-H3-Image",
+    "task": "text_to_image",
+    "steps": 6,
+    "seed": 391203,
+    "input": null,
+    "request_s": null,
+    "actual_frames": 1,
+    "elapsed_seconds": 6,
+    "size": [
+      1344,
+      768
+    ],
+    "sha256": "aaf2fa45e8588179f9bdb414d3992ce0fac0961f69b87252b40da5d99808be8a",
+    "used": false
+  },
+  {
+    "take": "quartz",
+    "request": "image",
+    "id": "quartz-image",
+    "server_id": false,
+    "model": "MiniMax-H3-Image",
+    "task": "text_to_image",
+    "steps": 6,
+    "seed": 391200,
+    "input": null,
+    "request_s": null,
+    "actual_frames": 1,
+    "elapsed_seconds": 7,
+    "size": [
+      1344,
+      768
+    ],
+    "sha256": "638889c8864bd78e0b3fc414e93ca10dd8d72305560089813f4c57cf4c32152b",
+    "used": true
+  },
+  {
+    "take": "quartz",
+    "request": "video",
+    "id": "8f2084ed-e234-4c8f-8b42-a63e78f8f3ec",
+    "server_id": true,
+    "model": "MiniMax-H3",
+    "task": "fl2va",
+    "steps": 4,
+    "seed": 457860,
+    "input": "quartz",
+    "request_s": 4,
+    "actual_frames": 107,
+    "elapsed_seconds": 114,
+    "size": [
+      1344,
+      768
+    ],
+    "sha256": "872817f41624d0a7c616bf6cb6a011f404da0d152c604caf7e5f6ccaa14129dc",
+    "used": true
+  }
+]

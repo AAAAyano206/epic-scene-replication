@@ -1,0 +1,100 @@
+{
+  "schema": "breakline-road-v1",
+  "units": "metres and radians",
+  "axes": {
+    "x": "road right",
+    "y": "forward",
+    "z": "up"
+  },
+  "source_state": {
+    "path": "research/2026-12-17-breakline/physics/state.npz",
+    "sha256": "2427f15a5bda1fd25f6f67f7c123f3c2e3a2ca7258a3eb19fd63b9e09f9513a8",
+    "hz": 120,
+    "frozen_prefix_end_seconds": 46.0
+  },
+  "static_collision_geometry": [
+    {
+      "name": "road",
+      "shape": "plane",
+      "center": [0.0, 750.0, -0.01],
+      "half_size": [20.0, 1000.0, 0.1],
+      "euler_xyz": [0.0, 0.0, 0.0],
+      "render_as": "wet asphalt"
+    },
+    {
+      "name": "curb_left",
+      "shape": "box",
+      "center_before_46": [-16.3, 750.0, 0.38],
+      "center_from_46": [-13.91, 750.0, 0.38],
+      "half_size": [0.3, 1000.0, 0.38],
+      "euler_xyz": [0.0, 0.0, 0.0],
+      "render_as": "continuous concrete curb"
+    },
+    {
+      "name": "curb_right",
+      "shape": "box",
+      "center_before_46": [16.3, 750.0, 0.38],
+      "center_from_46": [13.91, 750.0, 0.38],
+      "half_size": [0.3, 1000.0, 0.38],
+      "euler_xyz": [0.0, 0.0, 0.0],
+      "render_as": "continuous concrete curb"
+    },
+    {
+      "name": "trip_p9",
+      "shape": "box",
+      "center": [13.15, 1298.0, 0.4],
+      "half_size": [0.18, 16.0, 0.4],
+      "euler_xyz": [0.0, 0.0, 0.0],
+      "full_size": [0.36, 32.0, 0.8],
+      "render_as": "low concrete trip edge",
+      "collision_note": "only dedicated police wheel probes collide with this solver surface"
+    },
+    {
+      "name": "trip_p9_ramp",
+      "shape": "box",
+      "center": [12.0, 1297.0, 0.3],
+      "half_size": [0.4, 3.2, 0.13],
+      "euler_xyz": [0.18, 0.0, 0.0],
+      "full_size": [0.8, 6.4, 0.26],
+      "render_as": "inclined damaged curb apron",
+      "collision_note": "police9 left wheel path"
+    },
+    {
+      "name": "trip_p8",
+      "shape": "box",
+      "center": [-0.38, 1476.0, 0.28],
+      "half_size": [0.62, 2.2, 0.12],
+      "euler_xyz": [0.17, 0.0, 0.0],
+      "full_size": [1.24, 4.4, 0.24],
+      "render_as": "inclined service-ramp lip",
+      "collision_note": "police8 left wheel path"
+    }
+  ],
+  "temporary_obstacle_reservations": [
+    {
+      "name": "construction_obstacle_8_7s",
+      "time_seconds": 8.7,
+      "frame_120hz": 1044,
+      "recommended_center": [0.0, 170.31588, 0.0],
+      "recommended_full_size": [1.6, 1.0, 1.4],
+      "rope_x_at_object_y": [-1.909842, 1.909842],
+      "nominal_rope_gap": 3.819684,
+      "usable_width_with_0_15m_each_side": 3.519684,
+      "clearance_each_side_for_1_6m_object": 1.109842,
+      "result": "fits at the road centre"
+    },
+    {
+      "name": "breakable_toll_booth_49_7s",
+      "time_seconds": 49.7,
+      "frame_120hz": 5964,
+      "recommended_center": [1.720502, 1204.636568, 0.0],
+      "recommended_full_size": [1.6, 1.6, 2.4],
+      "rope_x_at_object_y": [-0.92307, 4.364073],
+      "nominal_rope_gap": 5.287142,
+      "usable_width_with_0_15m_each_side": 4.987142,
+      "clearance_each_side_for_1_6m_object": 1.843571,
+      "road_centre_x0_clearance_to_left_rope_for_1_6m_object": 0.12307,
+      "result": "use the dynamic action-line centre x=1.720502; x=0 is too close to the left cable"
+    }
+  ]
+}

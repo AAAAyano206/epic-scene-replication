@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 观看《双索·破阵》
+
+**[64 秒完整剪辑](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/breakline.mp4)**　·　[较小的在线播放版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/screen.mp4)　·　[连续长镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/master.mp4)　·　[两次碰撞五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/crash.mp4)　·　[制作和复核记录](research/2026-12-17-breakline/README.md)
+
+从 00:48 开始看双车分绕、撞穿岗亭、金库横扫和警车侧翻。末车追尾后压上坡沿翻覆。两次翻车有不同成因，尚未实现一次横甩连续扫翻两车。含 Ddiaz Design 的 G63 改编模型，按 [CC BY-NC-SA 4.0](research/2026-12-17-breakline/vehicles/ATTRIBUTION.md) 非商业分享。
+
 ## 观看《双索》连续长镜
 
 **[64 秒完整影片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/twinspan.mp4)**　·　[小文件版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/screen.mp4)　·　[横甩俯拍](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/sweep.mp4)　·　[拦截车近景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/corner.mp4)　·　[首撞侧拍](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/detail.mp4)　·　[复拍与审片](research/2026-12-17-twinspan/README.md)
@@ -76,6 +82,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-17**　[双索·破阵](research/2026-12-17-breakline/README.md)增加可碰撞街边设施、警车结构形变、航拍与 120 Hz 碰撞复拍。修正坡板擦边起跳，保留两条未通过样片。实拍质感未通过，跨模板待验证。
 
 **2026-12-17**　[双索连续长镜](research/2026-12-17-twinspan/README.md)完成 240 Hz 统一求解和 120 Hz 分机位复拍。保留八次碰撞接触，重拍左右轮反转、路口和末撞出画问题。跨模板待验证。
 
