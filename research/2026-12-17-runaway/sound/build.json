@@ -1,0 +1,213 @@
+{
+  "schema": "runaway-port-sound-build-v3",
+  "title": "越线之前",
+  "dialogue_free": true,
+  "duration_seconds": 30.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "timeline_sha256": "6dab7912ff2c8a081729596d8184eb2b9129ae348fbda726c1b441772eb8ccd8",
+  "events": [
+    {
+      "id": "sunny-port-bed",
+      "kind": "port_ambience",
+      "start": 0.0,
+      "end": 30.0
+    },
+    {
+      "id": "original-score",
+      "kind": "score",
+      "start": 0.0,
+      "end": 29.95
+    },
+    {
+      "id": "cargo-truck-downhill",
+      "kind": "engine",
+      "start": 0.0,
+      "end": 8.166666667
+    },
+    {
+      "id": "safety-strap-release",
+      "kind": "metal_snap",
+      "start": 3.291666667,
+      "end": null
+    },
+    {
+      "id": "spool-first-ground-contact",
+      "kind": "heavy_impact",
+      "start": 5.166666667,
+      "end": null
+    },
+    {
+      "id": "runaway-cable-spool",
+      "kind": "spool_roll",
+      "start": 5.166666667,
+      "end": 23.55
+    },
+    {
+      "id": "spool-closeup-seam-flutter",
+      "kind": "seam_flutter",
+      "start": 7.15,
+      "end": null
+    },
+    {
+      "id": "red-car-acceleration",
+      "kind": "engine",
+      "start": 10.333333333,
+      "end": 27.5
+    },
+    {
+      "id": "red-car-close-pass",
+      "kind": "passby",
+      "start": 11.83,
+      "end": 12.5
+    },
+    {
+      "id": "bus-approach",
+      "kind": "engine",
+      "start": 15.166666667,
+      "end": 27.5
+    },
+    {
+      "id": "bus-sustained-warning",
+      "kind": "horn",
+      "start": 16.958333333,
+      "end": 18.375
+    },
+    {
+      "id": "bus-air-brake",
+      "kind": "air_brake",
+      "start": 18.166666667,
+      "end": 19.2
+    },
+    {
+      "id": "bus-tire-brake",
+      "kind": "tire_brake",
+      "start": 18.166666667,
+      "end": 19.5
+    },
+    {
+      "id": "red-car-following-brake",
+      "kind": "tire_brake",
+      "start": 18.95,
+      "end": 22.1
+    },
+    {
+      "id": "spool-intersection-crossing",
+      "kind": "mass_passby",
+      "start": 19.65,
+      "end": 21.75
+    },
+    {
+      "id": "spool-gravel-ridge",
+      "kind": "seam_flutter",
+      "start": 22.666666667,
+      "end": null
+    },
+    {
+      "id": "spool-gravel-entry",
+      "kind": "gravel",
+      "start": 22.666666667,
+      "end": 25.416666667
+    },
+    {
+      "id": "barrier-main-hit",
+      "kind": "barrel_crash",
+      "start": 23.541666667,
+      "end": null
+    },
+    {
+      "id": "dust-and-debris-tail",
+      "kind": "dust_tail",
+      "start": 23.61,
+      "end": 27.5
+    },
+    {
+      "id": "safe-stop-release",
+      "kind": "air_brake",
+      "start": 27.5,
+      "end": 28.65
+    }
+  ],
+  "cc0_samples_used": {
+    "metal_cold": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-metal-cold.ogg",
+      "sha256": "8f52c3a878e87ea2abb8f7a9fba90d0ec32034393661ddf87ba2b2b086024195",
+      "license": "CC0-1.0"
+    },
+    "metal_short": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-metal-short.ogg",
+      "sha256": "545c2d698e72e1a3f0f22407fc0567a1f1041d9dbeff528bef0947284b45fdf2",
+      "license": "CC0-1.0"
+    },
+    "slam_heavy": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-slam-heavy.ogg",
+      "sha256": "2bb8a5ddbe612ca930f449c05c60c0f80af023f497e9aef4af1ba5303fca30fd",
+      "license": "CC0-1.0"
+    }
+  },
+  "native_bed": null,
+  "normalization": {
+    "input_lufs": -23.02,
+    "input_true_peak_dbtp": -0.31,
+    "input_lra_lu": 16.7,
+    "target_offset_lu": 0.71,
+    "post_gain_correction_db": -0.44,
+    "output_lufs": -16.04,
+    "output_true_peak_dbtp": -1.91,
+    "output_lra_lu": 12.9
+  },
+  "duck_windows": [
+    {
+      "start": 20.35,
+      "end": 20.62,
+      "gain_db": -7.0,
+      "fade_in": 0.12,
+      "fade_out": 0.04,
+      "stems": [
+        "ambience",
+        "vehicles",
+        "score"
+      ]
+    },
+    {
+      "start": 23.45,
+      "end": 23.541666667,
+      "gain_db": -16.0,
+      "fade_in": 0.065,
+      "fade_out": 0.003,
+      "stems": [
+        "ambience",
+        "vehicles",
+        "effects",
+        "score"
+      ]
+    }
+  ],
+  "outputs": {
+    "stem-ambience.flac": {
+      "bytes": 1319160,
+      "sha256": "b890512a6e11a82da1fa988e9c7b78bbed76baa16574a8cb24c0e995e25bb692"
+    },
+    "stem-vehicles.flac": {
+      "bytes": 1117070,
+      "sha256": "52344327a0fdd15845dc54a82f12d32ff635bad3c0132d0bd1260f2f883621df"
+    },
+    "stem-effects.flac": {
+      "bytes": 2260329,
+      "sha256": "6368186193cfac053d43f33ff230d15b8c40d724cfaaa24dcccae65e6742e4d8"
+    },
+    "stem-score.flac": {
+      "bytes": 1341563,
+      "sha256": "4d91afeeb61b3b1c62a7c097417219e74ce7aec7e72f7a696f14681f99f6a779"
+    },
+    "mix.wav": {
+      "bytes": 8640102,
+      "sha256": "b8f10f18eb0c6ef91923d42e172ccb7b786d7aa26c98bcd919b9745c56eefce3"
+    },
+    "mix.m4a": {
+      "bytes": 1115621,
+      "sha256": "d83829091b87002ca36dc163f224bf4fbefcc38f1573d1673351490f1e496a25"
+    }
+  },
+  "elapsed_seconds": 4.275
+}

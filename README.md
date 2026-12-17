@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 观看《越线之前》
+
+**[《越线之前》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-runaway/outputs/before-the-line.mp4)**　·　[小文件播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-runaway/outputs/screen.mp4)　·　[导演剪辑表](research/2026-12-17-runaway/timeline.md)　·　[拍摄记录与退回镜头](research/2026-12-17-runaway/README.md)
+
+一只电缆盘从货车上滚落，坡底的接驳车即将驶进它的路径。红色轿跑只有几秒钟让司机注意到危险。全片 30.00 秒，16 个镜头，画面与混音为本次原创制作。没有使用电影原画、对白或配乐，也没有测算与电影的相似百分比。
+
 ## 观看《第二轨》
 
 **[16 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slipstream-screen.mp4)**　·　[低带宽版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slipstream-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/action.mp4)　·　[五分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slow.mp4)　·　[驾驶舱慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/response.mp4)　·　[玻璃落地](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/grains.mp4)　·　[两岸远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/estuary.mp4)　·　[上旧下新](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/compare.mp4)
@@ -58,6 +64,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-17**　[港区新短片《越线之前》](research/2026-12-17-runaway/README.md)从文字生成首帧，复查方向、轴向与座位，再生成动态画面。新增 25 张首帧、19 段原始视频、成片与分轨。跨模板待验证。
 
 **2026-12-17**　[《第二轨》16 版](research/2026-12-17-slipstream/README.md)完成三次连续出样，保留前两遍退回底片。两段实拍街面使用 288 张照片训练、32 张留出，新增 309,346 个三维高斯。正片更新 430 格。五分之一速逐帧解码与原生底片完全相同。动作连续性通过，真人实拍质感未通过。
 

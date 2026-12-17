@@ -1,0 +1,237 @@
+{
+  "schema": "runaway-port-sound-timeline-v1",
+  "title": "越线之前",
+  "duration_seconds": 30.0,
+  "frame_rate": 24,
+  "total_frames": 720,
+  "sample_rate": 48000,
+  "seed": 731904,
+  "mix": {
+    "target_lufs": -16.0,
+    "target_true_peak_dbtp": -1.5,
+    "target_lra_lu": 12.0,
+    "duck_windows": [
+      {
+        "start": 20.35,
+        "end": 20.62,
+        "gain_db": -7.0,
+        "fade_in": 0.12,
+        "fade_out": 0.04,
+        "stems": ["ambience", "vehicles", "score"]
+      },
+      {
+        "start": 23.45,
+        "end": 23.541666667,
+        "gain_db": -16.0,
+        "fade_in": 0.065,
+        "fade_out": 0.003,
+        "stems": ["ambience", "vehicles", "effects", "score"]
+      }
+    ]
+  },
+  "locked_cues": {
+    "strap_release_frame": 79,
+    "spool_first_ground_frame": 124,
+    "spool_closeup_first_frame": 151,
+    "spool_closeup_last_frame": 196,
+    "driver_hand_down_frame": 407,
+    "gravel_entry_frame": 544,
+    "barrier_impact_frame": 565
+  },
+  "events": [
+    {
+      "id": "sunny-port-bed",
+      "kind": "port_ambience",
+      "start": 0.0,
+      "end": 30.0,
+      "gain_db": -20.0
+    },
+    {
+      "id": "original-score",
+      "kind": "score",
+      "start": 0.0,
+      "end": 29.95,
+      "gain_db": -12.5,
+      "accent_times": [5.166666667, 10.333333333, 15.166666667, 22.666666667],
+      "chord_times": [0.0, 5.166666667, 10.333333333, 15.166666667, 20.70, 23.541666667, 29.95],
+      "chord_roots_hz": [36.71, 43.65, 32.70, 36.71, 29.14, 32.70, 29.14],
+      "sections": [
+        {"start": 0.0, "end": 3.291666667, "energy": [0.10, 0.26], "bpm": [42.0, 52.0]},
+        {"start": 3.291666667, "end": 5.08, "energy": [0.08, 0.03], "bpm": [48.0, 44.0]},
+        {"start": 5.08, "end": 8.166666667, "energy": [0.32, 0.58], "bpm": [58.0, 78.0]},
+        {"start": 8.166666667, "end": 10.333333333, "energy": [0.18, 0.32], "bpm": [54.0, 66.0]},
+        {"start": 10.333333333, "end": 15.166666667, "energy": [0.48, 0.78], "bpm": [82.0, 110.0]},
+        {"start": 15.166666667, "end": 18.166666667, "energy": [0.74, 0.92], "bpm": [106.0, 126.0]},
+        {"start": 18.166666667, "end": 20.35, "energy": [0.92, 0.38], "bpm": [132.0, 74.0]},
+        {"start": 20.35, "end": 20.70, "energy": [0.04, 0.04], "bpm": [48.0, 48.0]},
+        {"start": 20.70, "end": 22.666666667, "energy": [0.36, 0.68], "bpm": [70.0, 106.0]},
+        {"start": 22.666666667, "end": 23.45, "energy": [0.76, 1.0], "bpm": [118.0, 156.0]},
+        {"start": 23.45, "end": 23.541666667, "energy": [0.0, 0.0], "bpm": [48.0, 48.0]},
+        {"start": 23.541666667, "end": 25.416666667, "energy": [0.10, 0.035], "bpm": [48.0, 42.0]},
+        {"start": 25.416666667, "end": 27.5, "energy": [0.08, 0.03], "bpm": [44.0, 40.0]},
+        {"start": 27.5, "end": 29.95, "energy": [0.075, 0.0], "bpm": [42.0, 38.0]}
+      ]
+    },
+    {
+      "id": "cargo-truck-downhill",
+      "kind": "engine",
+      "start": 0.0,
+      "end": 8.166666667,
+      "gain_db": -16.5,
+      "base_hz": [38.0, 55.0, 48.0, 39.0],
+      "key_times": [0.0, 3.291666667, 5.166666667, 8.166666667],
+      "pan": [-0.20, -0.06, 0.38],
+      "presence": [0.38, 0.68, 0.82, 0.18],
+      "weight": "heavy"
+    },
+    {
+      "id": "safety-strap-release",
+      "kind": "metal_snap",
+      "start": 3.291666667,
+      "gain_db": -5.0,
+      "pan": 0.14
+    },
+    {
+      "id": "spool-first-ground-contact",
+      "kind": "heavy_impact",
+      "start": 5.166666667,
+      "gain_db": -2.0,
+      "pan": 0.08,
+      "size": 1.0
+    },
+    {
+      "id": "runaway-cable-spool",
+      "kind": "spool_roll",
+      "start": 5.166666667,
+      "end": 23.55,
+      "gain_db": -7.5,
+      "speed": [0.10, 0.72, 1.0, 0.84],
+      "key_times": [5.166666667, 8.166666667, 20.70, 23.541666667],
+      "pan_times": [5.166666667, 8.166666667, 19.5, 20.70, 22.666666667, 23.541666667],
+      "pan": [0.08, -0.40, -0.92, 0.0, 0.90, 0.30]
+    },
+    {
+      "id": "spool-closeup-seam-flutter",
+      "kind": "seam_flutter",
+      "start": 7.15,
+      "gain_db": -5.0,
+      "pan": -0.32,
+      "count": 7,
+      "spacing": 0.052
+    },
+    {
+      "id": "red-car-acceleration",
+      "kind": "engine",
+      "start": 10.333333333,
+      "end": 27.5,
+      "gain_db": -9.5,
+      "base_hz": [54.0, 124.0, 106.0, 43.0],
+      "key_times": [10.333333333, 15.166666667, 20.70, 27.5],
+      "pan": [-0.76, -0.42, 0.28, 0.05],
+      "presence": [0.30, 0.86, 0.72, 0.12],
+      "weight": "sport"
+    },
+    {
+      "id": "red-car-close-pass",
+      "kind": "passby",
+      "start": 11.83,
+      "end": 12.5,
+      "gain_db": -5.0,
+      "pan": [-0.98, 0.96]
+    },
+    {
+      "id": "bus-approach",
+      "kind": "engine",
+      "start": 15.166666667,
+      "end": 27.5,
+      "gain_db": -17.0,
+      "base_hz": [34.0, 47.0, 39.0, 31.0],
+      "key_times": [15.166666667, 18.166666667, 20.70, 27.5],
+      "pan": [0.68, 0.34, -0.30],
+      "presence": [0.28, 0.80, 0.54, 0.12],
+      "weight": "heavy"
+    },
+    {
+      "id": "bus-sustained-warning",
+      "kind": "horn",
+      "start": 16.958333333,
+      "end": 18.375,
+      "gain_db": -7.5,
+      "pan": 0.30
+    },
+    {
+      "id": "bus-air-brake",
+      "kind": "air_brake",
+      "start": 18.166666667,
+      "end": 19.20,
+      "gain_db": -8.0,
+      "pan": 0.42
+    },
+    {
+      "id": "bus-tire-brake",
+      "kind": "tire_brake",
+      "start": 18.166666667,
+      "end": 19.5,
+      "gain_db": -7.5,
+      "pan": [0.62, 0.18]
+    },
+    {
+      "id": "red-car-following-brake",
+      "kind": "tire_brake",
+      "start": 18.95,
+      "end": 22.10,
+      "gain_db": -10.5,
+      "pan": [-0.46, -0.08]
+    },
+    {
+      "id": "spool-intersection-crossing",
+      "kind": "mass_passby",
+      "start": 19.65,
+      "end": 21.75,
+      "gain_db": -2.0,
+      "pan": [-0.98, 0.98]
+    },
+    {
+      "id": "spool-gravel-ridge",
+      "kind": "seam_flutter",
+      "start": 22.666666667,
+      "gain_db": -3.5,
+      "pan": 0.76,
+      "count": 6,
+      "spacing": 0.043
+    },
+    {
+      "id": "spool-gravel-entry",
+      "kind": "gravel",
+      "start": 22.666666667,
+      "end": 25.416666667,
+      "gain_db": -4.5,
+      "pan": [0.82, 0.24]
+    },
+    {
+      "id": "barrier-main-hit",
+      "kind": "barrel_crash",
+      "start": 23.541666667,
+      "gain_db": -3.0,
+      "pan": 0.28,
+      "hits": [0.0, 0.18, 0.41, 0.75, 1.12]
+    },
+    {
+      "id": "dust-and-debris-tail",
+      "kind": "dust_tail",
+      "start": 23.61,
+      "end": 27.5,
+      "gain_db": -10.0,
+      "pan": [0.30, -0.04]
+    },
+    {
+      "id": "safe-stop-release",
+      "kind": "air_brake",
+      "start": 27.5,
+      "end": 28.65,
+      "gain_db": -14.0,
+      "pan": -0.12
+    }
+  ],
+  "native_segments": []
+}
