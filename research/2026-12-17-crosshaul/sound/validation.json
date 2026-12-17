@@ -1,0 +1,52 @@
+{
+  "schema": "crosshaul-sound-validation-v1",
+  "passed": true,
+  "duration_seconds": 64.0,
+  "frame_rate": 24,
+  "total_frames": 1536,
+  "sample_rate": 48000,
+  "channels": 2,
+  "audio_sample_count": 3072000,
+  "integrated_lufs": -16.0,
+  "loudness_range_lu": 7.9,
+  "true_peak_dbtp": -1.6,
+  "stereo": {
+    "left_rms": 0.1338041,
+    "right_rms": 0.1295862,
+    "balance_db": 0.2782,
+    "side_rms": 0.0339281,
+    "correlation": 0.9673158
+  },
+  "scene_rms_dbfs": {
+    "moving-load": -18.084,
+    "police-and-cabin": -19.433,
+    "drift-and-disperse": -16.94,
+    "vault-hit-and-rollover": -17.465,
+    "blockade-and-second-swing": -17.526,
+    "collisions-and-escape": -16.376
+  },
+  "impact_contrast_db": {
+    "vault_door": 15.144,
+    "roof_ground": 17.315,
+    "head_on": 11.415,
+    "chain": 12.529
+  },
+  "cabin_high_frequency_reduction_db": 36.716,
+  "vehicle_5_8s_cyclic_2_6hz_share": 0.03654,
+  "vehicle_5_8s_envelope_peak_hz": 8.667,
+  "score_high_to_low_ratio_db": -34.952,
+  "render_stats": {
+    "melody_note_count": 120,
+    "tow_contact_count": 232,
+    "crash_count": 4,
+    "barrel_tumble_count": 2,
+    "rollover_count": 1,
+    "siren_active_seconds": 9.310000000000002,
+    "h3_segment_count": 8
+  },
+  "dialogue_free": true,
+  "h3_engine_mixed": true,
+  "h3_segment_count": 8,
+  "mix_wav_sha256": "7d36433e045212aaf77cd9fa57c9e7545f13d56e57a56a4cf6446f4a0922bccd",
+  "mix_m4a_sha256": "e9c1436c13998b367fc5834dc47ff49eabd152b047fe56e497c1580142908986"
+}

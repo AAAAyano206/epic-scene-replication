@@ -1,0 +1,114 @@
+{
+  "schema": "crosshaul-sound-timeline-v1",
+  "title": "双索",
+  "duration_seconds": 64.0,
+  "frame_rate": 24,
+  "total_frames": 1536,
+  "sample_rate": 48000,
+  "seed": 240617,
+  "mix": {
+    "target_lufs": -16.0,
+    "target_true_peak_dbtp": -1.5,
+    "target_lra_lu": 12.0,
+    "cabin_windows": [
+      {"start": 18.79, "end": 21.13, "lowpass_hz": 1100, "fade_seconds": 0.12, "stems": ["ambience", "vehicles", "tow", "effects", "score", "h3"]}
+    ],
+    "duck_windows": [
+      {"start": 34.06, "end": 34.17, "gain_db": -10.0, "fade_in": 0.07, "fade_out": 0.006, "stems": ["ambience", "vehicles", "tow", "effects", "score"]},
+      {"start": 39.98, "end": 40.25, "gain_db": -13.0, "fade_in": 0.18, "fade_out": 0.008, "stems": ["ambience", "vehicles", "tow", "effects", "score"]},
+      {"start": 55.47, "end": 55.65, "gain_db": -10.0, "fade_in": 0.12, "fade_out": 0.008, "stems": ["ambience", "vehicles", "tow", "effects", "score"]},
+      {"start": 57.52, "end": 57.71, "gain_db": -9.0, "fade_in": 0.12, "fade_out": 0.008, "stems": ["ambience", "vehicles", "tow", "score"]}
+    ]
+  },
+  "score": {
+    "root_midi": 50,
+    "motif_intervals": [0, 3, 7, 5, 3, 10, 7, 5],
+    "sections": [
+      {"start": 0.0, "end": 7.63, "energy": [0.32, 0.62], "bpm": [68.0, 88.0], "transpose": 0},
+      {"start": 7.63, "end": 18.79, "energy": [0.52, 0.78], "bpm": [88.0, 116.0], "transpose": 2},
+      {"start": 18.79, "end": 21.13, "energy": [0.22, 0.30], "bpm": [64.0, 72.0], "transpose": 0},
+      {"start": 21.13, "end": 28.0, "energy": [0.74, 0.96], "bpm": [118.0, 142.0], "transpose": 0},
+      {"start": 28.0, "end": 33.96, "energy": [0.64, 0.84], "bpm": [108.0, 128.0], "transpose": -2},
+      {"start": 33.96, "end": 36.10, "energy": [0.82, 0.54], "bpm": [132.0, 98.0], "transpose": -2},
+      {"start": 36.10, "end": 42.21, "energy": [0.64, 0.86], "bpm": [102.0, 126.0], "transpose": 5},
+      {"start": 42.21, "end": 51.45, "energy": [0.58, 0.92], "bpm": [104.0, 142.0], "transpose": 5},
+      {"start": 51.45, "end": 55.47, "energy": [0.80, 1.0], "bpm": [132.0, 156.0], "transpose": 0},
+      {"start": 55.47, "end": 57.92, "energy": [0.86, 0.72], "bpm": [148.0, 118.0], "transpose": -2},
+      {"start": 57.92, "end": 64.0, "energy": [0.58, 0.12], "bpm": [102.0, 58.0], "transpose": 0}
+    ],
+    "accent_times": [4.08, 5.67, 7.63, 12.05, 13.92, 21.13, 28.25, 29.15, 34.17, 34.40, 37.96, 40.25, 42.21, 51.45, 55.65, 57.71]
+  },
+  "events": [
+    {"id": "wet-city-bed", "kind": "city_ambience", "start": 0.0, "end": 64.0, "gain_db": -13.0},
+    {
+      "id": "yellow-pickup", "kind": "engine", "start": 0.0, "end": 64.0, "gain_db": -8.5, "character": "yellow",
+      "key_times": [0.0, 5.67, 7.63, 18.79, 21.13, 28.0, 34.17, 42.21, 51.45, 57.92, 64.0],
+      "base_hz": [72.0, 88.0, 98.0, 92.0, 112.0, 104.0, 86.0, 116.0, 132.0, 118.0, 61.0],
+      "presence": [0.62, 0.84, 0.70, 0.58, 0.90, 0.74, 0.58, 0.82, 0.92, 0.88, 0.18],
+      "pan": [-0.44, -0.32, -0.54, -0.20, -0.48, 0.18, -0.18, -0.42, -0.12, -0.34, -0.10]
+    },
+    {
+      "id": "blue-pickup", "kind": "engine", "start": 0.0, "end": 64.0, "gain_db": -9.0, "character": "blue",
+      "key_times": [0.0, 5.67, 7.63, 18.79, 21.13, 28.0, 34.17, 42.21, 51.45, 57.92, 64.0],
+      "base_hz": [68.0, 83.0, 92.0, 87.0, 104.0, 98.0, 81.0, 109.0, 124.0, 110.0, 57.0],
+      "presence": [0.56, 0.78, 0.64, 0.52, 0.84, 0.69, 0.54, 0.76, 0.86, 0.82, 0.16],
+      "pan": [0.44, 0.34, 0.52, 0.22, 0.46, -0.16, 0.16, 0.40, 0.14, 0.31, 0.10]
+    },
+    {
+      "id": "vault-and-twin-cables", "kind": "tow_system", "start": 0.0, "end": 64.0, "gain_db": -7.0,
+      "key_times": [0.0, 5.67, 7.63, 21.13, 28.0, 34.17, 42.21, 51.45, 55.2, 57.92, 64.0],
+      "speed": [0.52, 0.68, 0.74, 0.82, 0.90, 0.66, 0.78, 1.0, 0.86, 0.92, 0.48],
+      "pan": [0.0, -0.08, 0.12, -0.18, 0.26, -0.24, 0.18, -0.12, 0.42, -0.20, 0.0]
+    },
+    {"id": "rear-wheel-water", "kind": "wet_spray", "start": 2.58, "end": 4.08, "gain_db": -4.5, "pan": [-0.58, 0.34]},
+    {"id": "tow-clasp-closeup", "kind": "cable_strain", "start": 4.08, "gain_db": -4.0, "pan": 0.0, "size": 0.78},
+    {"id": "twin-cable-load", "kind": "cable_strain", "start": 5.67, "gain_db": -2.5, "pan": 0.02, "size": 1.0},
+    {
+      "id": "rear-police", "kind": "siren", "start": 7.63, "end": 18.79, "gain_db": -25.0, "tone": 0,
+      "pan_times": [7.63, 12.05, 13.92, 18.79], "pan": [-0.82, -0.28, 0.42, 0.62],
+      "presence_times": [7.63, 11.3, 12.05, 13.92, 15.2, 18.79], "presence": [0.03, 0.08, 0.38, 0.48, 0.10, 0.02],
+      "activity_windows": [[7.63, 9.10], [11.45, 12.45], [13.40, 14.20], [16.35, 17.55]]
+    },
+    {"id": "police-pass-one", "kind": "vehicle_passby", "start": 11.42, "end": 12.68, "gain_db": -2.5, "pan": [-0.96, 0.94], "closest": 12.05},
+    {"id": "police-pass-two", "kind": "vehicle_passby", "start": 13.35, "end": 14.45, "gain_db": -3.0, "pan": [0.94, -0.92], "closest": 13.92},
+    {"id": "head-on-approach", "kind": "vehicle_passby", "start": 14.50, "end": 16.46, "gain_db": -5.0, "pan": [0.10, -0.42], "closest": 16.10},
+    {"id": "light-body-scrape", "kind": "vault_scrape", "start": 16.92, "end": 17.55, "gain_db": -11.0, "pan": [-0.08, 0.18]},
+    {"id": "yellow-drift", "kind": "tire_drift", "start": 21.13, "end": 27.82, "gain_db": -7.0, "pan": [-0.62, 0.28]},
+    {"id": "blue-drift", "kind": "tire_drift", "start": 21.55, "end": 28.0, "gain_db": -7.5, "pan": [0.58, -0.24]},
+    {"id": "vault-outward-swing", "kind": "mass_swing", "start": 21.13, "end": 28.0, "gain_db": -2.5, "pan": [-0.92, 0.96]},
+    {"id": "curve-cable-strain", "kind": "cable_strain", "start": 23.85, "gain_db": -2.5, "pan": 0.12, "size": 1.0},
+    {"id": "barrel-tumble-one", "kind": "barrel_tumble", "start": 28.25, "gain_db": -7.0, "pan": 0.42, "size": 0.68},
+    {"id": "barrel-tumble-two", "kind": "barrel_tumble", "start": 29.15, "gain_db": -7.5, "pan": -0.28, "size": 0.58},
+    {"id": "police-disperse-tires", "kind": "tire_drift", "start": 30.38, "end": 33.96, "gain_db": -11.0, "pan": [-0.54, 0.62]},
+    {
+      "id": "disperse-siren", "kind": "siren", "start": 30.38, "end": 33.96, "gain_db": -30.0, "tone": 1,
+      "pan_times": [30.38, 33.96], "pan": [-0.62, 0.66],
+      "presence_times": [30.38, 31.25, 33.96], "presence": [0.12, 0.28, 0.02],
+      "activity_windows": [[30.55, 31.45], [32.65, 33.35]]
+    },
+    {"id": "vault-door-impact", "kind": "crash", "start": 34.17, "gain_db": -3.0, "pan": -0.08, "mass": 0.78, "glass": false},
+    {"id": "hood-fold", "kind": "body_fold", "start": 34.40, "gain_db": -4.5, "pan": 0.22, "size": 0.88},
+    {"id": "first-debris-fall", "kind": "debris_field", "start": 36.10, "end": 37.45, "gain_db": -9.0, "pan": [-0.32, 0.48]},
+    {"id": "police-rollover", "kind": "rollover", "start": 37.96, "gain_db": -3.0, "pan": -0.46, "size": 0.92},
+    {"id": "rollover-side-scrape", "kind": "vault_scrape", "start": 38.65, "end": 39.78, "gain_db": -4.5, "pan": [-0.50, 0.08]},
+    {"id": "roof-ground-impact", "kind": "crash", "start": 40.25, "gain_db": -1.5, "pan": 0.12, "mass": 1.0, "glass": true},
+    {"id": "glass-ground-land", "kind": "glass_land", "start": 41.60, "end": 42.16, "gain_db": -6.0, "pan": [-0.36, 0.54]},
+    {
+      "id": "front-blockade-sirens", "kind": "siren", "start": 42.21, "end": 51.45, "gain_db": -21.0, "tone": 2,
+      "pan_times": [42.21, 46.2, 49.0, 51.45], "pan": [0.12, -0.12, -0.58, -0.72],
+      "presence_times": [42.21, 45.8, 47.2, 49.0, 51.45], "presence": [0.04, 0.10, 0.48, 0.16, 0.02],
+      "activity_windows": [[42.21, 43.35], [45.55, 46.65], [48.35, 49.35]]
+    },
+    {"id": "underpass-acceleration", "kind": "underpass", "start": 44.60, "end": 51.45, "gain_db": -2.5, "pan": [-0.28, 0.22]},
+    {"id": "blockade-rush-through", "kind": "vehicle_passby", "start": 49.85, "end": 51.45, "gain_db": -3.0, "pan": [-0.78, 0.84], "closest": 50.75},
+    {"id": "second-vault-swing", "kind": "mass_swing", "start": 51.46, "end": 55.20, "gain_db": -1.5, "pan": [0.78, -0.82]},
+    {"id": "second-swing-cable-load", "kind": "cable_strain", "start": 52.25, "gain_db": -2.0, "pan": -0.06, "size": 1.0},
+    {"id": "police-head-on-collision", "kind": "crash", "start": 55.65, "gain_db": -1.5, "pan": 0.16, "mass": 1.0, "glass": true},
+    {"id": "second-chain-collision", "kind": "crash", "start": 57.71, "gain_db": -1.0, "pan": -0.28, "mass": 1.0, "glass": true},
+    {"id": "final-debris-field", "kind": "debris_field", "start": 55.65, "end": 59.35, "gain_db": -7.0, "pan": [-0.70, 0.72]},
+    {"id": "escape-cable-strain", "kind": "cable_strain", "start": 57.92, "gain_db": -1.5, "pan": 0.0, "size": 0.92},
+    {"id": "escape-vault-pass", "kind": "mass_swing", "start": 57.92, "end": 61.6, "gain_db": -1.0, "pan": [0.72, -0.70]},
+    {"id": "escape-sparks", "kind": "spark_shower", "start": 59.1, "end": 60.35, "gain_db": -7.0, "pan": -0.28}
+  ],
+  "external_engine_segments": []
+}

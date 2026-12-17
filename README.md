@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 观看《双索》
+
+**[《双索》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-crosshaul/outputs/crosshaul.mp4)**　·　[小文件播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-crosshaul/outputs/screen.mp4)　·　[导演剪辑表](research/2026-12-17-crosshaul/timeline.md)　·　[拍摄记录与退回镜头](research/2026-12-17-crosshaul/README.md)
+
+黄蓝两台皮卡用两根钢索拖着一座银行金库穿过雨后城区。追兵从身后逼近，前方的警车开始封路。全片 64.00 秒，25 个镜头，画面与混音为本次原创制作。没有使用电影原画、对白或配乐，也没有测算与电影的相似百分比。
+
 ## 观看《越线之前》
 
 **[《越线之前》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-runaway/outputs/before-the-line.mp4)**　·　[小文件播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-runaway/outputs/screen.mp4)　·　[导演剪辑表](research/2026-12-17-runaway/timeline.md)　·　[拍摄记录与退回镜头](research/2026-12-17-runaway/README.md)
@@ -64,6 +70,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-17**　[城市追逐短片《双索》](research/2026-12-17-crosshaul/README.md)从文字生成首帧，复查方向、轴向与座位，再生成动态画面。新增 35 张首帧、28 段原始视频、成片与分轨。跨模板待验证。
 
 **2026-12-17**　[港区新短片《越线之前》](research/2026-12-17-runaway/README.md)从文字生成首帧，复查方向、轴向与座位，再生成动态画面。新增 25 张首帧、19 段原始视频、成片与分轨。跨模板待验证。
 
