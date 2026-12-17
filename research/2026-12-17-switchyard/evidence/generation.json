@@ -1,0 +1,63 @@
+{
+  "submissions": 2,
+  "items": [
+    {
+      "model": "MiniMax-H3",
+      "task": "fl2va",
+      "request_id": "05eadb37-6948-4699-b945-65007209d375",
+      "input": {
+        "file": "stills/gold.png",
+        "bytes": 3097647,
+        "sha256": "ae97936241f110401b393adda7b25452972ac2936c44170e25cb6676985bf453"
+      },
+      "prompt": "prompts/gold.txt",
+      "image_origin": "prior original still from Breakline",
+      "duration_request_s": 4,
+      "seed": 457862,
+      "inference_steps": 4,
+      "width": 1344,
+      "height": 768,
+      "frames": 107,
+      "fps": 24,
+      "wall_seconds": 76,
+      "status": "completed",
+      "output": {
+        "file": "takes/gold.mp4",
+        "bytes": 1597736,
+        "sha256": "16fcf7218845f45d6fac84847fcd426815f99bb084976fccadb34dbc6d7dc398"
+      }
+    },
+    {
+      "model": "MiniMax-H3",
+      "task": "fl2va",
+      "request_id": "8ed69acc-9926-459b-82c5-059d7b3c7000",
+      "input": {
+        "file": "stills/iron.png",
+        "bytes": 3097647,
+        "sha256": "aaf2fa45e8588179f9bdb414d3992ce0fac0961f69b87252b40da5d99808be8a"
+      },
+      "prompt": "prompts/iron.txt",
+      "image_origin": "prior original still from Breakline",
+      "duration_request_s": 4,
+      "seed": 457863,
+      "inference_steps": 4,
+      "width": 1344,
+      "height": 768,
+      "frames": 107,
+      "fps": 24,
+      "wall_seconds": 74,
+      "status": "completed",
+      "output": {
+        "file": "takes/iron.mp4",
+        "bytes": 981984,
+        "sha256": "e080f30ee0b137b63a1f2422b4a4503dd60432194ad130be8926302fdae51ff4"
+      }
+    }
+  ],
+  "existing_dust": {
+    "file": "takes/quartz.mp4",
+    "bytes": 687744,
+    "sha256": "872817f41624d0a7c616bf6cb6a011f404da0d152c604caf7e5f6ccaa14129dc"
+  },
+  "invoice": null
+}

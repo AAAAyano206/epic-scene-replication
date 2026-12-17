@@ -1,0 +1,94 @@
+{
+  "jobs": {
+    "reela": {
+      "n": 512,
+      "first": 0,
+      "last": 511,
+      "median_frame_s": 2.778,
+      "sum_frame_s": 1614.05
+    },
+    "reelb": {
+      "n": 512,
+      "first": 512,
+      "last": 1023,
+      "median_frame_s": 2.321,
+      "sum_frame_s": 1502.92
+    },
+    "reelc": {
+      "n": 512,
+      "first": 1024,
+      "last": 1535,
+      "median_frame_s": 2.383,
+      "sum_frame_s": 1433.41
+    },
+    "unit1": {
+      "n": 291,
+      "first": 33,
+      "last": 552,
+      "median_frame_s": 2.897,
+      "sum_frame_s": 807.94
+    },
+    "unit2": {
+      "n": 203,
+      "first": 612,
+      "last": 999,
+      "median_frame_s": 2.211,
+      "sum_frame_s": 455.78
+    },
+    "unit3": {
+      "n": 193,
+      "first": 1000,
+      "last": 1535,
+      "median_frame_s": 2.887,
+      "sum_frame_s": 575.13
+    },
+    "aerial": {
+      "n": 41,
+      "first": 970,
+      "last": 1010,
+      "median_frame_s": 2.055,
+      "sum_frame_s": 87.5
+    },
+    "witness": {
+      "n": 120,
+      "first": 1212,
+      "last": 1331,
+      "median_frame_s": 2.288,
+      "sum_frame_s": 285.38
+    },
+    "collision": {
+      "n": 557,
+      "first": 6098,
+      "last": 6654,
+      "median_frame_s": 2.568,
+      "sum_frame_s": 1590.5
+    }
+  },
+  "dlss": {
+    "success": 557,
+    "first": 6098,
+    "last": 6654,
+    "reset_at": [
+      6098
+    ],
+    "resume_at": 6307,
+    "metadata_cross_checked": 348,
+    "motion": {
+      "width": 1280,
+      "height": 560,
+      "output_width": 1920,
+      "output_height": 840,
+      "fps": 120,
+      "direction_pairs": 556,
+      "direction_wins": 391,
+      "direction_win_rate": 0.7032374100719424
+    }
+  },
+  "gaussians": {
+    "camera_frames": 1536,
+    "splat_count": 1262566,
+    "resolution": "1024x448",
+    "median_alpha_pixels": 6934.0,
+    "count_note": "Before occlusion by the Cycles foreground"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "passed": true,
+  "checks": {
+    "locked_artifacts_match": true,
+    "schema_and_identity": true,
+    "finite": true,
+    "three_strong_turns": true,
+    "two_direct_vault_hits": true,
+    "two_physical_rollovers": true,
+    "wrecks_settled": true,
+    "rope_does_not_enter_police_boxes": true,
+    "tow_trucks_do_not_hit_stunt_cars": true,
+    "other_police_do_not_hit_stunt_cars": true,
+    "no_body_teleport": true,
+    "route_within_street_and_building_envelope": true,
+    "no_deep_truck_vault_pass_through": true,
+    "soft_ground_penetration_bounded": true
+  },
+  "metrics": {
+    "artifact_sha256": {
+      "state": "6d303033d513b1d1308f9b28d89bbfd83ff69358ba7fa5176c5320efbfd121c5",
+      "events": "6cf236a74faf414c1042132b69677da5fb4a900765c55aeffdee8120ab3afe5f",
+      "audit": "606b235e3ad9eb124af61b932a8d4574107a485cbdcbf31a7c191ca6c71727f9"
+    },
+    "schema": {
+      "state": [
+        7681,
+        13,
+        11
+      ],
+      "tension": [
+        7681,
+        2
+      ],
+      "hz": 120,
+      "names": [
+        "gold",
+        "blue",
+        "vault",
+        "police0",
+        "police1",
+        "police2",
+        "police3",
+        "police4",
+        "police5",
+        "police6",
+        "police7",
+        "police8",
+        "police9"
+      ]
+    },
+    "euler_convention": "Rz(yaw) Rx(pitch) Ry(roll)",
+    "rotation_orthogonality_max_error": 2.129392326910562e-07,
+    "bend_heading_range_deg": [
+      86.938,
+      86.885,
+      144.495
+    ],
+    "direct_vault_hits": [
+      {
+        "t": 52.1667,
+        "end": 52.1667,
+        "a": "vault",
+        "b": "police8",
+        "point": [
+          344.7022,
+          629.1708,
+          0.1013
+        ],
+        "impulse": 15752.94,
+        "peak_step_impulse": 15752.94
+      },
+      {
+        "t": 53.0583,
+        "end": 53.0583,
+        "a": "vault",
+        "b": "police9",
+        "point": [
+          351.4172,
+          635.0257,
+          0.1074
+        ],
+        "impulse": 14473.47,
+        "peak_step_impulse": 14473.47
+      }
+    ],
+    "direct_hit_gap_s": 0.8916,
+    "rollover": {
+      "police8": {
+        "max_tilt_deg": 174.504,
+        "roll_travel_deg": 367.295,
+        "inverted_seconds": 1.0833,
+        "max_lower_origin_height_m": 1.75875,
+        "final_speed_mps": 0.0,
+        "final_up_z": 1.0
+      },
+      "police9": {
+        "max_tilt_deg": 180.0,
+        "roll_travel_deg": 189.004,
+        "inverted_seconds": 9.9917,
+        "max_lower_origin_height_m": 1.7355,
+        "final_speed_mps": 0.0,
+        "final_up_z": -1.0
+      }
+    },
+    "rope": {
+      "max_length_m": [
+        6.01743,
+        6.04032
+      ],
+      "min_sampled_police_obb_clearance_m": 1.99061,
+      "per_rope_per_police_clearance_m": [
+        [
+          11.7848,
+          22.9843,
+          6.31,
+          9.6183,
+          8.0983,
+          3.7502,
+          4.2931,
+          7.3558,
+          1.9906,
+          3.3944
+        ],
+        [
+          12.431,
+          22.648,
+          9.7793,
+          6.1374,
+          4.6938,
+          7.9668,
+          7.3338,
+          3.5337,
+          3.9449,
+          2.9407
+        ]
+      ],
+      "audit_line_overlap_seconds": 0.0
+    },
+    "intersection": {
+      "truck_stunt_events": [],
+      "other_police_stunt_events": [],
+      "audit_truck_stunt_impulse_ns": 0.0,
+      "max_truck_vault_planar_penetration_m": 0.16998,
+      "truck_vault_details": [
+        {
+          "truck": "gold",
+          "max_m": 0.16998,
+          "time_s": 53.3583
+        },
+        {
+          "truck": "blue",
+          "max_m": 0.06053,
+          "time_s": 34.3
+        }
+      ],
+      "truck_vault_contact_impulse_ns": 88038.64129377439
+    },
+    "road": {
+      "max_centreline_offset_m": {
+        "gold": 13.05911,
+        "blue": 12.89969,
+        "vault": 9.22382,
+        "police8": 9.87341,
+        "police9": 10.26984
+      },
+      "conservative_building_envelope_m": 15.86911,
+      "street_half_width_m": 14.0,
+      "building_front_offset_m": 19.0
+    },
+    "continuity": {
+      "max_protagonist_step_m_at_120hz": 0.255877,
+      "max_any_body_step_m_at_120hz": 0.260475
+    },
+    "ground": {
+      "vault_collision_box_min_z_m": -0.16876,
+      "police8_collision_box_min_z_m": -0.00531,
+      "police9_collision_box_min_z_m": -0.01058
+    }
+  },
+  "limitations": [
+    "Tow trucks and the vault remain in sustained soft contact at three bends; total reported impulse is 88038.64 N·s.",
+    "The vault collision box reaches -0.169 m below the nominal road plane during a tilted transient.",
+    "Rope clearance is sampled at 37 points per segment per 120 Hz frame; the native 240 Hz solver independently reports zero overlap time.",
+    "Road-bound checks cover both tow trucks, the vault and two stunt police against the route street and 19 m building envelope."
+  ]
+}

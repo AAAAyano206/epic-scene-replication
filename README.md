@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 观看《双索·十字封锁》
+
+**[64 秒完整成片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/switchyard.mp4)**　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/screen.mp4)　[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/crash.mp4)　[15 秒近看](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/detail.mp4)　[低机位原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/witness.mp4)　[全程不切镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/master.mp4)
+
+金车和蓝车穿过三个弯。先在侧街交叉口甩开四辆警车，最后一弯，金库在 **0.89 秒**内直接撞中两辆警车。两车翻覆和脱围没有切开。车身采用降阶结构模型，部分路障被车头长时间推行，街景材质仍显人工。真人实拍感未通过。[过程与复核](research/2026-12-17-switchyard/README.md) · [导演台本](research/2026-12-17-switchyard/direction.md) · [素材许可](research/2026-12-17-switchyard/vehicles/ATTRIBUTION.md)
+
 ## 观看《双索·破阵》
 
 **[64 秒完整剪辑](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/breakline.mp4)**　·　[较小的在线播放版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/screen.mp4)　·　[连续长镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/master.mp4)　·　[两次碰撞五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/crash.mp4)　·　[制作和复核记录](research/2026-12-17-breakline/README.md)

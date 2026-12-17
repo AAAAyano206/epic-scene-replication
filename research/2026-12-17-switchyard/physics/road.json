@@ -1,0 +1,20 @@
+{
+  "coordinate_system": "X east, Y north, Z up, metres",
+  "street_half_width_m": 14.0,
+  "building_front_offset_m": 19.0,
+  "route_centerline": [[0.0, 0.0], [0.0, 265.0], [35.0, 300.0], [305.0, 300.0], [340.0, 335.0], [340.0, 605.0], [375.0, 640.0], [700.0, 640.0]],
+  "cross_streets": {
+    "east_west_y": [0.0, 150.0, 170.0, 300.0, 470.0, 510.0, 640.0],
+    "north_south_x": [0.0, 150.0, 180.0, 340.0, 470.0, 510.0, 680.0]
+  },
+  "static_collision_geometry": [
+    {
+      "name": "north_trip_curb",
+      "center": [390.0, 655.0, 0.25],
+      "full_size": [110.0, 0.44, 0.5],
+      "half_size": [55.0, 0.22, 0.25],
+      "euler_xyz": [0.0, 0.0, 0.0],
+      "collides_with": "police wheel probes"
+    }
+  ]
+}

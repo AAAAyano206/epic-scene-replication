@@ -1,0 +1,129 @@
+{
+  "schema": "switchyard-measured-outskirts-validation-v1",
+  "source_sha256": {
+    "research/2026-12-16-keel/city/district.npz": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016",
+    "research/2026-12-17-slipstream/street/019.npz": "223f56b31230d4f3aaf693af10fccfb48a613b7e8da5ee8a960956a3514be44d",
+    "research/2026-12-17-slipstream/street/024.npz": "5b321bb103792d297763862b21f19fa976aeffb11798b84d7e99067407894d19"
+  },
+  "source_gaussians": 1494489,
+  "placed_gaussians": 1262566,
+  "placed_components": {
+    "helsinki_unique_north_half": 464964,
+    "helsinki_unique_east_half": 488256,
+    "pandaset_019_north_facade": 145044,
+    "pandaset_024_east_facade": 164302
+  },
+  "retained_fraction": 0.844815,
+  "world_extent_m": {
+    "minimum": [
+      145.71640014648438,
+      293.3212890625,
+      -1.25
+    ],
+    "maximum": [
+      1975.449951171875,
+      1630.28515625,
+      61.98870086669922
+    ]
+  },
+  "protected_city_rectangle_m": {
+    "x": [
+      -205.0,
+      885.0
+    ],
+    "y": [
+      -185.0,
+      845.0
+    ]
+  },
+  "minimum_route_clearance_m": 205.001,
+  "maximum_gaussian_axis_m": 1.1992,
+  "maximum_quaternion_norm_error": 0.0003736,
+  "camera_convention": "OpenCV +Z forward, +X right, +Y down",
+  "a_camera_projection_samples": {
+    "0": {
+      "gaussians_in_frustum": 179,
+      "eye_m": [
+        2.4000000953674316,
+        -13.557999610900879,
+        1.0800000429153442
+      ],
+      "lens_mm": 32.0
+    },
+    "180": {
+      "gaussians_in_frustum": 461616,
+      "eye_m": [
+        -6.190999984741211,
+        170.48899841308594,
+        5.195000171661377
+      ],
+      "lens_mm": 30.0
+    },
+    "354": {
+      "gaussians_in_frustum": 10984,
+      "eye_m": [
+        -3.946000099182129,
+        296.677001953125,
+        8.194000244140625
+      ],
+      "lens_mm": 24.0
+    },
+    "600": {
+      "gaussians_in_frustum": 63812,
+      "eye_m": [
+        171.4219970703125,
+        306.5880126953125,
+        5.203999996185303
+      ],
+      "lens_mm": 30.0
+    },
+    "861": {
+      "gaussians_in_frustum": 4,
+      "eye_m": [
+        340.04901123046875,
+        314.927001953125,
+        6.769000053405762
+      ],
+      "lens_mm": 26.85
+    },
+    "1100": {
+      "gaussians_in_frustum": 561745,
+      "eye_m": [
+        333.77398681640625,
+        523.25,
+        5.197999954223633
+      ],
+      "lens_mm": 30.0
+    },
+    "1373": {
+      "gaussians_in_frustum": 559392,
+      "eye_m": [
+        383.5740051269531,
+        649.8159790039062,
+        5.638000011444092
+      ],
+      "lens_mm": 21.511
+    },
+    "1500": {
+      "gaussians_in_frustum": 602569,
+      "eye_m": [
+        534.968994140625,
+        647.4959716796875,
+        5.205999851226807
+      ],
+      "lens_mm": 30.0
+    },
+    "1535": {
+      "gaussians_in_frustum": 609946,
+      "eye_m": [
+        577.2219848632812,
+        646.9450073242188,
+        5.204999923706055
+      ],
+      "lens_mm": 30.0
+    }
+  },
+  "a_camera_samples_at_least_10000": 7,
+  "a_camera_median_gaussians_in_frustum": 461616,
+  "cuda_raster": "pending remote 5090 render; offline validation covers placement and projection"
+}

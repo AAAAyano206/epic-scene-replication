@@ -1,0 +1,63 @@
+{
+  "schema": "switchyard-measured-outskirts-manifest-v1",
+  "coordinate_system": "+Y north, +X east, +Z up, metres",
+  "sources": [
+    {
+      "asset": "research/2026-12-16-keel/city/district.npz",
+      "sha256": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016",
+      "gaussians": 1185143,
+      "name": "City of Helsinki, Helsinki 3D+ 2017 mesh",
+      "page": "https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d",
+      "archive": "https://3d.hel.ninja/data/mesh/Helsinki3D-MESH_2017_OBJ_2km-250m_ZIP/Helsinki3D_2017_OBJ_672496x2.zip",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "unique x<0 half on north skyline; unique x>=0 half rotated -90 degrees on east skyline"
+    },
+    {
+      "asset": "research/2026-12-17-slipstream/street/019.npz",
+      "sha256": "223f56b31230d4f3aaf693af10fccfb48a613b7e8da5ee8a960956a3514be44d",
+      "gaussians": 145044,
+      "name": "PandaSet sequence 019, right and front_right cameras",
+      "page": "https://pandaset.org/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "calibrated north street facade"
+    },
+    {
+      "asset": "research/2026-12-17-slipstream/street/024.npz",
+      "sha256": "5b321bb103792d297763862b21f19fa976aeffb11798b84d7e99067407894d19",
+      "gaussians": 164302,
+      "name": "PandaSet sequence 024, right and front_right cameras",
+      "page": "https://pandaset.org/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "calibrated east street facade"
+    }
+  ],
+  "source_training_record": {
+    "renderer": "gsplat 1.5.3",
+    "steps": 8700,
+    "seed": 4478,
+    "held_out_views": 24,
+    "held_out_mean_psnr_db": 27.661208333333335,
+    "held_out_mean_iou": 0.99457625,
+    "scope": "source Helsinki reconstruction only; not a Switchyard composite score"
+  },
+  "placement": {
+    "protected_city_rectangle_m": {"x": [-205.0, 885.0], "y": [-185.0, 845.0]},
+    "helsinki_north_offset_m": [500.0, 950.0, 0.0],
+    "helsinki_east_offset_m": [1295.0, 660.0, 0.0],
+    "helsinki_east_yaw_deg": -90.0,
+    "pandaset_019_target_m": [300.0, 866.0, 0.0],
+    "pandaset_024_target_m": [900.0, 500.0, 0.0],
+    "pandaset_similarity_scale": 1.8,
+    "maximum_gaussian_axis_m": 1.2,
+    "minimum_world_z_m": -1.25
+  },
+  "runtime": {
+    "renderer": "gsplat 1.5.3",
+    "far_plane_m": 1100.0,
+    "camera": "exact 24 fps A-camera packets from camera.path.camera",
+    "composite": "camera-locked RGBA image sequence on Cycles background plane"
+  }
+}

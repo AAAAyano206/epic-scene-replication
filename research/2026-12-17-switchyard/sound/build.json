@@ -1,0 +1,5433 @@
+{
+  "schema": "switchyard-sound-build-v1",
+  "duration_seconds": 64.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "dialogue_free": true,
+  "reference_film_audio_used": false,
+  "physics": {
+    "state": "research/2026-12-17-switchyard/physics/state.npz",
+    "sha256": "6d303033d513b1d1308f9b28d89bbfd83ff69358ba7fa5176c5320efbfd121c5",
+    "events": "research/2026-12-17-switchyard/physics/events.json",
+    "events_sha256": "6cf236a74faf414c1042132b69677da5fb4a900765c55aeffdee8120ab3afe5f"
+  },
+  "impact_events": {
+    "path": "research/2026-12-17-switchyard/impact/events.json",
+    "sha256": "7271d15b63095492f09d18fe0c729742f6c81aaa94bfaa61820c7564ada08a20",
+    "normalized": [
+      {
+        "id": "street-prop-00",
+        "t": 6.0,
+        "end": 19.0,
+        "kind": "roadside",
+        "impulse": 2042.1000000000001,
+        "pan": -0.08131868131868132,
+        "count": 28,
+        "material": "street-prop",
+        "point": [
+          -3.7,
+          152.0,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 6.0,
+            "end": 19.0,
+            "name": "north_split",
+            "material": "street-prop",
+            "point": [
+              -3.7,
+              152.0,
+              0.485
+            ],
+            "count": 1,
+            "bay": 20,
+            "impulse": 507.882
+          },
+          "last": {
+            "t": 6.525,
+            "end": 19.0,
+            "name": "north_split",
+            "material": "street-prop",
+            "point": [
+              -3.7,
+              149.7,
+              0.51
+            ],
+            "count": 8,
+            "bay": 0,
+            "impulse": 29.093
+          }
+        },
+        "last_trigger": 6.525,
+        "source_count": 7
+      },
+      {
+        "id": "metal-01",
+        "t": 6.96667,
+        "end": 19.0,
+        "kind": "roadside",
+        "impulse": 32.593,
+        "pan": 0.3288461538461539,
+        "count": 8,
+        "material": "metal",
+        "point": [
+          4.275,
+          149.7,
+          0.895
+        ],
+        "source": {
+          "first": {
+            "t": 6.96667,
+            "end": 19.0,
+            "name": "north_split",
+            "material": "metal",
+            "point": [
+              4.275,
+              149.7,
+              0.895
+            ],
+            "count": 8,
+            "bay": 3,
+            "impulse": 32.593
+          },
+          "last": {
+            "t": 6.96667,
+            "end": 19.0,
+            "name": "north_split",
+            "material": "metal",
+            "point": [
+              4.275,
+              149.7,
+              0.895
+            ],
+            "count": 8,
+            "bay": 3,
+            "impulse": 32.593
+          }
+        },
+        "last_trigger": 6.96667,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-02",
+        "t": 14.37292,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 105.429,
+        "pan": 0.7653846153846153,
+        "count": 1,
+        "material": "street-prop",
+        "point": [
+          9.95,
+          295.35,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 14.37292,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              9.95,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 41,
+            "impulse": 105.429
+          },
+          "last": {
+            "t": 14.37292,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              9.95,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 41,
+            "impulse": 105.429
+          }
+        },
+        "last_trigger": 14.37292,
+        "source_count": 1
+      },
+      {
+        "id": "glass-03",
+        "t": 14.69167,
+        "end": 33.0,
+        "kind": "window",
+        "impulse": 8.773,
+        "pan": 0.6703846153846154,
+        "count": 8,
+        "material": "glass",
+        "point": [
+          8.715,
+          296.15,
+          0.57
+        ],
+        "source": {
+          "first": {
+            "t": 14.69167,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "glass",
+            "point": [
+              8.715,
+              296.15,
+              0.57
+            ],
+            "count": 8,
+            "bay": 0,
+            "impulse": 8.773
+          },
+          "last": {
+            "t": 14.69167,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "glass",
+            "point": [
+              8.715,
+              296.15,
+              0.57
+            ],
+            "count": 8,
+            "bay": 0,
+            "impulse": 8.773
+          }
+        },
+        "last_trigger": 14.69167,
+        "source_count": 1
+      },
+      {
+        "id": "metal-04",
+        "t": 14.69583,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 56.076,
+        "pan": 0.9,
+        "count": 8,
+        "material": "metal",
+        "point": [
+          12.9,
+          296.2173176787846,
+          1.39
+        ],
+        "source": {
+          "first": {
+            "t": 14.69583,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "metal",
+            "point": [
+              12.9,
+              296.2173176787846,
+              1.39
+            ],
+            "count": 8,
+            "bay": 1,
+            "impulse": 56.076
+          },
+          "last": {
+            "t": 14.69583,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "metal",
+            "point": [
+              12.9,
+              296.2173176787846,
+              1.39
+            ],
+            "count": 8,
+            "bay": 1,
+            "impulse": 56.076
+          }
+        },
+        "last_trigger": 14.69583,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-05",
+        "t": 14.87292,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 109.666,
+        "pan": 0.9,
+        "count": 1,
+        "material": "street-prop",
+        "point": [
+          22.400000000000002,
+          295.35,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 14.87292,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              22.400000000000002,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 44,
+            "impulse": 109.666
+          },
+          "last": {
+            "t": 14.87292,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              22.400000000000002,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 44,
+            "impulse": 109.666
+          }
+        },
+        "last_trigger": 14.87292,
+        "source_count": 1
+      },
+      {
+        "id": "metal-06",
+        "t": 14.97708,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 75.571,
+        "pan": 0.9,
+        "count": 16,
+        "material": "metal",
+        "point": [
+          22.700000000000003,
+          296.16128960064475,
+          1.39
+        ],
+        "source": {
+          "first": {
+            "t": 14.97708,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "metal",
+            "point": [
+              22.700000000000003,
+              296.16128960064475,
+              1.39
+            ],
+            "count": 8,
+            "bay": 3,
+            "impulse": 47.369
+          },
+          "last": {
+            "t": 15.12083,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "metal",
+            "point": [
+              17.8,
+              296.222743794146,
+              1.39
+            ],
+            "count": 8,
+            "bay": 2,
+            "impulse": 28.202
+          }
+        },
+        "last_trigger": 15.12083,
+        "source_count": 2
+      },
+      {
+        "id": "street-prop-07",
+        "t": 15.22917,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 144.309,
+        "pan": 0.9,
+        "count": 2,
+        "material": "street-prop",
+        "point": [
+          14.100000000000001,
+          295.35,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 15.22917,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              14.100000000000001,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 42,
+            "impulse": 76.573
+          },
+          "last": {
+            "t": 15.42083,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              26.55,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 45,
+            "impulse": 67.736
+          }
+        },
+        "last_trigger": 15.42083,
+        "source_count": 2
+      },
+      {
+        "id": "metal-08",
+        "t": 15.6125,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 51.593,
+        "pan": 0.9,
+        "count": 8,
+        "material": "metal",
+        "point": [
+          27.6,
+          296.08945580037533,
+          1.39
+        ],
+        "source": {
+          "first": {
+            "t": 15.6125,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "metal",
+            "point": [
+              27.6,
+              296.08945580037533,
+              1.39
+            ],
+            "count": 8,
+            "bay": 4,
+            "impulse": 51.593
+          },
+          "last": {
+            "t": 15.6125,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "metal",
+            "point": [
+              27.6,
+              296.08945580037533,
+              1.39
+            ],
+            "count": 8,
+            "bay": 4,
+            "impulse": 51.593
+          }
+        },
+        "last_trigger": 15.6125,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-09",
+        "t": 15.61667,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 73.228,
+        "pan": 0.9,
+        "count": 1,
+        "material": "street-prop",
+        "point": [
+          18.25,
+          295.35,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 15.61667,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              18.25,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 43,
+            "impulse": 73.228
+          },
+          "last": {
+            "t": 15.61667,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              18.25,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 43,
+            "impulse": 73.228
+          }
+        },
+        "last_trigger": 15.61667,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-10",
+        "t": 15.97292,
+        "end": 33.0,
+        "kind": "roadside",
+        "impulse": 64.938,
+        "pan": 0.9,
+        "count": 1,
+        "material": "street-prop",
+        "point": [
+          30.700000000000003,
+          295.35,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 15.97292,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              30.700000000000003,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 46,
+            "impulse": 64.938
+          },
+          "last": {
+            "t": 15.97292,
+            "end": 33.0,
+            "name": "first_corner",
+            "material": "street-prop",
+            "point": [
+              30.700000000000003,
+              295.35,
+              0.485
+            ],
+            "count": 1,
+            "bay": 46,
+            "impulse": 64.938
+          }
+        },
+        "last_trigger": 15.97292,
+        "source_count": 1
+      },
+      {
+        "id": "metal-11",
+        "t": 23.86042,
+        "end": 43.0,
+        "kind": "market",
+        "impulse": 264.651,
+        "pan": 0.9,
+        "count": 60,
+        "material": "metal",
+        "point": [
+          165.8,
+          305.6,
+          1.45
+        ],
+        "source": {
+          "first": {
+            "t": 23.86042,
+            "end": 43.0,
+            "name": "cross_market",
+            "material": "metal",
+            "point": [
+              165.8,
+              305.6,
+              1.45
+            ],
+            "count": 15,
+            "bay": 0,
+            "impulse": 124.385
+          },
+          "last": {
+            "t": 23.86667,
+            "end": 43.0,
+            "name": "cross_market",
+            "material": "metal",
+            "point": [
+              170.34,
+              306.62,
+              2.94
+            ],
+            "count": 15,
+            "bay": 3,
+            "impulse": 34.516
+          }
+        },
+        "last_trigger": 23.86667,
+        "source_count": 4
+      },
+      {
+        "id": "concrete-12",
+        "t": 34.22083,
+        "end": 51.0,
+        "kind": "barrier",
+        "impulse": 1169.955,
+        "pan": 0.9,
+        "count": 6,
+        "material": "concrete",
+        "point": [
+          340.01693440096716,
+          319.56,
+          0.445
+        ],
+        "source": {
+          "first": {
+            "t": 34.22083,
+            "end": 51.0,
+            "name": "second_turn",
+            "material": "concrete",
+            "point": [
+              340.01693440096716,
+              319.56,
+              0.445
+            ],
+            "count": 2,
+            "bay": 3,
+            "impulse": 312.095
+          },
+          "last": {
+            "t": 34.50833,
+            "end": 51.0,
+            "name": "second_turn",
+            "material": "concrete",
+            "point": [
+              339.96647014021613,
+              327.12,
+              0.445
+            ],
+            "count": 1,
+            "bay": 6,
+            "impulse": 417.302
+          }
+        },
+        "last_trigger": 34.50833,
+        "source_count": 4
+      },
+      {
+        "id": "street-prop-13",
+        "t": 34.56458,
+        "end": 51.0,
+        "kind": "roadside",
+        "impulse": 24.024,
+        "pan": 0.9,
+        "count": 8,
+        "material": "street-prop",
+        "point": [
+          340.07883839184626,
+          329.64,
+          0.51
+        ],
+        "source": {
+          "first": {
+            "t": 34.56458,
+            "end": 51.0,
+            "name": "second_turn",
+            "material": "street-prop",
+            "point": [
+              340.07883839184626,
+              329.64,
+              0.51
+            ],
+            "count": 8,
+            "bay": 7,
+            "impulse": 24.024
+          },
+          "last": {
+            "t": 34.56458,
+            "end": 51.0,
+            "name": "second_turn",
+            "material": "street-prop",
+            "point": [
+              340.07883839184626,
+              329.64,
+              0.51
+            ],
+            "count": 8,
+            "bay": 7,
+            "impulse": 24.024
+          }
+        },
+        "last_trigger": 34.56458,
+        "source_count": 1
+      },
+      {
+        "id": "concrete-14",
+        "t": 34.64375,
+        "end": 51.0,
+        "kind": "barrier",
+        "impulse": 721.455,
+        "pan": 0.9,
+        "count": 1,
+        "material": "concrete",
+        "point": [
+          340.1091156912191,
+          317.04,
+          0.445
+        ],
+        "source": {
+          "first": {
+            "t": 34.64375,
+            "end": 51.0,
+            "name": "second_turn",
+            "material": "concrete",
+            "point": [
+              340.1091156912191,
+              317.04,
+              0.445
+            ],
+            "count": 1,
+            "bay": 2,
+            "impulse": 721.455
+          },
+          "last": {
+            "t": 34.64375,
+            "end": 51.0,
+            "name": "second_turn",
+            "material": "concrete",
+            "point": [
+              340.1091156912191,
+              317.04,
+              0.445
+            ],
+            "count": 1,
+            "bay": 2,
+            "impulse": 721.455
+          }
+        },
+        "last_trigger": 34.64375,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-15",
+        "t": 42.7875,
+        "end": 48.0,
+        "kind": "roadside",
+        "impulse": 201.155,
+        "pan": 0.9,
+        "count": 2,
+        "material": "street-prop",
+        "point": [
+          336.15,
+          469.1,
+          0.32
+        ],
+        "source": {
+          "first": {
+            "t": 42.7875,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "street-prop",
+            "point": [
+              336.15,
+              469.1,
+              0.32
+            ],
+            "count": 1,
+            "bay": 21,
+            "impulse": 97.89
+          },
+          "last": {
+            "t": 42.82083,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "street-prop",
+            "point": [
+              345.6,
+              469.1,
+              0.32
+            ],
+            "count": 1,
+            "bay": 24,
+            "impulse": 103.265
+          }
+        },
+        "last_trigger": 42.82083,
+        "source_count": 2
+      },
+      {
+        "id": "glass-16",
+        "t": 42.94583,
+        "end": 48.0,
+        "kind": "window",
+        "impulse": 120.464,
+        "pan": 0.9,
+        "count": 10,
+        "material": "glass",
+        "point": [
+          345.81,
+          473.8,
+          0.38
+        ],
+        "source": {
+          "first": {
+            "t": 42.94583,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              345.81,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 5,
+            "impulse": 66.923
+          },
+          "last": {
+            "t": 42.96042,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              335.21,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 1,
+            "impulse": 53.541
+          }
+        },
+        "last_trigger": 42.96042,
+        "source_count": 2
+      },
+      {
+        "id": "street-prop-17",
+        "t": 43.14375,
+        "end": 48.0,
+        "kind": "roadside",
+        "impulse": 214.62699999999998,
+        "pan": 0.9,
+        "count": 2,
+        "material": "street-prop",
+        "point": [
+          339.3,
+          469.1,
+          0.32
+        ],
+        "source": {
+          "first": {
+            "t": 43.14375,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "street-prop",
+            "point": [
+              339.3,
+              469.1,
+              0.32
+            ],
+            "count": 1,
+            "bay": 22,
+            "impulse": 160.236
+          },
+          "last": {
+            "t": 43.23958,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "street-prop",
+            "point": [
+              333.0,
+              469.1,
+              0.32
+            ],
+            "count": 1,
+            "bay": 20,
+            "impulse": 54.391
+          }
+        },
+        "last_trigger": 43.23958,
+        "source_count": 2
+      },
+      {
+        "id": "glass-18",
+        "t": 43.26458,
+        "end": 48.0,
+        "kind": "window",
+        "impulse": 31.32,
+        "pan": 0.9,
+        "count": 5,
+        "material": "glass",
+        "point": [
+          348.46,
+          473.8,
+          0.38
+        ],
+        "source": {
+          "first": {
+            "t": 43.26458,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              348.46,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 6,
+            "impulse": 31.32
+          },
+          "last": {
+            "t": 43.26458,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              348.46,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 6,
+            "impulse": 31.32
+          }
+        },
+        "last_trigger": 43.26458,
+        "source_count": 1
+      },
+      {
+        "id": "metal-19",
+        "t": 43.28333,
+        "end": 48.0,
+        "kind": "roadside",
+        "impulse": 144.655,
+        "pan": 0.9,
+        "count": 5,
+        "material": "metal",
+        "point": [
+          339.95,
+          473.8,
+          1.44
+        ],
+        "source": {
+          "first": {
+            "t": 43.28333,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "metal",
+            "point": [
+              339.95,
+              473.8,
+              1.44
+            ],
+            "count": 5,
+            "bay": 3,
+            "impulse": 144.655
+          },
+          "last": {
+            "t": 43.28333,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "metal",
+            "point": [
+              339.95,
+              473.8,
+              1.44
+            ],
+            "count": 5,
+            "bay": 3,
+            "impulse": 144.655
+          }
+        },
+        "last_trigger": 43.28333,
+        "source_count": 1
+      },
+      {
+        "id": "glass-20",
+        "t": 43.60208,
+        "end": 48.0,
+        "kind": "window",
+        "impulse": 27.939,
+        "pan": 0.9,
+        "count": 5,
+        "material": "glass",
+        "point": [
+          343.16,
+          473.8,
+          0.38
+        ],
+        "source": {
+          "first": {
+            "t": 43.60208,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              343.16,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 4,
+            "impulse": 27.939
+          },
+          "last": {
+            "t": 43.60208,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              343.16,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 4,
+            "impulse": 27.939
+          }
+        },
+        "last_trigger": 43.60208,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-21",
+        "t": 43.84583,
+        "end": 48.0,
+        "kind": "roadside",
+        "impulse": 108.318,
+        "pan": 0.9,
+        "count": 1,
+        "material": "street-prop",
+        "point": [
+          342.45,
+          469.1,
+          0.32
+        ],
+        "source": {
+          "first": {
+            "t": 43.84583,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "street-prop",
+            "point": [
+              342.45,
+              469.1,
+              0.32
+            ],
+            "count": 1,
+            "bay": 23,
+            "impulse": 108.318
+          },
+          "last": {
+            "t": 43.84583,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "street-prop",
+            "point": [
+              342.45,
+              469.1,
+              0.32
+            ],
+            "count": 1,
+            "bay": 23,
+            "impulse": 108.318
+          }
+        },
+        "last_trigger": 43.84583,
+        "source_count": 1
+      },
+      {
+        "id": "glass-22",
+        "t": 43.875,
+        "end": 48.0,
+        "kind": "window",
+        "impulse": 36.011,
+        "pan": 0.9,
+        "count": 5,
+        "material": "glass",
+        "point": [
+          337.86,
+          473.8,
+          1.1099999999999999
+        ],
+        "source": {
+          "first": {
+            "t": 43.875,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              337.86,
+              473.8,
+              1.1099999999999999
+            ],
+            "count": 5,
+            "bay": 2,
+            "impulse": 36.011
+          },
+          "last": {
+            "t": 43.875,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              337.86,
+              473.8,
+              1.1099999999999999
+            ],
+            "count": 5,
+            "bay": 2,
+            "impulse": 36.011
+          }
+        },
+        "last_trigger": 43.875,
+        "source_count": 1
+      },
+      {
+        "id": "glass-23",
+        "t": 44.34375,
+        "end": 48.0,
+        "kind": "window",
+        "impulse": 28.667,
+        "pan": 0.9,
+        "count": 5,
+        "material": "glass",
+        "point": [
+          332.56,
+          473.8,
+          0.38
+        ],
+        "source": {
+          "first": {
+            "t": 44.34375,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              332.56,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 0,
+            "impulse": 28.667
+          },
+          "last": {
+            "t": 44.34375,
+            "end": 48.0,
+            "name": "north_cross",
+            "material": "glass",
+            "point": [
+              332.56,
+              473.8,
+              0.38
+            ],
+            "count": 5,
+            "bay": 0,
+            "impulse": 28.667
+          }
+        },
+        "last_trigger": 44.34375,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-24",
+        "t": 51.60417,
+        "end": 58.5,
+        "kind": "roadside",
+        "impulse": 292.04,
+        "pan": 0.9,
+        "count": 2,
+        "material": "street-prop",
+        "point": [
+          346.0,
+          631.0,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 51.60417,
+            "end": 58.5,
+            "name": "sweep_kiosk",
+            "material": "street-prop",
+            "point": [
+              346.0,
+              631.0,
+              0.485
+            ],
+            "count": 1,
+            "bay": 30,
+            "impulse": 92.843
+          },
+          "last": {
+            "t": 51.66458,
+            "end": 58.5,
+            "name": "sweep_kiosk",
+            "material": "street-prop",
+            "point": [
+              347.2,
+              631.76,
+              0.485
+            ],
+            "count": 1,
+            "bay": 31,
+            "impulse": 199.197
+          }
+        },
+        "last_trigger": 51.66458,
+        "source_count": 2
+      },
+      {
+        "id": "metal-25",
+        "t": 51.82708,
+        "end": 58.5,
+        "kind": "roadside",
+        "impulse": 68.477,
+        "pan": 0.9,
+        "count": 82,
+        "material": "metal",
+        "point": [
+          349.18,
+          632.88,
+          1.54
+        ],
+        "source": {
+          "first": {
+            "t": 51.82708,
+            "end": 58.5,
+            "name": "sweep_kiosk",
+            "material": "metal",
+            "point": [
+              349.18,
+              632.88,
+              1.54
+            ],
+            "count": 82,
+            "bay": 0,
+            "impulse": 68.477
+          },
+          "last": {
+            "t": 51.82708,
+            "end": 58.5,
+            "name": "sweep_kiosk",
+            "material": "metal",
+            "point": [
+              349.18,
+              632.88,
+              1.54
+            ],
+            "count": 82,
+            "bay": 0,
+            "impulse": 68.477
+          }
+        },
+        "last_trigger": 51.82708,
+        "source_count": 1
+      },
+      {
+        "id": "street-prop-26",
+        "t": 52.18542,
+        "end": 58.5,
+        "kind": "roadside",
+        "impulse": 893.5980000000001,
+        "pan": 0.9,
+        "count": 6,
+        "material": "street-prop",
+        "point": [
+          348.4,
+          631.0,
+          0.485
+        ],
+        "source": {
+          "first": {
+            "t": 52.18542,
+            "end": 58.5,
+            "name": "sweep_kiosk",
+            "material": "street-prop",
+            "point": [
+              348.4,
+              631.0,
+              0.485
+            ],
+            "count": 1,
+            "bay": 32,
+            "impulse": 185.778
+          },
+          "last": {
+            "t": 52.96458,
+            "end": 58.5,
+            "name": "sweep_kiosk",
+            "material": "street-prop",
+            "point": [
+              354.4,
+              631.76,
+              0.485
+            ],
+            "count": 1,
+            "bay": 37,
+            "impulse": 54.987
+          }
+        },
+        "last_trigger": 52.96458,
+        "source_count": 6
+      }
+    ]
+  },
+  "crash_playback": {
+    "source_frame_rate": 120.0,
+    "source_first_inclusive": 6098,
+    "source_end_exclusive": 6655,
+    "playback_frame_rate": 24,
+    "output_frames": 557,
+    "duration_seconds": 23.208333333333332,
+    "pitch_preserving_detail_layer_db": -9.5
+  },
+  "analysis": {
+    "physics_rate_hz": 120.0,
+    "frame_count": 7681,
+    "duration_seconds": 64.0,
+    "body_count": 13,
+    "speed_p90_mps": [
+      27.025,
+      26.957,
+      26.96,
+      22.705,
+      23.495,
+      0.002,
+      0.031,
+      0.132,
+      0.152,
+      0.121,
+      0.132,
+      0.056,
+      0.002
+    ],
+    "tension_peak_n": [
+      35844.285,
+      75953.375,
+      36672.305,
+      79391.312,
+      33044.461,
+      31137.268,
+      77511.516,
+      41857.027,
+      62660.008
+    ],
+    "tension_peak_seconds": [
+      0.35,
+      10.175,
+      13.8917,
+      29.2667,
+      32.925,
+      37.7417,
+      48.1167,
+      53.125,
+      55.6333
+    ],
+    "drift_ranges": [
+      [
+        0.0333,
+        0.6833
+      ],
+      [
+        3.3417,
+        3.9417
+      ],
+      [
+        6.6417,
+        7.85
+      ],
+      [
+        10.1,
+        18.4333
+      ],
+      [
+        20.8083,
+        25.2417
+      ],
+      [
+        26.2,
+        27.0417
+      ],
+      [
+        29.1333,
+        37.55
+      ],
+      [
+        40.5583,
+        41.3583
+      ],
+      [
+        42.3333,
+        44.6083
+      ],
+      [
+        45.2,
+        46.3167
+      ],
+      [
+        48.0167,
+        63.825
+      ]
+    ],
+    "junction_ranges": [
+      [
+        12.3833,
+        16.0833,
+        2.42268
+      ],
+      [
+        31.425,
+        35.125,
+        2.380824
+      ],
+      [
+        49.875,
+        53.575,
+        3.178386
+      ]
+    ],
+    "vault_swing_ranges": [
+      [
+        11.375,
+        15.525
+      ],
+      [
+        16.675,
+        20.75
+      ],
+      [
+        29.1667,
+        29.7083
+      ],
+      [
+        30.1917,
+        34.3333
+      ],
+      [
+        35.725,
+        39.6917
+      ],
+      [
+        49.2,
+        58.5
+      ],
+      [
+        62.2667,
+        64.0083
+      ]
+    ],
+    "collision_events": [
+      {
+        "t": 6.5292,
+        "a": 3,
+        "b": 5,
+        "impulse": 23316.64,
+        "point": [
+          -5.464,
+          149.0769,
+          1.0431
+        ]
+      },
+      {
+        "t": 6.9667,
+        "a": 3,
+        "b": 6,
+        "impulse": 13525.52,
+        "point": [
+          -0.2704,
+          152.5043,
+          1.0291
+        ]
+      },
+      {
+        "t": 7.0583,
+        "a": 4,
+        "b": 6,
+        "impulse": 15183.52,
+        "point": [
+          3.5908,
+          152.119,
+          1.0444
+        ]
+      },
+      {
+        "t": 7.1083,
+        "a": 3,
+        "b": 5,
+        "impulse": 3084.51,
+        "point": [
+          -3.587,
+          152.0692,
+          1.0368
+        ]
+      },
+      {
+        "t": 7.95,
+        "a": 5,
+        "b": 6,
+        "impulse": 1020.04,
+        "point": [
+          -2.1412,
+          157.4507,
+          1.0408
+        ]
+      },
+      {
+        "t": 12.0958,
+        "a": 0,
+        "b": 2,
+        "impulse": 15148.83,
+        "point": [
+          -1.2025,
+          274.9199,
+          0.4314
+        ]
+      },
+      {
+        "t": 13.2083,
+        "a": 0,
+        "b": 2,
+        "impulse": 967.04,
+        "point": [
+          1.8784,
+          284.9399,
+          0.4359
+        ]
+      },
+      {
+        "t": 13.5042,
+        "a": 0,
+        "b": 2,
+        "impulse": 884.85,
+        "point": [
+          2.9302,
+          286.8773,
+          0.4383
+        ]
+      },
+      {
+        "t": 13.8042,
+        "a": 0,
+        "b": 2,
+        "impulse": 1232.24,
+        "point": [
+          4.216,
+          288.8136,
+          0.4394
+        ]
+      },
+      {
+        "t": 14.0417,
+        "a": 0,
+        "b": 2,
+        "impulse": 962.34,
+        "point": [
+          5.4101,
+          290.2918,
+          0.4345
+        ]
+      },
+      {
+        "t": 14.2292,
+        "a": 0,
+        "b": 2,
+        "impulse": 789.7,
+        "point": [
+          6.4601,
+          291.4394,
+          0.4312
+        ]
+      },
+      {
+        "t": 14.4167,
+        "a": 0,
+        "b": 2,
+        "impulse": 746.15,
+        "point": [
+          7.5713,
+          292.5431,
+          0.4307
+        ]
+      },
+      {
+        "t": 14.7792,
+        "a": 0,
+        "b": 2,
+        "impulse": 3310.05,
+        "point": [
+          9.8835,
+          294.5255,
+          0.4292
+        ]
+      },
+      {
+        "t": 30.6458,
+        "a": 1,
+        "b": 2,
+        "impulse": 13912.55,
+        "point": [
+          310.3565,
+          298.3492,
+          1.0226
+        ]
+      },
+      {
+        "t": 32.0,
+        "a": 1,
+        "b": 2,
+        "impulse": 1572.95,
+        "point": [
+          321.9859,
+          300.6948,
+          0.4315
+        ]
+      },
+      {
+        "t": 32.2708,
+        "a": 1,
+        "b": 2,
+        "impulse": 1003.48,
+        "point": [
+          325.2499,
+          303.0188,
+          0.4374
+        ]
+      },
+      {
+        "t": 32.5917,
+        "a": 1,
+        "b": 2,
+        "impulse": 1613.78,
+        "point": [
+          327.3586,
+          304.3814,
+          0.4391
+        ]
+      },
+      {
+        "t": 32.8625,
+        "a": 1,
+        "b": 2,
+        "impulse": 1311.27,
+        "point": [
+          329.0003,
+          305.6755,
+          0.4404
+        ]
+      },
+      {
+        "t": 33.0917,
+        "a": 1,
+        "b": 2,
+        "impulse": 1394.19,
+        "point": [
+          330.3512,
+          306.9251,
+          0.4325
+        ]
+      },
+      {
+        "t": 33.2625,
+        "a": 1,
+        "b": 2,
+        "impulse": 1593.76,
+        "point": [
+          331.3415,
+          307.9375,
+          0.4326
+        ]
+      },
+      {
+        "t": 33.4375,
+        "a": 1,
+        "b": 2,
+        "impulse": 1424.66,
+        "point": [
+          332.3222,
+          309.0189,
+          0.4291
+        ]
+      },
+      {
+        "t": 33.8,
+        "a": 1,
+        "b": 2,
+        "impulse": 2873.61,
+        "point": [
+          334.2218,
+          311.3906,
+          0.4284
+        ]
+      },
+      {
+        "t": 50.1542,
+        "a": 0,
+        "b": 2,
+        "impulse": 6820.31,
+        "point": [
+          339.2137,
+          617.0618,
+          0.431
+        ]
+      },
+      {
+        "t": 51.6833,
+        "a": 0,
+        "b": 2,
+        "impulse": 1310.65,
+        "point": [
+          344.6023,
+          628.6994,
+          0.4316
+        ]
+      },
+      {
+        "t": 51.8667,
+        "a": 0,
+        "b": 2,
+        "impulse": 1196.55,
+        "point": [
+          345.5133,
+          629.7767,
+          0.4274
+        ]
+      },
+      {
+        "t": 52.1667,
+        "a": 2,
+        "b": 11,
+        "impulse": 15752.94,
+        "point": [
+          344.7022,
+          629.1708,
+          0.1013
+        ]
+      },
+      {
+        "t": 52.2417,
+        "a": 0,
+        "b": 2,
+        "impulse": 2907.96,
+        "point": [
+          347.1558,
+          631.6567,
+          0.4305
+        ]
+      },
+      {
+        "t": 52.5167,
+        "a": 0,
+        "b": 2,
+        "impulse": 10802.18,
+        "point": [
+          354.4004,
+          637.4936,
+          0.429
+        ]
+      },
+      {
+        "t": 53.0583,
+        "a": 2,
+        "b": 12,
+        "impulse": 14473.47,
+        "point": [
+          351.4172,
+          635.0257,
+          0.1074
+        ]
+      }
+    ],
+    "passbys": [
+      {
+        "t": 6.15,
+        "body": 5,
+        "distance_m": 14.664
+      },
+      {
+        "t": 6.2667,
+        "body": 6,
+        "distance_m": 14.501
+      },
+      {
+        "t": 24.2667,
+        "body": 7,
+        "distance_m": 13.06
+      },
+      {
+        "t": 24.375,
+        "body": 8,
+        "distance_m": 12.553
+      },
+      {
+        "t": 43.1833,
+        "body": 9,
+        "distance_m": 12.433
+      },
+      {
+        "t": 43.2917,
+        "body": 10,
+        "distance_m": 12.063
+      },
+      {
+        "t": 46.1667,
+        "body": 12,
+        "distance_m": 8.217
+      },
+      {
+        "t": 46.7833,
+        "body": 11,
+        "distance_m": 9.915
+      },
+      {
+        "t": 52.1667,
+        "body": 11,
+        "distance_m": 9.782
+      },
+      {
+        "t": 53.0583,
+        "body": 12,
+        "distance_m": 9.418
+      }
+    ],
+    "rollover_ranges": [
+      {
+        "body": 11,
+        "start": 52.3167,
+        "end": 64.0083,
+        "max_attitude_rad": 6.410506
+      },
+      {
+        "body": 12,
+        "start": 53.2583,
+        "end": 64.0083,
+        "max_attitude_rad": 3.298745
+      }
+    ],
+    "sounded_collision_events": [
+      {
+        "t": 6.5292,
+        "a": 3,
+        "b": 5,
+        "impulse": 23316.64,
+        "point": [
+          -5.464,
+          149.0769,
+          1.0431
+        ]
+      },
+      {
+        "t": 6.9667,
+        "a": 3,
+        "b": 6,
+        "impulse": 13525.52,
+        "point": [
+          -0.2704,
+          152.5043,
+          1.0291
+        ]
+      },
+      {
+        "t": 7.0583,
+        "a": 4,
+        "b": 6,
+        "impulse": 15183.52,
+        "point": [
+          3.5908,
+          152.119,
+          1.0444
+        ]
+      },
+      {
+        "t": 7.1083,
+        "a": 3,
+        "b": 5,
+        "impulse": 3084.51,
+        "point": [
+          -3.587,
+          152.0692,
+          1.0368
+        ]
+      },
+      {
+        "t": 7.95,
+        "a": 5,
+        "b": 6,
+        "impulse": 1020.04,
+        "point": [
+          -2.1412,
+          157.4507,
+          1.0408
+        ]
+      },
+      {
+        "t": 12.0958,
+        "a": 0,
+        "b": 2,
+        "impulse": 15148.83,
+        "point": [
+          -1.2025,
+          274.9199,
+          0.4314
+        ]
+      },
+      {
+        "t": 30.6458,
+        "a": 1,
+        "b": 2,
+        "impulse": 13912.55,
+        "point": [
+          310.3565,
+          298.3492,
+          1.0226
+        ]
+      },
+      {
+        "t": 52.1667,
+        "a": 2,
+        "b": 11,
+        "impulse": 15752.94,
+        "point": [
+          344.7022,
+          629.1708,
+          0.1013
+        ]
+      },
+      {
+        "t": 52.5167,
+        "a": 0,
+        "b": 2,
+        "impulse": 10802.18,
+        "point": [
+          354.4004,
+          637.4936,
+          0.429
+        ]
+      },
+      {
+        "t": 53.0583,
+        "a": 2,
+        "b": 12,
+        "impulse": 14473.47,
+        "point": [
+          351.4172,
+          635.0257,
+          0.1074
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "schema": "switchyard-sound-timeline-v1",
+    "title": "双索·十字封锁",
+    "duration_seconds": 64.0,
+    "frame_rate": 24,
+    "total_frames": 1536,
+    "sample_rate": 48000,
+    "seed": 271217,
+    "mix": {
+      "target_lufs": -16.0,
+      "target_true_peak_dbtp": -1.5,
+      "target_lra_lu": 11.0,
+      "cabin_windows": [],
+      "duck_windows": [
+        {
+          "start": 5.84,
+          "end": 6.0,
+          "gain_db": -12.0,
+          "fade_in": 0.11,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 6.3292,
+          "end": 6.5292,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 6.7667,
+          "end": 6.9667,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 6.8583,
+          "end": 7.0583,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 6.9083,
+          "end": 7.1083,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 7.75,
+          "end": 7.95,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 11.895800000000001,
+          "end": 12.0958,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 26.792,
+          "end": 28.708,
+          "gain_db": -5.8,
+          "fade_in": 0.19,
+          "fade_out": 0.19,
+          "stems": [
+            "tow",
+            "vehicles",
+            "ambience",
+            "effects",
+            "h3"
+          ]
+        },
+        {
+          "start": 30.445800000000002,
+          "end": 30.6458,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 34.06083,
+          "end": 34.22083,
+          "gain_db": -11.43603861251345,
+          "fade_in": 0.11,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 34.48375,
+          "end": 34.64375,
+          "gain_db": -11.058967739236758,
+          "fade_in": 0.11,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 41.667,
+          "end": 43.5,
+          "gain_db": -10.5,
+          "fade_in": 0.19,
+          "fade_out": 0.19,
+          "stems": [
+            "tow",
+            "vehicles",
+            "ambience",
+            "effects",
+            "h3"
+          ]
+        },
+        {
+          "start": 44.0,
+          "end": 45.75,
+          "gain_db": -5.0,
+          "fade_in": 0.19,
+          "fade_out": 0.19,
+          "stems": [
+            "tow",
+            "vehicles",
+            "ambience",
+            "effects",
+            "h3"
+          ]
+        },
+        {
+          "start": 51.966699999999996,
+          "end": 52.1667,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 52.025420000000004,
+          "end": 52.18542,
+          "gain_db": -11.214689692568303,
+          "fade_in": 0.11,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 52.1367,
+          "end": 52.3167,
+          "gain_db": -12.0,
+          "fade_in": 0.13,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 52.3167,
+          "end": 52.5167,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 52.8583,
+          "end": 53.0583,
+          "gain_db": -12.0,
+          "fade_in": 0.15,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        },
+        {
+          "start": 53.0783,
+          "end": 53.2583,
+          "gain_db": -12.0,
+          "fade_in": 0.13,
+          "fade_out": 0.008,
+          "stems": [
+            "ambience",
+            "vehicles",
+            "tow",
+            "effects",
+            "score",
+            "h3"
+          ]
+        }
+      ]
+    },
+    "score": {
+      "root_midi": 38,
+      "motif_intervals": [
+        0,
+        3,
+        7,
+        5,
+        10,
+        7,
+        3,
+        5
+      ],
+      "sections": [
+        {
+          "start": 0.0,
+          "end": 8.0,
+          "energy": [
+            0.38,
+            0.6
+          ],
+          "bpm": [
+            82,
+            98
+          ],
+          "transpose": 0
+        },
+        {
+          "start": 8.0,
+          "end": 20.0,
+          "energy": [
+            0.58,
+            0.82
+          ],
+          "bpm": [
+            102,
+            126
+          ],
+          "transpose": 2
+        },
+        {
+          "start": 20.0,
+          "end": 34.0,
+          "energy": [
+            0.78,
+            1.0
+          ],
+          "bpm": [
+            126,
+            154
+          ],
+          "transpose": 0
+        },
+        {
+          "start": 34.0,
+          "end": 47.0,
+          "energy": [
+            0.72,
+            0.94
+          ],
+          "bpm": [
+            118,
+            150
+          ],
+          "transpose": -2
+        },
+        {
+          "start": 47.0,
+          "end": 58.0,
+          "energy": [
+            0.9,
+            1.0
+          ],
+          "bpm": [
+            142,
+            164
+          ],
+          "transpose": 5
+        },
+        {
+          "start": 58.0,
+          "end": 64.0,
+          "energy": [
+            0.74,
+            0.18
+          ],
+          "bpm": [
+            128,
+            66
+          ],
+          "transpose": 0
+        }
+      ],
+      "accent_times": [
+        0.35,
+        6.5292,
+        6.9667,
+        7.0583,
+        7.1083,
+        7.95,
+        10.175,
+        12.0958,
+        13.8917,
+        29.2667,
+        30.6458,
+        32.925,
+        37.7417,
+        48.1167,
+        52.1667,
+        52.5167,
+        53.0583,
+        53.125,
+        55.6333
+      ]
+    },
+    "events": [
+      {
+        "id": "blue-engine",
+        "kind": "engine",
+        "start": 0.0,
+        "end": 64.0,
+        "gain_db": -7.1,
+        "character": "blue",
+        "key_times": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          6.5292,
+          6.9667,
+          7.0,
+          7.0583,
+          7.1083,
+          7.5,
+          7.95,
+          8.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.0958,
+          12.5,
+          13.0,
+          13.2083,
+          13.5,
+          13.5042,
+          13.8042,
+          14.0,
+          14.0417,
+          14.2292,
+          14.4167,
+          14.5,
+          14.7792,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          17.0,
+          17.5,
+          18.0,
+          18.5,
+          19.0,
+          19.5,
+          20.0,
+          20.5,
+          21.0,
+          21.5,
+          22.0,
+          22.5,
+          23.0,
+          23.5,
+          24.0,
+          24.5,
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          30.6458,
+          31.0,
+          31.5,
+          32.0,
+          32.2708,
+          32.5,
+          32.5917,
+          32.8625,
+          33.0,
+          33.0917,
+          33.2625,
+          33.4375,
+          33.5,
+          33.8,
+          34.0,
+          34.5,
+          35.0,
+          35.5,
+          36.0,
+          36.5,
+          37.0,
+          37.5,
+          38.0,
+          38.5,
+          39.0,
+          39.5,
+          40.0,
+          40.5,
+          41.0,
+          41.5,
+          42.0,
+          42.5,
+          43.0,
+          43.5,
+          44.0,
+          44.5,
+          45.0,
+          45.5,
+          46.0,
+          46.5,
+          47.0,
+          47.5,
+          48.0,
+          48.5,
+          49.0,
+          49.5,
+          50.0,
+          50.1542,
+          50.5,
+          51.0,
+          51.5,
+          51.6833,
+          51.8667,
+          52.0,
+          52.1667,
+          52.2417,
+          52.5,
+          52.5167,
+          53.0,
+          53.0583,
+          53.5,
+          54.0,
+          54.5,
+          55.0,
+          55.5,
+          56.0,
+          56.5,
+          57.0,
+          57.5,
+          58.0,
+          58.5,
+          59.0,
+          59.5,
+          60.0,
+          60.5,
+          61.0,
+          61.5,
+          62.0,
+          62.5,
+          63.0,
+          63.5,
+          64.0
+        ],
+        "base_hz": [
+          90.64,
+          94.94539,
+          98.24106,
+          100.28002,
+          101.54504,
+          102.35865,
+          102.83526,
+          102.9889,
+          102.96553,
+          102.95474,
+          103.0988,
+          103.34565,
+          103.59289,
+          103.74231,
+          103.74764,
+          103.84911,
+          103.86061,
+          103.88205,
+          103.89832,
+          103.48844,
+          101.15591,
+          100.72091,
+          94.69245,
+          87.58647,
+          81.24744,
+          76.3921,
+          82.80084,
+          75.84742,
+          74.05883,
+          72.20792,
+          72.00944,
+          71.01002,
+          70.25408,
+          69.77616,
+          68.77022,
+          68.74729,
+          65.84786,
+          63.01441,
+          62.55872,
+          61.90118,
+          62.67404,
+          63.04561,
+          62.99219,
+          62.71004,
+          63.36667,
+          63.70799,
+          64.2242,
+          64.5169,
+          64.77722,
+          67.37858,
+          70.94212,
+          75.78302,
+          81.38237,
+          86.3509,
+          91.04914,
+          95.32967,
+          98.07338,
+          100.15595,
+          101.6506,
+          102.51686,
+          102.90931,
+          102.99832,
+          103.06155,
+          103.2141,
+          103.32835,
+          103.33277,
+          102.66902,
+          100.06806,
+          94.24658,
+          87.26387,
+          81.03126,
+          76.23592,
+          83.57618,
+          76.05685,
+          72.6731,
+          72.00652,
+          70.57811,
+          69.48863,
+          69.38217,
+          69.54881,
+          69.64458,
+          69.80893,
+          69.90724,
+          69.53813,
+          69.75458,
+          69.76159,
+          69.72555,
+          69.64783,
+          69.79907,
+          69.76865,
+          70.31957,
+          70.8471,
+          71.01325,
+          71.05886,
+          71.14142,
+          68.68614,
+          73.13935,
+          77.03028,
+          81.82336,
+          86.42541,
+          91.20871,
+          95.65809,
+          98.50778,
+          100.20517,
+          101.13226,
+          101.89324,
+          102.71239,
+          103.42936,
+          103.90285,
+          104.17564,
+          104.59719,
+          104.29138,
+          102.38281,
+          98.62381,
+          92.16551,
+          85.25662,
+          79.38278,
+          75.09989,
+          80.48076,
+          75.38073,
+          73.75114,
+          72.23638,
+          71.84721,
+          70.89367,
+          69.27668,
+          63.44882,
+          61.67782,
+          61.54841,
+          61.86518,
+          62.0488,
+          62.10802,
+          61.16579,
+          61.10552,
+          62.28601,
+          62.57479,
+          62.94536,
+          66.50339,
+          70.61535,
+          72.73972,
+          75.73072,
+          80.792,
+          83.64139,
+          88.3421,
+          93.76563,
+          98.78212,
+          102.18678,
+          104.74396,
+          106.56781,
+          107.86493,
+          108.49826,
+          108.19813,
+          107.93544,
+          107.76542,
+          107.71393,
+          108.06077,
+          108.95509,
+          109.08013
+        ],
+        "presence": [
+          0.84294,
+          0.90382,
+          0.95042,
+          0.97925,
+          0.99714,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99164,
+          0.98549,
+          0.90024,
+          0.79976,
+          0.71013,
+          0.64147,
+          0.73209,
+          0.63377,
+          0.60848,
+          0.58231,
+          0.5795,
+          0.56537,
+          0.55468,
+          0.54792,
+          0.5337,
+          0.53337,
+          0.49237,
+          0.45231,
+          0.44586,
+          0.43657,
+          0.44749,
+          0.45275,
+          0.45199,
+          0.448,
+          0.45729,
+          0.46212,
+          0.46941,
+          0.47355,
+          0.47723,
+          0.51402,
+          0.56441,
+          0.63286,
+          0.71204,
+          0.78229,
+          0.84873,
+          0.90925,
+          0.94805,
+          0.9775,
+          0.99863,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.97626,
+          0.89394,
+          0.7952,
+          0.70707,
+          0.63926,
+          0.74306,
+          0.63673,
+          0.58888,
+          0.57946,
+          0.55926,
+          0.54386,
+          0.54235,
+          0.54471,
+          0.54606,
+          0.54838,
+          0.54977,
+          0.54456,
+          0.54762,
+          0.54771,
+          0.54721,
+          0.54611,
+          0.54824,
+          0.54781,
+          0.5556,
+          0.56306,
+          0.56541,
+          0.56606,
+          0.56723,
+          0.53251,
+          0.59548,
+          0.6505,
+          0.71827,
+          0.78335,
+          0.85098,
+          0.9139,
+          0.95419,
+          0.9782,
+          0.9913,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.95583,
+          0.86451,
+          0.76682,
+          0.68376,
+          0.6232,
+          0.69929,
+          0.62717,
+          0.60413,
+          0.58271,
+          0.57721,
+          0.56372,
+          0.54086,
+          0.45845,
+          0.43341,
+          0.43158,
+          0.43606,
+          0.43865,
+          0.43949,
+          0.42617,
+          0.42532,
+          0.44201,
+          0.44609,
+          0.45133,
+          0.50164,
+          0.55979,
+          0.58983,
+          0.63212,
+          0.70369,
+          0.74398,
+          0.81045,
+          0.88714,
+          0.95807,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pan": [
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62,
+          0.62
+        ],
+        "shift_times": [
+          {
+            "time": 8.24,
+            "kind": "up",
+            "amount": 0.12
+          },
+          {
+            "time": 11.485,
+            "kind": "down",
+            "amount": 0.15
+          },
+          {
+            "time": 13.219999999999999,
+            "kind": "up",
+            "amount": 0.1
+          },
+          {
+            "time": 16.785,
+            "kind": "down",
+            "amount": 0.175
+          },
+          {
+            "time": 29.276699999999998,
+            "kind": "down",
+            "amount": 0.2
+          },
+          {
+            "time": 30.3017,
+            "kind": "down",
+            "amount": 0.15
+          },
+          {
+            "time": 35.835,
+            "kind": "down",
+            "amount": 0.175
+          },
+          {
+            "time": 47.300000000000004,
+            "kind": "up",
+            "amount": 0.13
+          },
+          {
+            "time": 49.31,
+            "kind": "down",
+            "amount": 0.2
+          }
+        ]
+      },
+      {
+        "id": "continuous-city",
+        "kind": "city_ambience",
+        "start": 0.0,
+        "end": 64.0,
+        "gain_db": -14.5
+      },
+      {
+        "id": "gold-engine",
+        "kind": "engine",
+        "start": 0.0,
+        "end": 64.0,
+        "gain_db": -6.7,
+        "character": "yellow",
+        "key_times": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          6.5292,
+          6.9667,
+          7.0,
+          7.0583,
+          7.1083,
+          7.5,
+          7.95,
+          8.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.0958,
+          12.5,
+          13.0,
+          13.2083,
+          13.5,
+          13.5042,
+          13.8042,
+          14.0,
+          14.0417,
+          14.2292,
+          14.4167,
+          14.5,
+          14.7792,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          17.0,
+          17.5,
+          18.0,
+          18.5,
+          19.0,
+          19.5,
+          20.0,
+          20.5,
+          21.0,
+          21.5,
+          22.0,
+          22.5,
+          23.0,
+          23.5,
+          24.0,
+          24.5,
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          30.6458,
+          31.0,
+          31.5,
+          32.0,
+          32.2708,
+          32.5,
+          32.5917,
+          32.8625,
+          33.0,
+          33.0917,
+          33.2625,
+          33.4375,
+          33.5,
+          33.8,
+          34.0,
+          34.5,
+          35.0,
+          35.5,
+          36.0,
+          36.5,
+          37.0,
+          37.5,
+          38.0,
+          38.5,
+          39.0,
+          39.5,
+          40.0,
+          40.5,
+          41.0,
+          41.5,
+          42.0,
+          42.5,
+          43.0,
+          43.5,
+          44.0,
+          44.5,
+          45.0,
+          45.5,
+          46.0,
+          46.5,
+          47.0,
+          47.5,
+          48.0,
+          48.5,
+          49.0,
+          49.5,
+          50.0,
+          50.1542,
+          50.5,
+          51.0,
+          51.5,
+          51.6833,
+          51.8667,
+          52.0,
+          52.1667,
+          52.2417,
+          52.5,
+          52.5167,
+          53.0,
+          53.0583,
+          53.5,
+          54.0,
+          54.5,
+          55.0,
+          55.5,
+          56.0,
+          56.5,
+          57.0,
+          57.5,
+          58.0,
+          58.5,
+          59.0,
+          59.5,
+          60.0,
+          60.5,
+          61.0,
+          61.5,
+          62.0,
+          62.5,
+          63.0,
+          63.5,
+          64.0
+        ],
+        "base_hz": [
+          94.125,
+          98.78227,
+          102.3473,
+          104.5529,
+          105.92132,
+          106.80143,
+          107.31699,
+          107.48319,
+          107.45791,
+          107.44624,
+          107.60207,
+          107.86909,
+          108.13654,
+          108.29818,
+          108.30394,
+          108.4137,
+          108.42614,
+          108.44933,
+          108.46694,
+          108.02355,
+          105.50038,
+          105.02983,
+          98.50866,
+          90.8219,
+          83.96478,
+          78.71261,
+          85.73702,
+          78.54274,
+          74.91049,
+          73.0297,
+          72.85844,
+          70.83559,
+          70.8496,
+          71.10869,
+          71.42727,
+          71.43556,
+          71.67571,
+          71.46702,
+          71.5532,
+          71.50701,
+          71.52938,
+          71.53154,
+          71.61956,
+          71.65129,
+          72.06476,
+          72.6865,
+          72.88547,
+          72.94773,
+          72.88934,
+          69.61166,
+          73.6393,
+          77.79673,
+          82.84566,
+          87.7921,
+          92.79407,
+          97.98683,
+          101.80716,
+          104.06365,
+          105.35722,
+          106.273,
+          106.96632,
+          107.94864,
+          108.94515,
+          109.35738,
+          109.14591,
+          108.50322,
+          107.24885,
+          104.28548,
+          98.01409,
+          90.469,
+          83.7297,
+          78.54328,
+          84.5744,
+          78.42056,
+          76.63,
+          76.07351,
+          74.61945,
+          73.24283,
+          72.07899,
+          71.28387,
+          70.37124,
+          69.78876,
+          66.79259,
+          64.84802,
+          63.90855,
+          63.56256,
+          64.40029,
+          64.7188,
+          64.84851,
+          64.56142,
+          64.94063,
+          65.03121,
+          65.3415,
+          65.7507,
+          66.44188,
+          69.48785,
+          73.92035,
+          79.13322,
+          85.37206,
+          90.93702,
+          96.26916,
+          100.49322,
+          103.59915,
+          105.35776,
+          106.32,
+          106.79712,
+          107.03183,
+          107.26229,
+          107.54591,
+          107.89048,
+          108.54204,
+          108.43698,
+          106.59784,
+          102.68415,
+          95.75138,
+          88.29427,
+          81.94542,
+          77.31408,
+          84.22753,
+          77.46288,
+          74.15361,
+          72.79561,
+          72.6116,
+          70.99763,
+          71.44801,
+          71.94719,
+          72.04094,
+          71.93251,
+          71.79816,
+          71.70907,
+          71.86784,
+          73.99972,
+          73.95036,
+          73.74117,
+          73.66877,
+          76.57167,
+          78.5016,
+          79.25712,
+          79.48082,
+          81.77999,
+          76.69061,
+          83.71629,
+          87.71978,
+          92.37476,
+          97.99488,
+          104.71421,
+          108.9752,
+          110.63399,
+          111.17762,
+          112.31027,
+          115.3714,
+          116.56175,
+          116.93878,
+          117.05653,
+          114.81896,
+          114.70897,
+          114.46888
+        ],
+        "presence": [
+          0.84294,
+          0.90382,
+          0.95042,
+          0.97925,
+          0.99714,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99164,
+          0.98549,
+          0.90024,
+          0.79976,
+          0.71013,
+          0.64147,
+          0.73329,
+          0.63925,
+          0.59177,
+          0.56719,
+          0.56495,
+          0.5385,
+          0.53869,
+          0.54207,
+          0.54624,
+          0.54635,
+          0.54949,
+          0.54676,
+          0.54788,
+          0.54728,
+          0.54757,
+          0.5476,
+          0.54875,
+          0.54917,
+          0.55457,
+          0.5627,
+          0.5653,
+          0.56611,
+          0.56535,
+          0.52251,
+          0.57515,
+          0.6295,
+          0.6955,
+          0.76016,
+          0.82554,
+          0.89342,
+          0.94336,
+          0.97286,
+          0.98977,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.97576,
+          0.89378,
+          0.79515,
+          0.70705,
+          0.63926,
+          0.7181,
+          0.63765,
+          0.61425,
+          0.60697,
+          0.58797,
+          0.56997,
+          0.55476,
+          0.54436,
+          0.53243,
+          0.52482,
+          0.48565,
+          0.46024,
+          0.44795,
+          0.44343,
+          0.45438,
+          0.45855,
+          0.46024,
+          0.45649,
+          0.46145,
+          0.46263,
+          0.46669,
+          0.47204,
+          0.48107,
+          0.52089,
+          0.57883,
+          0.64697,
+          0.72852,
+          0.80127,
+          0.87097,
+          0.92619,
+          0.96679,
+          0.98977,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.95483,
+          0.8642,
+          0.76672,
+          0.68373,
+          0.62319,
+          0.71356,
+          0.62514,
+          0.58188,
+          0.56413,
+          0.56172,
+          0.54062,
+          0.54651,
+          0.55304,
+          0.55426,
+          0.55284,
+          0.55109,
+          0.54992,
+          0.552,
+          0.57987,
+          0.57922,
+          0.57649,
+          0.57554,
+          0.61349,
+          0.63871,
+          0.64859,
+          0.65151,
+          0.68157,
+          0.61504,
+          0.70688,
+          0.75921,
+          0.82006,
+          0.89353,
+          0.98136,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pan": [
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62,
+          -0.62
+        ],
+        "shift_times": [
+          {
+            "time": 8.15,
+            "kind": "up",
+            "amount": 0.12
+          },
+          {
+            "time": 11.375,
+            "kind": "down",
+            "amount": 0.15
+          },
+          {
+            "time": 13.1,
+            "kind": "up",
+            "amount": 0.1
+          },
+          {
+            "time": 16.675,
+            "kind": "down",
+            "amount": 0.175
+          },
+          {
+            "time": 29.1667,
+            "kind": "down",
+            "amount": 0.2
+          },
+          {
+            "time": 30.1917,
+            "kind": "down",
+            "amount": 0.15
+          },
+          {
+            "time": 35.725,
+            "kind": "down",
+            "amount": 0.175
+          },
+          {
+            "time": 47.2,
+            "kind": "up",
+            "amount": 0.13
+          },
+          {
+            "time": 49.2,
+            "kind": "down",
+            "amount": 0.2
+          }
+        ]
+      },
+      {
+        "id": "physical-vault-and-cables",
+        "kind": "tow_system",
+        "start": 0.0,
+        "end": 64.0,
+        "gain_db": -12.1,
+        "key_times": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          6.5292,
+          6.9667,
+          7.0,
+          7.0583,
+          7.1083,
+          7.5,
+          7.95,
+          8.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.0958,
+          12.5,
+          13.0,
+          13.2083,
+          13.5,
+          13.5042,
+          13.8042,
+          14.0,
+          14.0417,
+          14.2292,
+          14.4167,
+          14.5,
+          14.7792,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          17.0,
+          17.5,
+          18.0,
+          18.5,
+          19.0,
+          19.5,
+          20.0,
+          20.5,
+          21.0,
+          21.5,
+          22.0,
+          22.5,
+          23.0,
+          23.5,
+          24.0,
+          24.5,
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          30.6458,
+          31.0,
+          31.5,
+          32.0,
+          32.2708,
+          32.5,
+          32.5917,
+          32.8625,
+          33.0,
+          33.0917,
+          33.2625,
+          33.4375,
+          33.5,
+          33.8,
+          34.0,
+          34.5,
+          35.0,
+          35.5,
+          36.0,
+          36.5,
+          37.0,
+          37.5,
+          38.0,
+          38.5,
+          39.0,
+          39.5,
+          40.0,
+          40.5,
+          41.0,
+          41.5,
+          42.0,
+          42.5,
+          43.0,
+          43.5,
+          44.0,
+          44.5,
+          45.0,
+          45.5,
+          46.0,
+          46.5,
+          47.0,
+          47.5,
+          48.0,
+          48.5,
+          49.0,
+          49.5,
+          50.0,
+          50.1542,
+          50.5,
+          51.0,
+          51.5,
+          51.6833,
+          51.8667,
+          52.0,
+          52.1667,
+          52.2417,
+          52.5,
+          52.5167,
+          53.0,
+          53.0583,
+          53.5,
+          54.0,
+          54.5,
+          55.0,
+          55.5,
+          56.0,
+          56.5,
+          57.0,
+          57.5,
+          58.0,
+          58.5,
+          59.0,
+          59.5,
+          60.0,
+          60.5,
+          61.0,
+          61.5,
+          62.0,
+          62.5,
+          63.0,
+          63.5,
+          64.0
+        ],
+        "speed": [
+          0.68333,
+          0.75632,
+          0.81374,
+          0.84538,
+          0.86479,
+          0.87528,
+          0.88096,
+          0.88604,
+          0.89221,
+          0.89841,
+          0.90182,
+          0.90132,
+          0.89751,
+          0.89225,
+          0.89194,
+          0.88656,
+          0.88606,
+          0.88515,
+          0.88432,
+          0.87501,
+          0.84952,
+          0.84624,
+          0.81354,
+          0.78084,
+          0.74814,
+          0.71544,
+          0.50053,
+          0.43298,
+          0.366,
+          0.32381,
+          0.31585,
+          0.29729,
+          0.26998,
+          0.25848,
+          0.24622,
+          0.24609,
+          0.24882,
+          0.26362,
+          0.2661,
+          0.27275,
+          0.27228,
+          0.27222,
+          0.27734,
+          0.28316,
+          0.28687,
+          0.2868,
+          0.2837,
+          0.28005,
+          0.27779,
+          0.31784,
+          0.36396,
+          0.44895,
+          0.52612,
+          0.60596,
+          0.68524,
+          0.76108,
+          0.81791,
+          0.85198,
+          0.87184,
+          0.8828,
+          0.88877,
+          0.88911,
+          0.88268,
+          0.87393,
+          0.86762,
+          0.8671,
+          0.86772,
+          0.84374,
+          0.81104,
+          0.77834,
+          0.74564,
+          0.71294,
+          0.51048,
+          0.44006,
+          0.37221,
+          0.3564,
+          0.32544,
+          0.29379,
+          0.26512,
+          0.252,
+          0.24459,
+          0.24271,
+          0.25001,
+          0.26132,
+          0.26618,
+          0.27147,
+          0.27159,
+          0.27182,
+          0.27613,
+          0.28147,
+          0.28551,
+          0.28663,
+          0.28563,
+          0.2825,
+          0.28034,
+          0.325,
+          0.3842,
+          0.47116,
+          0.54667,
+          0.62582,
+          0.70403,
+          0.77737,
+          0.8236,
+          0.85256,
+          0.87299,
+          0.88694,
+          0.89438,
+          0.89591,
+          0.89301,
+          0.88711,
+          0.87345,
+          0.86464,
+          0.86128,
+          0.83171,
+          0.79901,
+          0.76631,
+          0.73361,
+          0.70091,
+          0.47896,
+          0.41383,
+          0.35197,
+          0.30488,
+          0.29162,
+          0.27647,
+          0.24847,
+          0.25874,
+          0.26852,
+          0.27232,
+          0.27414,
+          0.27799,
+          0.36456,
+          0.35511,
+          0.35585,
+          0.34754,
+          0.34544,
+          0.39684,
+          0.39468,
+          0.37332,
+          0.35096,
+          0.34967,
+          0.4745,
+          0.55488,
+          0.63846,
+          0.71353,
+          0.7851,
+          0.85247,
+          0.90269,
+          0.93786,
+          0.96458,
+          0.98172,
+          0.97831,
+          0.97333,
+          0.96912,
+          0.9651,
+          0.97464,
+          0.97684,
+          0.98051
+        ],
+        "pan": [
+          0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          -0.00051,
+          -0.0061,
+          -0.07484,
+          -0.20423,
+          -0.23643,
+          -0.32599,
+          -0.43569,
+          -0.48564,
+          -0.56095,
+          -0.56217,
+          -0.64346,
+          -0.68003,
+          -0.68684,
+          -0.71508,
+          -0.75392,
+          -0.77437,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.58079,
+          -0.065,
+          0.22232,
+          0.16506,
+          0.12368,
+          0.10377,
+          0.04855,
+          -0.05362,
+          -0.18542,
+          -0.26961,
+          -0.34414,
+          -0.37194,
+          -0.43766,
+          -0.45448,
+          -0.4575,
+          -0.44914,
+          -0.42447,
+          -0.41312,
+          -0.35515,
+          -0.3162,
+          -0.21251,
+          -0.0986,
+          -0.00888,
+          0.05386,
+          0.09165,
+          0.10966,
+          0.10978,
+          0.09717,
+          0.09107,
+          0.07339,
+          0.03888,
+          -0.00675,
+          -0.04774,
+          -0.0789,
+          -0.09454,
+          -0.09268,
+          -0.07913,
+          -0.06118,
+          -0.04328,
+          -0.02755,
+          -0.01552,
+          -0.00736,
+          -0.00303,
+          -0.00262,
+          -0.005,
+          -0.00852,
+          -0.01208,
+          -0.01531,
+          -0.0094,
+          -0.03256,
+          -0.12522,
+          -0.27436,
+          -0.32901,
+          -0.41045,
+          -0.53844,
+          -0.66808,
+          -0.70027,
+          -0.72944,
+          -0.75384,
+          -0.78844,
+          -0.79606,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.79273,
+          -0.77742,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8
+        ]
+      },
+      {
+        "id": "physical-drift-00",
+        "kind": "tire_drift",
+        "start": 0.0333,
+        "end": 0.8633,
+        "gain_db": -8.0,
+        "pan": [
+          -0.62,
+          0.56
+        ]
+      },
+      {
+        "id": "wet-road-speed",
+        "kind": "wet_spray",
+        "start": 0.2,
+        "end": 63.1,
+        "gain_db": -15.0,
+        "pan": [
+          -0.35,
+          0.34
+        ]
+      },
+      {
+        "id": "cable-load-00",
+        "kind": "cable_strain",
+        "start": 0.35,
+        "gain_db": -3.181527009969991,
+        "pan": -8.441412078433459e-21,
+        "size": 0.8591564227567521
+      },
+      {
+        "id": "physical-police-sirens",
+        "kind": "siren",
+        "start": 0.5,
+        "end": 54.11666666666667,
+        "gain_db": -20.5,
+        "tone": 1,
+        "pan_times": [
+          0.5,
+          27.308333333333334,
+          54.11666666666667
+        ],
+        "pan": [
+          -0.68,
+          0.38,
+          -0.5
+        ],
+        "presence_times": [
+          0.5,
+          27.308333333333334,
+          54.11666666666667
+        ],
+        "presence": [
+          0.08,
+          0.42,
+          0.04
+        ],
+        "activity_windows": [
+          [
+            0.5,
+            1.65
+          ],
+          [
+            4.4,
+            5.55
+          ],
+          [
+            8.3,
+            9.45
+          ],
+          [
+            12.2,
+            13.35
+          ],
+          [
+            16.1,
+            17.25
+          ],
+          [
+            20.0,
+            21.15
+          ],
+          [
+            23.9,
+            25.05
+          ],
+          [
+            27.8,
+            28.95
+          ],
+          [
+            31.7,
+            32.85
+          ],
+          [
+            35.6,
+            36.75
+          ],
+          [
+            39.5,
+            40.65
+          ],
+          [
+            43.4,
+            44.55
+          ],
+          [
+            47.3,
+            48.45
+          ],
+          [
+            51.2,
+            52.35
+          ]
+        ]
+      },
+      {
+        "id": "physical-police-sirens-distant",
+        "kind": "siren",
+        "start": 0.5,
+        "end": 54.11666666666667,
+        "gain_db": -26.0,
+        "tone": 0,
+        "pan_times": [
+          0.5,
+          27.308333333333334,
+          54.11666666666667
+        ],
+        "pan": [
+          0.58,
+          -0.3,
+          0.46
+        ],
+        "presence_times": [
+          0.5,
+          27.308333333333334,
+          54.11666666666667
+        ],
+        "presence": [
+          0.1,
+          0.3,
+          0.06
+        ],
+        "activity_windows": [
+          [
+            2.35,
+            3.8
+          ],
+          [
+            6.25,
+            7.7
+          ],
+          [
+            10.15,
+            11.6
+          ],
+          [
+            14.05,
+            15.5
+          ],
+          [
+            17.95,
+            19.4
+          ],
+          [
+            21.85,
+            23.3
+          ],
+          [
+            25.75,
+            27.2
+          ],
+          [
+            29.65,
+            31.1
+          ],
+          [
+            33.55,
+            35.0
+          ],
+          [
+            37.45,
+            38.9
+          ],
+          [
+            41.35,
+            42.8
+          ],
+          [
+            45.25,
+            46.7
+          ],
+          [
+            49.15,
+            50.6
+          ],
+          [
+            53.05,
+            54.117
+          ]
+        ]
+      },
+      {
+        "id": "physical-drift-01",
+        "kind": "tire_drift",
+        "start": 3.3417,
+        "end": 4.1217,
+        "gain_db": -8.0,
+        "pan": [
+          -0.62,
+          0.56
+        ]
+      },
+      {
+        "id": "physical-passby-00",
+        "kind": "vehicle_passby",
+        "start": 5.45835,
+        "end": 6.95835,
+        "closest": 6.20835,
+        "gain_db": -6.0,
+        "count": 2,
+        "character": 0,
+        "pan": [
+          -0.92,
+          0.92
+        ]
+      },
+      {
+        "id": "breakaway-000-street-prop-00",
+        "start": 6.0,
+        "pan": -0.33636363636363636,
+        "strength": 1.0,
+        "count": 28,
+        "material": "street-prop",
+        "gain_db": -2.5,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "physical-crash-00",
+        "kind": "crash",
+        "start": 6.5292,
+        "gain_db": -1.7999999999999998,
+        "pan": -0.49672727272727274,
+        "mass": 1.0,
+        "glass": true,
+        "style": "crush"
+      },
+      {
+        "id": "physical-fold-00",
+        "kind": "body_fold",
+        "start": 6.6192,
+        "gain_db": -6.0,
+        "pan": -0.49672727272727274,
+        "size": 1.0
+      },
+      {
+        "id": "physical-drift-02",
+        "kind": "tire_drift",
+        "start": 6.6417,
+        "end": 8.03,
+        "gain_db": -8.0,
+        "pan": [
+          -0.62,
+          0.56
+        ]
+      },
+      {
+        "id": "physical-debris-00",
+        "kind": "debris_field",
+        "start": 6.6492,
+        "end": 8.1792,
+        "gain_db": -10.0,
+        "pan": [
+          -0.7967272727272727,
+          -0.19672727272727275
+        ]
+      },
+      {
+        "id": "breakaway-001-metal-01",
+        "start": 6.96667,
+        "pan": 0.38863636363636367,
+        "strength": 0.49327429678887086,
+        "count": 8,
+        "material": "metal",
+        "gain_db": -3.7668142580278228,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "physical-crash-01",
+        "kind": "crash",
+        "start": 6.9667,
+        "gain_db": -1.931103539042509,
+        "pan": -0.02458181818181818,
+        "mass": 0.8688964609574907,
+        "glass": true,
+        "style": "chain"
+      },
+      {
+        "id": "physical-crash-02",
+        "kind": "crash",
+        "start": 7.0583,
+        "gain_db": -1.9061707313498142,
+        "pan": 0.32643636363636364,
+        "mass": 0.8938292686501856,
+        "glass": true,
+        "style": "chain"
+      },
+      {
+        "id": "physical-debris-01",
+        "kind": "debris_field",
+        "start": 7.0867,
+        "end": 8.1167,
+        "gain_db": -14.0,
+        "pan": [
+          -0.3245818181818182,
+          0.2754181818181818
+        ]
+      },
+      {
+        "id": "physical-crash-03",
+        "kind": "crash",
+        "start": 7.1083,
+        "gain_db": -2.1499572588069142,
+        "pan": -0.3260909090909091,
+        "mass": 0.6500427411930856,
+        "glass": true,
+        "style": "chain"
+      },
+      {
+        "id": "physical-debris-02",
+        "kind": "debris_field",
+        "start": 7.1783,
+        "end": 8.2083,
+        "gain_db": -14.0,
+        "pan": [
+          0.026436363636363647,
+          0.6264363636363637
+        ]
+      },
+      {
+        "id": "physical-debris-03",
+        "kind": "debris_field",
+        "start": 7.2283,
+        "end": 8.2583,
+        "gain_db": -14.0,
+        "pan": [
+          -0.626090909090909,
+          -0.02609090909090911
+        ]
+      },
+      {
+        "id": "physical-glass-land-01",
+        "kind": "glass_land",
+        "start": 7.246700000000001,
+        "end": 7.986700000000001,
+        "gain_db": -9.0,
+        "pan": [
+          -0.2745818181818182,
+          0.22541818181818182
+        ]
+      },
+      {
+        "id": "physical-glass-land-02",
+        "kind": "glass_land",
+        "start": 7.3383,
+        "end": 8.0783,
+        "gain_db": -9.0,
+        "pan": [
+          0.07643636363636364,
+          0.5764363636363636
+        ]
+      },
+      {
+        "id": "physical-glass-land-03",
+        "kind": "glass_land",
+        "start": 7.3883,
+        "end": 8.1283,
+        "gain_db": -9.0,
+        "pan": [
+          -0.5760909090909091,
+          -0.0760909090909091
+        ]
+      },
+      {
+        "id": "physical-crash-04",
+        "kind": "crash",
+        "start": 7.95,
+        "gain_db": -2.2349627987768503,
+        "pan": -0.19465454545454544,
+        "mass": 0.5650372012231495,
+        "glass": true,
+        "style": "crush"
+      },
+      {
+        "id": "physical-fold-04",
+        "kind": "body_fold",
+        "start": 8.040000000000001,
+        "gain_db": -6.0,
+        "pan": -0.19465454545454544,
+        "size": 0.5650372012231495
+      },
+      {
+        "id": "physical-debris-04",
+        "kind": "debris_field",
+        "start": 8.07,
+        "end": 9.6,
+        "gain_db": -10.0,
+        "pan": [
+          -0.49465454545454546,
+          0.10534545454545455
+        ]
+      },
+      {
+        "id": "cable-load-01",
+        "kind": "cable_strain",
+        "start": 10.175,
+        "gain_db": -2.4,
+        "pan": -7.483941061536825e-05,
+        "size": 1.0
+      },
+      {
+        "id": "physical-vault-swing-00",
+        "kind": "mass_swing",
+        "start": 11.375,
+        "end": 15.705,
+        "gain_db": -4.5,
+        "pan": [
+          -0.82,
+          0.84
+        ],
+        "texture": 0
+      },
+      {
+        "id": "physical-crash-05",
+        "kind": "crash",
+        "start": 12.0958,
+        "gain_db": -1.9066780327365698,
+        "pan": -0.2712293621323791,
+        "mass": 0.8933219672634302,
+        "glass": false,
+        "style": "grind"
+      },
+      {
+        "id": "physical-junction-00",
+        "kind": "junction_turn",
+        "start": 12.263300000000001,
+        "end": 16.4033,
+        "gain_db": -5.6,
+        "pan": [
+          -0.68,
+          0.62
+        ],
+        "strength": 1.0
+      },
+      {
+        "id": "cable-load-02",
+        "kind": "cable_strain",
+        "start": 13.8917,
+        "gain_db": -3.139519444573394,
+        "pan": -0.5786397308111191,
+        "size": 0.8686081249709863
+      },
+      {
+        "id": "breakaway-002-street-prop-02",
+        "start": 14.37292,
+        "pan": -0.21714129758473238,
+        "strength": 0.5517860783322421,
+        "count": 1,
+        "material": "street-prop",
+        "gain_db": -3.6205348041693948,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-003-glass-03",
+        "start": 14.69167,
+        "pan": -0.5508912137422338,
+        "strength": 0.4580157493542065,
+        "count": 8,
+        "material": "glass",
+        "gain_db": -3.8549606266144836,
+        "kind": "window_break"
+      },
+      {
+        "id": "breakaway-004-metal-04",
+        "start": 14.69583,
+        "pan": -0.18684066591643725,
+        "strength": 0.5161120862725531,
+        "count": 8,
+        "material": "metal",
+        "gain_db": -3.709719784318617,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-005-street-prop-05",
+        "start": 14.87292,
+        "pan": 0.5362227619328798,
+        "strength": 0.5544081156417454,
+        "count": 1,
+        "material": "street-prop",
+        "gain_db": -3.613979710895636,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-006-metal-06",
+        "start": 14.97708,
+        "pan": 0.4661645166383851,
+        "strength": 0.5315750462276323,
+        "count": 16,
+        "material": "metal",
+        "gain_db": -3.671062384430919,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-007-street-prop-07",
+        "start": 15.22917,
+        "pan": -0.3363352369406578,
+        "strength": 0.5741828962826183,
+        "count": 2,
+        "material": "street-prop",
+        "gain_db": -3.564542759293454,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-008-metal-08",
+        "start": 15.6125,
+        "pan": 0.44643237754339754,
+        "strength": 0.5121902264515623,
+        "count": 8,
+        "material": "metal",
+        "gain_db": -3.7195244338710944,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-009-street-prop-09",
+        "start": 15.61667,
+        "pan": -0.1805971124975689,
+        "strength": 0.5298317939694788,
+        "count": 1,
+        "material": "street-prop",
+        "gain_db": -3.6754205150763033,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-010-street-prop-10",
+        "start": 15.97292,
+        "pan": 0.49677514335790574,
+        "strength": 0.5234281949409396,
+        "count": 1,
+        "material": "street-prop",
+        "gain_db": -3.691429512647651,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "physical-vault-swing-01",
+        "kind": "mass_swing",
+        "start": 16.675,
+        "end": 20.93,
+        "gain_db": -4.5,
+        "pan": [
+          -0.82,
+          0.84
+        ],
+        "texture": 1
+      },
+      {
+        "id": "physical-drift-03",
+        "kind": "tire_drift",
+        "start": 20.8083,
+        "end": 25.4217,
+        "gain_db": -8.0,
+        "pan": [
+          -0.62,
+          0.56
+        ]
+      },
+      {
+        "id": "physical-passby-01",
+        "kind": "vehicle_passby",
+        "start": 23.57085,
+        "end": 25.07085,
+        "closest": 24.32085,
+        "gain_db": -6.0,
+        "count": 2,
+        "character": 1,
+        "pan": [
+          0.92,
+          -0.92
+        ]
+      },
+      {
+        "id": "breakaway-011-metal-11",
+        "start": 23.86042,
+        "pan": -0.46269340042646756,
+        "strength": 0.6287979645037326,
+        "count": 60,
+        "material": "metal",
+        "gain_db": -3.428005088740669,
+        "kind": "market_break"
+      },
+      {
+        "id": "cable-load-03",
+        "kind": "cable_strain",
+        "start": 29.2667,
+        "gain_db": -2.4,
+        "pan": 0.17745018005371094,
+        "size": 1.0
+      },
+      {
+        "id": "physical-vault-swing-03",
+        "kind": "mass_swing",
+        "start": 30.1917,
+        "end": 34.5133,
+        "gain_db": -4.5,
+        "pan": [
+          -0.82,
+          0.84
+        ],
+        "texture": 0
+      },
+      {
+        "id": "physical-crash-06",
+        "kind": "crash",
+        "start": 30.6458,
+        "gain_db": -1.9251524923176788,
+        "pan": 0.24624241390246737,
+        "mass": 0.8748475076823209,
+        "glass": false,
+        "style": "grind"
+      },
+      {
+        "id": "physical-junction-01",
+        "kind": "junction_turn",
+        "start": 31.305,
+        "end": 35.445,
+        "gain_db": -5.6,
+        "pan": [
+          -0.68,
+          0.62
+        ],
+        "strength": 1.0
+      },
+      {
+        "id": "cable-load-04",
+        "kind": "cable_strain",
+        "start": 32.925,
+        "gain_db": -3.3235693103376684,
+        "pan": -0.391204833984375,
+        "size": 0.8271969051740247
+      },
+      {
+        "id": "breakaway-012-concrete-12",
+        "start": 34.22083,
+        "pan": 0.20162665954068534,
+        "strength": 0.8590096531283626,
+        "count": 6,
+        "material": "concrete",
+        "gain_db": -2.8524758671790935,
+        "kind": "barrier_break"
+      },
+      {
+        "id": "breakaway-013-street-prop-13",
+        "start": 34.56458,
+        "pan": -0.3394587109963892,
+        "strength": 0.4829089085673975,
+        "count": 8,
+        "material": "street-prop",
+        "gain_db": -3.7927277285815064,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-014-concrete-14",
+        "start": 34.64375,
+        "pan": 0.6558520724943284,
+        "strength": 0.7647419348091895,
+        "count": 1,
+        "material": "concrete",
+        "gain_db": -3.0881451629770265,
+        "kind": "barrier_break"
+      },
+      {
+        "id": "physical-vault-swing-04",
+        "kind": "mass_swing",
+        "start": 35.725,
+        "end": 39.8717,
+        "gain_db": -4.5,
+        "pan": [
+          -0.82,
+          0.84
+        ],
+        "texture": 1
+      },
+      {
+        "id": "cable-load-05",
+        "kind": "cable_strain",
+        "start": 37.7417,
+        "gain_db": -3.4203261460694954,
+        "pan": 0.08925056457519531,
+        "size": 0.8054266171343636
+      },
+      {
+        "id": "physical-passby-02",
+        "kind": "vehicle_passby",
+        "start": 42.4875,
+        "end": 43.9875,
+        "closest": 43.2375,
+        "gain_db": -6.0,
+        "count": 2,
+        "character": 2,
+        "pan": [
+          -0.92,
+          0.92
+        ]
+      },
+      {
+        "id": "breakaway-015-street-prop-15",
+        "start": 42.7875,
+        "pan": -0.3817831365463876,
+        "strength": 0.6020350036913893,
+        "count": 2,
+        "material": "street-prop",
+        "gain_db": -3.4949124907715268,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-016-glass-16",
+        "start": 42.94583,
+        "pan": 0.4893072427353044,
+        "strength": 0.5608698755077597,
+        "count": 10,
+        "material": "glass",
+        "gain_db": -3.5978253112306007,
+        "kind": "window_break"
+      },
+      {
+        "id": "breakaway-017-street-prop-17",
+        "start": 43.14375,
+        "pan": -0.032820488665161164,
+        "strength": 0.6080319580208583,
+        "count": 2,
+        "material": "street-prop",
+        "gain_db": -3.4799201049478543,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-018-glass-18",
+        "start": 43.26458,
+        "pan": 0.7857518503089761,
+        "strength": 0.4918290905269119,
+        "count": 5,
+        "material": "glass",
+        "gain_db": -3.7704272736827202,
+        "kind": "window_break"
+      },
+      {
+        "id": "breakaway-019-metal-19",
+        "start": 43.28333,
+        "pan": 0.01632291446691812,
+        "strength": 0.5743676226115086,
+        "count": 5,
+        "material": "metal",
+        "gain_db": -3.5640809434712284,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-020-glass-20",
+        "start": 43.60208,
+        "pan": 0.34338205788959875,
+        "strength": 0.48784141845422746,
+        "count": 5,
+        "material": "glass",
+        "gain_db": -3.7803964538644315,
+        "kind": "window_break"
+      },
+      {
+        "id": "breakaway-021-street-prop-21",
+        "start": 43.84583,
+        "pan": 0.3145057532955813,
+        "strength": 0.5535794980438046,
+        "count": 1,
+        "material": "street-prop",
+        "gain_db": -3.616051254890489,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-022-glass-22",
+        "start": 43.875,
+        "pan": -0.12044548111994895,
+        "strength": 0.49702063266507546,
+        "count": 5,
+        "material": "glass",
+        "gain_db": -3.7574484183373116,
+        "kind": "window_break"
+      },
+      {
+        "id": "breakaway-023-glass-23",
+        "start": 44.34375,
+        "pan": -0.5944411803097265,
+        "strength": 0.488719598608741,
+        "count": 5,
+        "material": "glass",
+        "gain_db": -3.7782010034781477,
+        "kind": "window_break"
+      },
+      {
+        "id": "physical-passby-03",
+        "kind": "vehicle_passby",
+        "start": 45.724999999999994,
+        "end": 47.224999999999994,
+        "closest": 46.474999999999994,
+        "gain_db": -6.0,
+        "count": 2,
+        "character": 0,
+        "pan": [
+          0.92,
+          -0.92
+        ]
+      },
+      {
+        "id": "cable-load-06",
+        "kind": "cable_strain",
+        "start": 48.1167,
+        "gain_db": -2.4,
+        "pan": -0.011760711669921875,
+        "size": 1.0
+      },
+      {
+        "id": "physical-vault-swing-05",
+        "kind": "mass_swing",
+        "start": 49.2,
+        "end": 58.68,
+        "gain_db": -4.5,
+        "pan": [
+          -0.82,
+          0.84
+        ],
+        "texture": 2
+      },
+      {
+        "id": "physical-junction-02",
+        "kind": "junction_turn",
+        "start": 49.755,
+        "end": 53.895,
+        "gain_db": -5.6,
+        "pan": [
+          -0.68,
+          0.62
+        ],
+        "strength": 1.0
+      },
+      {
+        "id": "physical-passby-04",
+        "kind": "vehicle_passby",
+        "start": 51.4167,
+        "end": 52.9167,
+        "closest": 52.1667,
+        "gain_db": -6.0,
+        "count": 1,
+        "character": 1,
+        "pan": [
+          -0.92,
+          0.92
+        ]
+      },
+      {
+        "id": "breakaway-024-street-prop-24",
+        "start": 51.60417,
+        "pan": -0.27315417346806004,
+        "strength": 0.6393363746120364,
+        "count": 2,
+        "material": "street-prop",
+        "gain_db": -3.401659063469909,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "breakaway-025-metal-25",
+        "start": 51.82708,
+        "pan": -0.12506174998899183,
+        "strength": 0.5262091305554706,
+        "count": 82,
+        "material": "metal",
+        "gain_db": -3.6844771736113238,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "physical-crash-07",
+        "kind": "crash",
+        "start": 52.1667,
+        "gain_db": -1.8979249747605327,
+        "pan": -0.6094921959766394,
+        "mass": 0.9020750252394671,
+        "glass": true,
+        "style": "vault"
+      },
+      {
+        "id": "breakaway-026-street-prop-26",
+        "start": 52.18542,
+        "pan": -0.3458776163371507,
+        "strength": 0.8036724231420758,
+        "count": 6,
+        "material": "street-prop",
+        "gain_db": -2.9908189421448106,
+        "kind": "roadside_break"
+      },
+      {
+        "id": "physical-fold-07",
+        "kind": "body_fold",
+        "start": 52.2567,
+        "gain_db": -6.0,
+        "pan": -0.6094921959766394,
+        "size": 0.9020750252394671
+      },
+      {
+        "id": "physical-debris-07",
+        "kind": "debris_field",
+        "start": 52.286699999999996,
+        "end": 53.8167,
+        "gain_db": -10.0,
+        "pan": [
+          -0.9094921959766393,
+          -0.3094921959766394
+        ]
+      },
+      {
+        "id": "physical-passby-05",
+        "kind": "vehicle_passby",
+        "start": 52.3083,
+        "end": 53.8083,
+        "closest": 53.0583,
+        "gain_db": -6.0,
+        "count": 1,
+        "character": 2,
+        "pan": [
+          0.92,
+          -0.92
+        ]
+      },
+      {
+        "id": "physical-rollover-00",
+        "kind": "rollover_ground",
+        "start": 52.3167,
+        "end": 64.0,
+        "gain_db": -3.0,
+        "pan": 0.85,
+        "strength": 1.0
+      },
+      {
+        "id": "physical-crash-08",
+        "kind": "crash",
+        "start": 52.5167,
+        "gain_db": -1.9756434720383296,
+        "pan": -0.24163133885663016,
+        "mass": 0.8243565279616702,
+        "glass": false,
+        "style": "grind"
+      },
+      {
+        "id": "physical-roll-window-00",
+        "kind": "window_break",
+        "start": 52.536699999999996,
+        "gain_db": -6.0,
+        "pan": 1.0,
+        "count": 5,
+        "strength": 1.0
+      },
+      {
+        "id": "physical-roll-door-00",
+        "kind": "door_tear",
+        "start": 52.7767,
+        "gain_db": -5.0,
+        "pan": 0.75,
+        "strength": 1.0
+      },
+      {
+        "id": "physical-crash-09",
+        "kind": "crash",
+        "start": 53.0583,
+        "gain_db": -1.91667271238024,
+        "pan": -0.4496319665841171,
+        "mass": 0.8833272876197598,
+        "glass": true,
+        "style": "vault"
+      },
+      {
+        "id": "cable-load-07",
+        "kind": "cable_strain",
+        "start": 53.125,
+        "gain_db": -2.8764850983704178,
+        "pan": -0.7132434844970703,
+        "size": 0.9277908528666561
+      },
+      {
+        "id": "physical-fold-09",
+        "kind": "body_fold",
+        "start": 53.148300000000006,
+        "gain_db": -6.0,
+        "pan": -0.4496319665841171,
+        "size": 0.8833272876197598
+      },
+      {
+        "id": "physical-debris-09",
+        "kind": "debris_field",
+        "start": 53.1783,
+        "end": 54.7083,
+        "gain_db": -10.0,
+        "pan": [
+          -0.7496319665841171,
+          -0.1496319665841171
+        ]
+      },
+      {
+        "id": "physical-rollover-01",
+        "kind": "rollover_ground",
+        "start": 53.2583,
+        "end": 64.0,
+        "gain_db": -3.0,
+        "pan": 0.85,
+        "strength": 1.0
+      },
+      {
+        "id": "physical-roll-window-01",
+        "kind": "window_break",
+        "start": 53.4783,
+        "gain_db": -6.0,
+        "pan": 1.0,
+        "count": 5,
+        "strength": 1.0
+      },
+      {
+        "id": "physical-roll-door-01",
+        "kind": "door_tear",
+        "start": 53.7183,
+        "gain_db": -5.0,
+        "pan": 0.75,
+        "strength": 1.0
+      },
+      {
+        "id": "cable-load-08",
+        "kind": "cable_strain",
+        "start": 55.6333,
+        "gain_db": -2.4,
+        "pan": -0.75,
+        "size": 1.0
+      },
+      {
+        "id": "physical-vault-swing-06",
+        "kind": "mass_swing",
+        "start": 62.2667,
+        "end": 64.0,
+        "gain_db": -4.5,
+        "pan": [
+          -0.82,
+          0.84
+        ],
+        "texture": 0
+      }
+    ]
+  },
+  "render_stats": {
+    "melody_note_count": 135,
+    "tow_contact_count": 194,
+    "crash_count": 10,
+    "barrel_tumble_count": 0,
+    "rollover_count": 0,
+    "siren_active_seconds": 36.016999999999996,
+    "h3_segment_count": 7,
+    "junction_turn_count": 3
+  },
+  "cc0_samples_used": {
+    "glass_short": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-glass-short.ogg",
+      "sha256": "1a767c588055d9db08b548fbe32e0fb5ef9d998318fda269973e31f2d459c431",
+      "license": "CC0-1.0"
+    },
+    "glass_tail": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-glass-tail.ogg",
+      "sha256": "4bd640a2bd50919f78076b4f204a63dabf76915e74e9e6e8457444a40fee737f",
+      "license": "CC0-1.0"
+    },
+    "metal_cold": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-metal-cold.ogg",
+      "sha256": "8f52c3a878e87ea2abb8f7a9fba90d0ec32034393661ddf87ba2b2b086024195",
+      "license": "CC0-1.0"
+    },
+    "metal_short": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-metal-short.ogg",
+      "sha256": "545c2d698e72e1a3f0f22407fc0567a1f1041d9dbeff528bef0947284b45fdf2",
+      "license": "CC0-1.0"
+    },
+    "slam_heavy": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-slam-heavy.ogg",
+      "sha256": "2bb8a5ddbe612ca930f449c05c60c0f80af023f497e9aef4af1ba5303fca30fd",
+      "license": "CC0-1.0"
+    }
+  },
+  "h3_engine": [
+    {
+      "sha256": "a9ddc016c00c956f0ad85a2e93f127c372453c6742295236f1a04d23fd18300e",
+      "source_in": 0.0,
+      "timeline_start": 0.0,
+      "duration": 7.5,
+      "gain_db": -33.0,
+      "pan": -0.05,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    },
+    {
+      "sha256": "b7fb9727a4ecdd48cdb88d57079dfe971ecc236dc13e0ef1a4507755b9ee8afa",
+      "source_in": 0.0,
+      "timeline_start": 8.0,
+      "duration": 8.0,
+      "gain_db": -34.0,
+      "pan": 0.1,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    },
+    {
+      "sha256": "fb8eadcdb80e53478a9a35bcff11ddcc2bab9ff297c091de0b0f3cce08d3c4e1",
+      "source_in": 0.0,
+      "timeline_start": 20.0,
+      "duration": 8.0,
+      "gain_db": -32.0,
+      "pan": -0.08,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    },
+    {
+      "sha256": "b528f6ca95f2fc43257a2db088f70ce45a1cedfa0970b367c44183c27a3ec893",
+      "source_in": 0.0,
+      "timeline_start": 32.0,
+      "duration": 8.0,
+      "gain_db": -34.0,
+      "pan": 0.08,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    },
+    {
+      "sha256": "7a3304a595e2dd2101aee0ff0cfe19e5ef847f13f543d10db22f6094204cc8a1",
+      "source_in": 0.0,
+      "timeline_start": 44.0,
+      "duration": 8.0,
+      "gain_db": -32.0,
+      "pan": 0.02,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    },
+    {
+      "sha256": "ac58240608e7ea547c7b941b4e0448a58265fc48f55e28c37bbdf977736133e5",
+      "source_in": 0.0,
+      "timeline_start": 54.0,
+      "duration": 6.0,
+      "gain_db": -33.0,
+      "pan": -0.04,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    },
+    {
+      "sha256": "577ce5aed3897c00b8cf6e2ffa0e46f4c5e6637efc334b624f66007d686b5a30",
+      "source_in": 0.0,
+      "timeline_start": 60.0,
+      "duration": 4.0,
+      "gain_db": -34.0,
+      "pan": 0.0,
+      "lowpass_hz": 1050.0,
+      "review_required": "engine-only, no dialogue or music"
+    }
+  ],
+  "normalization": {
+    "input_lufs": -21.92,
+    "input_true_peak_dbtp": -0.35,
+    "input_lra_lu": 7.2,
+    "post_gain_correction_db": 0.14,
+    "output_lufs": -16.14,
+    "output_true_peak_dbtp": -1.48,
+    "output_lra_lu": 6.5
+  },
+  "outputs": {
+    "stem-ambience.flac": {
+      "bytes": 2904469,
+      "sha256": "0b2de89a116e310eaaba3dc82fd2ff5d54c710a87e470804f22a1ebee2f93111"
+    },
+    "stem-vehicles.flac": {
+      "bytes": 5071627,
+      "sha256": "c7c243a17056ac17b7a2618ce2eb2dabf6c56b4de5beabf49cbda3254be12609"
+    },
+    "stem-tow.flac": {
+      "bytes": 3445716,
+      "sha256": "06198e2b986323b0adb963acf6e3028cf4340f7970148f14ef7ea7b474a206f9"
+    },
+    "stem-effects.flac": {
+      "bytes": 8546178,
+      "sha256": "3d42a761111643a2a2464d98c1ca83868c624c430ea9567f086d34ab7e2868fa"
+    },
+    "stem-score.flac": {
+      "bytes": 2840995,
+      "sha256": "6e74735e0a83b041cf4c4309199a0cdb6f2f5e1ab9e6e25e3dbd4c835c1e3030"
+    },
+    "stem-h3.flac": {
+      "bytes": 1265036,
+      "sha256": "597f62f13b4412e77b653cbd4bbf43aa2480c6fa97fecc1e15ee14a41619997d"
+    },
+    "mix.wav": {
+      "bytes": 18432102,
+      "sha256": "ee2e4e30201ce2c1e483a63cb3c2af75984eab1daeda7aba3ddffc2fd7bb540c"
+    },
+    "mix.m4a": {
+      "bytes": 2563920,
+      "sha256": "3abb6c9d38d0fd06291d342b3e6816fdba6e94c95de2d005b9d145592cae4c8f"
+    },
+    "crash.wav": {
+      "bytes": 6684102,
+      "sha256": "8f2e7585db0ff0ded0c9dd2120476c69e3debf74f33c037fd40d1157e7adfbbb"
+    }
+  },
+  "elapsed_seconds": 21.036
+}
