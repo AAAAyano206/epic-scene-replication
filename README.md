@@ -2,6 +2,10 @@
 
 ## 观看《第二轨》
 
+**[16 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slipstream-screen.mp4)**　·　[低带宽版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slipstream-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/action.mp4)　·　[五分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slow.mp4)　·　[驾驶舱慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/response.mp4)　·　[玻璃落地](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/grains.mp4)　·　[两岸远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/estuary.mp4)　·　[上旧下新](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/compare.mp4)
+
+03:11.750–03:29.667 是同一条连续主镜，保持 2,150 个原生时刻。更新车门与顶板折痕、翻转时的肩颈响应、侧窗二次碎裂和两岸街景。驾驶员握姿与背景拱窗仍显得不够真实。黑车使用混合车架，缺少同款实车结构标定。[原生 120 帧底片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/screen/native.mp4) · [台本](research/2026-12-17-slipstream/timeline.md) · [导演复审](research/2026-12-17-slipstream/director/review.md) · [实拍街面训练](research/2026-12-17-slipstream/street/README.md) · [实验与母版](research/2026-12-17-slipstream/README.md)
+
 **[15 版 · 五分钟完整追逐](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/keel-screen.mp4)**　·　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/keel-watch.mp4)　·　[碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/action.mp4)　·　[五分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/slow.mp4)　·　[上版与本版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/compare.mp4)
 
 从 **03:11.750** 看完整长镜头。黑车侧挤，黄车从岔口脱身，黑车爬墩后先触地的是右侧，接着顶角着地，滑停时车顶仍留着折痕。五分之一速版的 **00:53.875** 是顶角触地。另有同一时钟的[全景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/estuary.mp4)、[车架剖视](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/frame.mp4)、[坐姿与转向](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/seat.mp4)、[侧窗](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/window.mp4)、[轮胎](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/tyre.mp4)和[另一机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/detail.mp4)。
@@ -54,6 +58,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-17**　[《第二轨》16 版](research/2026-12-17-slipstream/README.md)完成三次连续出样，保留前两遍退回底片。两段实拍街面使用 288 张照片训练、32 张留出，新增 309,346 个三维高斯。正片更新 430 格。五分之一速逐帧解码与原生底片完全相同。动作连续性通过，真人实拍质感未通过。
 
 **2026-12-16**　[《第二轨》15 版](research/2026-12-16-keel/README.md)在同一条港桥动作里接入白车身承载构件、受约束驾驶员、钢化玻璃颗粒与赫尔辛基航测街区。第六次出样修正灯和保险杠穿栏。五分钟正片更新 430 格，其他 6,770 格保留。动作连续，真人实拍质感尚未通过。跨模板待验证。
 

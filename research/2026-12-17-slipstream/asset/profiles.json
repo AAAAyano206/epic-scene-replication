@@ -1,0 +1,49 @@
+{
+  "black-suv": {
+    "source": "research/2026-12-16-structure/vehicle/outputs/chase-suv.glb",
+    "source_name": "Tevy Mid-Size SUV v1 LOD0, structure9 mechanical derivative",
+    "source_url": "https://tevy.dev/models/suv/v1/lod0.glb",
+    "license": "CC0-1.0",
+    "axis_sign": [1, 1, 1],
+    "source_bounds": [[-0.98, -2.45, -0.62], [0.98, 2.45, 1.10]],
+    "source_axles": {"front": 1.4595, "rear": -1.4384},
+    "source_wheel_x": 0.7419,
+    "source_wheel_z": -0.2609,
+    "source_wheel_radius": 0.3591,
+    "target_bounds": [[-1.03, -2.20, 0.0], [1.03, 2.34, 1.92]],
+    "target_axles": {"front": 1.47, "rear": -1.43},
+    "target_wheel_x": 0.87,
+    "target_wheel_radius": 0.369,
+    "paint": [0.003, 0.005, 0.008, 1.0],
+    "procedural_g_shell": true,
+    "limitations": [
+      "original CC0 mechanical core with a newly built generic square off-road exterior",
+      "not a Mercedes-Benz digital twin and contains no manufacturer crash CAD"
+    ]
+  },
+  "yellow-supercar": {
+    "source": "research/2026-12-16-breakwater/asset/huracan.glb",
+    "source_name": "2019 Lamborghini Huracan EVO by Galaxy Car Showroom",
+    "source_url": "https://skfb.ly/pBZKS",
+    "source_repository": "https://github.com/supercar3d/supercar_3D_asssets/tree/5948d1307f673e98aedae591c0d78c834f184713/basic/lamborghini/huracan",
+    "license": "CC-BY-4.0",
+    "attribution": "2019 Lamborghini Huracan EVO by Galaxy Car Showroom, modified scale, materials and wheel grouping, CC BY 4.0",
+    "expected_sha256": "7414ca134f854086f91d829f1b96bdf01d16f6d5b06d8ad0382989b862871f68",
+    "axis_sign": [1, 1, 1],
+    "source_bounds": [[-4.3696, -8.9075, -2.5228], [4.3755, 8.9076, 1.9655]],
+    "source_axles": {"front": 4.648, "rear": -5.730},
+    "source_wheel_x": 3.245,
+    "source_wheel_z": -1.116,
+    "source_wheel_radius": 1.370,
+    "target_bounds": [[-0.95, -2.12, 0.0], [0.95, 2.18, 1.20]],
+    "target_axles": {"front": 1.35, "rear": -1.32},
+    "target_wheel_x": 0.79,
+    "target_wheel_radius": 0.329,
+    "paint": [1.0, 0.61, 0.008, 1.0],
+    "procedural_g_shell": false,
+    "limitations": [
+      "licensed marque model used with attribution; trademarks remain with their owners",
+      "source node names are generic, so wheel groups are recovered from material and spatial tests"
+    ]
+  }
+}

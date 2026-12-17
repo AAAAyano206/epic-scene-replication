@@ -1,0 +1,38 @@
+{
+  "schema": "slipstream16-thin-sheet-v1",
+  "motion_sha256": "c59fd27a1c58724b938116027f0be6cbe1088d605b31db96d9cc67e2473b4ae8",
+  "output_sha256": "bd516caa7ee046a2b2588343ba2e8591de436c53c91ae4864abe69ec8bb55b33",
+  "frames": 2150,
+  "fps": 120,
+  "events": {
+    "front_corner": {
+      "first_sample": 120,
+      "last_sample": 1211,
+      "maximum_m": 0.029738353565335274
+    },
+    "door_skin": {
+      "first_sample": 1211,
+      "last_sample": 1211,
+      "maximum_m": 0.03050614334642887
+    },
+    "roof_skin": {
+      "first_sample": 1293,
+      "last_sample": 2149,
+      "maximum_m": 0.10550646483898163
+    },
+    "aperture": {
+      "first_sample": 120,
+      "last_sample": 2149,
+      "maximum_m": 0.06042128801345825
+    }
+  },
+  "assumptions": {
+    "outer_skin_gauge_m": 0.0009,
+    "aperture_reinforcement_gauge_m": 0.0015,
+    "yield_stress_pa": 300000000.0,
+    "effective_fold_band_m": 0.1,
+    "outer_membrane_yield_n": 27000.0,
+    "aperture_membrane_yield_n": 45000.00000000001
+  },
+  "scope": "rendered outer sheet only; no feedback into the locked V15 rigid-body trajectory"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "slipstream16-restrained-visual-multibody-v1",
+  "fps": 120,
+  "frames": 2150,
+  "regions": [
+    "pelvis",
+    "torso",
+    "head",
+    "left-arm",
+    "right-arm"
+  ],
+  "input_motion_sha256": "c59fd27a1c58724b938116027f0be6cbe1088d605b31db96d9cc67e2473b4ae8",
+  "output_sha256": "4abfe183be2af015575c2369cec64baf97bdb39fa8e8ee64aa6670e44aaf9c4c",
+  "peak_smoothed_vehicle_acceleration_g": 6.7397110980852775,
+  "rest_head_relative_deg": [
+    -6.6166877024177,
+    3.893862609161495,
+    -2.4999776768656203
+  ],
+  "rest_chest_deg": [
+    -3.2611771626519603,
+    2.296106094289446,
+    -1.599986620628344
+  ],
+  "peak_head_relative_rotation_deg": 18.16772388790323,
+  "peak_head_relative_rotation_sample": 1298,
+  "peak_torso_rotation_deg": 12.214653871312212,
+  "peak_torso_translation_m": 0.046843278886636565,
+  "peak_left_shoulder_relative_rotation_deg": 4.6557690299681935,
+  "peak_right_shoulder_relative_rotation_deg": 7.345957207648271,
+  "nonzero_contact_samples": 1305,
+  "interpretation": "Articulated visual response driven by the locked vehicle acceleration. It is not a THOR, human-body, injury, belt-force, airbag or tissue model."
+}

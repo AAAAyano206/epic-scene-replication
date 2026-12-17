@@ -1,0 +1,2695 @@
+{
+  "schema": "keel-staggered-automotive-glass-v2",
+  "coordinates": {
+    "body": "+x right, +y forward, +z up",
+    "world": "inherited from motion.npz",
+    "world_arrays": "must not be multiplied by vehicle transform again"
+  },
+  "timing": {
+    "fps": 120,
+    "frames": 2150,
+    "duration_s": 17.916666666666668
+  },
+  "inputs": {
+    "motion": "research/2026-12-16-keel/physics/motion.npz",
+    "motion_sha256": "c59fd27a1c58724b938116027f0be6cbe1088d605b31db96d9cc67e2473b4ae8",
+    "physics_events": "research/2026-12-16-keel/physics/events.json",
+    "cage_source": "dynamics_coupled",
+    "glass_surfaces": "research/2026-12-16-keel/asset/outputs/black-suv/glass-surfaces.json",
+    "glass_surfaces_sha256": "d576ebe266e5305c69141c82dea26068e412976b4f9c690ccb4e526fa126dcfe",
+    "asset_mesh": "research/2026-12-16-keel/asset/outputs/black-suv/render-mesh.npz",
+    "asset_mesh_sha256": "a8d59cb7832ecaa26ae4c01f34abdb6c36ba3c0ed78ae001a65ab9350534ca4b"
+  },
+  "outputs": {
+    "dense": "research/2026-12-16-keel/structure/glass-120hz.npz",
+    "dense_sha256": "3b18fc0191616644024edc440f71e5b3f8e5ed7f75c026c02206addf0cce5601",
+    "events": "research/2026-12-16-keel/structure/events.json",
+    "events_sha256": "c49606cff59acdb69d542ec51280f59e67f36954065c2a5d87182f08deab0441"
+  },
+  "glass": {
+    "laminated_panels": [
+      "windscreen",
+      "rear_window"
+    ],
+    "laminated_retention": "continuous thick slab; cracks and delamination only, no free triangular shards",
+    "side_panels": [
+      "left_front_window",
+      "left_rear_window",
+      "right_front_window",
+      "right_rear_window"
+    ],
+    "side_piece_count": 320,
+    "render_micro_fragment_count": 33280,
+    "render_micro_fragments_per_carrier": 104,
+    "secondary_breakup_max_delay_frames": 17,
+    "regulatory_density_reference": {
+      "name": "UN ECE R43 Annex 5 fragmentation count",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:42010X0831%2804%29",
+      "status": "density target only; no regulatory test or certification"
+    },
+    "side_thickness_m": 0.0045,
+    "laminated_thickness_m": 0.0065,
+    "aperture_rule": "side_aperture_hole equals the released state of the same stable Voronoi piece",
+    "asset_replacement": {
+      "surface_id": 2,
+      "remove_part_ids": [
+        73,
+        66,
+        67,
+        69,
+        68,
+        70
+      ],
+      "keep_part_ids": [
+        40,
+        41,
+        42,
+        43,
+        54,
+        55,
+        56,
+        57,
+        64,
+        65,
+        71,
+        72
+      ],
+      "removed_vertices": 216,
+      "retained_vertices": 2736
+    }
+  },
+  "summary": {
+    "maximum_cage_displacement_m": 0.22500007406065486,
+    "maximum_cage_permanent_set_m": 0.2250000073762287,
+    "broken_cage_edges_final": 27,
+    "released_side_pieces": 272,
+    "retained_side_pieces": 48,
+    "released_render_micro_fragments": 28288,
+    "detached_components": 6,
+    "maximum_laminated_crack_state": [
+      1.0,
+      1.0
+    ]
+  },
+  "side_pieces": [
+    {
+      "index": 0,
+      "id": "left_front_window-voronoi-000",
+      "source_component": "left_front_window",
+      "release_frame": 1115,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 1,
+      "id": "left_front_window-voronoi-001",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 2,
+      "id": "left_front_window-voronoi-002",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 3,
+      "id": "left_front_window-voronoi-003",
+      "source_component": "left_front_window",
+      "release_frame": 1115,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 4,
+      "id": "left_front_window-voronoi-004",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 5,
+      "id": "left_front_window-voronoi-005",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 6,
+      "id": "left_front_window-voronoi-006",
+      "source_component": "left_front_window",
+      "release_frame": 1120,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 7,
+      "id": "left_front_window-voronoi-007",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 8,
+      "id": "left_front_window-voronoi-008",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 9,
+      "id": "left_front_window-voronoi-009",
+      "source_component": "left_front_window",
+      "release_frame": 1122,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 10,
+      "id": "left_front_window-voronoi-010",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 11,
+      "id": "left_front_window-voronoi-011",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 12,
+      "id": "left_front_window-voronoi-012",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 13,
+      "id": "left_front_window-voronoi-013",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 14,
+      "id": "left_front_window-voronoi-014",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 15,
+      "id": "left_front_window-voronoi-015",
+      "source_component": "left_front_window",
+      "release_frame": 1115,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 16,
+      "id": "left_front_window-voronoi-016",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 17,
+      "id": "left_front_window-voronoi-017",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 18,
+      "id": "left_front_window-voronoi-018",
+      "source_component": "left_front_window",
+      "release_frame": 1121,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 19,
+      "id": "left_front_window-voronoi-019",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 20,
+      "id": "left_front_window-voronoi-020",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 21,
+      "id": "left_front_window-voronoi-021",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 22,
+      "id": "left_front_window-voronoi-022",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 23,
+      "id": "left_front_window-voronoi-023",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 24,
+      "id": "left_front_window-voronoi-024",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 25,
+      "id": "left_front_window-voronoi-025",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 26,
+      "id": "left_front_window-voronoi-026",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 27,
+      "id": "left_front_window-voronoi-027",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 28,
+      "id": "left_front_window-voronoi-028",
+      "source_component": "left_front_window",
+      "release_frame": 1121,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 29,
+      "id": "left_front_window-voronoi-029",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 30,
+      "id": "left_front_window-voronoi-030",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 31,
+      "id": "left_front_window-voronoi-031",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 32,
+      "id": "left_front_window-voronoi-032",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 33,
+      "id": "left_front_window-voronoi-033",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 34,
+      "id": "left_front_window-voronoi-034",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 35,
+      "id": "left_front_window-voronoi-035",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 36,
+      "id": "left_front_window-voronoi-036",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 37,
+      "id": "left_front_window-voronoi-037",
+      "source_component": "left_front_window",
+      "release_frame": 1121,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 38,
+      "id": "left_front_window-voronoi-038",
+      "source_component": "left_front_window",
+      "release_frame": 1120,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 39,
+      "id": "left_front_window-voronoi-039",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 40,
+      "id": "left_front_window-voronoi-040",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 41,
+      "id": "left_front_window-voronoi-041",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 42,
+      "id": "left_front_window-voronoi-042",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 43,
+      "id": "left_front_window-voronoi-043",
+      "source_component": "left_front_window",
+      "release_frame": 1120,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 44,
+      "id": "left_front_window-voronoi-044",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 6,
+      "face_count": 8
+    },
+    {
+      "index": 45,
+      "id": "left_front_window-voronoi-045",
+      "source_component": "left_front_window",
+      "release_frame": 1120,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 46,
+      "id": "left_front_window-voronoi-046",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 47,
+      "id": "left_front_window-voronoi-047",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 48,
+      "id": "left_front_window-voronoi-048",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 49,
+      "id": "left_front_window-voronoi-049",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 50,
+      "id": "left_front_window-voronoi-050",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 51,
+      "id": "left_front_window-voronoi-051",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 52,
+      "id": "left_front_window-voronoi-052",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 53,
+      "id": "left_front_window-voronoi-053",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 54,
+      "id": "left_front_window-voronoi-054",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 55,
+      "id": "left_front_window-voronoi-055",
+      "source_component": "left_front_window",
+      "release_frame": 1120,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 56,
+      "id": "left_front_window-voronoi-056",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 57,
+      "id": "left_front_window-voronoi-057",
+      "source_component": "left_front_window",
+      "release_frame": 1122,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 58,
+      "id": "left_front_window-voronoi-058",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 59,
+      "id": "left_front_window-voronoi-059",
+      "source_component": "left_front_window",
+      "release_frame": 1121,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 60,
+      "id": "left_front_window-voronoi-060",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 61,
+      "id": "left_front_window-voronoi-061",
+      "source_component": "left_front_window",
+      "release_frame": 1120,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 62,
+      "id": "left_front_window-voronoi-062",
+      "source_component": "left_front_window",
+      "release_frame": 1116,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 63,
+      "id": "left_front_window-voronoi-063",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 64,
+      "id": "left_front_window-voronoi-064",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 65,
+      "id": "left_front_window-voronoi-065",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 66,
+      "id": "left_front_window-voronoi-066",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 67,
+      "id": "left_front_window-voronoi-067",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 68,
+      "id": "left_front_window-voronoi-068",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 69,
+      "id": "left_front_window-voronoi-069",
+      "source_component": "left_front_window",
+      "release_frame": 1121,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 70,
+      "id": "left_front_window-voronoi-070",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 71,
+      "id": "left_front_window-voronoi-071",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 72,
+      "id": "left_front_window-voronoi-072",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 73,
+      "id": "left_front_window-voronoi-073",
+      "source_component": "left_front_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 74,
+      "id": "left_front_window-voronoi-074",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 75,
+      "id": "left_front_window-voronoi-075",
+      "source_component": "left_front_window",
+      "release_frame": 1117,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 76,
+      "id": "left_front_window-voronoi-076",
+      "source_component": "left_front_window",
+      "release_frame": 1118,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 77,
+      "id": "left_front_window-voronoi-077",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 78,
+      "id": "left_front_window-voronoi-078",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 79,
+      "id": "left_front_window-voronoi-079",
+      "source_component": "left_front_window",
+      "release_frame": 1119,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 80,
+      "id": "left_rear_window-voronoi-080",
+      "source_component": "left_rear_window",
+      "release_frame": 1123,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 81,
+      "id": "left_rear_window-voronoi-081",
+      "source_component": "left_rear_window",
+      "release_frame": 1118,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 82,
+      "id": "left_rear_window-voronoi-082",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 83,
+      "id": "left_rear_window-voronoi-083",
+      "source_component": "left_rear_window",
+      "release_frame": 1121,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 84,
+      "id": "left_rear_window-voronoi-084",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 85,
+      "id": "left_rear_window-voronoi-085",
+      "source_component": "left_rear_window",
+      "release_frame": 1127,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 86,
+      "id": "left_rear_window-voronoi-086",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 87,
+      "id": "left_rear_window-voronoi-087",
+      "source_component": "left_rear_window",
+      "release_frame": 1135,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 88,
+      "id": "left_rear_window-voronoi-088",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 89,
+      "id": "left_rear_window-voronoi-089",
+      "source_component": "left_rear_window",
+      "release_frame": 1123,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 90,
+      "id": "left_rear_window-voronoi-090",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 91,
+      "id": "left_rear_window-voronoi-091",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 92,
+      "id": "left_rear_window-voronoi-092",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 93,
+      "id": "left_rear_window-voronoi-093",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 94,
+      "id": "left_rear_window-voronoi-094",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 95,
+      "id": "left_rear_window-voronoi-095",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 96,
+      "id": "left_rear_window-voronoi-096",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 97,
+      "id": "left_rear_window-voronoi-097",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 98,
+      "id": "left_rear_window-voronoi-098",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 99,
+      "id": "left_rear_window-voronoi-099",
+      "source_component": "left_rear_window",
+      "release_frame": 1131,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 100,
+      "id": "left_rear_window-voronoi-100",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 101,
+      "id": "left_rear_window-voronoi-101",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 102,
+      "id": "left_rear_window-voronoi-102",
+      "source_component": "left_rear_window",
+      "release_frame": 1122,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 103,
+      "id": "left_rear_window-voronoi-103",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 104,
+      "id": "left_rear_window-voronoi-104",
+      "source_component": "left_rear_window",
+      "release_frame": 1129,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 105,
+      "id": "left_rear_window-voronoi-105",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 106,
+      "id": "left_rear_window-voronoi-106",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 107,
+      "id": "left_rear_window-voronoi-107",
+      "source_component": "left_rear_window",
+      "release_frame": 1132,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 108,
+      "id": "left_rear_window-voronoi-108",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 109,
+      "id": "left_rear_window-voronoi-109",
+      "source_component": "left_rear_window",
+      "release_frame": 1129,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 110,
+      "id": "left_rear_window-voronoi-110",
+      "source_component": "left_rear_window",
+      "release_frame": 1120,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 111,
+      "id": "left_rear_window-voronoi-111",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 112,
+      "id": "left_rear_window-voronoi-112",
+      "source_component": "left_rear_window",
+      "release_frame": 1122,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 113,
+      "id": "left_rear_window-voronoi-113",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 114,
+      "id": "left_rear_window-voronoi-114",
+      "source_component": "left_rear_window",
+      "release_frame": 1121,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 115,
+      "id": "left_rear_window-voronoi-115",
+      "source_component": "left_rear_window",
+      "release_frame": 1128,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 116,
+      "id": "left_rear_window-voronoi-116",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 117,
+      "id": "left_rear_window-voronoi-117",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 118,
+      "id": "left_rear_window-voronoi-118",
+      "source_component": "left_rear_window",
+      "release_frame": 1136,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 119,
+      "id": "left_rear_window-voronoi-119",
+      "source_component": "left_rear_window",
+      "release_frame": 1131,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 120,
+      "id": "left_rear_window-voronoi-120",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 121,
+      "id": "left_rear_window-voronoi-121",
+      "source_component": "left_rear_window",
+      "release_frame": 1131,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 122,
+      "id": "left_rear_window-voronoi-122",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 123,
+      "id": "left_rear_window-voronoi-123",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 124,
+      "id": "left_rear_window-voronoi-124",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 125,
+      "id": "left_rear_window-voronoi-125",
+      "source_component": "left_rear_window",
+      "release_frame": 1131,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 126,
+      "id": "left_rear_window-voronoi-126",
+      "source_component": "left_rear_window",
+      "release_frame": 1123,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 127,
+      "id": "left_rear_window-voronoi-127",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 128,
+      "id": "left_rear_window-voronoi-128",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 129,
+      "id": "left_rear_window-voronoi-129",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 130,
+      "id": "left_rear_window-voronoi-130",
+      "source_component": "left_rear_window",
+      "release_frame": 1130,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 131,
+      "id": "left_rear_window-voronoi-131",
+      "source_component": "left_rear_window",
+      "release_frame": 1127,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 132,
+      "id": "left_rear_window-voronoi-132",
+      "source_component": "left_rear_window",
+      "release_frame": 1132,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 133,
+      "id": "left_rear_window-voronoi-133",
+      "source_component": "left_rear_window",
+      "release_frame": 1129,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 134,
+      "id": "left_rear_window-voronoi-134",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 135,
+      "id": "left_rear_window-voronoi-135",
+      "source_component": "left_rear_window",
+      "release_frame": 1129,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 136,
+      "id": "left_rear_window-voronoi-136",
+      "source_component": "left_rear_window",
+      "release_frame": 1134,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 137,
+      "id": "left_rear_window-voronoi-137",
+      "source_component": "left_rear_window",
+      "release_frame": 1137,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 138,
+      "id": "left_rear_window-voronoi-138",
+      "source_component": "left_rear_window",
+      "release_frame": 1129,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 139,
+      "id": "left_rear_window-voronoi-139",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 140,
+      "id": "left_rear_window-voronoi-140",
+      "source_component": "left_rear_window",
+      "release_frame": 1123,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 141,
+      "id": "left_rear_window-voronoi-141",
+      "source_component": "left_rear_window",
+      "release_frame": -1,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 142,
+      "id": "left_rear_window-voronoi-142",
+      "source_component": "left_rear_window",
+      "release_frame": 1133,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 143,
+      "id": "left_rear_window-voronoi-143",
+      "source_component": "left_rear_window",
+      "release_frame": 1135,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 144,
+      "id": "left_rear_window-voronoi-144",
+      "source_component": "left_rear_window",
+      "release_frame": 1137,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 145,
+      "id": "left_rear_window-voronoi-145",
+      "source_component": "left_rear_window",
+      "release_frame": 1137,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 146,
+      "id": "left_rear_window-voronoi-146",
+      "source_component": "left_rear_window",
+      "release_frame": 1134,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 147,
+      "id": "left_rear_window-voronoi-147",
+      "source_component": "left_rear_window",
+      "release_frame": 1130,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 148,
+      "id": "left_rear_window-voronoi-148",
+      "source_component": "left_rear_window",
+      "release_frame": 1133,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 149,
+      "id": "left_rear_window-voronoi-149",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 150,
+      "id": "left_rear_window-voronoi-150",
+      "source_component": "left_rear_window",
+      "release_frame": 1131,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 151,
+      "id": "left_rear_window-voronoi-151",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 152,
+      "id": "left_rear_window-voronoi-152",
+      "source_component": "left_rear_window",
+      "release_frame": 1126,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 153,
+      "id": "left_rear_window-voronoi-153",
+      "source_component": "left_rear_window",
+      "release_frame": 1129,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 154,
+      "id": "left_rear_window-voronoi-154",
+      "source_component": "left_rear_window",
+      "release_frame": 1125,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 155,
+      "id": "left_rear_window-voronoi-155",
+      "source_component": "left_rear_window",
+      "release_frame": 1127,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 156,
+      "id": "left_rear_window-voronoi-156",
+      "source_component": "left_rear_window",
+      "release_frame": 1124,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 157,
+      "id": "left_rear_window-voronoi-157",
+      "source_component": "left_rear_window",
+      "release_frame": 1136,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 158,
+      "id": "left_rear_window-voronoi-158",
+      "source_component": "left_rear_window",
+      "release_frame": 1132,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 159,
+      "id": "left_rear_window-voronoi-159",
+      "source_component": "left_rear_window",
+      "release_frame": 1135,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 160,
+      "id": "right_front_window-voronoi-160",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 161,
+      "id": "right_front_window-voronoi-161",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 162,
+      "id": "right_front_window-voronoi-162",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 163,
+      "id": "right_front_window-voronoi-163",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 164,
+      "id": "right_front_window-voronoi-164",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 165,
+      "id": "right_front_window-voronoi-165",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 166,
+      "id": "right_front_window-voronoi-166",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 167,
+      "id": "right_front_window-voronoi-167",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 168,
+      "id": "right_front_window-voronoi-168",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 169,
+      "id": "right_front_window-voronoi-169",
+      "source_component": "right_front_window",
+      "release_frame": 151,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 170,
+      "id": "right_front_window-voronoi-170",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 171,
+      "id": "right_front_window-voronoi-171",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 172,
+      "id": "right_front_window-voronoi-172",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 173,
+      "id": "right_front_window-voronoi-173",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 174,
+      "id": "right_front_window-voronoi-174",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 175,
+      "id": "right_front_window-voronoi-175",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 176,
+      "id": "right_front_window-voronoi-176",
+      "source_component": "right_front_window",
+      "release_frame": 154,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 177,
+      "id": "right_front_window-voronoi-177",
+      "source_component": "right_front_window",
+      "release_frame": 189,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 178,
+      "id": "right_front_window-voronoi-178",
+      "source_component": "right_front_window",
+      "release_frame": 189,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 179,
+      "id": "right_front_window-voronoi-179",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 180,
+      "id": "right_front_window-voronoi-180",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 181,
+      "id": "right_front_window-voronoi-181",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 182,
+      "id": "right_front_window-voronoi-182",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 183,
+      "id": "right_front_window-voronoi-183",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 184,
+      "id": "right_front_window-voronoi-184",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 185,
+      "id": "right_front_window-voronoi-185",
+      "source_component": "right_front_window",
+      "release_frame": 188,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 186,
+      "id": "right_front_window-voronoi-186",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 187,
+      "id": "right_front_window-voronoi-187",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 188,
+      "id": "right_front_window-voronoi-188",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 189,
+      "id": "right_front_window-voronoi-189",
+      "source_component": "right_front_window",
+      "release_frame": 149,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 190,
+      "id": "right_front_window-voronoi-190",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 191,
+      "id": "right_front_window-voronoi-191",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 192,
+      "id": "right_front_window-voronoi-192",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 193,
+      "id": "right_front_window-voronoi-193",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 194,
+      "id": "right_front_window-voronoi-194",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 195,
+      "id": "right_front_window-voronoi-195",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 196,
+      "id": "right_front_window-voronoi-196",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 197,
+      "id": "right_front_window-voronoi-197",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 198,
+      "id": "right_front_window-voronoi-198",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 199,
+      "id": "right_front_window-voronoi-199",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 200,
+      "id": "right_front_window-voronoi-200",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 201,
+      "id": "right_front_window-voronoi-201",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 202,
+      "id": "right_front_window-voronoi-202",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 203,
+      "id": "right_front_window-voronoi-203",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 204,
+      "id": "right_front_window-voronoi-204",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 205,
+      "id": "right_front_window-voronoi-205",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 206,
+      "id": "right_front_window-voronoi-206",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 207,
+      "id": "right_front_window-voronoi-207",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 208,
+      "id": "right_front_window-voronoi-208",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 209,
+      "id": "right_front_window-voronoi-209",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 210,
+      "id": "right_front_window-voronoi-210",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 211,
+      "id": "right_front_window-voronoi-211",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 212,
+      "id": "right_front_window-voronoi-212",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 213,
+      "id": "right_front_window-voronoi-213",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 214,
+      "id": "right_front_window-voronoi-214",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 215,
+      "id": "right_front_window-voronoi-215",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 216,
+      "id": "right_front_window-voronoi-216",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 217,
+      "id": "right_front_window-voronoi-217",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 218,
+      "id": "right_front_window-voronoi-218",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 219,
+      "id": "right_front_window-voronoi-219",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 220,
+      "id": "right_front_window-voronoi-220",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 221,
+      "id": "right_front_window-voronoi-221",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 222,
+      "id": "right_front_window-voronoi-222",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 223,
+      "id": "right_front_window-voronoi-223",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 224,
+      "id": "right_front_window-voronoi-224",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 225,
+      "id": "right_front_window-voronoi-225",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 226,
+      "id": "right_front_window-voronoi-226",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 227,
+      "id": "right_front_window-voronoi-227",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 228,
+      "id": "right_front_window-voronoi-228",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 229,
+      "id": "right_front_window-voronoi-229",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 230,
+      "id": "right_front_window-voronoi-230",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 231,
+      "id": "right_front_window-voronoi-231",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 232,
+      "id": "right_front_window-voronoi-232",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 233,
+      "id": "right_front_window-voronoi-233",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 234,
+      "id": "right_front_window-voronoi-234",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 235,
+      "id": "right_front_window-voronoi-235",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 236,
+      "id": "right_front_window-voronoi-236",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 237,
+      "id": "right_front_window-voronoi-237",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 238,
+      "id": "right_front_window-voronoi-238",
+      "source_component": "right_front_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 239,
+      "id": "right_front_window-voronoi-239",
+      "source_component": "right_front_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 240,
+      "id": "right_rear_window-voronoi-240",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 241,
+      "id": "right_rear_window-voronoi-241",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 242,
+      "id": "right_rear_window-voronoi-242",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 243,
+      "id": "right_rear_window-voronoi-243",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 244,
+      "id": "right_rear_window-voronoi-244",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 245,
+      "id": "right_rear_window-voronoi-245",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 246,
+      "id": "right_rear_window-voronoi-246",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 247,
+      "id": "right_rear_window-voronoi-247",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 248,
+      "id": "right_rear_window-voronoi-248",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 249,
+      "id": "right_rear_window-voronoi-249",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 250,
+      "id": "right_rear_window-voronoi-250",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 251,
+      "id": "right_rear_window-voronoi-251",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 252,
+      "id": "right_rear_window-voronoi-252",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 253,
+      "id": "right_rear_window-voronoi-253",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 254,
+      "id": "right_rear_window-voronoi-254",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 255,
+      "id": "right_rear_window-voronoi-255",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 256,
+      "id": "right_rear_window-voronoi-256",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 257,
+      "id": "right_rear_window-voronoi-257",
+      "source_component": "right_rear_window",
+      "release_frame": 1213,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 258,
+      "id": "right_rear_window-voronoi-258",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 259,
+      "id": "right_rear_window-voronoi-259",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 260,
+      "id": "right_rear_window-voronoi-260",
+      "source_component": "right_rear_window",
+      "release_frame": 1297,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 261,
+      "id": "right_rear_window-voronoi-261",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 262,
+      "id": "right_rear_window-voronoi-262",
+      "source_component": "right_rear_window",
+      "release_frame": 1296,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 263,
+      "id": "right_rear_window-voronoi-263",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 264,
+      "id": "right_rear_window-voronoi-264",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 265,
+      "id": "right_rear_window-voronoi-265",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 266,
+      "id": "right_rear_window-voronoi-266",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 267,
+      "id": "right_rear_window-voronoi-267",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 268,
+      "id": "right_rear_window-voronoi-268",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 269,
+      "id": "right_rear_window-voronoi-269",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 270,
+      "id": "right_rear_window-voronoi-270",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 271,
+      "id": "right_rear_window-voronoi-271",
+      "source_component": "right_rear_window",
+      "release_frame": 1298,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 272,
+      "id": "right_rear_window-voronoi-272",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 273,
+      "id": "right_rear_window-voronoi-273",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 274,
+      "id": "right_rear_window-voronoi-274",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 275,
+      "id": "right_rear_window-voronoi-275",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 276,
+      "id": "right_rear_window-voronoi-276",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 277,
+      "id": "right_rear_window-voronoi-277",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 278,
+      "id": "right_rear_window-voronoi-278",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 279,
+      "id": "right_rear_window-voronoi-279",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 280,
+      "id": "right_rear_window-voronoi-280",
+      "source_component": "right_rear_window",
+      "release_frame": 1297,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 281,
+      "id": "right_rear_window-voronoi-281",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 282,
+      "id": "right_rear_window-voronoi-282",
+      "source_component": "right_rear_window",
+      "release_frame": 1296,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 283,
+      "id": "right_rear_window-voronoi-283",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 284,
+      "id": "right_rear_window-voronoi-284",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 285,
+      "id": "right_rear_window-voronoi-285",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 286,
+      "id": "right_rear_window-voronoi-286",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 287,
+      "id": "right_rear_window-voronoi-287",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 288,
+      "id": "right_rear_window-voronoi-288",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 289,
+      "id": "right_rear_window-voronoi-289",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 290,
+      "id": "right_rear_window-voronoi-290",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 291,
+      "id": "right_rear_window-voronoi-291",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 292,
+      "id": "right_rear_window-voronoi-292",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 293,
+      "id": "right_rear_window-voronoi-293",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 294,
+      "id": "right_rear_window-voronoi-294",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 295,
+      "id": "right_rear_window-voronoi-295",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 296,
+      "id": "right_rear_window-voronoi-296",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 297,
+      "id": "right_rear_window-voronoi-297",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 298,
+      "id": "right_rear_window-voronoi-298",
+      "source_component": "right_rear_window",
+      "release_frame": 1296,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 299,
+      "id": "right_rear_window-voronoi-299",
+      "source_component": "right_rear_window",
+      "release_frame": 1294,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 300,
+      "id": "right_rear_window-voronoi-300",
+      "source_component": "right_rear_window",
+      "release_frame": 1297,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 301,
+      "id": "right_rear_window-voronoi-301",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 302,
+      "id": "right_rear_window-voronoi-302",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 303,
+      "id": "right_rear_window-voronoi-303",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 304,
+      "id": "right_rear_window-voronoi-304",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 16,
+      "face_count": 28
+    },
+    {
+      "index": 305,
+      "id": "right_rear_window-voronoi-305",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 306,
+      "id": "right_rear_window-voronoi-306",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 307,
+      "id": "right_rear_window-voronoi-307",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 14,
+      "face_count": 24
+    },
+    {
+      "index": 308,
+      "id": "right_rear_window-voronoi-308",
+      "source_component": "right_rear_window",
+      "release_frame": 1295,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 309,
+      "id": "right_rear_window-voronoi-309",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 310,
+      "id": "right_rear_window-voronoi-310",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 311,
+      "id": "right_rear_window-voronoi-311",
+      "source_component": "right_rear_window",
+      "release_frame": 1212,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 312,
+      "id": "right_rear_window-voronoi-312",
+      "source_component": "right_rear_window",
+      "release_frame": 1298,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 313,
+      "id": "right_rear_window-voronoi-313",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 314,
+      "id": "right_rear_window-voronoi-314",
+      "source_component": "right_rear_window",
+      "release_frame": 1296,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 315,
+      "id": "right_rear_window-voronoi-315",
+      "source_component": "right_rear_window",
+      "release_frame": 1296,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 316,
+      "id": "right_rear_window-voronoi-316",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 12,
+      "face_count": 20
+    },
+    {
+      "index": 317,
+      "id": "right_rear_window-voronoi-317",
+      "source_component": "right_rear_window",
+      "release_frame": -1,
+      "vertex_count": 8,
+      "face_count": 12
+    },
+    {
+      "index": 318,
+      "id": "right_rear_window-voronoi-318",
+      "source_component": "right_rear_window",
+      "release_frame": 1293,
+      "vertex_count": 10,
+      "face_count": 16
+    },
+    {
+      "index": 319,
+      "id": "right_rear_window-voronoi-319",
+      "source_component": "right_rear_window",
+      "release_frame": 1297,
+      "vertex_count": 10,
+      "face_count": 16
+    }
+  ],
+  "components": [
+    {
+      "index": 0,
+      "id": "black-right-headlamp",
+      "source_component": "right_front_corner",
+      "release_frame": 124
+    },
+    {
+      "index": 1,
+      "id": "black-left-headlamp",
+      "source_component": "left_front_corner",
+      "release_frame": 1114
+    },
+    {
+      "index": 2,
+      "id": "black-front-bumper-left",
+      "source_component": "front_bumper",
+      "release_frame": 1115
+    },
+    {
+      "index": 3,
+      "id": "black-left-running-board",
+      "source_component": "left_sill",
+      "release_frame": 1125
+    },
+    {
+      "index": 4,
+      "id": "black-left-roof-rail",
+      "source_component": "roof_left",
+      "release_frame": 1402
+    },
+    {
+      "index": 5,
+      "id": "black-right-mirror",
+      "source_component": "right_front_door",
+      "release_frame": 1314
+    }
+  ],
+  "limitations": "render-continuity reduced model; average visual density is not a homologation fragmentation test; no micro-fragment mutual collision, PVB viscoelasticity, or vehicle-specific residual-stress calibration"
+}

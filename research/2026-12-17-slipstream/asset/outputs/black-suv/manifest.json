@@ -1,0 +1,1826 @@
+{
+  "name": "black-suv",
+  "version": 14,
+  "source": "research/2026-12-16-structure/vehicle/outputs/chase-suv.glb",
+  "source_name": "Tevy Mid-Size SUV v1 LOD0, structure9 mechanical derivative",
+  "source_url": "https://tevy.dev/models/suv/v1/lod0.glb",
+  "source_repository": null,
+  "source_sha256": "bc0c60c7b9aaf35445e669bf0b1b2bc1de07f2297525466ba6eebafdcd31fe6e",
+  "license": "CC0-1.0",
+  "attribution": null,
+  "source_mesh_objects": 19,
+  "coordinate_convention": "+X right,+Y front,+Z up; metres; ground z=0",
+  "v13_contract_compatible": true,
+  "target": {
+    "bounds": [
+      [
+        -1.03,
+        -2.2,
+        0.0
+      ],
+      [
+        1.03,
+        2.34,
+        1.92
+      ]
+    ],
+    "axles": {
+      "front": 1.47,
+      "rear": -1.43
+    },
+    "wheel_x": 0.87,
+    "wheel_radius": 0.369,
+    "wheel_centers": {
+      "fl": [
+        -0.87,
+        1.47,
+        0.369
+      ],
+      "fr": [
+        0.87,
+        1.47,
+        0.369
+      ],
+      "rl": [
+        -0.87,
+        -1.43,
+        0.369
+      ],
+      "rr": [
+        0.87,
+        -1.43,
+        0.369
+      ]
+    }
+  },
+  "mesh": {
+    "vertices": 146064,
+    "triangles": 48688,
+    "bounds": [
+      [
+        -1.027500033378601,
+        -2.200000047683716,
+        0.0
+      ],
+      [
+        1.027500033378601,
+        2.3400001525878906,
+        1.9169999361038208
+      ]
+    ],
+    "uv_coverage": 0.7325555920692299,
+    "surfaces": {
+      "paint": 20340,
+      "glass": 2952,
+      "brake": 1032,
+      "trim": 3924,
+      "interior": 14196,
+      "light_front": 13800,
+      "light_rear": 1368,
+      "metal": 10032,
+      "rim": 37728,
+      "stripe": 144,
+      "tire": 35616,
+      "underbody": 4932
+    },
+    "damage_zones": {
+      "side_left": 6191,
+      "windscreen": 3586,
+      "roof_left": 1518,
+      "side_right": 7240,
+      "roof": 1004,
+      "rigid": 12113,
+      "front_crush": 6874,
+      "left_front_corner": 6726,
+      "right_front_corner": 6726,
+      "rear_crush": 24363,
+      "left_sill": 1050,
+      "front_bumper": 3072,
+      "glass": 1737,
+      "wheel_fl": 15402,
+      "wheel_fr": 17658,
+      "wheel_rl": 15402,
+      "wheel_rr": 15402
+    },
+    "parts": [
+      {
+        "id": 0,
+        "name": "body_a_pillar_l",
+        "wheel": null,
+        "vertex_start": 0,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 1,
+        "name": "body_a_pillar_r",
+        "wheel": null,
+        "vertex_start": 324,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 2,
+        "name": "body_a_roof_joint_l",
+        "wheel": null,
+        "vertex_start": 648,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 3,
+        "name": "body_a_roof_joint_r",
+        "wheel": null,
+        "vertex_start": 972,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 4,
+        "name": "body_b_pillar_l",
+        "wheel": null,
+        "vertex_start": 1296,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 5,
+        "name": "body_b_pillar_r",
+        "wheel": null,
+        "vertex_start": 1620,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 6,
+        "name": "body_c_pillar_l",
+        "wheel": null,
+        "vertex_start": 1944,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 7,
+        "name": "body_c_pillar_r",
+        "wheel": null,
+        "vertex_start": 2268,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 8,
+        "name": "body_curved_hood",
+        "wheel": null,
+        "vertex_start": 2592,
+        "vertex_count": 228,
+        "surface_triangles": {
+          "paint": 76
+        }
+      },
+      {
+        "id": 9,
+        "name": "body_d_pillar_l",
+        "wheel": null,
+        "vertex_start": 2820,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 10,
+        "name": "body_d_pillar_r",
+        "wheel": null,
+        "vertex_start": 3144,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 11,
+        "name": "body_fender_front_l",
+        "wheel": null,
+        "vertex_start": 3468,
+        "vertex_count": 864,
+        "surface_triangles": {
+          "paint": 288
+        }
+      },
+      {
+        "id": 12,
+        "name": "body_fender_front_r",
+        "wheel": null,
+        "vertex_start": 4332,
+        "vertex_count": 864,
+        "surface_triangles": {
+          "paint": 288
+        }
+      },
+      {
+        "id": 13,
+        "name": "body_fender_rear_l",
+        "wheel": null,
+        "vertex_start": 5196,
+        "vertex_count": 864,
+        "surface_triangles": {
+          "paint": 288
+        }
+      },
+      {
+        "id": 14,
+        "name": "body_fender_rear_r",
+        "wheel": null,
+        "vertex_start": 6060,
+        "vertex_count": 864,
+        "surface_triangles": {
+          "paint": 288
+        }
+      },
+      {
+        "id": 15,
+        "name": "body_front_bumper",
+        "wheel": null,
+        "vertex_start": 6924,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 16,
+        "name": "body_front_door_l",
+        "wheel": null,
+        "vertex_start": 7488,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 17,
+        "name": "body_front_door_r",
+        "wheel": null,
+        "vertex_start": 7812,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 18,
+        "name": "body_front_fascia_header",
+        "wheel": null,
+        "vertex_start": 8136,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 19,
+        "name": "body_front_fascia_l",
+        "wheel": null,
+        "vertex_start": 8700,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 20,
+        "name": "body_front_fascia_r",
+        "wheel": null,
+        "vertex_start": 9264,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 21,
+        "name": "body_mirror_shell_l",
+        "wheel": null,
+        "vertex_start": 9828,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 22,
+        "name": "body_mirror_shell_r",
+        "wheel": null,
+        "vertex_start": 10392,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 23,
+        "name": "body_quarter_front_nose_l",
+        "wheel": null,
+        "vertex_start": 10956,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 24,
+        "name": "body_quarter_front_nose_r",
+        "wheel": null,
+        "vertex_start": 11280,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 25,
+        "name": "body_quarter_front_rear_l",
+        "wheel": null,
+        "vertex_start": 11604,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 26,
+        "name": "body_quarter_front_rear_r",
+        "wheel": null,
+        "vertex_start": 11928,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 27,
+        "name": "body_quarter_front_top_l",
+        "wheel": null,
+        "vertex_start": 12252,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 28,
+        "name": "body_quarter_front_top_r",
+        "wheel": null,
+        "vertex_start": 12576,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 29,
+        "name": "body_quarter_rear_front_l",
+        "wheel": null,
+        "vertex_start": 12900,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 30,
+        "name": "body_quarter_rear_front_r",
+        "wheel": null,
+        "vertex_start": 13224,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 31,
+        "name": "body_quarter_rear_tail_l",
+        "wheel": null,
+        "vertex_start": 13548,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 32,
+        "name": "body_quarter_rear_tail_r",
+        "wheel": null,
+        "vertex_start": 13872,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 33,
+        "name": "body_quarter_rear_top_l",
+        "wheel": null,
+        "vertex_start": 14196,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 34,
+        "name": "body_quarter_rear_top_r",
+        "wheel": null,
+        "vertex_start": 14520,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 35,
+        "name": "body_rear_bumper",
+        "wheel": null,
+        "vertex_start": 14844,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "paint": 188
+        }
+      },
+      {
+        "id": 36,
+        "name": "body_rear_door_l",
+        "wheel": null,
+        "vertex_start": 15408,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 37,
+        "name": "body_rear_door_r",
+        "wheel": null,
+        "vertex_start": 15732,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 38,
+        "name": "body_rear_roof_lip",
+        "wheel": null,
+        "vertex_start": 16056,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 39,
+        "name": "body_rear_spare_cover",
+        "wheel": null,
+        "vertex_start": 16380,
+        "vertex_count": 756,
+        "surface_triangles": {
+          "paint": 252
+        }
+      },
+      {
+        "id": 40,
+        "name": "body_rear_window_edge_l",
+        "wheel": null,
+        "vertex_start": 17136,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 41,
+        "name": "body_rear_window_edge_r",
+        "wheel": null,
+        "vertex_start": 17460,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 42,
+        "name": "body_rear_window_header",
+        "wheel": null,
+        "vertex_start": 17784,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 43,
+        "name": "body_rear_window_sill",
+        "wheel": null,
+        "vertex_start": 18108,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 44,
+        "name": "body_roof_longitudinal_l",
+        "wheel": null,
+        "vertex_start": 18432,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 45,
+        "name": "body_roof_longitudinal_r",
+        "wheel": null,
+        "vertex_start": 18756,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 46,
+        "name": "body_roof_single_shell",
+        "wheel": null,
+        "vertex_start": 19080,
+        "vertex_count": 288,
+        "surface_triangles": {
+          "paint": 96
+        }
+      },
+      {
+        "id": 47,
+        "name": "body_side_step_l",
+        "wheel": null,
+        "vertex_start": 19368,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 48,
+        "name": "body_side_step_r",
+        "wheel": null,
+        "vertex_start": 19692,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 49,
+        "name": "body_tail_side_sill_l",
+        "wheel": null,
+        "vertex_start": 20016,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 50,
+        "name": "body_tail_side_sill_r",
+        "wheel": null,
+        "vertex_start": 20340,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 51,
+        "name": "body_tailgate_left_surround",
+        "wheel": null,
+        "vertex_start": 20664,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 52,
+        "name": "body_tailgate_lower",
+        "wheel": null,
+        "vertex_start": 20988,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 53,
+        "name": "body_tailgate_right_surround",
+        "wheel": null,
+        "vertex_start": 21312,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "paint": 108
+        }
+      },
+      {
+        "id": 54,
+        "name": "body_windshield_cowl",
+        "wheel": null,
+        "vertex_start": 21636,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 55,
+        "name": "body_windshield_edge_l",
+        "wheel": null,
+        "vertex_start": 21960,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 56,
+        "name": "body_windshield_edge_r",
+        "wheel": null,
+        "vertex_start": 22284,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 57,
+        "name": "body_windshield_header",
+        "wheel": null,
+        "vertex_start": 22608,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "glass": 108
+        }
+      },
+      {
+        "id": 58,
+        "name": "caliper_FL",
+        "wheel": "fl",
+        "vertex_start": 22932,
+        "vertex_count": 258,
+        "surface_triangles": {
+          "brake": 86
+        }
+      },
+      {
+        "id": 59,
+        "name": "caliper_FR",
+        "wheel": "fr",
+        "vertex_start": 23190,
+        "vertex_count": 258,
+        "surface_triangles": {
+          "brake": 86
+        }
+      },
+      {
+        "id": 60,
+        "name": "caliper_RL",
+        "wheel": "rl",
+        "vertex_start": 23448,
+        "vertex_count": 258,
+        "surface_triangles": {
+          "brake": 86
+        }
+      },
+      {
+        "id": 61,
+        "name": "caliper_RR",
+        "wheel": "rr",
+        "vertex_start": 23706,
+        "vertex_count": 258,
+        "surface_triangles": {
+          "brake": 86
+        }
+      },
+      {
+        "id": 62,
+        "name": "gap_b_pillar_l",
+        "wheel": null,
+        "vertex_start": 23964,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "trim": 108
+        }
+      },
+      {
+        "id": 63,
+        "name": "gap_b_pillar_r",
+        "wheel": null,
+        "vertex_start": 24288,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "trim": 108
+        }
+      },
+      {
+        "id": 64,
+        "name": "glass_mirror_l",
+        "wheel": null,
+        "vertex_start": 24612,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 65,
+        "name": "glass_mirror_r",
+        "wheel": null,
+        "vertex_start": 24648,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 66,
+        "name": "glass_rear_window",
+        "wheel": null,
+        "vertex_start": 24684,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 67,
+        "name": "glass_side_front_left",
+        "wheel": null,
+        "vertex_start": 24720,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 68,
+        "name": "glass_side_front_right",
+        "wheel": null,
+        "vertex_start": 24756,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 69,
+        "name": "glass_side_rear_left",
+        "wheel": null,
+        "vertex_start": 24792,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 70,
+        "name": "glass_side_rear_right",
+        "wheel": null,
+        "vertex_start": 24828,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 71,
+        "name": "glass_tail_side_l",
+        "wheel": null,
+        "vertex_start": 24864,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 72,
+        "name": "glass_tail_side_r",
+        "wheel": null,
+        "vertex_start": 24900,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 73,
+        "name": "glass_windshield",
+        "wheel": null,
+        "vertex_start": 24936,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "glass": 12
+        }
+      },
+      {
+        "id": 74,
+        "name": "interior",
+        "wheel": null,
+        "vertex_start": 24972,
+        "vertex_count": 14196,
+        "surface_triangles": {
+          "interior": 4732
+        }
+      },
+      {
+        "id": 75,
+        "name": "light_front_drl_l",
+        "wheel": null,
+        "vertex_start": 39168,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "light_front": 1024
+        }
+      },
+      {
+        "id": 76,
+        "name": "light_front_drl_r",
+        "wheel": null,
+        "vertex_start": 42240,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "light_front": 1024
+        }
+      },
+      {
+        "id": 77,
+        "name": "light_front_lens_l",
+        "wheel": null,
+        "vertex_start": 45312,
+        "vertex_count": 756,
+        "surface_triangles": {
+          "light_front": 252
+        }
+      },
+      {
+        "id": 78,
+        "name": "light_front_lens_r",
+        "wheel": null,
+        "vertex_start": 46068,
+        "vertex_count": 756,
+        "surface_triangles": {
+          "light_front": 252
+        }
+      },
+      {
+        "id": 79,
+        "name": "light_rear_cluster_l",
+        "wheel": null,
+        "vertex_start": 46824,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "light_rear": 12
+        }
+      },
+      {
+        "id": 80,
+        "name": "light_rear_cluster_r",
+        "wheel": null,
+        "vertex_start": 46860,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "light_rear": 12
+        }
+      },
+      {
+        "id": 81,
+        "name": "light_rear_divider_+1_0.68",
+        "wheel": null,
+        "vertex_start": 46896,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "light_rear": 108
+        }
+      },
+      {
+        "id": 82,
+        "name": "light_rear_divider_+1_0.79",
+        "wheel": null,
+        "vertex_start": 47220,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "light_rear": 108
+        }
+      },
+      {
+        "id": 83,
+        "name": "light_rear_divider_-1_0.68",
+        "wheel": null,
+        "vertex_start": 47544,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "light_rear": 108
+        }
+      },
+      {
+        "id": 84,
+        "name": "light_rear_divider_-1_0.79",
+        "wheel": null,
+        "vertex_start": 47868,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "light_rear": 108
+        }
+      },
+      {
+        "id": 85,
+        "name": "metal_exhaust_pipe_+1",
+        "wheel": null,
+        "vertex_start": 48192,
+        "vertex_count": 276,
+        "surface_triangles": {
+          "metal": 92
+        }
+      },
+      {
+        "id": 86,
+        "name": "metal_exhaust_pipe_-1",
+        "wheel": null,
+        "vertex_start": 48468,
+        "vertex_count": 276,
+        "surface_triangles": {
+          "metal": 92
+        }
+      },
+      {
+        "id": 87,
+        "name": "metal_exhaust_tip_+1",
+        "wheel": null,
+        "vertex_start": 48744,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "metal": 124
+        }
+      },
+      {
+        "id": 88,
+        "name": "metal_exhaust_tip_-1",
+        "wheel": null,
+        "vertex_start": 49116,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "metal": 124
+        }
+      },
+      {
+        "id": 89,
+        "name": "metal_grille_horizontal_0.57",
+        "wheel": null,
+        "vertex_start": 49488,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 90,
+        "name": "metal_grille_horizontal_0.69",
+        "wheel": null,
+        "vertex_start": 49812,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 91,
+        "name": "metal_grille_horizontal_0.81",
+        "wheel": null,
+        "vertex_start": 50136,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 92,
+        "name": "metal_grille_vertical_+0.00",
+        "wheel": null,
+        "vertex_start": 50460,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 93,
+        "name": "metal_grille_vertical_+0.14",
+        "wheel": null,
+        "vertex_start": 50784,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 94,
+        "name": "metal_grille_vertical_+0.28",
+        "wheel": null,
+        "vertex_start": 51108,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 95,
+        "name": "metal_grille_vertical_+0.42",
+        "wheel": null,
+        "vertex_start": 51432,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 96,
+        "name": "metal_grille_vertical_+0.56",
+        "wheel": null,
+        "vertex_start": 51756,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 97,
+        "name": "metal_grille_vertical_-0.14",
+        "wheel": null,
+        "vertex_start": 52080,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 98,
+        "name": "metal_grille_vertical_-0.28",
+        "wheel": null,
+        "vertex_start": 52404,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 99,
+        "name": "metal_grille_vertical_-0.42",
+        "wheel": null,
+        "vertex_start": 52728,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 100,
+        "name": "metal_grille_vertical_-0.56",
+        "wheel": null,
+        "vertex_start": 53052,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 101,
+        "name": "metal_headlight_bezel_l",
+        "wheel": null,
+        "vertex_start": 53376,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "light_front": 1024
+        }
+      },
+      {
+        "id": 102,
+        "name": "metal_headlight_bezel_r",
+        "wheel": null,
+        "vertex_start": 56448,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "light_front": 1024
+        }
+      },
+      {
+        "id": 103,
+        "name": "metal_rear_spare_ring",
+        "wheel": null,
+        "vertex_start": 59520,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "metal": 1024
+        }
+      },
+      {
+        "id": 104,
+        "name": "metal_tailgate_hinge_+1",
+        "wheel": null,
+        "vertex_start": 62592,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "metal": 188
+        }
+      },
+      {
+        "id": 105,
+        "name": "metal_tailgate_hinge_-1",
+        "wheel": null,
+        "vertex_start": 63156,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "metal": 188
+        }
+      },
+      {
+        "id": 106,
+        "name": "metal_wiper_left",
+        "wheel": null,
+        "vertex_start": 63720,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 107,
+        "name": "metal_wiper_right",
+        "wheel": null,
+        "vertex_start": 64044,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "metal": 108
+        }
+      },
+      {
+        "id": 108,
+        "name": "steering_wheel_mesh",
+        "wheel": null,
+        "vertex_start": 64368,
+        "vertex_count": 2160,
+        "surface_triangles": {
+          "rim": 720
+        }
+      },
+      {
+        "id": 109,
+        "name": "stripe_hood_+0.145",
+        "wheel": null,
+        "vertex_start": 66528,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "stripe": 12
+        }
+      },
+      {
+        "id": 110,
+        "name": "stripe_hood_-0.145",
+        "wheel": null,
+        "vertex_start": 66564,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "stripe": 12
+        }
+      },
+      {
+        "id": 111,
+        "name": "stripe_roof_+0.145",
+        "wheel": null,
+        "vertex_start": 66600,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "stripe": 12
+        }
+      },
+      {
+        "id": 112,
+        "name": "stripe_roof_-0.145",
+        "wheel": null,
+        "vertex_start": 66636,
+        "vertex_count": 36,
+        "surface_triangles": {
+          "stripe": 12
+        }
+      },
+      {
+        "id": 113,
+        "name": "tire_rear_spare",
+        "wheel": null,
+        "vertex_start": 66672,
+        "vertex_count": 6912,
+        "surface_triangles": {
+          "tire": 2304
+        }
+      },
+      {
+        "id": 114,
+        "name": "tire_rear_spare_tread",
+        "wheel": null,
+        "vertex_start": 73584,
+        "vertex_count": 1440,
+        "surface_triangles": {
+          "tire": 480
+        }
+      },
+      {
+        "id": 115,
+        "name": "trim_beltline_l",
+        "wheel": null,
+        "vertex_start": 75024,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "trim": 108
+        }
+      },
+      {
+        "id": 116,
+        "name": "trim_beltline_r",
+        "wheel": null,
+        "vertex_start": 75348,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "trim": 108
+        }
+      },
+      {
+        "id": 117,
+        "name": "trim_front_badge_blank",
+        "wheel": null,
+        "vertex_start": 75672,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 118,
+        "name": "trim_front_grille_frame",
+        "wheel": null,
+        "vertex_start": 76236,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 119,
+        "name": "trim_front_handle_l",
+        "wheel": null,
+        "vertex_start": 76800,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 120,
+        "name": "trim_front_handle_r",
+        "wheel": null,
+        "vertex_start": 77364,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 121,
+        "name": "trim_rear_badge_blank",
+        "wheel": null,
+        "vertex_start": 77928,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "trim": 124
+        }
+      },
+      {
+        "id": 122,
+        "name": "trim_rear_handle_l",
+        "wheel": null,
+        "vertex_start": 78300,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "trim": 188
+        }
+      },
+      {
+        "id": 123,
+        "name": "trim_rear_handle_r",
+        "wheel": null,
+        "vertex_start": 78864,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "trim": 188
+        }
+      },
+      {
+        "id": 124,
+        "name": "trim_rear_plate_blank",
+        "wheel": null,
+        "vertex_start": 79428,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "trim": 188
+        }
+      },
+      {
+        "id": 125,
+        "name": "trim_tailgate_handle",
+        "wheel": null,
+        "vertex_start": 79992,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "trim": 188
+        }
+      },
+      {
+        "id": 126,
+        "name": "underbody_fl_damper",
+        "wheel": null,
+        "vertex_start": 80556,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 127,
+        "name": "underbody_fl_lower_arm",
+        "wheel": null,
+        "vertex_start": 80880,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 128,
+        "name": "underbody_fr_damper",
+        "wheel": null,
+        "vertex_start": 81204,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 129,
+        "name": "underbody_fr_lower_arm",
+        "wheel": null,
+        "vertex_start": 81528,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 130,
+        "name": "underbody_front_axle",
+        "wheel": null,
+        "vertex_start": 81852,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 131,
+        "name": "underbody_front_differential",
+        "wheel": null,
+        "vertex_start": 82176,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "underbody": 188
+        }
+      },
+      {
+        "id": 132,
+        "name": "underbody_rear_axle",
+        "wheel": null,
+        "vertex_start": 82740,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 133,
+        "name": "underbody_rear_differential",
+        "wheel": null,
+        "vertex_start": 83064,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "underbody": 188
+        }
+      },
+      {
+        "id": 134,
+        "name": "underbody_rl_damper",
+        "wheel": null,
+        "vertex_start": 83628,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 135,
+        "name": "underbody_rl_lower_arm",
+        "wheel": null,
+        "vertex_start": 83952,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 136,
+        "name": "underbody_rr_damper",
+        "wheel": null,
+        "vertex_start": 84276,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 137,
+        "name": "underbody_rr_lower_arm",
+        "wheel": null,
+        "vertex_start": 84600,
+        "vertex_count": 324,
+        "surface_triangles": {
+          "underbody": 108
+        }
+      },
+      {
+        "id": 138,
+        "name": "underbody_skid_plate",
+        "wheel": null,
+        "vertex_start": 84924,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "underbody": 188
+        }
+      },
+      {
+        "id": 139,
+        "name": "wheel_FL_mesh",
+        "wheel": "fl",
+        "vertex_start": 85488,
+        "vertex_count": 8760,
+        "surface_triangles": {
+          "tire": 1600,
+          "rim": 1320
+        }
+      },
+      {
+        "id": 140,
+        "name": "wheel_FR_mesh",
+        "wheel": "fr",
+        "vertex_start": 94248,
+        "vertex_count": 8760,
+        "surface_triangles": {
+          "tire": 1600,
+          "rim": 1320
+        }
+      },
+      {
+        "id": 141,
+        "name": "wheel_RL_mesh",
+        "wheel": "rl",
+        "vertex_start": 103008,
+        "vertex_count": 8760,
+        "surface_triangles": {
+          "tire": 1600,
+          "rim": 1320
+        }
+      },
+      {
+        "id": 142,
+        "name": "wheel_RR_mesh",
+        "wheel": "rr",
+        "vertex_start": 111768,
+        "vertex_count": 8760,
+        "surface_triangles": {
+          "tire": 1600,
+          "rim": 1320
+        }
+      },
+      {
+        "id": 143,
+        "name": "wheel_fl_hub",
+        "wheel": "fl",
+        "vertex_start": 120528,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "rim": 124
+        }
+      },
+      {
+        "id": 144,
+        "name": "wheel_fl_rim_lip",
+        "wheel": "fl",
+        "vertex_start": 120900,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "rim": 1024
+        }
+      },
+      {
+        "id": 145,
+        "name": "wheel_fl_rotor",
+        "wheel": "fl",
+        "vertex_start": 123972,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 146,
+        "name": "wheel_fl_ten_spokes",
+        "wheel": "fl",
+        "vertex_start": 124536,
+        "vertex_count": 360,
+        "surface_triangles": {
+          "rim": 120
+        }
+      },
+      {
+        "id": 147,
+        "name": "wheel_fl_tread",
+        "wheel": "fl",
+        "vertex_start": 124896,
+        "vertex_count": 2016,
+        "surface_triangles": {
+          "tire": 672
+        }
+      },
+      {
+        "id": 148,
+        "name": "wheel_fr_hub",
+        "wheel": "fr",
+        "vertex_start": 126912,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "rim": 124
+        }
+      },
+      {
+        "id": 149,
+        "name": "wheel_fr_rim_lip",
+        "wheel": "fr",
+        "vertex_start": 127284,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "rim": 1024
+        }
+      },
+      {
+        "id": 150,
+        "name": "wheel_fr_rotor",
+        "wheel": "fr",
+        "vertex_start": 130356,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 151,
+        "name": "wheel_fr_ten_spokes",
+        "wheel": "fr",
+        "vertex_start": 130920,
+        "vertex_count": 360,
+        "surface_triangles": {
+          "rim": 120
+        }
+      },
+      {
+        "id": 152,
+        "name": "wheel_fr_tread",
+        "wheel": "fr",
+        "vertex_start": 131280,
+        "vertex_count": 2016,
+        "surface_triangles": {
+          "tire": 672
+        }
+      },
+      {
+        "id": 153,
+        "name": "wheel_rl_hub",
+        "wheel": "rl",
+        "vertex_start": 133296,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "rim": 124
+        }
+      },
+      {
+        "id": 154,
+        "name": "wheel_rl_rim_lip",
+        "wheel": "rl",
+        "vertex_start": 133668,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "rim": 1024
+        }
+      },
+      {
+        "id": 155,
+        "name": "wheel_rl_rotor",
+        "wheel": "rl",
+        "vertex_start": 136740,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 156,
+        "name": "wheel_rl_ten_spokes",
+        "wheel": "rl",
+        "vertex_start": 137304,
+        "vertex_count": 360,
+        "surface_triangles": {
+          "rim": 120
+        }
+      },
+      {
+        "id": 157,
+        "name": "wheel_rl_tread",
+        "wheel": "rl",
+        "vertex_start": 137664,
+        "vertex_count": 2016,
+        "surface_triangles": {
+          "tire": 672
+        }
+      },
+      {
+        "id": 158,
+        "name": "wheel_rr_hub",
+        "wheel": "rr",
+        "vertex_start": 139680,
+        "vertex_count": 372,
+        "surface_triangles": {
+          "rim": 124
+        }
+      },
+      {
+        "id": 159,
+        "name": "wheel_rr_rim_lip",
+        "wheel": "rr",
+        "vertex_start": 140052,
+        "vertex_count": 3072,
+        "surface_triangles": {
+          "rim": 1024
+        }
+      },
+      {
+        "id": 160,
+        "name": "wheel_rr_rotor",
+        "wheel": "rr",
+        "vertex_start": 143124,
+        "vertex_count": 564,
+        "surface_triangles": {
+          "rim": 188
+        }
+      },
+      {
+        "id": 161,
+        "name": "wheel_rr_ten_spokes",
+        "wheel": "rr",
+        "vertex_start": 143688,
+        "vertex_count": 360,
+        "surface_triangles": {
+          "rim": 120
+        }
+      },
+      {
+        "id": 162,
+        "name": "wheel_rr_tread",
+        "wheel": "rr",
+        "vertex_start": 144048,
+        "vertex_count": 2016,
+        "surface_triangles": {
+          "tire": 672
+        }
+      }
+    ]
+  },
+  "recovered_source_wheel_parts": null,
+  "semantic_tables": {
+    "surface": [
+      "paint",
+      "stripe",
+      "glass",
+      "tire",
+      "rim",
+      "brake",
+      "light_front",
+      "light_rear",
+      "underbody",
+      "interior",
+      "trim",
+      "metal"
+    ],
+    "damage_zone": [
+      "rigid",
+      "front_crush",
+      "rear_crush",
+      "side_left",
+      "side_right",
+      "roof",
+      "glass",
+      "wheel_fl",
+      "wheel_fr",
+      "wheel_rl",
+      "wheel_rr",
+      "right_front_corner",
+      "left_front_corner",
+      "front_bumper",
+      "left_sill",
+      "roof_left",
+      "windscreen"
+    ]
+  },
+  "glass_contract": "glass-surfaces.json",
+  "textures": {
+    "count": 2,
+    "bindings": 10,
+    "manifest": "texture-manifest.json"
+  },
+  "structure_interface": {
+    "cage_bounds": [
+      [
+        -0.96,
+        -2.22,
+        0.28
+      ],
+      [
+        0.96,
+        2.22,
+        1.88
+      ]
+    ],
+    "undertray_z": 0.28,
+    "binding": "damage_zone_id and part_id preserve the V13 lookup contract"
+  },
+  "limitations": [
+    "original CC0 mechanical core with a newly built generic square off-road exterior",
+    "not a Mercedes-Benz digital twin and contains no manufacturer crash CAD"
+  ],
+  "outputs": {
+    "render-mesh.npz": {
+      "bytes": 804856,
+      "sha256": "a8d59cb7832ecaa26ae4c01f34abdb6c36ba3c0ed78ae001a65ab9350534ca4b"
+    },
+    "materials.json": {
+      "bytes": 10562,
+      "sha256": "74f50fb094407e8156329e36d4c88979ea14d8110267c7381a35c68c5ff95c71"
+    },
+    "pbr-palette.png": {
+      "bytes": 150,
+      "sha256": "f41de633387a2356b7bd3f9f1920329f9c5d61e18a779782910bb10ec45a0b65"
+    },
+    "texture-manifest.json": {
+      "bytes": 2392,
+      "sha256": "36c802e1a64824b934d36251ce11755117ab92e8485ce6fb8b1be4a01cc2954c"
+    },
+    "glass-surfaces.json": {
+      "bytes": 3857,
+      "sha256": "d576ebe266e5305c69141c82dea26068e412976b4f9c690ccb4e526fa126dcfe"
+    }
+  }
+}
