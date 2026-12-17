@@ -1,0 +1,82 @@
+{
+  "solver": "MuJoCo 4.2.0 implicitfast",
+  "substep_hz": 240,
+  "output_hz": 120,
+  "frames": 7681,
+  "duration": 64.0,
+  "finite": true,
+  "rope_rest_m": 4.55,
+  "rope_distance_max_m": [
+    4.7303,
+    4.8766
+  ],
+  "rope_slack_max_m": [
+    0.6543,
+    0.0005
+  ],
+  "tension_peak_n": [
+    34362.4,
+    156872.6
+  ],
+  "tension_nonzero_fraction": [
+    0.9494,
+    0.9965
+  ],
+  "police_min_centre_to_rope_m": [
+    5.4591,
+    19.0687,
+    3.8372,
+    7.6405,
+    3.9561,
+    3.5349,
+    9.3452,
+    9.44,
+    5.4527,
+    2.5428
+  ],
+  "event_count": 8,
+  "events_over_10kns": 3,
+  "y_range_m": [
+    -34.0,
+    1580.969
+  ],
+  "vehicle_max_abs_roll_rad": {
+    "gold": 0.026,
+    "blue": 0.0092,
+    "vault": 0.0021,
+    "police0": 0.0106,
+    "police1": 0.0107,
+    "police2": 0.0032,
+    "police3": 0.0044,
+    "police4": 0.0023,
+    "police5": 0.0099,
+    "police6": 0.0042,
+    "police7": 0.0042,
+    "police8": 0.0095,
+    "police9": 0.0061
+  },
+  "hero_running_z_p01_p50_p99_m": [
+    -0.00155,
+    -0.0015,
+    -0.00146
+  ],
+  "vault_bottom_z_p01_p50_p99_m": [
+    0.00262,
+    0.00269,
+    0.00272
+  ],
+  "hero_min_z_m": -0.00205,
+  "vault_bottom_min_z_m": 0.0,
+  "max_damage": {
+    "police0": 0.4823,
+    "police1": 1.0,
+    "police2": 1.0,
+    "police3": 0.9206,
+    "police4": 1.0,
+    "police5": 0.6867,
+    "police6": 1.0,
+    "police7": 0.0,
+    "police8": 0.5469,
+    "police9": 1.0
+  }
+}

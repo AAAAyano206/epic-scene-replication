@@ -1,0 +1,35 @@
+{
+  "file": "research/2026-12-17-twinspan/physics/state.npz",
+  "size": 1925944,
+  "sha256": "5abb14dd89ef5aefa202ad3ad0f6516cd6b13a07d9a7077d2463c839d01d6ed0",
+  "superseded_centre_warning": {
+    "threshold_m": 3.5,
+    "observed_m": 2.5428,
+    "note": "Centre proximity prompts an oriented geometry check. See clearance.json for the swept cables at each 120 Hz sample."
+  },
+  "checks": {
+    "state_shape": true,
+    "tension_shape": true,
+    "names": true,
+    "finite": true,
+    "nonnegative_tension": true,
+    "slack_has_zero_tension": true,
+    "rope_extension_bounded": true,
+    "rig_stays_in_road": true,
+    "all_police_stay_between_curbs": true,
+    "hero_running_height": true,
+    "vault_bottom_height": true,
+    "cables_clear_of_all_police_boxes": true,
+    "routed_cable_length": true,
+    "cables_above_ground": true,
+    "vault_sweeps_interceptor": true,
+    "opposing_yaw": true,
+    "outward_split": true,
+    "vault_hit_first_pursuer": true,
+    "roadblock_collision_near_rig": true,
+    "late_vault_collision": true,
+    "first_wreck_does_not_rejoin": true,
+    "escape_continues": true
+  },
+  "passed": true
+}

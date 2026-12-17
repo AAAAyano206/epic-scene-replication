@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 观看《双索》连续长镜
+
+**[64 秒完整影片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/twinspan.mp4)**　·　[小文件版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/screen.mp4)　·　[横甩俯拍](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/sweep.mp4)　·　[拦截车近景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/corner.mp4)　·　[首撞侧拍](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/detail.mp4)　·　[复拍与审片](research/2026-12-17-twinspan/README.md)
+
+两辆越野车、两根钢索、一座金库和十辆警车共用一个三维场景。第 52.72 秒金库从侧面扫中拦截车，第 59.92 秒回摆时另一辆警车撞上库门。整段不中断，另附三个机位的五倍慢放。动作连续性通过本轮复核，实拍质感未通过。含 Ddiaz Design 的 G63 改编模型，按 [CC BY-NC-SA 4.0](research/2026-12-17-twinspan/vehicles/ATTRIBUTION.md) 非商业分享。
+
 ## 观看《双索》
 
 **[《双索》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-crosshaul/outputs/crosshaul.mp4)**　·　[小文件播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-crosshaul/outputs/screen.mp4)　·　[导演剪辑表](research/2026-12-17-crosshaul/timeline.md)　·　[拍摄记录与退回镜头](research/2026-12-17-crosshaul/README.md)
@@ -70,6 +76,8 @@
 [技术讨论](docs/00-源起.md)　·　[研究总纲](docs/01-研究总纲.md)　·　[进展账本](PROJECT_PROGRESS.md)　·　[实验索引](research/README.md)
 
 ## 当前进展
+
+**2026-12-17**　[双索连续长镜](research/2026-12-17-twinspan/README.md)完成 240 Hz 统一求解和 120 Hz 分机位复拍。保留八次碰撞接触，重拍左右轮反转、路口和末撞出画问题。跨模板待验证。
 
 **2026-12-17**　[城市追逐短片《双索》](research/2026-12-17-crosshaul/README.md)从文字生成首帧，复查方向、轴向与座位，再生成动态画面。新增 35 张首帧、28 段原始视频、成片与分轨。跨模板待验证。
 
