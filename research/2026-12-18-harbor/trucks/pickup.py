@@ -14,7 +14,7 @@ from mathutils import Vector
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = Path(__file__).with_name("pickup.glb")
+SOURCE = Path(__file__).with_name("pickup-legacy.glb" if bpy.app.version < (5, 0, 0) else "pickup.glb")
 TARGET_DIMENSIONS_M = (2.17, 5.70, 2.03)
 # Measured mesh bounds. The catalogue height excludes a few raised trim parts,
 # so the adapter uses the decoded GLB bound for reproducible physical scale.
@@ -337,6 +337,15 @@ def _pickup(base, kind: str, index: int, with_damage: bool):
 
     root["fleet_kind"] = kind
     root["fleet_index"] = index
+    if kind=="blue" and __import__('os').getenv("SCUFF")=="1":
+        primer=base._material(prefix+".abrasion",(.615,.65,.65,1),metal=.43,rough=.68)
+        for j in range(2):
+            strip=_arch(prefix+".fender-primer-"+str(j),motion,-1.035,1.86,.42,.505+j*.014,primer,collection)
+            strip.data.bevel_depth=.0047
+            for i,p in enumerate(strip.data.splines[0].points):
+                a=math.radians(68+(18+5*j)*i/18+.4*math.sin(i*3.1))
+                p.co=(-1.035,1.86+(.505+j*.014)*math.cos(a),.42+(.505+j*.014)*math.sin(a),1.)
+                p.radius=.1+.93*math.sin(i*math.pi/18)**.4
     root["asset_family"] = "tevy-cc0-crew-cab-pickup-v1"
     root["tow_left_local"] = list(TOW_LEFT_LOCAL_M)
     root["tow_right_local"] = list(TOW_RIGHT_LOCAL_M)

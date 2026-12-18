@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》第一批返工 · 湿路双机位
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/revised.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+已修正斑马线高度和阴影，加入橱窗遮檐。两机位各 96 个连续画格，次撞的接触点仍与摊架重叠，退回重排。附原皮卡的 Blender 4.5 适配版本。
+
 ## 《双索·留一条路》第一批 · 街道反射与双撞
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/three.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
