@@ -11,7 +11,7 @@ def digest(p):
 def lines():
     a=json.loads((H/'radio/cue-300.json').read_text())
     assert all(0<=s['time']<s['out']<=300 for s in a) and all(u['out']<v['time'] for u,v in zip(a,a[1:]))
-    (O/'harbor-300.zh.srt').write_text(''.join(f"{i}\n{fmt(s['time'])} --> {fmt(s['out'])}\n{s['spoken']}\n\n" for i,s in enumerate(a,1)))
+    (O/'harbor-300.zh.srt').write_text(''.join(f"{i}\n{fmt(s['time'])} --> {fmt(s['out'])}\n{s['spoken']}\n\n" for i,s in enumerate(a,1)).rstrip()+"\n")
 def records():
     trims=json.loads((H/'production/trim.json').read_text())
     plan=[{**a,**trims.get(a['name'],{})} for a in shots('feature')]
@@ -84,8 +84,8 @@ def proof():
     v.release();ref.release()
     takes=[json.loads(f.read_text()) for f in sorted(E.glob('h*-take.json'))]
     for t in takes:assert digest(H/'takes'/(t['clip']+'.mp4'))==t['sha256']
-    gen=dict(retained_jobs=len(takes),distinct_jobs=len({t['job'] for t in takes}),seconds=sum(t['frames'] for t in takes)/24,
-             job_elapsed_seconds=sum(t['elapsed'] for t in takes),selected_unique=len({r['src'] for r in plan if r['src'].startswith('h') and not r['src'].startswith('hero-')}))
+    gen=dict(retained_jobs=len(takes),distinct_jobs=len({t['job'] for t in takes}),seconds=sum(int(t.get('frames',t.get('nb_read_frames',0))) for t in takes)/24,
+             job_elapsed_seconds=sum(t.get('elapsed',0) for t in takes),timed_jobs=sum('elapsed' in t for t in takes),partial_jobs=sum(t.get('complete_request') is False for t in takes),selected_unique=len({r['src'] for r in plan if r['src'].startswith('h') and not r['src'].startswith('hero-')}))
     audit=dict(sha256=d['sha256'],frames=len(shas),presentation_clock_checked=len(pts),shots=len(plan),source_frames=total,unique_cg_inputs=total['render'],mean_gray_range=[min(lights),max(lights)],h3=gen,
                near_static=low,rapid_changes=flag,largest_internal_changes=sorted(hi,reverse=True)[:18],
                action=dict(start=6384,end_exclusive=6696,slow_unique=len(slow),compared_frames=len(matches),largest_thumbnail_error=max(matches),seconds_at_contact=[271.53333,273.90417]),audio=d['ebu'])
