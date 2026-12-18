@@ -1,0 +1,29 @@
+{
+  "schema": "slipway-measured-block-manifest-v1",
+  "coordinate_system": "+X east, +Y route forward, +Z up, metres",
+  "sources": [
+    {
+      "path": "research/2026-12-16-keel/city/district.npz",
+      "name": "City of Helsinki, Helsinki 3D+ 2017 mesh",
+      "license": "CC BY 4.0",
+      "gaussians": 1185143,
+      "sha256": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016"
+    },
+    {
+      "path": "research/2026-12-17-slipstream/street/019.npz",
+      "name": "PandaSet sequence 019, right and front_right cameras",
+      "license": "CC BY 4.0",
+      "gaussians": 145044,
+      "sha256": "223f56b31230d4f3aaf693af10fccfb48a613b7e8da5ee8a960956a3514be44d"
+    },
+    {
+      "path": "research/2026-12-17-slipstream/street/024.npz",
+      "name": "PandaSet sequence 024, right and front_right cameras",
+      "license": "CC BY 4.0",
+      "gaussians": 164302,
+      "sha256": "5b321bb103792d297763862b21f19fa976aeffb11798b84d7e99067407894d19"
+    }
+  ],
+  "renderer": "gsplat 1.5.3, antialiased RGB plus expected depth",
+  "foreground": "Blender depth wins over 3DGS depth for vehicles, road, debris and street furniture"
+}

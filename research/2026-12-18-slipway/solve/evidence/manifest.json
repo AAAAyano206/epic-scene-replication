@@ -1,0 +1,38 @@
+{
+  "source": {
+    "state_sha256": "f22a5112be88fc5074e61dacb66e3f3e9afcb90395b3f40aba8f0155372c2b0e",
+    "events_sha256": "b51f73b6497750791aea7b7bf42df9670963c58125bebe8db1fe9d160f4fc028",
+    "audit_sha256": "7b6f1e509e959c2ad8bcba79079e273b95c07d20ae98abc0993d28f41c3358b3",
+    "solver": "MuJoCo 4.2.0 implicitfast",
+    "substep_hz": 240,
+    "output_hz": 120,
+    "duration_s": 64.0
+  },
+  "window": {
+    "start_s": 51.0,
+    "end_s": 64.0,
+    "duration_s": 13.0
+  },
+  "identity_mapping": {
+    "blue": "source gold dynamics and outside-line trajectory",
+    "gold": "source blue dynamics and inside-line trajectory",
+    "reason": "new script requires blue outside and gold inside on the final right turn"
+  },
+  "renderer": {
+    "pack": "full-remapped",
+    "absolute_start_frame_at_24fps": 1224,
+    "absolute_end_frame_exclusive_at_24fps": 1536,
+    "structure_cache_must_be_rebuilt": true
+  },
+  "limitations": [
+    "The identity exchange is only valid because the two source tow vehicles have matching dynamic parameters.",
+    "The rigid collision solve drives persistent damage and structure rendering, but the deformed render mesh does not change the MuJoCo collision surface.",
+    "The 13-second window ends after both wrecks settle and the tow rig escapes; the 64-second cache remains the absolute-time renderer input."
+  ],
+  "derived": {
+    "full_state_sha256": "3e12236b9849dcbe1e2d2df96939e0219feefe661dac51548c998de214ed645c",
+    "full_events_sha256": "16ca36bd3ed48b6a23d96ccfc80c8e4d22dfa4c7ee4debc4d76e475fca7a0717",
+    "segment_state_sha256": "4e225cc2713f21b1da0518e7d242c60ce6426afdd20ad54422d528a3d6f63eec",
+    "segment_events_sha256": "30e0b0dbc42fd904c8e5bd4ac917b88c0d660f317a819041cc5abcaa03111009"
+  }
+}

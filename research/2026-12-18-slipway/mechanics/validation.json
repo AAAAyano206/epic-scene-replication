@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": {
+    "schema_and_13s_native_120hz": true,
+    "all_float_arrays_are_finite": true,
+    "cable_endpoint_forces_are_equal_and_opposite": true,
+    "both_cables_reach_measured_tension": true,
+    "two_original_impact_times_are_preserved": true,
+    "tyre_compression_is_bounded": true,
+    "tyre_load_is_nonnegative": true,
+    "both_struck_structures_deform": true,
+    "both_struck_structures_retain_damage": true,
+    "beam_yield_or_break_is_recorded": true
+  },
+  "metrics": {
+    "frames": 1561,
+    "cable_peak_tension_n": [
+      106904.77,
+      96984.48
+    ],
+    "cable_maximum_strain": [
+      0.206398,
+      0.189033
+    ],
+    "cable_force_pair_maximum_residual_n": 0.0,
+    "impact_time_s": [
+      56.5333,
+      58.9042
+    ],
+    "impact_impulse_ns": [
+      10633.62,
+      32532.51
+    ],
+    "tyre_maximum_compression_m": 0.115,
+    "tyre_peak_normal_load_n": 44493.52,
+    "structure_maximum_displacement_m": [
+      0.49093,
+      0.285512
+    ],
+    "structure_final_damaged_nodes": [
+      4,
+      16
+    ],
+    "structure_broken_member_count": [
+      0,
+      0
+    ],
+    "structure_yielded_member_count": [
+      6,
+      18
+    ]
+  },
+  "artifact": {
+    "path": ".runtime/slipway/mechanics/mechanics-cache.npz",
+    "sha256": "901ee6fbd3ffccb0eb9277d95ff8e6f2c3f2d1decf581a1b09b83a2d9ea1789e",
+    "bytes": 2662145
+  },
+  "limitations": [
+    "Vehicle structure is a reduced 63-node beam lattice, not a homologated vehicle finite-element model.",
+    "Tyre output is a compliant render/contact diagnostic driven by the accepted rigid-body pose; it does not replace the upstream trajectory.",
+    "Cable endpoint forces come from the accepted bidirectional spring-damper solve. Cable curvature is a render reconstruction between those endpoints."
+  ]
+}

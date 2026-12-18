@@ -1,0 +1,77 @@
+{
+  "schema": "slipway-anisotropic-sequence-audit-v1",
+  "frames": 1560,
+  "first_frame": 6120,
+  "last_frame": 7679,
+  "resolution": [
+    1344,
+    588
+  ],
+  "rate_fps": 120,
+  "rgba": "straight colour and alpha, uint8 PNG",
+  "depth": "camera-axis uint16 PNG, 65535 equals 650 metres",
+  "projection": "3D quaternion and three-axis scale to 2D covariance, depth-sorted front-to-back alpha",
+  "alpha_pixels": {
+    "minimum": 0,
+    "median": 87058,
+    "maximum": 342632,
+    "frames_at_least_10000": 1253,
+    "frames_over_700000": 0
+  },
+  "render_seconds_per_frame": {
+    "median": 0.039,
+    "maximum": 0.11,
+    "sum": 58.642
+  },
+  "samples": {
+    "6120": {
+      "rgba_sha256": "5625e5efd7bad85b4b38e8c329b4cfaabd885e092f2fe08f92119568fcd805a3",
+      "depth_sha256": "c89695d45e3e0f425d3df8c2846f9eed6c2fd9f4bb91de643d5142618c723261",
+      "alpha_pixels": 342632,
+      "median_depth_m": 41.677
+    },
+    "6170": {
+      "rgba_sha256": "9480994468014b509de98153525afd46dad985cb6a5da16352c1db3db630a140",
+      "depth_sha256": "b9f02f5a9e2d4923ee04ead022432bbb287c1e15ad2f06a245bd1d3b0810a300",
+      "alpha_pixels": 313665,
+      "median_depth_m": 51.357
+    },
+    "6785": {
+      "rgba_sha256": "929789e4904f953ed874bf78dc24758936d0f7dfcf14b59c4daf8250b81ef47e",
+      "depth_sha256": "2505cc66c19f4201eb18f1b66aa0c16326a56a600e9850edadc2f2584d6d18cf",
+      "alpha_pixels": 156327,
+      "median_depth_m": 122.442
+    },
+    "6990": {
+      "rgba_sha256": "7cd7da0d5ba67a68d8ac85b8b24fc90dd53e401939dad89109295df6063d1be4",
+      "depth_sha256": "e7c058aaa911a971cb4d5085590d82777419224c1263575a3d0a980b70aeedaa",
+      "alpha_pixels": 125326,
+      "median_depth_m": 106.493
+    },
+    "7210": {
+      "rgba_sha256": "9dd9ca01aadf4766c051a805e865f4190eb3d6120c31ea42591cea7b5286aa45",
+      "depth_sha256": "2e2b5ee0fc11b13be09d4a7f6fa19af4d4c1f47b1d6442b936cb517df428b5c5",
+      "alpha_pixels": 28950,
+      "median_depth_m": 65.838
+    },
+    "7446": {
+      "rgba_sha256": "5bfe8d1fffe6ca1024975c8f53d9c0aa9d9e6e04b27c9c21265413c2fd519547",
+      "depth_sha256": "97e78137ac16b360f98a324a70802ea26bea8724fe69773e622ee2ecf0804bb5",
+      "alpha_pixels": 0,
+      "median_depth_m": null
+    },
+    "7500": {
+      "rgba_sha256": "5bfe8d1fffe6ca1024975c8f53d9c0aa9d9e6e04b27c9c21265413c2fd519547",
+      "depth_sha256": "97e78137ac16b360f98a324a70802ea26bea8724fe69773e622ee2ecf0804bb5",
+      "alpha_pixels": 0,
+      "median_depth_m": null
+    },
+    "7679": {
+      "rgba_sha256": "de6a34a96ba9a0abcf7bdd03543a04fa4a27010574e9034771a7ed7df6fb599d",
+      "depth_sha256": "1c07dd311a77de75cbd2fc68e965696b50de704e1fcc642faf36f46c5c3e703d",
+      "alpha_pixels": 108354,
+      "median_depth_m": 43.155
+    }
+  },
+  "scope": "Helsinki photogrammetry and two PandaSet facades; Blender retains the live road and collision foreground."
+}

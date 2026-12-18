@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "selected_for_picture": true,
+  "checks": {
+    "two_vault_hits_are_preserved": true,
+    "action_gate_passed": true,
+    "both_rollovers_remain": true,
+    "both_wrecks_finish_within_1_2m": true,
+    "both_tow_cars_finish_within_1_2m": true,
+    "street_chain_replay_completed": true,
+    "structure_replay_passed": true
+  },
+  "tow_car_final_position_delta_m": [
+    0.086,
+    0.0957
+  ],
+  "changes": {
+    "police8": {
+      "impact_time_delta_s": 0.0,
+      "impact_impulse_delta_ns": 48.06,
+      "final_position_delta_m": 0.2721,
+      "maximum_structure_displacement_delta_m": -0.22153,
+      "final_structure_displacement_delta_m": -0.2451,
+      "yielded_member_delta": 2
+    },
+    "police9": {
+      "impact_time_delta_s": 0.0,
+      "impact_impulse_delta_ns": 2224.29,
+      "final_position_delta_m": 0.2129,
+      "maximum_structure_displacement_delta_m": 0.02552,
+      "final_structure_displacement_delta_m": 0.00972,
+      "yielded_member_delta": 2
+    }
+  },
+  "street_chain_change": {
+    "sweep_kiosk_time_delta_s": 0.00625,
+    "sweep_kiosk_impulse_delta_ns": -2.601
+  },
+  "artifacts": {
+    "physics_state_sha256": "3e12236b9849dcbe1e2d2df96939e0219feefe661dac51548c998de214ed645c",
+    "structure_cache_sha256": "a11feab9c5898fb5cb3b47fe5b7c3f3ef9c74e68529679a178b31c4a849c2d0a",
+    "impact_cache_sha256": "735619c98f15ee88f25ec09b84bf9d02642183e9aa38d59c4caa69fc0291ed94"
+  },
+  "decision": "weak03 retains two-way cable/body reaction and the locked action geography. It is selected over the stronger contact replay, which displaced police9 by more than 16 m."
+}

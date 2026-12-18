@@ -1,0 +1,21 @@
+import os,sys
+from pathlib import Path
+import bpy
+s=Path(os.environ['SLIP'])
+sys.path[:0]=[str(s/'stage'),str(s/'mechanics')]
+h=Path(os.environ['HARBOR'])
+p=Path(os.environ['ROOTPACK'])/'stage/capture.py'
+def run(code,fn):
+    scope={'__file__':str(fn),'__name__':'__main__'}
+    exec(compile(code,str(fn),'exec'),scope)
+def capture():
+    src=p.read_text()
+    if os.getenv('LOADS'):
+        src=src.replace('    at(frames,state,objects,cars,cam,impacts,useproof)','    import driver\n    driver.install(cars,rigs,state,frames,track)\n    at(frames,state,objects,cars,cam,impacts,useproof)').replace('        rigs.update(a,tension[index])','        rigs.update(a,tension[index])\n        bpy.context.view_layer.update()\n        driver.apply(index,cars,rigs)')
+    if os.getenv('DRESS'):
+        src=src.replace('    kerb.dress()','    kerb.dress()\n    import finishset\n    finishset.dress(cars,vault,s,state,frames,track)').replace('        if fx:fx.update(index)','        if fx:fx.update(index)\n        finishset.move(index)')
+    run(src,p)
+import builtins
+builtins.slip_capture=capture
+fn=h/'production/run.py'
+run(fn.read_text().replace("runpy.run_path(str(S/'stage/capture.py'),run_name='__main__')","slip_capture()"),fn)

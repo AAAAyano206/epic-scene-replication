@@ -1,0 +1,129 @@
+{
+  "solver": "MuJoCo 4.2.0 implicitfast",
+  "substep_hz": 240,
+  "output_hz": 120,
+  "frames": 7681,
+  "duration": 64.0,
+  "finite": true,
+  "rope_rest_m": 5.3,
+  "rope_distance_max_m": [
+    6.3019,
+    6.3939
+  ],
+  "rope_slack_max_m": [
+    5.0541,
+    4.5526
+  ],
+  "tension_peak_n": [
+    96984.5,
+    106943.3
+  ],
+  "tension_nonzero_fraction": [
+    0.8099,
+    0.7989
+  ],
+  "police_min_centre_to_rope_m": [
+    13.3751,
+    23.9692,
+    3.7772,
+    3.9412,
+    3.8847,
+    5.6283,
+    4.6241,
+    4.3358,
+    0.2695,
+    1.0352
+  ],
+  "event_count": 13,
+  "events_over_10kns": 9,
+  "y_range_m": [
+    -34.0,
+    657.13
+  ],
+  "vehicle_max_abs_roll_rad": {
+    "gold": 0.0443,
+    "blue": 0.0348,
+    "vault": 0.0626,
+    "police0": 0.0019,
+    "police1": 0.0067,
+    "police2": 0.0026,
+    "police3": 0.0061,
+    "police4": 0.0,
+    "police5": 0.0,
+    "police6": 0.0041,
+    "police7": 0.0,
+    "police8": 3.2016,
+    "police9": 3.3063
+  },
+  "hero_running_z_p01_p50_p99_m": [
+    -0.00927,
+    -0.0038,
+    -0.00229
+  ],
+  "vault_bottom_z_p01_p50_p99_m": [
+    -0.02442,
+    0.00272,
+    0.01153
+  ],
+  "hero_min_z_m": -0.01572,
+  "vault_bottom_min_z_m": -0.09538,
+  "collision_geom_min_z_m": {
+    "gold": 0.35603,
+    "blue": 0.3703,
+    "vault": -0.39644,
+    "police0": 0.42,
+    "police1": 0.42,
+    "police2": 0.42,
+    "police3": 0.42,
+    "police4": 0.42,
+    "police5": 0.42,
+    "police6": 0.42,
+    "police7": 0.42,
+    "police8": 0.00163,
+    "police9": -0.0143
+  },
+  "collision_geom_final_min_z_m": {
+    "gold": 0.41079,
+    "blue": 0.41134,
+    "vault": 0.00205,
+    "police0": 0.44245,
+    "police1": 0.44245,
+    "police2": 0.44245,
+    "police3": 0.44245,
+    "police4": 0.44245,
+    "police5": 0.44245,
+    "police6": 0.44245,
+    "police7": 0.44245,
+    "police8": 0.014,
+    "police9": 0.014
+  },
+  "max_damage": {
+    "police0": 1.0,
+    "police1": 1.0,
+    "police2": 1.0,
+    "police3": 1.0,
+    "police4": 0.0,
+    "police5": 0.0,
+    "police6": 1.0,
+    "police7": 0.0,
+    "police8": 1.0,
+    "police9": 1.0
+  },
+  "contact_window": {
+    "first": 56.53333333333333,
+    "second": 58.90416666666667,
+    "impulse_a": 10681.67640113817,
+    "impulse_b": 34756.80439208467,
+    "angle_a": 3.1415923471181504,
+    "angle_b": 3.141592413315789,
+    "height_a": 2.038666657281693,
+    "height_b": 1.8540056870383719,
+    "truck_clips": 0.0,
+    "line_overlap": 0.5374999999999993,
+    "line_max": 6.393947244449283,
+    "exit_speed": 11.351728246032042,
+    "approach_contact": 0.0,
+    "truck_vault_impulse": 90988.56355133797,
+    "cross_street_offset": 8.568471999686494
+  }
+}

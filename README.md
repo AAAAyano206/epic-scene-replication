@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》近机位碰撞试片（退回）
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/review.mp4) · [制作与验收](research/2026-12-18-slipway/README.md)
+
+新钢索接触解、贴地摄影机和实测高斯层。前窗露出梁架，已退回重拍。
+
 ## 《双索·留一条路》五分钟放映版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-print.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

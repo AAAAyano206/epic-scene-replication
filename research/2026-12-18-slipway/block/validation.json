@@ -1,0 +1,79 @@
+{
+  "schema": "slipway-measured-block-validation-v1",
+  "source_sha256": {
+    "research/2026-12-16-keel/city/district.npz": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016",
+    "research/2026-12-17-slipstream/street/019.npz": "223f56b31230d4f3aaf693af10fccfb48a613b7e8da5ee8a960956a3514be44d",
+    "research/2026-12-17-slipstream/street/024.npz": "5b321bb103792d297763862b21f19fa976aeffb11798b84d7e99067407894d19"
+  },
+  "source_gaussians": 1494489,
+  "placed_gaussians": 1384701,
+  "component_counts": {
+    "helsinki_photogrammetry": 1075355,
+    "pandaset_019_facade": 145044,
+    "pandaset_024_facade": 164302
+  },
+  "extent_m": {
+    "minimum": [
+      93.31600189208984,
+      162.04400634765625,
+      -1.2000000476837158
+    ],
+    "maximum": [
+      738.6690063476562,
+      1044.2159423828125,
+      60.599998474121094
+    ]
+  },
+  "maximum_axis_m": 1.5498,
+  "maximum_quaternion_norm_error": 0.0003736,
+  "cleared_dynamic_rectangle_m": {
+    "x": [
+      294.0,
+      430.0
+    ],
+    "y": [
+      594.0,
+      676.0
+    ],
+    "height": 1000.0
+  },
+  "camera_coverage": {
+    "6120": {
+      "gaussians_in_frustum": 211574,
+      "metre_cells": 5291
+    },
+    "6300": {
+      "gaussians_in_frustum": 277165,
+      "metre_cells": 7721
+    },
+    "6480": {
+      "gaussians_in_frustum": 278961,
+      "metre_cells": 6118
+    },
+    "6660": {
+      "gaussians_in_frustum": 129414,
+      "metre_cells": 1874
+    },
+    "6840": {
+      "gaussians_in_frustum": 400678,
+      "metre_cells": 10945
+    },
+    "7020": {
+      "gaussians_in_frustum": 275478,
+      "metre_cells": 9656
+    },
+    "7200": {
+      "gaussians_in_frustum": 57174,
+      "metre_cells": 105
+    },
+    "7380": {
+      "gaussians_in_frustum": 305,
+      "metre_cells": 8
+    },
+    "7679": {
+      "gaussians_in_frustum": 74395,
+      "metre_cells": 133
+    }
+  },
+  "scope": "Measured static buildings and facades. Blender supplies the live road, vehicles, debris and contact shadows."
+}
