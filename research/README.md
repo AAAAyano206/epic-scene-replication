@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》关闸与擦伤](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/customs.mp4)　五分钟版第三幕。主门关闭，蓝车擦过护栏。附船坞路面与吊架前后对照、真实 DLSS 片尾航拍试片。
+
 [《双索·留一条路》桥下围堵](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-bridge.mp4)　五分钟版第二幕 60 秒。桥下拦截另做四车连撞，保留主车过关到追车堵死路口的连续七秒。
 
 [《双索·留一条路》双撞长镜与连续弯道](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-lock.mp4)　第一辆警车和第二辆警车从撞击到滑停都留在构图里。附完整 65 秒慢放、S 弯对照、重拍的长版首幕。

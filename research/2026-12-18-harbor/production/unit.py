@@ -17,6 +17,9 @@ def unit(s,t,events):
         return cam(local(anchor,6,-17.8,8),lift(centre,1.2),23.1,-.63)
     if t<2.04:
         return cam(local(b,1.99,-4.1,.84),local(b,.56,-2.94,.585),31,-1)
+    if t<11 and os.getenv('ANGLE')=='wire':
+        # View the top of the fender and rail together as they meet.
+        return cam(local(b,-2.17,.84,2.05),local(b,-1.05,1.88,.81),30.5,.38)
     if t<11:
         return cam(local(b,-2.24,.77,1.31),local(b,-1.03,1.88,.765),22.6,2)
     if t<36:

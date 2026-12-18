@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》关闸与擦伤
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/customs.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+五分钟版第三幕。主门关闭，蓝车擦过护栏。附船坞路面与吊架前后对照、真实 DLSS 片尾航拍试片。
+
 ## 《双索·留一条路》桥下围堵
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-bridge.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

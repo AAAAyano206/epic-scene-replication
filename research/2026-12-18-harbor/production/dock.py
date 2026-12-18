@@ -30,6 +30,9 @@ def dock():
         mat[n]=load.steel(n,rgb,r,m,True,e)
     for i,v in enumerate([(.279,.055,.018),(.025,.069,.154),(.03,.12,.111),(.38,.268,.114),(.135,.153,.178),(.28,.308,.281)]):
         mat[i]=load.steel('Salt stain '+str(i),v,.51,.39,True,0)
+    if os.getenv("WEAR"):
+        import saltwear
+        saltwear.colors(mat)
     n=mat['sea'].node_tree.nodes;l=mat['sea'].node_tree.links.new
     coord=n.new('ShaderNodeTexCoord');tex=n.new('ShaderNodeTexNoise')
     tex.inputs['Scale'].default_value=1.33;tex.inputs['Detail'].default_value=6.2
@@ -62,8 +65,10 @@ def dock():
             box('channel',x,side*7.78,9.64,.42,1.05,.21)
             box('tungsten',x,side*7.78,9.51,.345,.86,.061)
             box('walk',x,y,.53,.668,.668,1.06)
+    if os.getenv("WEAR"):saltwear.details(box,girder)
     def freight(x,y,z,color,l=12.18):
         box(color,x,y,z+1.28,l,2.44,2.54)
+        if abs(y)==16 and os.getenv("WEAR"):saltwear.side(box,x,y,z,l)
         for a in (-1,1):
             box('channel',x,y,z+1.27+a*1.244,l+.025,2.46,.065)
             for d in [-.92,-.11,.11,.92]:box('iron',x+a*l*.501,y+d,z+1.277,.034,.051,2.28)

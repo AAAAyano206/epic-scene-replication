@@ -61,6 +61,9 @@ if os.getenv('DRY_WAKE'):
 dolly=runpy.run_path(str(H/'atlas/new-camera.py'))['harbor_dolly']
 original=path.camera
 def call(state,t,events,proof=False):
+    if os.getenv('ANGLE') in ('turn','chase'):
+        import turntable
+        return getattr(turntable,os.getenv('ANGLE'))(state,t,events)
     if proof=='dock':
         from dock import camera
         return camera(state,t,events)
@@ -102,4 +105,8 @@ if os.getenv('PICKUP'):
     sys.path.insert(0,str(H/'trucks'))
     import pickup
     pickup.install(fleet)
+if os.getenv('ANGLE')=='wire':
+    from stage import load
+    import wire
+    wire.install(load)
 runpy.run_path(str(S/'stage/capture.py'),run_name='__main__')
