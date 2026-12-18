@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》补镜 · 驾驶舱与轮毂
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/takes/h087.mp4) · [制作与验收](research/2026-12-18-harbor/casting/README.md)
+
+用后排固定视角核对左舵与收手动作。附 124 帧车内镜头、107 帧轮胎原片及轮圈局部调色对照。正片仍需跨镜连续性复核。
+
 ## 《双索·留一条路》第一批返工 · 湿路双机位
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/revised.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
