@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "checks": {
+    "schema_and_clock": true,
+    "two_direct_vault_impacts": true,
+    "both_contacts_span_multiple_substeps": true,
+    "neither_peak_is_the_entire_impulse": true,
+    "both_roll_past_90_degrees": true,
+    "both_settle_by_64_seconds": true,
+    "wrecks_remain_inside_junction_bounds": true,
+    "both_cables_remain_loaded": true,
+    "structure_cache_is_finite_and_deforms_both": true,
+    "glass_fracture_is_recorded_for_both": true,
+    "street_debris_cache_is_finite": true,
+    "sweep_kiosk_is_physically_triggered": true,
+    "first_wreck_triggers_sweep_kiosk": true,
+    "no_sampled_wheel_vault_interpenetration": true,
+    "roadside_contact_penetration_below_4cm": true,
+    "no_secondary_contact_with_tow_rig_or_other_police": true,
+    "backup_police_staged_stop_is_clear": true,
+    "mechanics_cache_matches_13_seconds": true,
+    "cable_endpoint_force_is_balanced": true
+  },
+  "vehicles": [
+    {
+      "name": "police8",
+      "hit_time_s": 56.5333,
+      "contact_duration_ms": 8.3667,
+      "impulse_ns": 4944.96,
+      "peak_step_impulse_ns": 3212.33,
+      "peak_fraction": 0.649617,
+      "maximum_tilt_deg": 180.0,
+      "maximum_height_m": 2.0984,
+      "final_xyz_m": [
+        310.4753,
+        635.4584,
+        1.486
+      ],
+      "final_speed_mps": 4e-07
+    },
+    {
+      "name": "police9",
+      "hit_time_s": 58.8708,
+      "contact_duration_ms": 8.3667,
+      "impulse_ns": 14449.03,
+      "peak_step_impulse_ns": 8540.11,
+      "peak_fraction": 0.591051,
+      "maximum_tilt_deg": 180.0,
+      "maximum_height_m": 2.9119,
+      "final_xyz_m": [
+        308.7991,
+        651.5615,
+        1.486
+      ],
+      "final_speed_mps": 2e-07
+    }
+  ],
+  "structure": {
+    "maximum_displacement_m": [
+      0.26037,
+      0.26161
+    ],
+    "glass_fracture_events": [
+      6,
+      6
+    ]
+  },
+  "street": {
+    "sweep_kiosk_events": 3,
+    "first_sweep_kiosk_time_s": 57.06667,
+    "first_sweep_kiosk_nearest_body": "police8",
+    "police8_to_first_sweep_kiosk_m": 1.8628,
+    "police9_roadside_contact_steps_480hz": 0,
+    "police9_maximum_roadside_penetration_m": 0.0,
+    "debris_frames": {
+      "north_split": [
+        1561,
+        36,
+        7
+      ],
+      "first_corner": [
+        2401,
+        77,
+        7
+      ],
+      "cross_market": [
+        2761,
+        60,
+        7
+      ],
+      "second_turn": [
+        2641,
+        25,
+        7
+      ],
+      "sweep_kiosk": [
+        1921,
+        162,
+        7
+      ],
+      "north_cross": [
+        2281,
+        271,
+        7
+      ],
+      "channel_markers": [
+        901,
+        18,
+        7
+      ]
+    },
+    "backup_police_stop_xy_m": [
+      303.25,
+      635.59
+    ],
+    "backup_to_wreck_clearance_m": [
+      7.2265,
+      16.908
+    ]
+  },
+  "contact": {
+    "sampled_wheel_to_vault_skid_overlap_m": {
+      "police8": 0.0,
+      "police9": 0.0
+    },
+    "post_direct_contact_impulse_ns": {
+      "police8": {
+        "gold": 0.0,
+        "blue": 0.0,
+        "vault": 0.0,
+        "police0": 0.0,
+        "police1": 0.0,
+        "police2": 0.0,
+        "police3": 0.0,
+        "police4": 0.0,
+        "police5": 0.0,
+        "police6": 0.0,
+        "police7": 0.0,
+        "police9": 0.0
+      },
+      "police9": {
+        "gold": 0.0,
+        "blue": 0.0,
+        "vault": 0.0,
+        "police0": 0.0,
+        "police1": 0.0,
+        "police2": 0.0,
+        "police3": 0.0,
+        "police4": 0.0,
+        "police5": 0.0,
+        "police6": 0.0,
+        "police7": 0.0,
+        "police8": 0.0
+      }
+    }
+  },
+  "artifacts": {
+    "state_sha256": "d0ee5af78fd9384d71a828a578fcf6cbd861da6f4458b5aeaa37a85ad834bc79",
+    "events_sha256": "f51aba81873a4145ddefab7d2b9d666a8fd4a88cddc996ed61149c7ab2a28b08",
+    "structure_sha256": "39fc8a2cdf08ebc0811d5cf12888af9b584e4f21e5dfeb9d7c7f8a2ee73b2b20",
+    "impact_sha256": "ce10c15c69e2b7328d3a76fb8d9244b4285667387d5636e39e824a48657c1019",
+    "mechanics_sha256": "7da943d9ac84c165394244e26478a5419669f193fd06f7d03769f6932a723c76"
+  },
+  "limitations": [
+    "The progressive crush model is a reduced native-contact proxy, not an homologated vehicle finite-element solve.",
+    "Interpenetration is sampled at the 120 Hz render-state clock; native contact impulses are solved at 240 Hz.",
+    "The backup police car is a separately staged aftermath curve and is not part of this 13-body MuJoCo world."
+  ]
+}
