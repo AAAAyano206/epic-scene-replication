@@ -6,6 +6,7 @@
 
 | 日期 | 轮次 | 要回答的问题 | 对照和证据 |
 | --- | --- | --- | --- |
+| 2026-12-18 | [Atlas 路口重建](2026-12-18-atlas/README.md) | 沿用双撞动作，能否让街景更像实拍并保持低机位一致？ | [同步基线](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-atlas/outputs/sync.mp4) · [逐帧测量](2026-12-18-atlas/motion.json)。玻璃细节有改善，低机位未通过。 |
 | 2026-12-18 | [金库追逐导演拆解](2026-12-18-vault-study/README.md) | 如何看懂分绕、断索和桥下调包？ | [分场剧本](2026-12-18-vault-study/script.md) · [逐镜表](2026-12-18-vault-study/timeline.md) · [剪辑表](2026-12-18-vault-study/shots.csv) |
 | 2026-12-17 | [双索·十字封锁](2026-12-17-switchyard/README.md) | 多个路口的一次横甩能否连续撞翻两辆警车？ | [64 秒完整成片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/switchyard.mp4)、[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/crash.mp4)。两次直接接触间隔 0.8916 秒，实拍可信度未通过。 |
 | 2026-12-17 | [双索·破阵](2026-12-17-breakline/README.md) | 同一时间线能否呈现分绕、横甩、翻车和街边连锁损坏？ | [剪辑](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/breakline.mp4) · [长镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/master.mp4) · [慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/crash.mp4) · [双击退回记录](2026-12-17-breakline/evidence/double-strike-rejected.json) |

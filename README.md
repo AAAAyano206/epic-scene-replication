@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》四秒双撞接入 Atlas
+
+[原版双机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-atlas/outputs/sync.mp4) · [建筑遮罩](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-atlas/outputs/coverage.mp4) · [实验报告](research/2026-12-18-atlas/README.md)
+
+51 至 55 秒沿用原车、原声和碰撞。连续视角让玻璃转角更丰富，三维高斯重建在首撞出现灰团，低机位未通过。共用 6,440 赠送积分，折合 6.44 美元。含 Atlas 输出的样片仅限本地研究。
+
 ## 金库追逐的导演拆解
 
 [导演分析](research/2026-12-18-vault-study/README.md) · [28 场反向剧本](research/2026-12-18-vault-study/script.md) · [496 条逐镜分镜](research/2026-12-18-vault-study/timeline.md) · [CSV 剪辑表](research/2026-12-18-vault-study/shots.csv)

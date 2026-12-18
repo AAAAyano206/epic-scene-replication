@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双索 · 同刻对比</title>
+<style>
+:root{color-scheme:dark;--mint:#93e6ce;--soft:#9caeb7;--edge:#344048}
+*{box-sizing:border-box}body{margin:0;background:#0e1419;color:#eff6f8;font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+main{width:min(96%,1260px);margin:3vh auto 2vh}header,section,footer,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(20px,2.25vw,30px);margin:0;font-weight:620;letter-spacing:1px}
+small,footer{color:var(--soft);font-size:13px}nav{gap:6px}button,select{background:#19242c;color:inherit;padding:8px 14px;border:1px solid var(--edge);border-radius:6px;font:inherit;cursor:pointer}
+button[aria-pressed=true],#play{color:#082e28;background:var(--mint);border-color:transparent}button:hover,select:hover{border-color:var(--mint)}button:focus-visible{outline:2px solid white}
+figure{position:relative;margin:16px 0 12px;background:#222d34;overflow:hidden;border-radius:6px}
+canvas{display:block;width:100%;aspect-ratio:16/7;cursor:ew-resize;touch-action:none}
+.tag{position:absolute;pointer-events:none;top:12px;border-radius:3px;background:#0c111ad9;padding:5px 11px;font-size:13px}#left{left:12px}#right{right:12px}
+input{accent-color:var(--mint);flex:1;min-width:100px;cursor:pointer}
+time{font:16px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--mint)}
+footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}video{position:absolute;left:-2px;width:1px;height:1px;opacity:0}
+@media(max-width:680px){main{margin:14px auto}button,select{font-size:13px;padding:7px 9px}section{gap:8px}input{order:5;flex-basis:100%}.tag{font-size:10px;padding:2px 5px}footer{font-size:12px}}
+</style>
+<main>
+<header><div><small>十字封锁　 /　 51.000 – 55.000 秒</small><h1>双索 · 同刻对比</h1></div>
+<nav aria-label="版本"><button id="b" aria-pressed="false">B　三维高斯</button><button id="c" aria-pressed="true">C　连续视角</button><button id="whole" aria-pressed="false">全幅查看</button></nav></header>
+<figure><video id="movie" playsinline loop muted preload="auto" src="outputs/three.mp4"></video>
+<canvas id="screen" width="1216" height="532" aria-label="拖动分界线比较同一帧的街景"></canvas>
+<span class="tag" id="left">A　原版</span><span id="right" class="tag">C　连续视角</span></figure>
+<section><button id="play">播放</button><time id="time">51.000 s</time>
+<input id="seek" type="range" min="0" max="95" step="1" value="0" aria-label="逐帧查看">
+<button id="hit1">首撞</button><button id="hit2">次撞</button>
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<button id="sound">开声音</button></section>
+<footer><span>拖动画面左右对比　 ·　 ← → 逐帧　 ·　 空格播放</span><span>仅替换建筑区域　 /　 World Labs Atlas　 /　 非商业研究</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),video=el('movie'),surface=el('screen'),ctx=surface.getContext('2d');
+let choice=2, split=.5, whole=false, frame=0;
+function paint(t){
+ if(video.readyState<2)return;
+ if(Number.isFinite(t)){frame=Math.min(95,Math.floor(t*24+.001));el('seek').value=frame;el('time').textContent=(51+frame/24).toFixed(3)+' s'}
+ const x=whole?0:Math.round(split*1216);
+ ctx.drawImage(video,0,48+580*choice,1216,532,0,0,1216,532);
+ if(x>0)ctx.drawImage(video,0,48,x,532,0,0,x,532);
+ if(!whole){ctx.fillStyle='#93e6ce';ctx.fillRect(x-1,0,2,532);ctx.beginPath();ctx.arc(x,266,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#102127';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText('↔',x,272)}
+ el('left').hidden=whole||split<.13;el('right').hidden=!whole&&split>.82;
+}
+function select(k){choice=k;el('right').textContent=el(k===1?'b':'c').textContent;el('b').setAttribute('aria-pressed',k===1);el('c').setAttribute('aria-pressed',k===2);paint()}
+function showFull(on){whole=on;el('whole').setAttribute('aria-pressed',on);el('whole').textContent=on?'恢复分屏':'全幅查看';paint()}
+function go(n){video.pause();frame=Math.min(95,Math.max(0,n));video.currentTime=(frame+.1)/24}
+function toggle(){if(video.paused)video.play();else video.pause()}
+function drag(e){let rect=surface.getBoundingClientRect();split=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));showFull(false)}
+surface.onpointerdown=e=>{surface.setPointerCapture(e.pointerId);drag(e)};
+surface.onpointermove=e=>{if(surface.hasPointerCapture(e.pointerId))drag(e)};
+el('b').onclick=()=>select(1);el('c').onclick=()=>select(2);el('whole').onclick=()=>showFull(!whole);
+el('play').onclick=toggle;video.onplay=()=>el('play').textContent='暂停';video.onpause=()=>el('play').textContent='播放';
+el('sound').onclick=()=>{video.muted=!video.muted;el('sound').textContent=video.muted?'开声音':'静音'};
+el('speed').onchange=e=>video.playbackRate=Number(e.target.value);
+el('hit1').onclick=()=>go(28);el('hit2').onclick=()=>go(50);el('seek').oninput=e=>go(Number(e.target.value));
+window.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key===' '){toggle();e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){go(frame+(e.key==='ArrowRight'?1:-1));e.preventDefault()}};
+video.onloadeddata=()=>paint(0);video.onseeked=()=>paint(video.currentTime);
+if(video.requestVideoFrameCallback){function next(_,m){paint(m.mediaTime);video.requestVideoFrameCallback(next)}video.requestVideoFrameCallback(next)}
+else {function next(){paint(video.currentTime);requestAnimationFrame(next)}next()}
+video.onerror=()=>{el('time').textContent='请检查 three.mp4'};paint(0)
+</script>
+</html>

@@ -4,6 +4,7 @@
 
 | 日期 | 轮次 | 已验证的结果 | 耗用 | 下一步 |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | [双索双撞接入 Atlas](research/2026-12-18-atlas/README.md) | 四秒三版同刻比较。连续视角改善窗面，高斯重建有大面积遮挡，双机位合格 0 秒。 | 5 次成功，赠送积分折合 6.44 美元，H3 零次 | 补近地和侧向覆盖，另留机位复验。跨模板待验证。 |
 | 2026-12-18 | [金库追逐导演拆解](research/2026-12-18-vault-study/README.md) | 28 场、496 个分镜单元覆盖 20,110 帧，标出 64 处待复核边界。 | 本地 Hypit 与视频分析，未生成新片 | 复核快速遮挡与闪白。跨模板待验证。 |
 | 2026-12-17 | [双索·十字封锁](research/2026-12-17-switchyard/README.md) | [64 秒完整成片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/switchyard.mp4)，[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/crash.mp4)。三次转弯，六区街具破坏，末段两辆警车分别翻回四轮和倒扣。 | H3 新增两次，慢放原生 557 帧。 | 实测街景、车损及碎片反作用仍需改进。跨模板待验证。 |
 | 2026-12-17 | [双索·破阵](research/2026-12-17-breakline/README.md) | [64 秒剪辑](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/breakline.mp4) · [连续长镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/master.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/crash.mp4) · 通过分绕与受撞连续性，未通过一甩双翻和实拍观感 | H3 两条、四张首帧，两个碰撞窗口共 834 次曝光，实付未知 | 第二辆拦截车与钢索净空、车身薄板破裂、近景街面，跨模板待验证 |
