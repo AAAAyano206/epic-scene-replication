@@ -341,11 +341,17 @@ def _pickup(base, kind: str, index: int, with_damage: bool):
         primer=base._material(prefix+".abrasion",(.615,.65,.65,1),metal=.43,rough=.68)
         for j in range(2):
             strip=_arch(prefix+".fender-primer-"+str(j),motion,-1.035,1.86,.42,.505+j*.014,primer,collection)
-            strip.data.bevel_depth=.0047
+            revised=__import__('os').getenv('RAIL_MARK')=='1'
+            strip.data.bevel_depth=.0078 if revised else .0047
             for i,p in enumerate(strip.data.splines[0].points):
                 a=math.radians(68+(18+5*j)*i/18+.4*math.sin(i*3.1))
                 p.co=(-1.035,1.86+(.505+j*.014)*math.cos(a),.42+(.505+j*.014)*math.sin(a),1.)
                 p.radius=.1+.93*math.sin(i*math.pi/18)**.4
+                if revised:
+                    a=math.radians(64-3*j+(38+4*j)*i/18+.68*math.sin(i*3.1))
+                    radius=.496+.026*j+.0013*math.cos(i*2.6+j)
+                    p.co=(-1.0365,1.86+radius*math.cos(a),.42+radius*math.sin(a),1.)
+                    p.radius*=.94+.17*math.sin(i*1.5)
     root["asset_family"] = "tevy-cc0-crew-cab-pickup-v1"
     root["tow_left_local"] = list(TOW_LEFT_LOCAL_M)
     root["tow_right_local"] = list(TOW_RIGHT_LOCAL_M)

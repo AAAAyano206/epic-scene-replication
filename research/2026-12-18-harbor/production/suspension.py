@@ -24,5 +24,13 @@ def sockets(car,row,j,frames,hz,track,folder,relative):
         motion[:,2]+=lift
         sidewall=np.minimum(np.maximum(0,need-lift*up[:,2]),.041)
         motion+=up*sidewall[:,None]
+        if __import__('os').getenv('PINCH'):
+            from pathlib import Path
+            cache=json.loads((Path(__file__).resolve().parents[1]/'evidence/pinch.json').read_text())
+            slot=int(relative(w).x>0)*2+int(relative(w).y<0)
+            for k,tick in enumerate(frames):
+                contact=cache.get(str(int(tick*120/hz)))
+                if contact and contact['vehicle']==j:
+                    motion[k,2]=max(motion[k,2],contact['lift'][slot])
         track(pivot,'location',np.array(pivot.location)+motion @ np.array(basis).T,frames)
         print('CONTACT_HUB',row['id'],pivot.name,round(max(lift),5),round(max(sidewall),5),flush=True)

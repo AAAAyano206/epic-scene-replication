@@ -45,17 +45,17 @@ def proof():
     assert plan==d['cut'] and len(plan)==102
     assert sum(total.values())==7200
     a=next(r for r in plan if r['name']=='h094')
-    assert (a['src'],a['start'],a['end'],a['trim'])==('hero-both',6384,6696,1224)
-    for stem in ['both-action','both-hit','both-slow']:
+    assert (a['src'],a['start'],a['end'],a['trim'])==('hero-print',6384,6696,1224)
+    for stem in ['impact-action','impact-hit','impact-slow']:
         assert digest(O/(stem+'.mp4'))==read(stem)['sha256']
-    slow=read('both-slow')['source_frame_sha256']
+    slow=read('impact-slow')['source_frame_sha256']
     assert len(slow)==len(set(slow))==1560
-    assert slow[::5]==read('both-action')['source_frame_sha256']
-    assert slow[600:1390]==read('both-hit')['source_frame_sha256']
-    for i in range(312):assert digest(W/'hero-both'/f'{1224+i}.jpg')==slow[5*i]
+    assert slow[::5]==read('impact-action')['source_frame_sha256']
+    assert slow[600:1390]==read('impact-hit')['source_frame_sha256']
+    for i in range(312):assert digest(W/'hero-print'/f'{1224+i}.jpg')==slow[5*i]
     pts=sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','packet=pts_time','-of','csv=p=0',str(f)]).splitlines()
     assert len(pts)==7200 and max(abs(t-i/24) for i,t in enumerate(sorted(map(float,pts))))<.00001
-    v=cv.VideoCapture(str(f));ref=cv.VideoCapture(str(O/'both-action.mp4'))
+    v=cv.VideoCapture(str(f));ref=cv.VideoCapture(str(O/'impact-action.mp4'))
     shas=set();hi=[];low=[];lights=[];prev=None;matches=[];flag=[]
     for row in plan:
         frames=[]

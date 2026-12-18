@@ -23,4 +23,9 @@ def solve(span,rows,origin):
         travel=np.maximum(0,off[:,2]-.344)*near*smooth(t/.49)
         xyz[:,2]=np.maximum(.045,xyz[:,2]-travel/m[2,2])
     xyz[[0,-1]]=raw[[0,-1]]
+    if __import__('os').getenv('PINCH') and np.linalg.norm(raw[0]-rows[1,:3])<3.41:
+        from pinch import bend
+        # Only the blue line. Verify its fixed hitch, including the transform.
+        anchor=rows[1,:3]+rotate(rows[1])@np.array([.67,-2.88,.55])
+        if np.linalg.norm(raw[0]-anchor)<.05:xyz=bend(xyz,rows)
     return xyz-np.asarray(origin)

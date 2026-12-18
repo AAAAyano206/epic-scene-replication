@@ -10,6 +10,7 @@ def smooth(x):
     x=np.clip(x,0,1)
     return x*x*(3-2*x)
 def bend(xyz,rows):
+    old=xyz.copy()
     xyz=xyz.copy()
     for i in (11,12):
         car=rows[i]
@@ -25,6 +26,15 @@ def bend(xyz,rows):
             near*=smooth((delta[:,2]+.60)/.23)
             near[[0,-1]]=0
             xyz[:,2]-=np.maximum(xyz[:,2]-.041,0)*near
+    # The shortest vertical route at fixed plan points is the lower convex hull.
+    if np.min(xyz[:,2]-old[:,2])<-.00001:
+        dist=np.r_[0,np.cumsum(np.linalg.norm(np.diff(xyz[:,:2],axis=0),axis=1))]
+        edges=[]
+        def grad(a,b):return (xyz[b,2]-xyz[a,2])/max(.00001,dist[b]-dist[a])
+        for i in range(len(xyz)):
+            while len(edges)>1 and grad(edges[-2],edges[-1])>grad(edges[-1],i):edges.pop()
+            edges.append(i)
+        xyz[:,2]=np.interp(dist,dist[edges],xyz[edges,2])
     return xyz
 def push(nodes,car,c):
     m=rotate(car)

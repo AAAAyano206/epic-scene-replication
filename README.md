@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》双撞与五处返工
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-action.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+双撞保留 13 秒单机位。另存 120 帧原速、65 秒五倍慢放和五处同刻对照，修正警车轮组与钢索的间距。
+
 ## 《双索·留一条路》关闸与擦伤
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/customs.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

@@ -79,7 +79,12 @@ def film(mode,name,plan,audio,overrides):
                     if stem=="h081":
                         from rims import correct
                         correct(im,a+k)
-                    im=im[y:y+588]
+                    if 'crop' in r:
+                        x,y,w=r['crop']
+                        assert w%16==0 and 0<=x<=im.shape[1]-w and 0<=y<=im.shape[0]-7*w//16
+                        im=cv.resize(im[y:y+7*w//16,x:x+w],(1344,588),interpolation=cv.INTER_LANCZOS4)
+                    else:
+                        im=im[y:y+588]
                     if r.get('flip'):im=cv.flip(im,1)
                     im=cv.convertScaleAbs(im,alpha=r.get('gain',1.0),beta=r.get('black',0))
                 assert im.shape==(588,1344,3)
