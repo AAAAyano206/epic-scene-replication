@@ -92,7 +92,10 @@ int main(int argc,char **argv){
         }
       }
     };
-    int count=std::max(1u,std::thread::hardware_concurrency());std::vector<std::thread> workers;
+    int count=3;
+    if(const char *configured=std::getenv("SLIPWAY_THREADS"))count=std::max(1,std::atoi(configured));
+    count=std::min(count,(int)std::max(1u,std::thread::hardware_concurrency()));
+    std::vector<std::thread> workers;
     for(int i=0;i<count;i++)workers.emplace_back(worker);for(auto &thread:workers)thread.join();
     std::vector<uint8_t> rgba(width*height*4);std::vector<uint16_t> depth(width*height);
     for(size_t i=0;i<pixels.size();i++){auto &pixel=pixels[i];float alpha=1-pixel.transmission;

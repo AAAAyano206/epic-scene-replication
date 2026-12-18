@@ -37,7 +37,9 @@ class Lab:
         h=cv.imread(str(root/'depth'/f'z{i}.png'),-1)
         assert im is not None and h is not None and h.dtype==np.uint16,i
         z=h.astype('f')*(650./65535.)
-        dist=z/np.sqrt(1+RR/np.float32((self.lens[i-6120]*1344/36)**2))
+        # This exported Z is axial. Only the two air passes use Euclidean range.
+        dist=z
+        z=z*np.sqrt(1+RR/np.float32((self.lens[i-6120]*1344/36)**2))
         stat={'frame':i}
         if not skip:
             data=cv.imread(str(self.bank/f'{i}.png'),-1)

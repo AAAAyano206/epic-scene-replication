@@ -1,6 +1,7 @@
 #!/bin/bash
 # Confirm damage continuity across the following two camera moves.
 set -euo pipefail
+export STAMPED=${STAMPED-1}
 T="$PWD/.runtime/slipway"
 D="$PWD/research/2026-12-18-slipway"
 H="$PWD/research/2026-12-18-harbor"
@@ -16,5 +17,5 @@ for shot in settle brake;do
     fi
   fi
   export REPLAY="$shot-set"
-  bash "$D/stage/roll.sh" "$1" "$shot"
+  bash "$D/stage/roll.sh" "$1" "${shot}${SUFFIX:-}"
 done

@@ -14,6 +14,8 @@ def capture():
         src=src.replace('    at(frames,state,objects,cars,cam,impacts,useproof)','    import driver\n    driver.install(cars,rigs,state,frames,track)\n    at(frames,state,objects,cars,cam,impacts,useproof)').replace('        rigs.update(a,tension[index])','        rigs.update(a,tension[index])\n        bpy.context.view_layer.update()\n        driver.apply(index,cars,rigs)')
     if os.getenv('DRESS'):
         src=src.replace('    kerb.dress()','    kerb.dress()\n    import finishset\n    finishset.dress(cars,vault,s,state,frames,track)').replace('        if fx:fx.update(index)','        if fx:fx.update(index)\n        finishset.move(index)')
+    if os.getenv('STAMPED'):
+        src=src.replace('    dents=[]','    import bonnet\n    bonnet.fit(body)\n    dents=[]').replace('        chassis.apply(cars,lights,a,index)','        bonnet.step(index)\n        chassis.apply(cars,lights,a,index)')
     run(src,p)
 import builtins
 builtins.slip_capture=capture

@@ -30,12 +30,18 @@ class Negative(Lab):
             stat['survey_weight']=round(float(ok.mean()),6)
             im=np.clip(b+(a-b)*ok[:,:,None],0,255).astype('uint8')
         return self.mist.apply(i,im,z)
+def source(i):
+    if i>=7069:return T/'stamped'
+    if i>=6760:return T/'revised'
+    if i>=6700:return T/'arrive'
+    return T/'raw'
 def frames():
     method=Negative(os.getenv('FILL'))
     dest=T/sys.argv[1];dest.mkdir(exist_ok=True)
     for k,i in enumerate(map(int,sys.argv[2:])):
-        if (dest/f'{i}.json').exists() and (dest/f'{i}.jpg').exists():continue
-        root=T/('revised' if 6760<=i<7380 else 'raw')
+        root=source(i)
+        if (dest/f'{i}.json').exists() and (dest/f'{i}.jpg').exists():
+            if json.loads((dest/f'{i}.json').read_text())['raw_hash']==hashlib.sha256((root/f'{i}.jpg').read_bytes()).hexdigest():continue
         img,stat=method.one(i,root)
         assert cv.imwrite(str(dest/f'{i}.jpg'),img,[cv.IMWRITE_JPEG_QUALITY,99])
         stat.update(raw_hash=hashlib.sha256((root/f'{i}.jpg').read_bytes()).hexdigest())

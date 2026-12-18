@@ -1,6 +1,7 @@
 #!/bin/bash
 # Render continuous 120 Hz frames. Sample the central picture in each exposure first.
 set -euo pipefail
+export STAMPED=${STAMPED-1}
 gpu=$1
 unit=$2
 lo=$3

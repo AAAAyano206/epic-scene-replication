@@ -46,12 +46,22 @@ def release():
     from develop import develop
     def shots():
         yield from main_shot()
-        for tag in ['settle','brake']:
+        for tag in ['settle-cut','brake-cut']:
             for i in range(1452,1536):
                 a=cv.imread(str(T/tag/f'{i}.jpg'));assert a is not None,(tag,i)
                 yield develop(a,i)
-    encode(T/'reel.mp4',shots(),24,15)
+    encode(T/'reel.mp4',shots(),24,15,312)
     finish(T/'reel.mp4',O/'slipway.mp4')
+def single():
+    cmd('-i',T/'reel.mp4','-ss','266','-t','13','-i',T.parent/'harbor/editorial/premiere/feature.wav','-map','0:v:0','-map','1:a:0','-frames:v','312','-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart',O/'impact-action.mp4')
+def wide():
+    from develop import develop
+    def views():
+        for i in range(6720,7680,5):
+            a=cv.imread(str(T/'wide'/f'{i}.jpg'));assert a is not None,i
+            yield develop(a,i)
+    encode(T/'long.mp4',views())
+    cmd('-i',T/'long.mp4','-ss','271','-t','8','-i',T.parent/'harbor/editorial/premiere/feature.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart',O/'longview.mp4')
 def slow():
     encode(O/'impact-slow.mp4',(read(i)for i in range(6120,7680)),24,15,120)
     cmd('-i',O/'impact-slow.mp4','-c','copy','-bsf:v','h264_metadata=tick_rate=240/1:fixed_frame_rate_flag=0,setts=pts=PTS/5:dts=DTS/5:duration=128','-r','120','-video_track_timescale','15360',T/'120hz.mp4')
@@ -75,6 +85,8 @@ def check():
     assert digest(src)==digest(f)
     seq=frames(O/'impact-120.mp4')
     assert len(seq)==len(set(seq))==1560 and seq==frames(O/'impact-slow.mp4')
+    assert frames(O/'impact-action.mp4')==new[6384:6696]
+    assert len(set(frames(O/'longview.mp4')))==192
     time=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','packet=pts','-of','json',str(f)]))['packets']
     assert sorted(int(row['pts']) for row in time)==list(range(0,7200*512,512))
     report=dict(unchanged_frames=6720,changed_frames=480,range_inclusive=[6384,6863],identical_audio=digest(f),pts_ok=True,decoded_slow_matches_120=len(seq),unique_frames=7200,
@@ -83,4 +95,4 @@ def check():
     print('PASS 7200 frames, 480 changed, same audio, identical 1560-frame slow motion')
 if __name__=='__main__':
     for opt in sys.argv[1:]:
-        {'headtail':headtail,'release':release,'slow':slow,'check':check}[opt]()
+        {'headtail':headtail,'single':single,'wide':wide,'release':release,'slow':slow,'check':check}[opt]()

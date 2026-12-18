@@ -1,0 +1,28 @@
+{
+  "schema": "slipway-static-rgbd-fusion-v1",
+  "survey_views": 129,
+  "input_samples": 7189225,
+  "gaussians": 621803,
+  "voxel_m": 0.16,
+  "minimum_distinct_views": 2,
+  "world_bounds_m": {
+    "minimum": [301.317, 490.042, -0.004],
+    "maximum": [474.984, 673.197, 35.426]
+  },
+  "source_id": 3,
+  "source_class": "synthetic Blender static RGBD",
+  "asset_sha256": "da99059338f17f769e115ccb7223baa6dcbb0764cd951a32bec45477cd203ac4",
+  "camera_sha256": "2830266b7cb87f68e03e8065101d36d6b72468604c494ef16fd040539a34bffb",
+  "excluded": [
+    "hero vehicles",
+    "police vehicles",
+    "vault",
+    "cables",
+    "traffic vehicles",
+    "debris",
+    "powder",
+    "tyre marks",
+    "motion blur",
+    "dynamic shadows"
+  ]
+}

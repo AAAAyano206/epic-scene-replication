@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》五分钟近机位修订版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/slipway.mp4) · [制作与验收](research/2026-12-18-slipway/README.md)
+
+正片 04:26–04:46 重拍。[碰撞五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/impact-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/impact-120.mp4) · [固定全景看两车落地](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/longview.mp4) · [机位对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4)。
+
 ## 《双索·留一条路》双撞机位对照
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4) · [制作与验收](research/2026-12-18-slipway/README.md)

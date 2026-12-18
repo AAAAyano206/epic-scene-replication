@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》五分钟近机位修订版](2026-12-18-slipway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/slipway.mp4)　正片 04:26–04:46 重拍。[碰撞五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/impact-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/impact-120.mp4) · [固定全景看两车落地](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/longview.mp4) · [机位对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4)。
+
 [《双索·留一条路》双撞机位对照](2026-12-18-slipway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4)　上方是上一版，下方是重拍。检查两个库角撞点、飞散的街亭和第二台车的机舱。
 
 [《双索·留一条路》近机位碰撞试片（退回）](2026-12-18-slipway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/review.mp4)　新钢索接触解、贴地摄影机和实测高斯层。前窗露出梁架，已退回重拍。
