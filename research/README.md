@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》64 秒有声首剪](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64.mp4)　三种声线与无线电补录，重拍市场高位、路口拦截与贴地掠过。长镜连续 13 秒，含原速与独立静音版。
+
 [《双索·留一条路》连续双撞与滑停](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-action.mp4)　路口对面一个连续机位。原速 13 秒，全段五倍慢放 65 秒，另附两次接触的 20 秒慢放。修复钢索穿入下车体代理和出口楼角遮挡。
 
 [《双索·留一条路》贴地掠过返工](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/west-review.mp4)　同一条运动记录，镜头西移 5.1 米避开飞来的隔离栏。附原速、上下对照、驾驶席、轮胎与失败的金库素材。

@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》64 秒有声首剪
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+三种声线与无线电补录，重拍市场高位、路口拦截与贴地掠过。长镜连续 13 秒，含原速与独立静音版。
+
 ## 《双索·留一条路》连续双撞与滑停
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-action.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
