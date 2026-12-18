@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》复核落地与滑停
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-final.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+重拍第二车翻滚和出口俯拍，附 64 秒有声与静音、13 秒连续原速、65 秒逐曝光慢放和被楼角挡住的废片。第一车右侧出画继续返工。
+
 ## 《双索·留一条路》日夜街口与急弯重拍
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/bend.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

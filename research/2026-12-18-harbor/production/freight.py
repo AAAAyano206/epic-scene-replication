@@ -20,6 +20,7 @@ def set_dress():
             street._box_faces(parts[i],(x+origin[0],y+origin[1],z),(w,d,h))
         for side in (-1,1):
             for ix,y in enumerate(np.arange(5.,length-3.,6.29)):
+                if os.getenv("OPEN_CROSS") and turn and y<24.:continue
                 if any(abs(y-j)<4.6 for j in posts):continue
                 x=side*11.24
                 for level in range(rng.integers(1,4)):

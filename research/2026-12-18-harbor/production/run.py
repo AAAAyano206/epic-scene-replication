@@ -36,7 +36,7 @@ def finish():
     if os.getenv("PROOF")=="freight":
         from freight import set_dress
         set_dress()
-    if os.getenv("PROOF")=="quay":
+    if os.getenv("PROOF") in ("quay","patrol"):
         from quay import yard
         yard()
     if os.getenv("PROOF")=="unit":
@@ -52,9 +52,15 @@ if os.getenv('DRY_WAKE'):
 dolly=runpy.run_path(str(H/'atlas/new-camera.py'))['harbor_dolly']
 original=path.camera
 def call(state,t,events,proof=False):
+    if proof=='dock':
+        from dock import camera
+        return camera(state,t,events)
     if proof=='freight':
         from freight import shot
         return shot(state,t,events)
+    if proof=='patrol':
+        from patrol import camera
+        return camera(state,t,events)
     if proof=='quay':
         from quay import shot
         return shot(state,t,events)
@@ -71,6 +77,9 @@ def call(state,t,events,proof=False):
         return hero(state,t,events,original)
     return original(state,t,events,proof)
 path.camera=call
+if os.getenv('PROOF')=='dock':
+    import dock
+    dock.install()
 if os.getenv('PICKUP'):
     sys.path.insert(0,str(H/'trucks'))
     import pickup
