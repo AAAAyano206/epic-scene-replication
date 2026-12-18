@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》第一批 · 街角新机位](2026-12-18-harbor/atlas/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/atlas/coverage.mp4)　原双撞时间线，新增独立的四秒街角检查片。近地引导使建筑可投影面积从 57.03% 增至 98.81%，首层仍有缺口。检查片为自制几何，不含受限生成画面，未通过实拍验收。
+
 [《双索》制作方案与流程图](../docs/production-plan/README.md)汇总 12 月 18 日的实测取舍与下一轮计划。方案不计为生成轮次。
 
 每轮一个可以判定的问题。下表可打开报告，带有播放链接的版本可以在线查看，分卷母版需要先还原。规划中的实验见[完整设计](../docs/03-实验设计与验收标准.md)，只把有真实执行回执的轮次计入结果。
