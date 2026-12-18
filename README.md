@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》检修道与贴地慢放
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/market.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+第四幕 50 秒，另有两次库角撞击的独立机位慢放和第一次被遮挡的失败机位。
+
 ## 《双索·留一条路》双撞与五处返工
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-action.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》检修道与贴地慢放](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/market.mp4)　第四幕 50 秒，另有两次库角撞击的独立机位慢放和第一次被遮挡的失败机位。
+
 [《双索·留一条路》双撞与五处返工](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-action.mp4)　双撞保留 13 秒单机位。另存 120 帧原速、65 秒五倍慢放和五处同刻对照，修正警车轮组与钢索的间距。
 
 [《双索·留一条路》关闸与擦伤](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/customs.mp4)　五分钟版第三幕。主门关闭，蓝车擦过护栏。附船坞路面与吊架前后对照、真实 DLSS 片尾航拍试片。

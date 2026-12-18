@@ -61,7 +61,7 @@ if os.getenv('DRY_WAKE'):
 dolly=runpy.run_path(str(H/'atlas/new-camera.py'))['harbor_dolly']
 original=path.camera
 def call(state,t,events,proof=False):
-    if os.getenv('ANGLE') in ('turn','chase'):
+    if os.getenv('ANGLE') in ('turn','chase','market','bleed'):
         import turntable
         return getattr(turntable,os.getenv('ANGLE'))(state,t,events)
     if proof=='dock':
