@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 金库追逐的导演拆解
+
+[导演分析](research/2026-12-18-vault-study/README.md) · [28 场反向剧本](research/2026-12-18-vault-study/script.md) · [496 条逐镜分镜](research/2026-12-18-vault-study/timeline.md) · [CSV 剪辑表](research/2026-12-18-vault-study/shots.csv)
+
+按用户提供的 11 分 10 秒解说剪辑逐镜回看。原片和带画面的分镜册仅限本地，64 处边界建议复核。本轮未制作新片。
+
 ## 观看《双索·十字封锁》
 
 **[64 秒完整成片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/switchyard.mp4)**　[流畅版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/screen.mp4)　[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/crash.mp4)　[15 秒近看](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/detail.mp4)　[低机位原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/witness.mp4)　[全程不切镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/master.mp4)

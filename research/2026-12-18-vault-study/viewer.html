@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金库追逐　/　导演分镜册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151718;color:#edebe6;font:15px/1.6 -apple-system,"PingFang SC",sans-serif}header,nav,.bar,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{padding:14px 3vw;border-bottom:1px solid #434446}header b{letter-spacing:2px;font-size:20px}small,.muted{color:#afb2b3;font-size:13px}em,.mono,time{font:13px ui-monospace,monospace;color:#efb361}em{padding-right:10px}button,select,input,label{cursor:pointer;color:inherit;font:inherit;font-size:13px;background:#25282a;border:1px solid #414546;border-radius:5px;padding:6px 10px}button:hover,label:hover,button.active{border-color:#efb361;color:#efb361}input{cursor:text;width:150px}header small{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(395px,1fr);gap:3vw;margin:18px 3vw 40px}aside{align-self:start;position:sticky;top:14px;max-height:96vh;overflow:auto}video{width:100%;aspect-ratio:16/9;background:#080808;display:block}nav{margin:9px 3vw}.bar,.tools{margin:10px 0}.bar span{margin-left:auto}button:disabled{opacity:.4}.rich{background:#1c1f21;padding:14px 18px;border-left:3px solid #efb361}h2{font-size:21px;margin:5px 0 8px}p{margin:.42em 0}.rich b{color:#efb361;margin-right:10px;font-size:13px}section{min-width:0}#list{display:grid;gap:10px;grid-template-columns:1fr 1fr}article{padding:8px;background:#202325;border:1px solid #393c3e;border-radius:5px;cursor:pointer}article.on{border-color:#efb361}article img{display:block;width:100%}article footer{display:flex;justify-content:space-between;font-size:12px;color:#a0a7ab;margin:4px 0}article p{font-size:14px}.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin:6px 0}#stills img{width:100%;min-width:0}.strip img{aspect-ratio:1.77;object-fit:contain;background:#090909}.tools{justify-content:space-between}#title{font-weight:600;font-size:16px}article:focus-visible{outline:2px solid #efb361}#info{font-size:12px}.hot{color:#efb361}a{color:#efb361}#more{margin-top:12px;width:100%}@media(max-width:980px){main{grid-template-columns:1fr}aside{position:static;max-height:none}header small{margin:0}}@media(max-width:540px){#list{grid-template-columns:1fr}nav button{font-size:12px}select{max-width:100%}.bar span{margin:0}}
+</style>
+<body data-video="">
+<header><em>FAST FIVE　/　05</em><b>金库追逐</b> 导演分镜册 <small>解说剪辑　·　11′10″　/　30 fps　/　仅供原片持有者本地审片</small></header>
+<nav><button data-id="36">钉带</button><button data-id="90">倒车顶库</button><button data-id="150">路心岛</button><button data-id="180">掠过机位</button><button data-id="250">桥洞伏笔</button><button data-id="260">告别</button><button data-id="267">断索</button><button data-id="301">桥面反冲</button><button data-id="386">跳车</button><button data-id="430">空库</button><button data-id="433">调包回放</button><button data-id="462">真库</button></nav>
+<main><aside>
+<video controls preload="metadata" playsinline></video>
+<div class="bar"><button id="before">←</button><button id="single">播放本镜</button><button id="scene">连看本场</button><button id="after">→</button><select id="rate" aria-label="速度"><option value="1">原速</option><option value=".5">½ 速</option><option value=".25">¼ 速</option></select><span id="clock" class="mono"></span></div>
+<div id="title"></div><div id="link" class="bar"></div><div class="strip" id="stills"></div>
+<div class="muted" id="info"></div>
+<div class="bar"><label>重新关联本地原片<input id="file" type="file" accept="video/*" hidden></label><small id="status">正在读取本地 MP4</small></div>
+</aside><section>
+<div class="tools"><select id="select" aria-label="场次"></select><input id="search" placeholder="搜镜号、画面或场名"><button id="review">★ 待复核</button></div>
+<div id="text" class="rich"></div>
+<div class="tools"><small id="total"></small><small>点卡片定位　·　← → 换镜　·　空格播放</small></div>
+<div id="list"></div><button id="more">查看更多</button>
+</section></main>
+<script>
+const $=x=>document.getElementById(x),v=document.querySelector('video'),D=/*STUDY*/null;
+if(!D){document.querySelector('main').innerHTML='<p>本页是本地分镜册模板。请先按复跑说明生成带原片索引的 board.html。<br><a href="timeline.md">查看逐镜表</a></p>'}
+else{
+const S=D.shots,G=D.scenes,pad=n=>String(n).padStart(3,'0'),el=$('select');
+let current=1,filter=false,limit=24,part=0,stop=0,mode='',blob;
+el.innerHTML=G.map(g=>'<option value="'+g.id+'">'+String(g.id).padStart(2,'0')+'　'+g.title+'</option>').join('');
+function text(g){$('text').innerHTML='<time>'+g.start+' — '+g.end+'　/　'+pad(g.a)+'–'+pad(g.b)+'</time><h2>'+g.title+'</h2><small>'+g.location+'</small><p>'+g.action+'</p><p><b>声音</b>'+g.sound+'</p><p><b>导演</b>'+g.why+'</p><p><b>连续性</b>'+g.continuity+'</p>'}
+function cards(){
+const q=$('search').value.trim(),arr=S.filter(x=>(filter||q||x.scene==part)&&(!filter||x.review)&&(!q||(/^\d+$/.test(q)?x.id===+q:(x.cue+x.view+G[x.scene-1].title).includes(q))));
+$('total').textContent=(q||filter?'全片检索':'本场')+'　'+arr.length+' / '+S.length+' 镜';
+$('list').innerHTML=arr.slice(0,limit).map(x=>'<article tabindex="0" data-id="'+x.id+'" class="'+(current===x.id?'on':'')+'"><img loading="lazy" alt="'+x.cue+'" src="'+x.images[1]+'"><footer><time>'+pad(x.id)+(x.review?' ★':'')+'　'+x.start+'</time>'+x.seconds.toFixed(2)+' s</footer><p><span class="hot">'+x.view+'</span>　'+x.cue+'</p></article>').join('');
+$('more').hidden=arr.length<=limit}
+function show(n,seek=true){
+const x=S[Math.min(S.length,Math.max(n,1))-1];current=x.id;const g=G[x.scene-1];
+if(part!==g.id){part=g.id;el.value=part;text(g);limit=Math.max(24,x.id-g.a+1);cards()}
+$('title').textContent=pad(x.id)+'　'+x.view+'　'+x.cue;
+const match=[[244,431],[250,433],[250,441],[267,385],[264,402],[430,462],[251,320],[241,443]];
+$('link').innerHTML=match.filter(([a,b])=>a===x.id||b===x.id).map(([a,b])=>{const y=S[(a===x.id?b:a)-1];return '<button data-id="'+y.id+'">对看 '+pad(y.id)+' · '+G[y.scene-1].title+'</button>'}).join('');
+$('stills').innerHTML=x.images.map((h,i)=>'<img src="'+h+'" alt="'+['起','中','尾'][i]+'">').join('');
+$('info').textContent=x.start+' – '+x.end+'　/　'+(x.r-x.l)+' 帧　/　镜内三帧取样'+(x.review?'　★ 建议复查边界':'');
+document.querySelectorAll('article').forEach(e=>e.classList.toggle('on',+e.dataset.id===x.id));
+if(seek){stop=0;mode='';v.pause();if(v.readyState)v.currentTime=(x.l+.12)/30}
+}
+function run(what){const x=S[current-1],g=G[x.scene-1];if(!v.readyState)return;mode=what;stop=what==='shot'?x.r:S[g.b-1].r;v.currentTime=((what==='shot'?x.l:S[g.a-1].l)+.12)/30;v.play().catch(()=>{})}
+function check(){const t=v.currentTime,f=Math.floor(t*30+.001);$('clock').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0');
+if(stop&&t>=stop/30-.006&&!v.seeking){v.pause();v.currentTime=(stop-.6)/30;stop=0;mode=''}
+else if(mode!=='shot'&&!v.seeking&&v.readyState&&(f<S[current-1].l||f>=S[current-1].r)){let n=S.find(x=>x.r>f);if(n)show(n.id,false)}
+if(!v.paused)requestAnimationFrame(check)}
+v.onplay=()=>requestAnimationFrame(check);v.onseeked=()=>{if(v.paused)check()};v.onloadedmetadata=()=>{$('status').textContent=Math.abs(v.duration-670.338)<.2?'已连接 · 浏览器停点有播放延迟':'片长不符，请核实版本';show(current)};
+v.onerror=()=>{$('status').textContent='可浏览静帧。请用浏览器打开或重新关联原片'};
+$('file').onchange=e=>{if(!e.target.files.length)return;if(blob)URL.revokeObjectURL(blob);v.src=blob=URL.createObjectURL(e.target.files[0])};
+function reset(){filter=false;$('review').classList.remove('active');$('search').value='';limit=24}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(b.tagName==='BUTTON')reset();show(+b.dataset.id);if(b.tagName==='BUTTON')cards()});
+$('review').onclick=()=>{filter=!filter;$('review').classList.toggle('active',filter);limit=24;cards()};
+$('search').oninput=()=>{limit=24;cards()};$('more').onclick=()=>{limit+=24;cards()};el.onchange=()=>{reset();show(G[el.value-1].a);cards()};
+$('rate').onchange=()=>v.playbackRate=+$('rate').value;$('before').onclick=()=>show(current-1);$('after').onclick=()=>show(current+1);$('single').onclick=()=>run('shot');$('scene').onclick=()=>run('scene');
+document.onkeydown=e=>{if(['INPUT','SELECT','BUTTON','VIDEO'].includes(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}if(e.key===' '){e.preventDefault();v.paused?run('shot'):v.pause()}if(e.key==='Enter'&&e.target.matches('article'))e.target.click()};
+show(+location.hash.slice(1)||2,false);v.poster=S[current-1].images[1];v.src=document.body.dataset.video
+}
+</script></body></html>
