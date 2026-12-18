@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》贴地掠过返工](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/west-review.mp4)　同一条运动记录，镜头西移 5.1 米避开飞来的隔离栏。附原速、上下对照、驾驶席、轮胎与失败的金库素材。
+
 [《双索·留一条路》皮卡双撞后跟预演](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/hero.mp4)　13 秒、312 帧、无剪切。保留第二次撞击受到遮挡的后跟机位，附实际碰撞时刻、重算资料与混音。
 
 [《双索·留一条路》旧机位五倍慢放](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/street-slow.mp4)　216 个原生时间点，9 秒静音对照。岗亭遮挡被判退回，保留这一版供复查。

@@ -22,6 +22,10 @@ def shots(mode):
         if no==95:continue
         use=74<=no<=93 and no in [74,78,79,80,88,89,93]
         cut.append(dict(name=r['shot'],src='plate-c' if use else r['shot'],start=a,end=b,trim=pos if use else 0))
+    # Preserve the original time at the west kerb. This replaces a blocked
+    # camera across multiple frames within the same planned camera setup.
+    for row in cut:
+        if row['name']=='h089':row['src']='plate-approach'
     # The recovered radio gesture has 53 exposed frames. Start the following
     # cockpit reaction one frame earlier, without extending the take digitally.
     radio=next(i for i,v in enumerate(cut) if v['name']=='h086')

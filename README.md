@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》贴地掠过返工
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/west-review.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+同一条运动记录，镜头西移 5.1 米避开飞来的隔离栏。附原速、上下对照、驾驶席、轮胎与失败的金库素材。
+
 ## 《双索·留一条路》皮卡双撞后跟预演
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/hero.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
