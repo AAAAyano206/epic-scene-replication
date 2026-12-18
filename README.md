@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》五分钟放映版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-print.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+正片 300 秒，04:26 至 04:39 为连续双撞。另看[碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-hit.mp4) · [完整 65 秒慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-slow.mp4) · [两次贴地机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/corners.mp4)。
+
 ## 《双索·留一条路》五分钟首剪
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-300.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

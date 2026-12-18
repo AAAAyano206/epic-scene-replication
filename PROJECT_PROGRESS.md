@@ -1,5 +1,7 @@
 # 进展账本
 
+**2026-12-18　[《双索·留一条路》五分钟放映版](research/2026-12-18-harbor/README.md)**　正片 300 秒，04:26 至 04:39 为连续双撞。另看[碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-hit.mp4) · [完整 65 秒慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-slow.mp4) · [两次贴地机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/corners.mp4)。
+
 **2026-12-18　[《双索·留一条路》五分钟首剪](research/2026-12-18-harbor/README.md)**　五分钟放映检查版。逐帧查到五处交接的混合曝光，退回修订。13 秒双撞连续镜保持锁定。
 
 **2026-12-18　[《双索·留一条路》检修道与贴地慢放](research/2026-12-18-harbor/README.md)**　第四幕 50 秒，另有两次库角撞击的独立机位慢放和第一次被遮挡的失败机位。

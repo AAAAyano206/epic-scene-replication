@@ -2,6 +2,7 @@
 from assemble import H,W,shots,hashlib,json,sp,np,cv,sys,csv
 from collections import Counter
 E=H/'evidence';O=H/'outputs'
+FINAL='release' in sys.argv
 def read(n):return json.loads((E/(n+'.json')).read_text())
 def fmt(t):
     i=round(1000*t)
@@ -15,6 +16,9 @@ def lines():
 def records():
     trims=json.loads((H/'production/trim.json').read_text())
     plan=[{**a,**trims.get(a['name'],{})} for a in shots('feature')]
+    if FINAL:
+        from release import locked
+        plan=locked()
     known={};total=Counter();photogram=set();pending=[]
     for a in plan:
         start=a['trim'];n=a['end']-a['start'];src=a['src']
@@ -38,11 +42,11 @@ def records():
     print('pending',pending,'frames',total)
     return plan,total,pending
 def proof():
-    name='harbor-300'
+    name='harbor-print' if FINAL else 'harbor-300'
     d=read(name+'-edl');f=O/(name+'.mp4')
     assert digest(f)==d['sha256']
     plan,total,pending=records();assert not pending
-    assert plan==d['cut'] and len(plan)==102
+    assert plan==d['cut'] and len(plan)==(104 if FINAL else 102)
     assert sum(total.values())==7200
     a=next(r for r in plan if r['name']=='h094')
     assert (a['src'],a['start'],a['end'],a['trim'])==('hero-print',6384,6696,1224)
@@ -89,7 +93,7 @@ def proof():
     audit=dict(sha256=d['sha256'],frames=len(shas),presentation_clock_checked=len(pts),shots=len(plan),source_frames=total,unique_cg_inputs=total['render'],mean_gray_range=[min(lights),max(lights)],h3=gen,
                near_static=low,rapid_changes=flag,largest_internal_changes=sorted(hi,reverse=True)[:18],
                action=dict(start=6384,end_exclusive=6696,slow_unique=len(slow),compared_frames=len(matches),largest_thumbnail_error=max(matches),seconds_at_contact=[271.53333,273.90417]),audio=d['ebu'])
-    (E/'feature-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
+    (E/('print-audit.json' if FINAL else 'feature-audit.json')).write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
     print(gen,'static',low[:15],'rapid',flag[:15],'max error',max(matches))
 if __name__=='__main__':
     lines()

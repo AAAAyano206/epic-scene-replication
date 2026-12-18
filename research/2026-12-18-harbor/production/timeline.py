@@ -1,8 +1,9 @@
 """Export the final cut exactly as assembled. Keep script intentions separate."""
 from pathlib import Path
-import json,csv
+import json,csv,sys
+FINAL="release" in sys.argv
 d=Path(__file__).resolve().parents[1]
-proof=json.loads((d/'evidence/harbor-300-edl.json').read_text())
+proof=json.loads((d/('evidence/harbor-print-edl.json' if FINAL else 'evidence/harbor-300-edl.json')).read_text())
 def tc(i):
     m,s=divmod(i//24,60)
     return f'{m:02d}:{s:02d}+{i%24:02d}'
@@ -36,4 +37,6 @@ for r in proof['cut']:
             info=f'[动作词](retakes/{src}.txt) · [记录](evidence/{src}-take.json)'
             if (d/'casting'/(img+'.png')).exists():info+=f' · [起始图](casting/{img}.png)'
     w.append(f"| {tc(r['start'])}–{tc(r['end'])} | {n} | {ref} | {a}–{b-1} | {info} |")
-(d/'timeline.md').write_text('\n'.join(w)+'\n')
+if FINAL:
+    w=[l.replace('harbor-300.mp4','harbor-print.mp4').replace('harbor-300.zh.srt','harbor-print.zh.srt').replace('harbor-300-edl','harbor-print-edl').replace('feature-audit.json','print-audit.json').replace('原先计划的 h094、h095 改为进场 h093b 和连续双撞 h094，两者共用原来的 18 秒。','h074b 与 h093c 单列更换角度后的源帧。主镜 h094 按放映时间从 04:26 持续到 04:39。') for l in w]
+(d/('print.md' if FINAL else 'timeline.md')).write_text('\n'.join(w)+'\n')
