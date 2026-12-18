@@ -32,6 +32,9 @@ def setup():
     import bpy
     from stage import load
     if os.getenv('BENCH'):
+        if os.getenv("DIVERSION"):
+            import islands
+            islands.install()
         if os.getenv("NIGHT"):
             scene=bpy.context.scene
             for obj in scene.node_tree.nodes:

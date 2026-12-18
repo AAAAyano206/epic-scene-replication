@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》日夜街口与急弯重拍
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/bend.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+日夜同轨对照和急弯原速、慢放。保留黑块失败对照、45 秒开场初剪和第二辆警车落地出画的重拍记录。
+
 ## 《双索·留一条路》翻滚受力回查
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/near-hit.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》日夜街口与急弯重拍](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/bend.mp4)　日夜同轨对照和急弯原速、慢放。保留黑块失败对照、45 秒开场初剪和第二辆警车落地出画的重拍记录。
+
 [《双索·留一条路》翻滚受力回查](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/near-hit.mp4)　近机位失败样片与首幕生成素材归档。修正受损后空中制动，保留两撞时刻，重算至两车倒扣滑停。
 
 [《双索·留一条路》64 秒有声首剪](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64.mp4)　三种声线与无线电补录，重拍市场高位、路口拦截与贴地掠过。长镜连续 13 秒，含原速与独立静音版。

@@ -33,6 +33,9 @@ def finish():
         if all((H/'stills'/(n+'.png')).exists() for n in ('market','bank','atrium','tower','rooms','foundry')):break
         time.sleep(3)
     district.build(H,v)
+    if os.getenv("PROOF")=="freight":
+        from freight import set_dress
+        set_dress()
     if os.getenv("PROOF")=="quay":
         from quay import yard
         yard()
@@ -49,6 +52,9 @@ if os.getenv('DRY_WAKE'):
 dolly=runpy.run_path(str(H/'atlas/new-camera.py'))['harbor_dolly']
 original=path.camera
 def call(state,t,events,proof=False):
+    if proof=='freight':
+        from freight import shot
+        return shot(state,t,events)
     if proof=='quay':
         from quay import shot
         return shot(state,t,events)

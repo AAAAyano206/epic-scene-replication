@@ -30,7 +30,7 @@ def main():
     film(out,'harbor-slow',6120,7680,120)
     film(out,'double-hit',6720,7200,120)
 def checks():
-    for template,src,a,b in [('port','check-day',5520,5760),('bend','check-day',3840,4320),('night','check-night',5520,5760)]:
+    for template,src,a,b in [('port','check-day',5520,5760),('bend','check-bend',3840,4320),('linked','check-linked',2220,3060),('night','check-night',5520,5760)]:
         d=branch(w/src,'plate-'+template,a,b)
         film(d,template,a//5,b//5,24,w/'editorial/conform/harbor-64.wav',a/120)
         film(w/src,template+'-slow',a,b,120)

@@ -22,6 +22,11 @@ def shots(mode):
         if no==95:continue
         use=74<=no<=93 and no in [74,78,79,80,88,89,93]
         cut.append(dict(name=r['shot'],src='plate-c' if use else r['shot'],start=a,end=b,trim=pos if use else 0))
+    if mode=='feature':
+        # Move half a second to the pursuing car as it reaches the end of the curved lane.
+        q=next(i for i,v in enumerate(cut) if v['name']=='h021')
+        cut[q]['end']-=12
+        cut[q+1]['start']-=12
     # Preserve the original time at the west kerb. This replaces a blocked
     # camera across multiple frames within the same planned camera setup.
     for row in cut:
