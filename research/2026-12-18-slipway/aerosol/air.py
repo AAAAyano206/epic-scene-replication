@@ -123,9 +123,9 @@ class Air:
         return value - np.floor(value)
 
     def _road_spray(self, frame: int) -> tuple[np.ndarray, ...]:
-        # Eight births per second per rear tyre are enough at 120 Hz because each
+        # Thirty births per second per rear tyre are enough at 120 Hz because each
         # droplet persists across many frames.  This avoids a noisy white curtain.
-        ticks = np.arange(max(MASTER_START, frame - 84), frame + 1, 4, dtype=np.int32)
+        ticks = np.arange(max(MASTER_START, frame - 84 + (-frame) % 4), frame + 1, 4, dtype=np.int32)
         if not len(ticks):
             return tuple(np.empty((0, 3)) if i < 2 else np.empty((0,)) for i in range(6))
         rows = []
@@ -145,8 +145,8 @@ class Air:
                 r0 = self._hash01(ticks, lane, 3)
                 r1 = self._hash01(ticks, lane, 7)
                 r2 = self._hash01(ticks, lane, 13)
-                tangent = np.c_[np.cos(yaw), np.sin(yaw)]
-                lateral = np.c_[-np.sin(yaw), np.cos(yaw)]
+                tangent = np.c_[-np.sin(yaw), np.cos(yaw)]
+                lateral = np.c_[np.cos(yaw), np.sin(yaw)]
                 velocity = np.c_[self.velocity[ticks, car, :2] * (0.09 + 0.14 * r0[:, None])
                                  - tangent * (0.3 + 0.9 * r1[:, None])
                                  + lateral * side * (0.2 + 0.6 * r2[:, None]),

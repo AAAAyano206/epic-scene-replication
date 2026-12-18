@@ -1,5 +1,7 @@
 # 进展账本
 
+**2026-12-18　[《双索·留一条路》双撞机位对照](research/2026-12-18-slipway/README.md)**　上方是上一版，下方是重拍。检查两个库角撞点、飞散的街亭和第二台车的机舱。
+
 **2026-12-18　[《双索·留一条路》近机位碰撞试片（退回）](research/2026-12-18-slipway/README.md)**　新钢索接触解、贴地摄影机和实测高斯层。前窗露出梁架，已退回重拍。
 
 **2026-12-18　[《双索·留一条路》五分钟放映版](research/2026-12-18-harbor/README.md)**　正片 300 秒，04:26 至 04:39 为连续双撞。另看[碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-hit.mp4) · [完整 65 秒慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-slow.mp4) · [两次贴地机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/corners.mp4)。

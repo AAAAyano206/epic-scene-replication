@@ -64,6 +64,7 @@ class Lab:
             src=data[:,:,:3].astype('f')*(1-haze)+np.array([218,218,216],'f')*haze
             delta=(src-im)*alpha[:,:,None]
             im=np.clip(im+cv.GaussianBlur(delta,(5,5),.79),0,255).astype('uint8')
+            if hasattr(self,"hybrid"):im=self.hybrid(i,im,z,dist,stat)
             im=self.air.apply(i,im,z)
             stat.update({k:int(v) for k,v in self.air.last_stats.items()})
         return develop(im,i),stat

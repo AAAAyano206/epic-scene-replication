@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》双撞机位对照
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4) · [制作与验收](research/2026-12-18-slipway/README.md)
+
+上方是上一版，下方是重拍。检查两个库角撞点、飞散的街亭和第二台车的机舱。
+
 ## 《双索·留一条路》近机位碰撞试片（退回）
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/review.mp4) · [制作与验收](research/2026-12-18-slipway/README.md)
