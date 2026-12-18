@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》皮卡双撞后跟预演](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/hero.mp4)　13 秒、312 帧、无剪切。保留第二次撞击受到遮挡的后跟机位，附实际碰撞时刻、重算资料与混音。
+
 [《双索·留一条路》旧机位五倍慢放](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/street-slow.mp4)　216 个原生时间点，9 秒静音对照。岗亭遮挡被判退回，保留这一版供复查。
 
 [《双索·留一条路》补镜 · 驾驶舱与轮毂](2026-12-18-harbor/casting/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/takes/h087.mp4)　用后排固定视角核对左舵与收手动作。附 124 帧车内镜头、107 帧轮胎原片及轮圈局部调色对照。正片仍需跨镜连续性复核。

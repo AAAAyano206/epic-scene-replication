@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "checks": {
+    "schema_and_finite": true,
+    "blue_is_driver_left_before_turn": true,
+    "blue_is_outside_after_right_turn": true,
+    "tow_vehicles_visibly_diverge": true,
+    "vault_has_inertial_heading_lag": true,
+    "two_direct_vault_hits": true,
+    "persistent_damage_starts_after_hits": true,
+    "two_distinct_rollover_outcomes": true,
+    "wrecks_settle_inside_window": true,
+    "no_teleport": true
+  },
+  "metrics": {
+    "schema": {
+      "state": [
+        1561,
+        13,
+        11
+      ],
+      "hz": 120,
+      "names": [
+        "gold",
+        "blue",
+        "vault",
+        "police0",
+        "police1",
+        "police2",
+        "police3",
+        "police4",
+        "police5",
+        "police6",
+        "police7",
+        "police8",
+        "police9"
+      ]
+    },
+    "identity": {
+      "blue_driver_left_margin_m_before_turn": -6.24084,
+      "blue_outside_margin_m_after_turn": 7.02289
+    },
+    "split": {
+      "start_distance_m": 6.24085,
+      "maximum_distance_m": 11.0504,
+      "maximum_time_s": 5.0083
+    },
+    "inertial_swing": {
+      "maximum_vault_to_mean_truck_heading_deg": 53.484,
+      "maximum_time_s": 7.8083
+    },
+    "direct_hits": [
+      {
+        "t": 6.1667,
+        "end": 6.1667,
+        "a": "vault",
+        "b": "police8",
+        "point": [
+          344.7022,
+          629.1708,
+          0.1013
+        ],
+        "impulse": 15752.94,
+        "peak_step_impulse": 15752.94
+      },
+      {
+        "t": 7.0583,
+        "end": 7.0583,
+        "a": "vault",
+        "b": "police9",
+        "point": [
+          351.4172,
+          635.0257,
+          0.1074
+        ],
+        "impulse": 14473.47,
+        "peak_step_impulse": 14473.47
+      }
+    ],
+    "direct_hit_gap_s": 0.8916,
+    "wrecks": {
+      "damage_onset_s": [
+        6.175,
+        7.0667
+      ],
+      "maximum_damage": [
+        1.0,
+        1.0
+      ],
+      "roll_travel_deg": [
+        367.295,
+        189.004
+      ],
+      "final_speed_mps": [
+        0.0,
+        0.0
+      ]
+    },
+    "continuity": {
+      "maximum_body_step_m_at_120hz": 0.260475
+    }
+  },
+  "limitations": [
+    "The validation proves continuous rigid-body motion and persistent damage state, not real-vehicle finite-element accuracy.",
+    "Rendered deformation remains downstream of the rigid collision solve and is not fed back into the collision surface.",
+    "The identity exchange is valid for the current equal-parameter tow vehicles; licensed production vehicle proxies require a fresh solve."
+  ]
+}

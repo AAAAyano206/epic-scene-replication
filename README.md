@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》皮卡双撞后跟预演
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/hero.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+13 秒、312 帧、无剪切。保留第二次撞击受到遮挡的后跟机位，附实际碰撞时刻、重算资料与混音。
+
 ## 《双索·留一条路》旧机位五倍慢放
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/street-slow.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

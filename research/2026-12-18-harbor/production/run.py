@@ -33,13 +33,23 @@ def finish():
         if all((H/'stills'/(n+'.png')).exists() for n in ('market','bank','atrium','tower','rooms','foundry')):break
         time.sleep(3)
     district.build(H,v)
+    if os.getenv("PROOF")=="unit":
+        from unit import setup
+        setup()
 kerb.dress=finish
 dolly=runpy.run_path(str(H/'atlas/new-camera.py'))['harbor_dolly']
 original=path.camera
 def call(state,t,events,proof=False):
     if proof=='dolly':return dolly(state,t)
+    if proof=='unit':
+        from unit import unit
+        return unit(state,t,events)
+    if proof=='pursuit':
+        from pursuit import pursuit
+        return pursuit(state,t,events)
     if proof=='hero':
-        from finale import hero
+        from importlib import import_module
+        hero=import_module(__import__('os').environ.get('CRANE','finale')).hero
         return hero(state,t,events,original)
     return original(state,t,events,proof)
 path.camera=call

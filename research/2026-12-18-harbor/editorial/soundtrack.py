@@ -15,9 +15,14 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--first',type=float,default=52.1666667)
 parser.add_argument('--second',type=float,default=53.0583333)
 args=parser.parse_args()
-assert 46<args.first<args.second<58
+assert 46<args.first<args.second<61
 # The two contact times are provisional unless supplied by the new solver.
 T1,T2=215+args.first,215+args.second
+if args.first>56:
+    D=D/'conform'
+    D.mkdir(exist_ok=True)
+    W=W/'conform'
+    W.mkdir(exist_ok=True)
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 recordings={}
@@ -73,10 +78,16 @@ for t,pan in [(87.97,-.52),(90.57,.4),(146.85,.6),(T1+.1,.04),(T2+.15,.62),(T2+1
     cue(t,'glass',.76,pan)
 for t in [11.8,32.75,50.3,93.6,136,158,175.6,191.5,212.9,221.75,245,247.5,248.6,276.7,294.2]: cue(t,'fabric',.52,-.13)
 # The cover is never opened, so there is no release or disconnect sample.
+if args.first>56:
+    sections=[(a if abs(a-270.6)>.001 else T2+.25,b if b!=266.8 else T1-.21,bpm,notes,weight,busy) for a,b,bpm,notes,weight,busy in sections]
+    for t in [267.43,267.61,267.84]:
+        cue(t,'impact',.22,.12)
+
+    cue(272.56667,'glass',.74,.6)
 cues.sort()
 # No constant engine pitch. Rolling acceleration, throttle cut, downshift, near stop.
 speed=[(0,.64),(7,.89),(14,.74),(26,.94),(34,.75),(42,.94),(48,.8),(57,.99),(61,.71),(73,.97),(81,.62),(87,1),(91,.58),(101,.8),(112,.92),(117,.65),(128,.96),(134,.73),(139,.93),(141,.39),(148,.54),(158,.95),(165,.6),(173,.5),(186,.64),(194,.72),(200,.83),(208,.97),(215,.78),(222,.96),(227,.67),(233,.92),(235,.83),(239,.98),(244,.66),(248,.67),(252,.93),(258,1),(262,.85),(266,.67),(269,.59),(273,.94),(277,1),(283,.72),(292,.38),(298,.2),(300,.09)]
-cabin=[(9,13),(21,23.5),(31.8,35),(49.5,52),(72,74),(92,96),(108,110),(122,124),(134,137),(141.5,145.5),(150,152),(165,174),(178,182),(187,192),(200,202),(210,213),(220,223),(240,249.3),(257,258.6),(276,278),(292,297)]
+cabin=[(9,13),(21,23.5),(31.8,35),(49.5,52),(72,74),(92,96),(108,110),(122,124),(134,137),(141.5,145.5),(150,152),(165,174),(178,182),(187,192),(200,202),(210,213),(220,223),(240,249.3),(257,258.6),(292,297)]
 # Notes, percussion and string gestures are scheduled in absolute film time.
 sounds=[]
 for idx,(a,b,bpm,notes,weight,busy) in enumerate(sections):

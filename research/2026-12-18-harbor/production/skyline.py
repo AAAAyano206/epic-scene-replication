@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys,subprocess as sp,json
 import numpy as np,cv2
-from finale import hero
+from importlib import import_module
+hero=import_module(__import__('os').environ.get('CRANE','finale')).hero
 H=Path(__file__).resolve().parents[1];S=H.parent/'2026-12-17-switchyard'
 sys.path.insert(0,str(S))
 from gaussian.packets import camera_matrix
