@@ -33,6 +33,12 @@ def finish():
         if all((H/'stills'/(n+'.png')).exists() for n in ('market','bank','atrium','tower','rooms','foundry')):break
         time.sleep(3)
     district.build(H,v)
+    if os.getenv("PROOF")=="customs":
+        from gate import build
+        build()
+    if os.getenv("PROOF")=="speed":
+        from speed import build
+        build()
     if os.getenv("PROOF")=="works":
         from works import install
         install()
@@ -58,6 +64,12 @@ def call(state,t,events,proof=False):
     if proof=='dock':
         from dock import camera
         return camera(state,t,events)
+    if proof=='customs':
+        from gate import shot
+        return shot(state,t,events)
+    if proof=='speed':
+        from speed import shot
+        return shot(state,t,events)
     if proof=='works':
         from works import camera
         return camera(state,t,events)

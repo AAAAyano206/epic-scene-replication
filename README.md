@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》桥下围堵
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-bridge.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+五分钟版第二幕 60 秒。桥下拦截另做四车连撞，保留主车过关到追车堵死路口的连续七秒。
+
 ## 《双索·留一条路》双撞长镜与连续弯道
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-lock.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

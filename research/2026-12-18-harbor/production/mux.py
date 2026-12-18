@@ -5,7 +5,9 @@ D=Path(__file__).resolve().parents[1];W=D.parents[1]/'.runtime/harbor/editorial/
 name,out,seconds=sys.argv[1:4];seconds=int(seconds)
 src=D/'outputs'/(name+'.mp4')
 dest=D/'outputs'/(out+'.mp4')
-audio=W/f'radio-{seconds}.wav'
+if len(sys.argv)>4 and sys.argv[4]=='premiere':
+    W=W.parent/'premiere'
+audio=W/'feature.wav' if seconds==300 and W.name=='premiere' else W/f'radio-{seconds}.wav'
 sp.run(['ffmpeg','-v','error','-y','-i',str(src),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','224k','-movflags','+faststart',str(dest)],check=True)
 info=json.loads(sp.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=duration,codec_name,sample_rate,channels,width,height,r_frame_rate,nb_read_frames','-of','json',str(dest)]))['streams']
 assert int(info[0]['nb_read_frames'])==24*seconds and info[0]['r_frame_rate']=='24/1'

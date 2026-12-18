@@ -1,5 +1,5 @@
 """Final 21 s along the east shipping jetty. All coordinates in the original world."""
-import numpy as np,math
+import os,numpy as np,math
 from finale import smooth
 def camera(s,t,events):
     q=s[min(len(s)-1,round(t*120))];g,b,v=q[:3,:2]
@@ -98,7 +98,7 @@ def dock():
         for d in np.arange(-41.,75.,12.61):
             for yy in np.arange(-9.6,10.,2.68):
                 for j in range(rng.integers(1,5)):freight(x+d,y+yy,3.47+2.6*j,rng.integers(0,6))
-    for i in range(260):
+    for i in range(0 if os.getenv('BASIN') else 260):
         box(4,rng.uniform(1180,1550),rng.uniform(-430,410),8.,rng.uniform(12,42),rng.uniform(15,44),rng.uniform(18.,99.))
     for k,(v,f) in parts.items():
         if v:st._mesh_object('Port '+str(k),v,f,mat[k],c)
@@ -109,3 +109,4 @@ def install():
     street.build=dock
     kerb.dress=lambda:None
     traffic.install=stage.build=powder.install=lambda *args:None
+hero=camera

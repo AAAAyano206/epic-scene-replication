@@ -7,7 +7,7 @@ dl=$PWD/research/2026-12-17-switchyard/dlss
 export DLSS_SDK_ROOT=${DLSS_SDK_ROOT:-$PWD/.runtime/dlss/sdk} VULKAN_PREFIX=${VULKAN_PREFIX:-$PWD/apt/usr}
 export DLSS_RUNTIME=$PWD/.runtime/harbor/ngx-$2
 export LD_LIBRARY_PATH=$VULKAN_PREFIX/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 FPS=120
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 FPS=${FPS:-120}
 out=$PWD/.runtime/harbor/finish-$2
 mkdir -p "$out"
 test -s "$src/frames.json"
