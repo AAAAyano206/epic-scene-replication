@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》双撞长镜与连续弯道](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-lock.mp4)　第一辆警车和第二辆警车从撞击到滑停都留在构图里。附完整 65 秒慢放、S 弯对照、重拍的长版首幕。
+
 [《双索·留一条路》复核落地与滑停](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-final.mp4)　重拍第二车翻滚和出口俯拍，附 64 秒有声与静音、13 秒连续原速、65 秒逐曝光慢放和被楼角挡住的废片。第一车右侧出画继续返工。
 
 [《双索·留一条路》日夜街口与急弯重拍](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/bend.mp4)　日夜同轨对照和急弯原速、慢放。保留黑块失败对照、45 秒开场初剪和第二辆警车落地出画的重拍记录。

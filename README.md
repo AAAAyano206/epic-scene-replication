@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》双撞长镜与连续弯道
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-lock.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+第一辆警车和第二辆警车从撞击到滑停都留在构图里。附完整 65 秒慢放、S 弯对照、重拍的长版首幕。
+
 ## 《双索·留一条路》复核落地与滑停
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-final.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

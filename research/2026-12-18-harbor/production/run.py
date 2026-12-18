@@ -33,6 +33,9 @@ def finish():
         if all((H/'stills'/(n+'.png')).exists() for n in ('market','bank','atrium','tower','rooms','foundry')):break
         time.sleep(3)
     district.build(H,v)
+    if os.getenv("PROOF")=="works":
+        from works import install
+        install()
     if os.getenv("PROOF")=="freight":
         from freight import set_dress
         set_dress()
@@ -54,6 +57,9 @@ original=path.camera
 def call(state,t,events,proof=False):
     if proof=='dock':
         from dock import camera
+        return camera(state,t,events)
+    if proof=='works':
+        from works import camera
         return camera(state,t,events)
     if proof=='freight':
         from freight import shot

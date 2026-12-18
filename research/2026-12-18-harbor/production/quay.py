@@ -11,7 +11,8 @@ def yard():
         ('Sleeper',(.115,.087,.071),.66,.06,0),('Warm led',(.94,.52,.16),.33,.24,4)]]
     parts=[([],[]) for m in mats]
     def b(i,x,y,z,a,c,h):street._box_faces(parts[i],(x,y,z),(a,c,h))
-    for y0,y1 in [(7,134),(165,286)]:
+    throat=__import__('os').getenv('OPEN_SPAN')
+    for y0,y1 in ([(7,72),(183,286)] if throat else [(7,134),(165,286)]):
         length=y1-y0;mid=(y1+y0)*.5
         for x in (-9.32,9.32):
             for dz in (6.15,7.75):b(0,x,mid,dz,.48,length,.16)

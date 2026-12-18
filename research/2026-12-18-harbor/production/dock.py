@@ -4,6 +4,12 @@ from finale import smooth
 def camera(s,t,events):
     q=s[min(len(s)-1,round(t*120))];g,b,v=q[:3,:2]
     c=.245*g+.245*b+.51*v
+    if __import__('os').getenv('WHEEL_DOCK'):
+        if t<14:
+            k=smooth(10.37,13.13,t)
+            return np.r_[b+[2.75-.83*k,2.88-.38*k],.574+.18*k],np.r_[b+[1.8,1.13],.54],29.5+1.4*k,-1.62+1.1*k
+        k=smooth(17.49,21.4,t)
+        return np.r_[c+[-23.-28.*k,-5.8+16.*k],24.8+43.5*k],np.r_[c+[.38+5*k,1.],1.36],27.7-3*k,-.95+1.37*k
     if t<10.51:
         k=smooth(6.72,10.68,t)
         return np.r_[c+[-16.+1.6*k,4.1-2.7*k],2.02+4.6*k],np.r_[c,1.17],22.1-1.1*k,-1.4+.7*k
