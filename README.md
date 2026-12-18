@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》制作方案 · 2026 年 12 月 18 日
+
+[16 页 PDF](docs/production-plan/production-plan.pdf) · [可编辑方案](docs/production-plan/README.md) · [总流程图](docs/production-plan/workflow.svg) · [终弯调度图](docs/production-plan/junction.svg)
+
+保留 Crosshaul 的湿路、车漆和街铺层次，沿用 Switchyard 的双机位动作检查。方案含世界模型实测取舍、64 秒新台本与 13 秒连续双撞调度。新台本尚未拍摄。
+
 ## 《双索》四秒双撞接入 Atlas
 
 [原版双机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-atlas/outputs/sync.mp4) · [建筑遮罩](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-atlas/outputs/coverage.mp4) · [实验报告](research/2026-12-18-atlas/README.md)
