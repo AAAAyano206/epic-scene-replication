@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "checks": {
+    "action_gate_preserved": true,
+    "two_native_impacts_are_exactly_preserved": true,
+    "both_police_roll_past_90deg": true,
+    "both_police_settle_below_0_05_mps_by_64s": true,
+    "post_hit_virtual_drive_and_yaw_control_removed": true,
+    "post_hit_drag_is_quadratic_aerodynamic_only": true,
+    "worst_visual_tyre_depth_improves": true,
+    "visual_tyre_depth_stays_above_minus_0_16m_proxy_gate": true,
+    "render_structure_cache_passed": true,
+    "no_tow_vault_contact_in_climax": true
+  },
+  "reference": {
+    "schema": {
+      "state": [
+        7681,
+        13,
+        11
+      ],
+      "hz": 120,
+      "names": [
+        "gold",
+        "blue",
+        "vault",
+        "police0",
+        "police1",
+        "police2",
+        "police3",
+        "police4",
+        "police5",
+        "police6",
+        "police7",
+        "police8",
+        "police9"
+      ]
+    },
+    "vehicles": {
+      "police8": {
+        "hit_time_s": 56.5333,
+        "hit_impulse_ns": 10633.62,
+        "maximum_body_height_m": 1.7427,
+        "maximum_body_height_time_s": 57.1833,
+        "maximum_tilt_deg": 115.006,
+        "first_90deg_time_s": 57.6583,
+        "visual_tyre_minimum_z_m": -0.201422,
+        "visual_tyre_minimum_time_s": 59.5583,
+        "visual_tyre_minimum_wheel": 1,
+        "landing_time_s": 57.65,
+        "speed_at_57_8_or_60_0_mps": 0.921599,
+        "settle_below_0_05_mps_time_s": 62.2583,
+        "final_speed_mps": 0.0,
+        "final_xyz_m": [
+          332.8936,
+          638.0568,
+          0.9446
+        ]
+      },
+      "police9": {
+        "hit_time_s": 58.9042,
+        "hit_impulse_ns": 32532.51,
+        "maximum_body_height_m": 2.598016,
+        "maximum_body_height_time_s": 59.7667,
+        "maximum_tilt_deg": 180.0,
+        "first_90deg_time_s": 59.6417,
+        "visual_tyre_minimum_z_m": -0.0223,
+        "visual_tyre_minimum_time_s": 58.9667,
+        "visual_tyre_minimum_wheel": 2,
+        "landing_time_s": 59.8833,
+        "speed_at_57_8_or_60_0_mps": 5.482381,
+        "settle_below_0_05_mps_time_s": 61.0333,
+        "final_speed_mps": 0.0,
+        "final_xyz_m": [
+          344.0337,
+          651.4326,
+          1.486
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "schema": {
+      "state": [
+        7681,
+        13,
+        11
+      ],
+      "hz": 120,
+      "names": [
+        "gold",
+        "blue",
+        "vault",
+        "police0",
+        "police1",
+        "police2",
+        "police3",
+        "police4",
+        "police5",
+        "police6",
+        "police7",
+        "police8",
+        "police9"
+      ]
+    },
+    "vehicles": {
+      "police8": {
+        "hit_time_s": 56.5333,
+        "hit_impulse_ns": 10633.62,
+        "maximum_body_height_m": 2.036764,
+        "maximum_body_height_time_s": 57.3167,
+        "maximum_tilt_deg": 180.0,
+        "first_90deg_time_s": 58.15,
+        "visual_tyre_minimum_z_m": -0.150691,
+        "visual_tyre_minimum_time_s": 57.7833,
+        "visual_tyre_minimum_wheel": 2,
+        "landing_time_s": 57.7667,
+        "speed_at_57_8_or_60_0_mps": 8.658101,
+        "settle_below_0_05_mps_time_s": 59.9167,
+        "final_speed_mps": 0.0,
+        "final_xyz_m": [
+          317.6185,
+          641.9894,
+          1.486
+        ]
+      },
+      "police9": {
+        "hit_time_s": 58.9042,
+        "hit_impulse_ns": 32532.51,
+        "maximum_body_height_m": 1.940099,
+        "maximum_body_height_time_s": 60.9583,
+        "maximum_tilt_deg": 180.0,
+        "first_90deg_time_s": 60.625,
+        "visual_tyre_minimum_z_m": -0.085065,
+        "visual_tyre_minimum_time_s": 60.275,
+        "visual_tyre_minimum_wheel": 3,
+        "landing_time_s": 60.2333,
+        "speed_at_57_8_or_60_0_mps": 13.122135,
+        "settle_below_0_05_mps_time_s": 62.5333,
+        "final_speed_mps": 0.0,
+        "final_xyz_m": [
+          339.2086,
+          656.9117,
+          1.486
+        ]
+      }
+    }
+  },
+  "differences": {
+    "police8_speed_at_57_8s_delta_mps": 7.736502,
+    "police8_maximum_tilt_delta_deg": 64.994,
+    "police8_visual_tyre_minimum_delta_m": 0.050731,
+    "police9_speed_at_60s_delta_mps": 7.639754,
+    "police9_visual_tyre_minimum_delta_m": -0.062765,
+    "fleet_worst_visual_tyre_minimum_delta_m": 0.050731
+  },
+  "artifacts": {
+    "state_sha256": "d52a68d4239c4e9d10e737173b7b65ef40094363d5b7c5c082a1d0541b38e7e8",
+    "events_sha256": "d700c70b4d26204dec2772b563d80d6dc3a78dad6d17a40b422064c600608dd9",
+    "source_sha256": "37f62057157cd0f78ac8e954143fedd863fffe20d1ab55d2d1722984edf1e0ce"
+  },
+  "limitations": [
+    "The 0.20 m road-contact spheres are a stability proxy, not a sprung wheel, hub, control-arm and tyre model.",
+    "The visual 0.34 m tyre diagnostic still reaches below road z=0; the -0.16 m gate prevents the earlier deep failure but does not prove production contact fidelity.",
+    "Police9 visual tyre depth regresses relative to the frozen candidate even though the fleet worst case improves.",
+    "Cable-to-police contact remains absent from the solver; the existing cable-clearance action gate checks cable crossing, not collision feedback.",
+    "The structural cache is downstream render deformation and is not a finite-element force feedback solve."
+  ]
+}

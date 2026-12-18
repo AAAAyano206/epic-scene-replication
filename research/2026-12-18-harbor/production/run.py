@@ -33,13 +33,25 @@ def finish():
         if all((H/'stills'/(n+'.png')).exists() for n in ('market','bank','atrium','tower','rooms','foundry')):break
         time.sleep(3)
     district.build(H,v)
+    if os.getenv("PROOF")=="quay":
+        from quay import yard
+        yard()
     if os.getenv("PROOF")=="unit":
         from unit import setup
         setup()
 kerb.dress=finish
+if os.getenv('DRY_WAKE'):
+    from stage import effects
+    _write=effects.Batch.write
+    def dry(self,buf):
+        return _write(self,[] if self.mesh.name.startswith("Road mist") else buf)
+    effects.Batch.write=dry
 dolly=runpy.run_path(str(H/'atlas/new-camera.py'))['harbor_dolly']
 original=path.camera
 def call(state,t,events,proof=False):
+    if proof=='quay':
+        from quay import shot
+        return shot(state,t,events)
     if proof=='dolly':return dolly(state,t)
     if proof=='unit':
         from unit import unit

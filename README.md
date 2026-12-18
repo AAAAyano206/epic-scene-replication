@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》翻滚受力回查
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/near-hit.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+近机位失败样片与首幕生成素材归档。修正受损后空中制动，保留两撞时刻，重算至两车倒扣滑停。
+
 ## 《双索·留一条路》64 秒有声首剪
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

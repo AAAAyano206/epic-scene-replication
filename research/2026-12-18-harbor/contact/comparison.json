@@ -1,0 +1,389 @@
+{
+  "passed": true,
+  "checks": {
+    "two_direct_hits_preserved": true,
+    "both_roll_past_90deg": true,
+    "both_settle_by_64s": true,
+    "at_least_one_local_panel_yields": true,
+    "plastic_work_is_finite_positive": true
+  },
+  "hit_comparison": {
+    "police8": {
+      "reference": {
+        "t": 56.5333,
+        "end": 56.5333,
+        "a": "vault",
+        "b": "police8",
+        "point": [
+          343.157,
+          635.165,
+          0.1029
+        ],
+        "impulse": 10633.62,
+        "peak_step_impulse": 10633.62
+      },
+      "coupled": {
+        "t": 56.5333,
+        "end": 56.5333,
+        "a": "vault",
+        "b": "police8",
+        "point": [
+          343.157,
+          635.165,
+          0.1029
+        ],
+        "impulse": 10633.62,
+        "peak_step_impulse": 10633.62
+      },
+      "time_delta_s": 0.0,
+      "impulse_delta_ns": 0.0
+    },
+    "police9": {
+      "reference": {
+        "t": 58.9042,
+        "end": 58.9042,
+        "a": "vault",
+        "b": "police9",
+        "point": [
+          348.6753,
+          645.0718,
+          0.1348
+        ],
+        "impulse": 32532.51,
+        "peak_step_impulse": 32532.51
+      },
+      "coupled": {
+        "t": 58.9042,
+        "end": 58.9042,
+        "a": "vault",
+        "b": "police9",
+        "point": [
+          348.6753,
+          645.0718,
+          0.1348
+        ],
+        "impulse": 32532.51,
+        "peak_step_impulse": 32532.51
+      },
+      "time_delta_s": 0.0,
+      "impulse_delta_ns": 0.0
+    }
+  },
+  "motion_difference_after_56s": {
+    "rms_position_delta_m": [
+      13.37161,
+      5.30263
+    ],
+    "maximum_position_delta_m": [
+      15.84386,
+      7.54305
+    ],
+    "reference_maximum_tilt_deg": [
+      115.006,
+      180.0
+    ],
+    "coupled_maximum_tilt_deg": [
+      180.0,
+      180.0
+    ],
+    "reference_final_speed_mps": [
+      0.0,
+      0.0
+    ],
+    "coupled_final_speed_mps": [
+      0.0,
+      0.0
+    ]
+  },
+  "plasticity": {
+    "active_panel_count": 2,
+    "total_absorbed_work_j": 88145.892,
+    "panels": [
+      {
+        "name": "police8_crush_lower_l0",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_l1",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_l2",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_r0",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_r1",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_r2",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_rear",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.38,
+        "resistance_n": 220000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_lower_front",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.38,
+        "resistance_n": 220000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_l0",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_l1",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_l2",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_r0",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_r1",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_r2",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_rear",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 170000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_upper_front",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 170000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_wheel_0",
+        "travel_m": 0.159023,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 41345.892
+      },
+      {
+        "name": "police8_crush_wheel_1",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_wheel_2",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police8_crush_wheel_3",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_l0",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_l1",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_l2",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_r0",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_r1",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_r2",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 185000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_rear",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.38,
+        "resistance_n": 220000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_lower_front",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.38,
+        "resistance_n": 220000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_l0",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_l1",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_l2",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_r0",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_r1",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_r2",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.24,
+        "resistance_n": 145000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_rear",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 170000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_upper_front",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.3,
+        "resistance_n": 170000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_wheel_0",
+        "travel_m": 0.0,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_wheel_1",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 0.0
+      },
+      {
+        "name": "police9_crush_wheel_2",
+        "travel_m": 0.18,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 46800.0
+      },
+      {
+        "name": "police9_crush_wheel_3",
+        "travel_m": -0.0,
+        "maximum_travel_m": 0.18,
+        "resistance_n": 260000.0,
+        "absorbed_work_j": 0.0
+      }
+    ]
+  },
+  "limitations": [
+    "The panels are rigid collision tiles with local plastic travel, not a finite-element shell.",
+    "Absorbed work is an impulse-energy proxy and requires material calibration before production use.",
+    "The experiment is accepted only if it preserves the two native direct contacts and rollovers."
+  ]
+}

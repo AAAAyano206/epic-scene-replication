@@ -1,0 +1,33 @@
+{
+  "experiment_passed": true,
+  "selected_for_final": false,
+  "checks": {
+    "action_gate_preserved": true,
+    "two_direct_vault_hits_preserved": true,
+    "both_roll_past_90deg": true,
+    "both_settle_by_64s": true,
+    "sampled_cable_overlap_duration_reduced": true
+  },
+  "changes": {
+    "police8": {
+      "impact_time_delta_s": 0.0042,
+      "impact_impulse_delta_ns": -190.69
+    },
+    "police9": {
+      "impact_time_delta_s": 0.0,
+      "impact_impulse_delta_ns": -4081.66
+    }
+  },
+  "sampled_cable_police_overlap": {
+    "reference_s": 0.529167,
+    "experiment_s": 0.304167,
+    "delta_s": -0.225,
+    "reduction_percent": 42.52
+  },
+  "selection_reason": "The penalty reaction is an uncalibrated sampled massless-cable proxy. It demonstrates two-way force sensitivity but changes the second impact impulse; the exact-impact final candidate remains the render handoff.",
+  "limitations": [
+    "This is synthetic endpoint-distributed contact, not a capsule/catenary finite-element cable.",
+    "The stiffness, damping and 45 kN cap have not been calibrated to cable construction or police bodywork.",
+    "Overlap sampling uses 19 points along each cable and can miss sub-sample contact geometry."
+  ]
+}

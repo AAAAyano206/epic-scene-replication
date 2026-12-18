@@ -12,6 +12,10 @@ def install(cars,names,frames,hz,track,folder):
         car=cars[j]
         # Determine left and fore/aft from evaluated rest pose, not asset label.
         def relative(w):return (car.root.matrix_world.inverted() @ w.parent.matrix_world).translation
+        if __import__('os').getenv("GROUND_CONTACT"):
+            from suspension import sockets
+            sockets(car,row,j,frames,hz,track,Path(folder),relative)
+            continue
         target=Vector(row['centre'])
         wheel=min(car.wheels,key=lambda w:(relative(w)-target).length)
         pos=relative(wheel)
