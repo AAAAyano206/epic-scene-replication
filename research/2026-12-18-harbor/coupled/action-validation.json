@@ -1,0 +1,110 @@
+{
+  "passed": false,
+  "action_passed": true,
+  "checks": {
+    "schema_and_finite": true,
+    "remapped_hitches_match_rope_cache": true,
+    "cables_do_not_cross": true,
+    "temporary_midpoint_overtake_is_collision_free": true,
+    "tow_exit_stays_inside_road_bounds": true,
+    "two_unique_final_bend_direct_hits": true,
+    "both_police_roll_past_90deg": true,
+    "damage_is_persistent": true,
+    "no_tow_vault_contact_in_climax": true,
+    "bidirectional_structural_feedback": false
+  },
+  "metrics": {
+    "schema": {
+      "state": [
+        7681,
+        13,
+        11
+      ],
+      "hz": 120,
+      "names": [
+        "gold",
+        "blue",
+        "vault",
+        "police0",
+        "police1",
+        "police2",
+        "police3",
+        "police4",
+        "police5",
+        "police6",
+        "police7",
+        "police8",
+        "police9"
+      ]
+    },
+    "hitch_mapping": {
+      "gold": "local x=-0.67 to vault local x=+1.22",
+      "blue": "local x=+0.67 to vault local x=-1.22",
+      "maximum_rope_distance_error_m": 6.3e-05,
+      "minimum_cable_to_cable_clearance_m": 0.3272,
+      "minimum_clearance_time_s": 14.9583
+    },
+    "tow_vault_longitudinal_lag": {
+      "minimum_from_46s_to_final_impact_m": -1.898482,
+      "minimum_time_s": 54.55,
+      "temporary_negative_lag_duration_s": 1.5583
+    },
+    "tow_exit": {
+      "gold_xy_m": [
+        388.6678,
+        636.7665
+      ],
+      "blue_xy_m": [
+        392.3018,
+        644.6251
+      ],
+      "separation_m": 8.6582
+    },
+    "first_direct_hit_by_body": {
+      "police8": {
+        "t": 56.5333,
+        "end": 56.5333,
+        "a": "vault",
+        "b": "police8",
+        "point": [
+          343.157,
+          635.165,
+          0.1029
+        ],
+        "impulse": 10633.62,
+        "peak_step_impulse": 10633.62
+      },
+      "police9": {
+        "t": 58.9042,
+        "end": 58.9042,
+        "a": "vault",
+        "b": "police9",
+        "point": [
+          348.6753,
+          645.0718,
+          0.1348
+        ],
+        "impulse": 32532.51,
+        "peak_step_impulse": 32532.51
+      }
+    },
+    "maximum_tilt_deg": [
+      115.006,
+      180.0
+    ],
+    "maximum_damage": [
+      1.0,
+      1.0
+    ],
+    "final_wreck_speed_mps": [
+      0.0,
+      0.0
+    ],
+    "tow_vault_contacts_at_or_after_51s": []
+  },
+  "limitations": [
+    "The run is a continuous MuJoCo rigid-body solve, not finite-element body-structure simulation.",
+    "A tested collision-envelope shrink proxy reduced the second rollover and was rejected rather than presented as structural truth.",
+    "The structure cache is downstream render deformation and does not feed forces back into this accepted rigid-body candidate."
+  ]
+}

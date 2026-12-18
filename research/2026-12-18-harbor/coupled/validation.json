@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": {
+    "rigid_action_gate_preserved": true,
+    "local_coupling_comparison_passed": true,
+    "render_structure_cache_passed": true,
+    "only_real_hit_zones_yielded": true,
+    "no_tow_vault_contact_in_climax": true,
+    "tow_exit_stays_inside_road_bounds": true
+  },
+  "active_local_zones": [
+    {
+      "name": "police8_crush_wheel_0",
+      "axis": 0,
+      "travel_m": 0.159023,
+      "maximum_travel_m": 0.18,
+      "resistance_n": 260000.0,
+      "absorbed_work_j": 41345.892
+    },
+    {
+      "name": "police9_crush_wheel_2",
+      "axis": 0,
+      "travel_m": 0.18,
+      "maximum_travel_m": 0.18,
+      "resistance_n": 260000.0,
+      "absorbed_work_j": 46800.0
+    }
+  ],
+  "absorbed_work_j": 88145.892,
+  "limitations": [
+    "This passes a local plastic collision-tile experiment, not a production finite-element vehicle model.",
+    "Material yield, effective mass and resistance are engineering proxy parameters, not coupon-test calibration.",
+    "The native direct contacts strike wheel/suspension probes; door and quarter-panel tiles remain inactive because they receive no native contact."
+  ]
+}

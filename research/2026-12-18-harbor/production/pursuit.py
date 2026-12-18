@@ -23,12 +23,15 @@ def pursuit(s,t,events):
         return follow(-16.,-6.1,10.3,24.3,-1.3)
     if 22.35<t<26.15:
         u=smooth(22.32,26.,t)
-        return shot((c[0]-12.8,295.1+5*u,25.7+9.4*u),(c[0]+8.5+6*u,301.3,1.2),22.1,.78-.9*u)
+        return shot((c[0]-15.8,295.1+5*u,25.7+9.4*u),(c[0]+3.5+2.8*u,301.3,1.2),17.4,.78-.9*u)
     if t<26: return follow(-15,5,10.3,24.3)
     if t<35.5:
         return follow(-14.6,4.5,7.1,21.8,-.65)
     if t<37.6:
         return follow(10.6,-12,6.35,22.4,.9)
+    if 39.9<=t<42.62:
+        u=smooth(39.8,42.6,t)
+        return shot((336+7*u,500-10*u,59-22*u),(340,466,0),15.1+u*2,-.86)
     if t<40.25:
         # The broken barrier crossed the first lens at 37.958 s. Track from
         # the clear west lane instead, with a brief broadside of the near truck.

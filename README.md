@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》连续双撞与滑停
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-action.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+路口对面一个连续机位。原速 13 秒，全段五倍慢放 65 秒，另附两次接触的 20 秒慢放。修复钢索穿入下车体代理和出口楼角遮挡。
+
 ## 《双索·留一条路》贴地掠过返工
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/west-review.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)

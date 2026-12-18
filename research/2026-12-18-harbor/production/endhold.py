@@ -17,4 +17,4 @@ s=s.replace(target,'''index=64*120-1;a=state[index];s.frame_set(1535)
         cam.rotation_quaternion=(aim-pos).to_track_quat('-Z','Y')
         cam.data.lens=30.5+1.4*u
         cam.data.dof.focus_distance=(aim-pos).length''')
-f.write_text(s)
+f.write_text(s.replace('cam.animation_data.action_slot', 'getattr(cam.animation_data, "action_slot", None)'))
