@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》旧机位五倍慢放
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/street-slow.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+216 个原生时间点，9 秒静音对照。岗亭遮挡被判退回，保留这一版供复查。
+
 ## 《双索·留一条路》补镜 · 驾驶舱与轮毂
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/takes/h087.mp4) · [制作与验收](research/2026-12-18-harbor/casting/README.md)

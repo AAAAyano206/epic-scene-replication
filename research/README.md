@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》旧机位五倍慢放](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/street-slow.mp4)　216 个原生时间点，9 秒静音对照。岗亭遮挡被判退回，保留这一版供复查。
+
 [《双索·留一条路》补镜 · 驾驶舱与轮毂](2026-12-18-harbor/casting/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/takes/h087.mp4)　用后排固定视角核对左舵与收手动作。附 124 帧车内镜头、107 帧轮胎原片及轮圈局部调色对照。正片仍需跨镜连续性复核。
 
 [《双索·留一条路》第一批返工 · 湿路双机位](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/revised.mp4)　已修正斑马线高度和阴影，加入橱窗遮檐。两机位各 96 个连续画格，次撞的接触点仍与摊架重叠，退回重排。附原皮卡的 Blender 4.5 适配版本。

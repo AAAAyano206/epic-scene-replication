@@ -49,3 +49,13 @@ ffmpeg -v error -i "$p/outputs/main.mp4" -c:v copy -an "$p/outputs/silent.mp4"
 ### 换车试装的兼容性
 
 本机 Blender 5.3.1 可以加载原始皮卡，渲染机的 Blender 4.5.18 报 EXT_meshopt_compression 不可用。用 [解码脚本](trucks/decode.js) 和 meshoptimizer 1.3.0 展开同一网格的顶点和索引，保留量化、层级、轮组和材质参数，输出 pickup-legacy.glb。移除该版本不支持的 KTX2 烘焙遮蔽图和胎纹法线，改用现场遮蔽和程序橡胶材质。旧版本的适配文件与原始 CC0 模型同时保留。启用 SCUFF=1 时在蓝车左前轮眉添加两道贴着圆弧的浅底漆磨痕，仅用于擦碰后的时段。
+
+## 第一批慢放复查 · 岗亭挡住了什么
+
+[原速](outputs/wet-main.mp4) · [五倍慢放，静音](outputs/street-slow.mp4) · [逐帧处理回执](evidence/ngx-street.txt) · [解码证据](evidence/street-slow.json)
+
+沿用旧车和同一摄影机，单独检查街面翻修后，能否从慢放里看清两次撞击的接触关系。源片取 51.800 至 53.600 秒，末端不含。Blender 4.5.18 输出 216 个 1280 × 560 的线性 OpenEXR，时间间隔 1/120 秒。NVIDIA 深度学习超级采样（Deep Learning Super Sampling，DLSS）在 216 帧上均返回成功。以当前曝光和时域重建的线性残差控制混合比例，再由 AgX 调色，导出 1920 × 840、每秒 24 帧、9 秒。没有补帧，使用 1, 2, …, 216 的逐张曝光顺序。超分辨率仅用于这项对照。
+
+**退回旧版机位与街具布置。** 第 40 至 55 帧岗亭占据黄车附近视线，到第 158 帧前后另一辆警车与金库的接触仍被遮住。216 帧均可解码且画面散列不同，不能据此判定动作清楚。后续重算改变拦截车进入时机，让撞翻的警车带倒岗亭。独立人类观众未验收，实付未知，跨模板待验证。
+
+复查时先在空闲设备用 `NGX=1 HZ=120 WIDTH=1280 HEIGHT=560 START=6216 END=6432 VERSION=7` 调用 [渲染入口](production/render.sh)，再用 [超分辨率处理](production/resolve.sh) 和 [母版编码](production/rushes.py)。必须有可用设备、许可运行库及旧版场景。不要把这段和新版皮卡主镜相接。
