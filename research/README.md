@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·留一条路》第一批 · 街道反射与双撞](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/three.mp4)　三机位同一时钟，保留旧车型和接触时刻。新楼面参与湿地与车漆反射。店面重复与路标过亮退回。附双排皮卡装配检查、五分钟剪辑台本与先期声音。
+
 [《双索·留一条路》第一批 · 街角新机位](2026-12-18-harbor/atlas/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/atlas/coverage.mp4)　原双撞时间线，新增独立的四秒街角检查片。近地引导使建筑可投影面积从 57.03% 增至 98.81%，首层仍有缺口。检查片为自制几何，不含受限生成画面，未通过实拍验收。
 
 [《双索》制作方案与流程图](../docs/production-plan/README.md)汇总 12 月 18 日的实测取舍与下一轮计划。方案不计为生成轮次。

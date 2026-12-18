@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》第一批 · 街道反射与双撞
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/three.mp4) · [制作与验收](research/2026-12-18-harbor/README.md)
+
+三机位同一时钟，保留旧车型和接触时刻。新楼面参与湿地与车漆反射。店面重复与路标过亮退回。附双排皮卡装配检查、五分钟剪辑台本与先期声音。
+
 ## 《双索·留一条路》第一批 · 街角新机位
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/atlas/coverage.mp4) · [制作与验收](research/2026-12-18-harbor/atlas/README.md)
