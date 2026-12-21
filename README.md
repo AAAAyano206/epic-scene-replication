@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》实拍参考与四秒碰撞对照
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/compare.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
+
+[外观对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ab.mp4) · [轮胎与路墩](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/suspension/diagnostic.mp4)。同一段无切镜翻滚，固定物理时钟，比对实拍分区测光、稀疏摄影姿态与连续物理引导。四秒未过，不扩片。
+
 ## 《双索》四秒实拍姿态对照
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/contact.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)

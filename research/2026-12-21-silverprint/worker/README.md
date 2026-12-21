@@ -48,3 +48,21 @@ bash worker/take.sh 3 steel balance 14 0.088 9652242 photo end true lens
 记每步预测与物理目标的潜变量差为 Δ。L 是每个时间位置对 Δ 做 3×3 空间平均，S 是对 L 再做 5 个潜时间位置的滑动平均。E 继续用 Δ − 0.39 L，F 换成 (Δ − L) + 0.70 (L − S) + 0.09 S，均乘同一分区与步长系数。F 减少向模型传入大面积、长时间不动的明暗差异，代价是低频车形也可能漂移。五个位置是编码后的时间格，不能当成 24 帧放映画面里的五帧。其他引导参数完全一致。同步对照使用 edit/review.py，逐物体边界检查见 edit/measure.py，连续性检查见 edit/flicker.py。
 
 所有视频均来自本项目已有场景的研究衍生实验。街景底片沿用 Málaga Urban Dataset Extract 04，署名、许可、原始处理说明及使用范围见 [Fourway](../../2026-12-21-fourway/README.md) 及 [Ratchet](../../2026-12-21-ratchet/README.md)。
+
+## 复核
+
+将输出命名为与任务相同的文件名并放入 outputs。以本实验目录为工作目录执行以下命令。审片排版使用 macOS 字体，其他系统需换成本机字体。记录依赖真实任务跟踪信息，不模拟生成回执。
+
+```bash
+python edit/inputs.py assets
+bash edit/slow.sh
+python light/native.py
+python edit/review.py ab ratchet coupled plain print
+python edit/review.py contact coupled print impact dense
+python edit/review.py compare c3 coupled surface steel
+python edit/flicker.py c3 d ratchet coupled plain print impact dense surface steel
+python edit/measure.py plain print impact dense surface steel
+python edit/timeline.py c3 d ratchet coupled plain print impact dense surface steel
+python edit/panels.py coupled impact dense surface steel
+python edit/verify.py
+```

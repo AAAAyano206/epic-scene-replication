@@ -96,7 +96,7 @@ def constrain(target,velocity,sigma,step,count):
   # influence near the wheel and roof, then let H3 finish for two steps.
   gate=[.36,.46,.54,.65,.75,.82,.91,1.,1.,.90,.60,.28,0.,0.][step]
   alpha=min(1.65,scale*gate*s/dt)*mask*(.68+.32*event)
-  if spec['name']=='steel':
+  if spec['name'] in ('steel','frame'):
    # Remove the slowly varying component of the discrepancy. Keep motion at
    # the scale of the car even when the material and the lighting differ.
    data=low.view(t,h,w,-1).permute(3,1,2,0).reshape(1,-1,t)
