@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·放行》影像融合实验
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/emulsion.mp4) · [制作与验收](research/2026-12-21-emulsion/README.md)
+
+在同一条 120 帧碰撞轨迹上复核车体材质、车窗破坏、车顶和街景。[主镜五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/slow.mp4) · [侧机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/side.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/screen.mp4)。
+
 ## 《双索·放行》惯性版研究样片
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/recoil.mp4) · [制作与验收](research/2026-12-21-recoil/README.md)
