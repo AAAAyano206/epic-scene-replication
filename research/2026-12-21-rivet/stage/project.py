@@ -18,6 +18,10 @@ def mat(p,name,val):
 def param(p,name,val):
  if name in p:p[name].value=val
 def car(key):
+ if key=='police' and os.getenv('TAURUS'):
+  sys.path.insert(0,str(D/'taurus'))
+  from trim import vehicle
+  return vehicle(Q)
  f=Q/'assets'/(key+'.npz')
  if not f.exists():
   raise FileNotFoundError(f)
@@ -64,7 +68,8 @@ void main(){
 }''')
   self.cell=c.texture3d((24,52,18),3,dtype='f2')
   self.cell.filter=(gl.LINEAR,gl.LINEAR);self.cell.use(17)
-  self.cache=np.load(Q/'assets/buckle.npz')['offset'] if os.getenv('BUCKLE') else None
+  param(p,'taurus',bool(os.getenv('TAURUS')))
+  self.cache=np.load(Q/('taurus/buckle.npz' if os.getenv('TAURUS') else 'assets/buckle.npz'))['offset'] if os.getenv('BUCKLE') else None
   for pr in [self.prog,self.shadowprog]:param(pr,'cellField',17)
   self.floor=g=program('surface.vert','surface.frag')
   for i,name in enumerate(['hdri','atlas','roadmap','rough']):

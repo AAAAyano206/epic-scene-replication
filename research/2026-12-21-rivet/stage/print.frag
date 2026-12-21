@@ -1,6 +1,6 @@
 #version 330
 uniform vec3 eye;
-uniform bool measured,trace;
+uniform bool measured,trace,taurus;
 uniform sampler2D bankView;
 uniform vec2 drawsize;
 uniform sampler2D citytex,bodytex,bridge,fracture,belly,tailtex,rearplate;
@@ -29,6 +29,13 @@ vec3 plate(vec2 pt){
  if(type==1&&pt.y>.225&&pt.y<.927){
   if(pt.x>=.532&&pt.x<.683)pt.x+=.151;
   else if(pt.x>=.683&&pt.x<.834)pt.x-=.151;
+ }
+ if(taurus&&type==2){
+  if(pt.y>.225&&pt.y<.927){
+   if(pt.x>=.689&&pt.x<.836)pt.x+=.147;
+   else if(pt.x>=.836&&pt.x<.983)pt.x-=.147;
+  }
+  return block(2,pt)*vec3(.65,.81,.91);
  }
  return block(2,pt);
 }
@@ -220,6 +227,15 @@ void main(){
    }
    if(abs(local.x)>.68&&abs(local.y)>.96&&abs(local.y)<1.94&&local.z<-.09){
     c=min(c,vec3(.059+.21*smoothstep(-.35,.01,local.z)));
+   }
+  }
+  if(taurus&&type==2){
+   if(mat==9)c*=.71+.12*smoothstep(.51,.86,abs(local.x));
+   if(mat==3)c*=.76+.16*abs(ln.x);
+   if(mat==1&&abs(ln.x)>.71&&local.z<.24){
+    float d=abs(local.z+.182);
+    c=mix(c,vec3(.057,.077,.11)+refl*.15,1.-smoothstep(.026,.029,d));
+    c*=1.-.64*(1.-smoothstep(.003,.006,abs(d-.069)));
    }
   }
   if(type==2&&uv.y<-.5&&mat!=3){

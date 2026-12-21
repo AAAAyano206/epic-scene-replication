@@ -17,7 +17,7 @@ def run(key):
  start=time.monotonic()
  log=json.loads(Path(f'logs/{key}.json').read_text())
  n=log['frames'];assert n%5==0 and log['fps']==120
- roll=key=='impact'
+ roll=key in ('impact','t-impact','v-impact')
  first=log['first']
  scene_start={int(x.split()[0])*5-first for x in Path('story/cuts.tsv').read_text().splitlines()[1:]}
  source=f'outputs/{key}.mp4';assert sha(source)==log['sha256']

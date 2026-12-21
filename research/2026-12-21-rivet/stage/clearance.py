@@ -2,7 +2,7 @@
 from shoot import *
 def run():
  w={k:a[HIT:HIT+690] for k,a in dict(np.load(Q/'path.npz')).items()}
- cache=np.load(Q/'assets/buckle.npz')['offset']
+ cache=np.load(Q/('taurus/buckle.npz' if os.getenv('TAURUS') else 'assets/buckle.npz'))['offset']
  ctx=gl.create_standalone_context(require=330)
  buf=ctx.simple_framebuffer((2,2));buf.use()
  mesh=car('police');states=np.load(Q/'structure.npz')['state']
@@ -31,7 +31,7 @@ def run():
   rel=(xyz-pos[2]).astype('f')@rot[2].astype('f')
   overlap=np.min(np.array([1.70,1.70,1.55],dtype='f')-np.abs(rel),axis=1)
   rows.append([i,max(0,overlap[~wheel].max()),max(0,overlap[wheel].max()),xyz[:,2].min(),xyz[~wheel,2].min()])
- np.savetxt(E/'clearance.tsv',rows,fmt=['%d']+['%.6f']*4,delimiter='\t',header='frame\tbody_in_vault_m\twheel_in_vault_m\troad_min_m\tshell_min_m')
+ np.savetxt((D/'taurus' if os.getenv('TAURUS') else E)/'clearance.tsv',rows,fmt=['%d']+['%.6f']*4,delimiter='\t',header='frame\tbody_in_vault_m\twheel_in_vault_m\troad_min_m\tshell_min_m')
  a=np.array(rows)
  assert np.max(a[:,1:3])<1.e-5 and np.min(a[:,3])>=0 and len(rows)==690
  print(len(mesh),a[:,1:].max(0),a[:,1:].min(0),a[-1],a[a[:,3].argmin()])

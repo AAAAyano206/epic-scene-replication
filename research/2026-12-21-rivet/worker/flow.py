@@ -23,7 +23,7 @@ def motion(a):
  score,index=torch.stack(cost,dim=2).max(-1)
  return torch.stack([index%13-6,index//13-6],dim=2).float(),score
 for j in (sys.argv[1:] if __name__=='__main__' else []):
- if j in ('impact-native','h3-120','raw-120','soft','firm','medium','print','first'):
+ if j in ('v-impact-native','t-impact-native','impact-native','h3-120','raw-120','soft','firm','medium','print','first'):
   a=decode(Path(os.getenv('GUIDE_PATH','outputs/guide-120.mp4')),690)
   b=decode(Path('outputs')/(j+'.mp4'),690)
  else:

@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索 · 河口》同车型车身版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus.mp4) · [制作与验收](research/2026-12-21-rivet/taurus/README.md)
+
+五分钟，警车外板、承力构件与轮组来自同一份 2001 Ford Taurus 数据。[原生 120 帧全片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus-120.mp4) · [五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus-slow.mp4) · [前后对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus-compare.mp4)。实拍验收未通过。局部实测街景来自 The Málaga Urban Dataset，CC BY 4.0，署名和改动见报告。
+
 ## 《双索 · 河口》五分钟全片重拍
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet.mp4) · [制作与验收](research/2026-12-21-rivet/README.md)

@@ -22,8 +22,8 @@ def check(path,n,hz,audio=False):
  dup=[i for i in range(1,n) if h[i]==h[i-1]]
  print(path,n,hz,len(dup),flush=True)
  return dict(file=path,sha256=sha(f),bytes=f.stat().st_size,frames=n,fps=hz,seconds=n/hz,audio=audio,adjacent_equal_candidates=dup,pts_step=24000//hz),h
-def sheet():
- film=cv.VideoCapture(str(O/'rivet.mp4'),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,2])
+def sheet(title='rivet.mp4',out=E):
+ film=cv.VideoCapture(str(O/title),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,2])
  cuts=np.loadtxt(D/'story/cuts.tsv',skiprows=1,usecols=[0,1],dtype=int)
  assert cuts.shape==(97,2) and (cuts[:-1,1]==cuts[1:,0]).all()
  marks=set((cuts.sum(1)//2).tolist());tiles=[]
@@ -37,7 +37,7 @@ def sheet():
  for j in range(0,len(tiles),25):
   rows=tiles[j:j+25]
   while len(rows)%5:rows.append(rows[-1]*0)
-  cv.imwrite(str(E/f'coverage-{1+j//25}.jpg'),np.vstack([np.hstack(rows[k:k+5])for k in range(0,len(rows),5)]),[cv.IMWRITE_JPEG_QUALITY,92])
+  cv.imwrite(str(out/f'coverage-{1+j//25}.jpg'),np.vstack([np.hstack(rows[k:k+5])for k in range(0,len(rows),5)]),[cv.IMWRITE_JPEG_QUALITY,92])
 def audit():
  records=[];data={}
  for filename,n,hz in [('slow.mp4',690,24),('impact-120.mp4',690,120),('physics-120.mp4',690,120),('rivet.mp4',7200,24),('rivet-120.mp4',36000,120)]:

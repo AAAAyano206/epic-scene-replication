@@ -1,5 +1,7 @@
 # 《双索 · 河口》五分钟重拍
 
+**更新**　[同车型新版与验收报告](taurus/README.md)使用一份 Taurus 模型提供内外车身和轮组。下文记录首版，保留旧片供前后对照。
+
 [完整观看版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet.mp4) · [原生 120 帧全片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet-120.mp4) · [五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/slow.mp4) · [碰撞母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/impact-120.mp4)
 
 **实拍验收未通过。** 全片从同一条 300 秒车辆时间线重新渲染。碰撞动作可以在一个镜头内看完，但仍能看出数字制作。警车倒扣时车门轮廓保留过多，远处店面和高架立柱重复，牵引钢索在远景不够醒目。和用户样片相比，中段人物动机缺失，单辆警车追逐与连续多车围堵的压力有明显差距。
