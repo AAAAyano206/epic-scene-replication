@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》四秒碰撞实测
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/compare.mp4) · [制作与验收](research/2026-12-21-fourway/README.md)
+
+同一个动作比较 [A 着色引导](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/a.mp4)、[B 灰模加首帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/b.mp4)、[C 写实首帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/c.mp4)、[D 街景合成](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/d.mp4)，[推荐样片 C3](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/c3.mp4) · [补测对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/retakes.mp4)。四秒联合验收未过，未扩片。
+
 ## 《双索 · 河口》同车型车身版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus.mp4) · [制作与验收](research/2026-12-21-rivet/taurus/README.md)

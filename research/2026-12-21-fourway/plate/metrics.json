@@ -1,0 +1,66 @@
+{
+  "experiment": "D",
+  "output": "research/2026-12-21-fourway/outputs/d.mp4",
+  "sampling": {
+    "first": 0,
+    "last": 475,
+    "step": 5,
+    "native_hz": 120
+  },
+  "video": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "frames": 96,
+    "duration": 4.0
+  },
+  "ids": {
+    "path": ".runtime/fourway/plate/ids.npz",
+    "shape": [
+      96,
+      624,
+      1344
+    ],
+    "dtype": "uint8",
+    "labels": {
+      "0": "background",
+      "1": "yellow",
+      "2": "blue",
+      "3": "vault",
+      "4": "police",
+      "5": "other"
+    },
+    "counts": {
+      "0": 64413985,
+      "1": 180882,
+      "2": 929466,
+      "3": 6979914,
+      "4": 7145694,
+      "5": 861035
+    }
+  },
+  "plate": {
+    "first": ".runtime/rivet/city/final/frames/0000.png",
+    "last": ".runtime/rivet/city/final/frames/0475.png",
+    "source": "Malaga Urban Dataset Extract 04",
+    "license": "CC BY 4.0",
+    "url": "https://w3.ual.es/~jlblanco/datasets/malaga-urban-dataset/",
+    "method": "registered facade shader, explicit facade matte, road microcontrast only",
+    "external_matte_fraction": {
+      "minimum": 0.084037,
+      "mean": 0.095834,
+      "maximum": 0.100508
+    },
+    "changed_over_pure_cg_fraction_at_5_levels": {
+      "minimum": 0.100295,
+      "mean": 0.121205,
+      "maximum": 0.147405
+    }
+  },
+  "renderer": "Apple M5",
+  "elapsed_seconds": 49.86,
+  "sha256": {
+    "video": "c21110bf109c76be19bc74b0dc5d4d96ddf3087fefb9f0855364fe4a448ad699",
+    "ids": "228955b4de26287bf9bd94e704da57db381354d4e9c41be7577e918a229d154e"
+  }
+}
