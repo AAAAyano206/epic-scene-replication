@@ -1,5 +1,7 @@
 # 大场面复刻
 
+**产品目标**　[自然语言需求与实拍参考](docs/production-plan/reference-input.md) → 团队负责从读片到审片返工的全部制作 → 可直接观看、具有电影级实拍质感的大场面视频。当前《双索》先验证四秒关键碰撞。
+
 ## 《双索》四秒侧撞与局部车损
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/ratchet.mp4) · [制作与验收](research/2026-12-21-ratchet/README.md)
