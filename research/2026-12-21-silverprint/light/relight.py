@@ -46,8 +46,9 @@ def modify():
    c=c*vec3(.83,.88,.89)+vec3(1.,.85,.68)*(.26*pow(sk,29.)+.88*pow(sk,270.))*(1.-broken);
 ''')
     return root
-r.prepare_project_view=modify
-result=r.render()
-result['sha256']={k.replace('locked','light'):v for k,v in result['sha256'].items()}
-result['schema']='silverprint-light-1'
-(HERE/'render.json').write_text(json.dumps(result,indent=2)+'\n')
+if __name__=="__main__":
+ r.prepare_project_view=modify
+ result=r.render()
+ result['sha256']={k.replace('locked','light'):v for k,v in result['sha256'].items()}
+ result['schema']='silverprint-light-1'
+ (HERE/'render.json').write_text(json.dumps(result,indent=2)+'\n')

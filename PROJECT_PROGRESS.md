@@ -1,5 +1,7 @@
 # 进展账本
 
+**2026-12-21　[《双索》倒扣后的离地间隙](research/2026-12-21-silverprint/README.md)**　[首尾来源对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ends.mp4) · [120 帧复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/settle-120.mp4)。2.35 秒时最低点离地从 70.4 降到 4.0 毫米，车顶支撑、阴影和火花仍需联合验收。
+
 **2026-12-21　[《双索》实拍参考与四秒碰撞对照](research/2026-12-21-silverprint/README.md)**　[外观对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ab.mp4) · [轮胎与路墩](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/suspension/diagnostic.mp4)。同一段无切镜翻滚，固定物理时钟，比对实拍分区测光、稀疏摄影姿态与连续物理引导。四秒未过，不扩片。
 
 **2026-12-21　[《双索》四秒实拍姿态对照](research/2026-12-21-silverprint/README.md)**　[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/dense.mp4) · [0.4 倍速物理回放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/slow.mp4)。移除中间姿态替换后，街景最大亮度跳变从 40.79 降至 4.73。外观未通过。

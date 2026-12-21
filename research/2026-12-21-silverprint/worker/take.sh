@@ -6,7 +6,7 @@ g=$1; name=$2; mode=$3; steps=${4:-14}; anchor=${5:-0.48}; seed=${6:-9652242}; f
 extra=()
 if [ "${8:-}" = paired ];then extra=(--last-frame clips/paired.png);fi
 if [ "${8:-}" = end ];then extra=(--last-frame clips/end.png);fi
-if [ "${8:-}" = finish ];then extra=(--last-frame clips/finish.png);fi
+if [ "${8:-}" = resolved ];then extra=(--last-frame clips/resolved.png);fi
 if [ "${8:-}" = settled ];then extra=(--last-frame clips/settled.png);fi
 p=$((48610+g*70))
 test ! -e "logs/$name.receipt"

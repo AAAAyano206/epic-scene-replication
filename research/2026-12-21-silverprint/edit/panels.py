@@ -20,7 +20,7 @@ for j,k in enumerate(keys):
   if f not in times:continue
   P=plane.copy()
   shift=np.zeros(3)
-  if k in ('coupled','impact','dense','surface','steel','light'):
+  if k in ('coupled','impact','dense','surface','steel','light','plate','frame'):
    angles=feedback['roll_rad'][5*f,(P[:,1]>0).astype(int)^1]
    cs,sn=np.cos(angles),np.sin(angles)
    P[:,0],P[:,2]=cs*P[:,0]+sn*P[:,2],-sn*P[:,0]+cs*P[:,2]

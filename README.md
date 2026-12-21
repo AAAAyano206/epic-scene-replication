@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》倒扣后的离地间隙
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
+
+[首尾来源对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ends.mp4) · [120 帧复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/settle-120.mp4)。2.35 秒时最低点离地从 70.4 降到 4.0 毫米，车顶支撑、阴影和火花仍需联合验收。
+
 ## 《双索》实拍参考与四秒碰撞对照
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/compare.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
