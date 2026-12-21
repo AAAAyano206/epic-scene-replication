@@ -23,17 +23,22 @@ def motion(a):
  score,index=torch.stack(cost,dim=2).max(-1)
  return torch.stack([index%13-6,index//13-6],dim=2).float(),score
 for j in sys.argv[1:]:
- a=decode(Path('clips')/('pass'+j[-1]+'.mp4'))
- b=decode(Path('takes')/(j+'.mp4'))
+ if j in ('h3-120','impact-120'):
+  a=decode(Path('outputs/guide-120.mp4'),690)
+  b=decode(Path('outputs')/(j+'.mp4'),690)
+ else:
+  a=decode(Path('clips')/('pass'+j[-1]+'.mp4'))
+  b=decode(Path('takes')/(j+'.mp4'))
  stats=[]
  with torch.inference_mode():
-  for first in range(0,157,12):
+  for first in range(0,len(a)-1,12):
    def run(v):return motion(torch.tensor(v[first:first+13],device='cuda').float())
    u,ok=run(a);v,quality=run(b)
    # Quantized motion agreement on high-confidence moving textured patches.
    good=(ok>.84)&(quality>.84)&(u.norm(dim=-1)>0)
    err=(u-v).norm(dim=-1)*4
    stats+=torch.stack([good.sum(1),((err<=4.01)&good).sum(1),(err*good).sum(1)],dim=1).cpu().tolist()
+ assert len(stats)==len(a)-1
  arr=np.asarray(stats)
  np.savetxt('logs/'+j+'-motion.tsv',arr,fmt=['%d','%d','%.3f'],delimiter='\t',header='confident_moving\twithin_4px\tsummed_error_px')
  summary=dict(job=j,pairs=len(arr),moving_patches=int(arr[:,0].sum()),within_four=float(arr[:,1].sum()/max(1,arr[:,0].sum())))

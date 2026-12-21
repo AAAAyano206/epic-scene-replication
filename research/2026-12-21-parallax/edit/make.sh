@@ -11,8 +11,11 @@ if [[ "${BUILD_GUIDE:-}" = 1 ]];then
  "$py" "$D/stage/clearance.py"
  "$py" "$D/stage/shoot.py"
  "$py" "$D/stage/side.py"
+ "$py" "$D/stage/high.py"
+ "$py" "$D/stage/high.py" --slack
  "$py" "$D/worker/prepare.py"
  exit 0
 fi
 "$py" "$D/neural/master.py"
 for action in picture record check audit motion compare;do "$py" "$D/edit/$action.py";done
+if [[ -s "$D/takes/pass5.mp4" ]];then bash "$D/edit/h3.sh";fi

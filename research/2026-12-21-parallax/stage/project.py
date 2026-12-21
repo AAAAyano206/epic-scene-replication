@@ -32,7 +32,7 @@ class Scene:
   self.w=w;self.h=h
   self.frame_state=np.load(Q/'structure.npz')['state']
   self.layers=c.simple_framebuffer((448,208),components=3)
-  self.record=False
+  self.record=False;self.trace=False
   def program(a,b):return c.program(vertex_shader=(D/'stage'/a).read_text(),fragment_shader=(D/'stage'/b).read_text())
   self.prog=p=program('camera.vert','street.frag')
   self.shadowprog=s=c.program(vertex_shader=(D/'stage/camera.vert').read_text(),fragment_shader='''#version 330
@@ -91,6 +91,7 @@ void main(){
   self.pv=pv
   centre=pos[3] if i<770 else pos[2]
   self.floor['bodies'].write(np.ascontiguousarray(np.column_stack([pos[:3,:2],rot[:3,:2,0]]),'f').tobytes())
+  self.prog['trace']=self.trace
   self.prog['time']=i/120.
   self.prog['measured']=self.has_bank
   if self.has_bank:
@@ -179,7 +180,7 @@ void main(){
    v=unit(line[1]-line[0]);ax=unit(np.cross(v,[0,0,1]));ay=np.cross(ax,v)
    ph=np.arange(9)*np.pi*.25
    normals=ax*np.cos(ph[:,None])+ay*np.sin(ph[:,None])
-   q=curve[:,None,:]+.022*normals[None]
+   q=curve[:,None,:]+(getattr(self,'radius',.065) if self.trace else .022)*normals[None]
    tri=np.column_stack((np.repeat(np.arange(m),8),np.tile(np.arange(8),m)))
    x=tri[:,0,None]+[0,0,1,0,1,1];y=tri[:,1,None]+[0,1,1,0,1,0]
    points=q[x,y].reshape(-1,3)

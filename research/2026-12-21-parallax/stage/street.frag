@@ -1,6 +1,6 @@
 #version 330
 uniform vec3 eye;
-uniform bool measured;
+uniform bool measured,trace;
 uniform sampler2D bankView;
 uniform vec2 drawsize;
 uniform sampler2D citytex,bodytex,bridge,fracture,belly,tailtex,rearplate;
@@ -255,5 +255,6 @@ void main(){
  }
  float fog=1.-exp(-max(0.,d-6.)*.0043);
  c=mix(c,vec3(.852,.883,.911),fog);
+ if(trace && mat==35)c=mix(vec3(.195,.071,.021),vec3(.998,.567,.046),smoothstep(.12,.9,abs(dot(V,N))));
  col=vec4(c,1.);
 }

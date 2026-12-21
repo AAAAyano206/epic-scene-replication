@@ -7,7 +7,7 @@ C=Q/'clips'; C.mkdir(exist_ok=True)
 maps=np.load(Q/'masks.npy',mmap_mode='r')
 source=D/'outputs/guide-120.mp4'
 specs=[]
-for k,(device,start) in enumerate(zip([2,3,6,2,3],[0,133,266,399,532])):
+for k,(device,start) in enumerate(zip([2,3,3,2,3],[0,133,266,399,532])):
  name='pass'+str(k+1)
  seg=C/(name+'.mp4')
  sp.run(['ffmpeg','-v','error','-nostdin','-y','-threads','2','-ss',str(start/120),'-i',source,'-frames:v','158','-filter_threads','1','-fps_mode','passthrough','-c:v','libx264','-preset','veryfast','-crf','13','-threads','3',seg],check=True)

@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·放行》H3 碰撞全段重绘研究版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3.mp4) · [制作与验收](research/2026-12-21-parallax/README.md)
+
+完整故事 63.33 秒，碰撞 5.75 秒连续重绘，实拍验收未通过。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3-slow.mp4) · [120 帧母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3-120.mp4) · [双机位同步](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/sync.mp4) · [高位核查](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/high.mp4) · [D 版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/parallax.mp4)。城市投影改编自 City of Helsinki，Helsinki 3D+ 2017（CC BY 4.0）。
+
 ## 《双索·放行》物理条件重绘实验
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/parallax.mp4) · [制作与验收](research/2026-12-21-parallax/README.md)

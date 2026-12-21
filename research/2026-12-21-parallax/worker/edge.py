@@ -5,10 +5,10 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 torch.set_num_threads(1)
-def decode(file):
+def decode(file,count=158):
  args=['ffmpeg','-v','error','-nostdin','-threads','2','-i',file,'-filter_threads','1','-vf','crop=1344:624:0:(ih-624)/2,format=gray','-threads','1','-f','rawvideo','-']
  a=np.frombuffer(sp.check_output(args),dtype=np.uint8).reshape(-1,624,1344)
- assert len(a)==158,a.shape
+ assert len(a)==count,a.shape
  return a
 def compare(j):
  idx=int(j[-1]);src='pass'+str(idx)
