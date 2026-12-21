@@ -1,0 +1,64 @@
+{
+  "schema": "silverprint-reduced-order-bidirectional-curb-v1",
+  "status": "pass",
+  "source": "Rivet Taurus right-wheel vertices and 120 Hz rigid trajectory",
+  "solve_hz": 480,
+  "frames": 1920,
+  "duration_s": 4.0,
+  "contact": {
+    "first_substep": 311,
+    "first_time_s": 0.6479166666666667,
+    "maximum_force_kn": 108.32893456238264,
+    "maximum_normal_tyre_compression_m": 0.02650065973070692,
+    "maximum_allowed_tyre_compression_m": 0.035,
+    "maximum_rigid_fixture_intrusion_after_tyre_deformation_m": 0.0,
+    "original_front_box_intrusion_m": 0.06997669219970692,
+    "original_rear_box_intrusion_m": 0.13999166965484622,
+    "raw_face_overrun_before_feedback_m": 0.2967449264526367,
+    "equal_and_opposite_normal_impulse_error_n_s": 0.0
+  },
+  "vehicle_feedback": {
+    "mass_kg": 1510.0,
+    "maximum_lateral_correction_m": 0.08030185774283727,
+    "maximum_front_suspension_travel_m": 0.008375893460214202,
+    "maximum_rear_suspension_travel_m": 0.017729625579146806,
+    "changes_vehicle_pose": true
+  },
+  "curb_feedback": {
+    "section_mass_kg": [
+      784.682,
+      784.682,
+      269.734
+    ],
+    "final_translation_m": [
+      0.0,
+      0.159974,
+      0.262976
+    ],
+    "maximum_speed_m_s": [
+      0.0,
+      0.995533,
+      1.50385
+    ],
+    "changes_curb_pose": true
+  },
+  "parameters": {
+    "contact_stiffness_n_m": 310000.0,
+    "contact_damping_n_s_m": 21000.0,
+    "body_return_stiffness_n_m": 62000.0,
+    "body_return_damping_n_s_m": 17500.0,
+    "axle_roll_stiffness_n_m": 52000.0,
+    "axle_roll_damping_n_s_m": 7800.0,
+    "torsion_stiffness_n_m": 23000.0,
+    "torsion_damping_n_s_m": 3100.0,
+    "curb_friction": 0.72,
+    "maximum_suspension_travel_m": 0.075
+  },
+  "limitations": [
+    "Parameters are engineering hypotheses, not measurements from the reference car or street fixture.",
+    "Rivet supplies the base motion; this solver integrates a coupled correction rather than replaying a full crash model.",
+    "The tyre contact uses sampled exterior vertices and a normal-force penalty, without a finite-element carcass.",
+    "The rendered contact patch applies a geometric sidewall clamp up to the reported tyre compression.",
+    "Vault, roof and cable contact are not resolved again after the vehicle correction."
+  ]
+}
