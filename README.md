@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》四秒实拍姿态对照
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/contact.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
+
+[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/dense.mp4) · [0.4 倍速物理回放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/slow.mp4)。移除中间姿态替换后，街景最大亮度跳变从 40.79 降至 4.73。外观未通过。
+
 ## 《双索》轮胎、路墩与快门实测
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/suspension/diagnostic.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)

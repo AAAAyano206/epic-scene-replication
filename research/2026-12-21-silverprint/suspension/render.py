@@ -90,6 +90,11 @@ def main() -> None:
     RUNTIME.mkdir(parents=True, exist_ok=True)
     base_render.prepare_project_view = prepare_project_view
     result = base_render.render()
+    result["schema"] = "silverprint-bidirectional-suspension-render-v1"
+    result["sha256"] = {
+        "coupled-120.mp4": result["sha256"].pop("locked-120.mp4"),
+        "coupled.mp4": result["sha256"].pop("locked.mp4"),
+    }
     report = json.loads((HERE / "report.json").read_text())
     result["coupled_solver"] = report
     result["left_damage_local_coordinates_changed"] = False
