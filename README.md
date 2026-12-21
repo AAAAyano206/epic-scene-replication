@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·放行》物理条件重绘实验
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/parallax.mp4) · [制作与验收](research/2026-12-21-parallax/README.md)
+
+将 690 帧物理引导、深度和轮廓条件送入视频模型，公开模型原始输出与接触复核。城市投影改编自 City of Helsinki，Helsinki 3D+ 2017（CC BY 4.0）。[主镜五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/slow.mp4) · [侧机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/side.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/screen.mp4)。
+
 ## 《双索·放行》影像融合实验
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/emulsion.mp4) · [制作与验收](research/2026-12-21-emulsion/README.md)
