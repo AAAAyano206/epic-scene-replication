@@ -1,0 +1,37 @@
+{
+  "schema": "foundry-roof-coupling-v1",
+  "hz": 120,
+  "vehicles": [
+    {
+      "vehicle": "police8",
+      "first_roof_collapse_frame": 6983,
+      "maximum_left_right_crush_m": [
+        0.084207,
+        0.133741
+      ],
+      "maximum_ground_reaction_kn": 102.225,
+      "final_body_z_change_m": -0.108974,
+      "maximum_roll_correction_deg": 2.02954
+    },
+    {
+      "vehicle": "police9",
+      "first_roof_collapse_frame": 7410,
+      "maximum_left_right_crush_m": [
+        0.099193,
+        0.104602
+      ],
+      "maximum_ground_reaction_kn": 133.123,
+      "final_body_z_change_m": -0.101897,
+      "maximum_roll_correction_deg": 0.4768
+    }
+  ],
+  "source_state_sha256": "d0ee5af78fd9384d71a828a578fcf6cbd861da6f4458b5aeaa37a85ad834bc79",
+  "source_strain_sha256": "c719ba64ab78e7ce79c55cb657be7d36176cf8d6742f6d0ef21a55446f0162a6",
+  "output_state_sha256": "2ab1139783418de556d401e88b8c1ce86cf04fb8f386d521481f2404a256b366",
+  "output_strain_sha256": "8cc50c2598af2d997826907103ee40d246890a690619a46477e6fa0f28591e6e",
+  "limitations": [
+    "Reduced two-rail roof and pillar model, not a homologated full-vehicle finite-element solve.",
+    "The accepted horizontal path and the two vault impact times remain frozen.",
+    "Ground reaction is recovered from the accepted motion; suspension and tyre forces are not re-solved."
+  ]
+}

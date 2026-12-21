@@ -1,0 +1,28 @@
+{
+  "schema": "foundry-measured-street-manifest-v1",
+  "sources": [
+    {
+      "name": "City of Helsinki, Helsinki 3D+ 2017 reality mesh field",
+      "source_url": "https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d",
+      "license": "CC BY 4.0",
+      "sha256": "0ff291002b062d3aaf0b6d77ded8fc62f441d9a9c149860e8159ae9b14c40016",
+      "placement_count": 1
+    },
+    {
+      "name": "PandaSet sequence 019 right/front_right facade field",
+      "source_url": "https://github.com/scaleapi/pandaset-devkit",
+      "license": "CC BY 4.0 with dataset terms",
+      "sha256": "223f56b31230d4f3aaf693af10fccfb48a613b7e8da5ee8a960956a3514be44d",
+      "placement_count": 1
+    },
+    {
+      "name": "PandaSet sequence 024 right/front_right facade field",
+      "source_url": "https://github.com/scaleapi/pandaset-devkit",
+      "license": "CC BY 4.0 with dataset terms",
+      "sha256": "5b321bb103792d297763862b21f19fa976aeffb11798b84d7e99067407894d19",
+      "placement_count": 1
+    }
+  ],
+  "synthetic_sources": 0,
+  "note": "Helsinki is one continuous measured placement. The two uniquely placed PandaSet facade fields come from different streets; this is a measured-source film set, not one physical intersection captured from the ground."
+}

@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》路沿翻滚版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/foundry.mp4) · [制作与验收](research/2026-12-21-foundry/README.md)
+
+重拍 04:26–04:46。第二次撞击从路沿跟到倒扣停稳。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/chase-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/chase-120.mp4) · [全程不切镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/impact-master.mp4) · [路沿慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/curbside-slow.mp4) · [固定远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/longview.mp4)。写实度未通过验收。
+
 ## 《双索·留一条路》锻造版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/forge.mp4) · [制作与验收](research/2026-12-18-forge/README.md)

@@ -1,0 +1,16 @@
+{
+  "accepted": false,
+  "cause": "The first v2 prototype used the wrong generalized roll-force sign. The lower rail therefore received a moment that drove it farther into the road, creating positive feedback.",
+  "police8": {
+    "final_body_z_change_m": 362.739172,
+    "final_roll_change_deg": 46367.64609,
+    "maximum_added_vertical_speed_m_s": 77.876
+  },
+  "police9": {
+    "final_body_z_change_m": 103.085972,
+    "final_roll_change_deg": 12943.739342,
+    "maximum_added_vertical_speed_m_s": 74.89752
+  },
+  "resolution": "Use virtual work d(height)/d(theta)=x. The right rail supplies positive generalized roll force around the inverted equilibrium and the left rail supplies negative force.",
+  "retained_as_failure_evidence": true
+}

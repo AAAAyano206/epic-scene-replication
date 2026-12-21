@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checks": {
+    "state_schema_compatible": true,
+    "strain_schema_compatible": true,
+    "tow_rig_and_vault_bitwise_unchanged": true,
+    "accident_xy_paths_bitwise_unchanged": true,
+    "before_direct_hits_bitwise_unchanged": true,
+    "both_roll_past_90_degrees": true,
+    "both_settle_lower_after_roof_crush": true,
+    "feedback_reduces_support_mismatch": true,
+    "finite": true
+  },
+  "vehicles": [
+    {
+      "body_index": 11,
+      "first_rigid_change_frame": 6983,
+      "first_shell_change_frame": 6983,
+      "final_support_height_change_m": -0.06566894054412842,
+      "mean_final_roof_shortening_m": 0.05867393344056373,
+      "support_mismatch_with_feedback_m": 0.006995007103564689,
+      "support_mismatch_without_feedback_m": 0.05867393344056373,
+      "maximum_roll_correction_deg": 4.745055359812918
+    },
+    {
+      "body_index": 12,
+      "first_rigid_change_frame": 7410,
+      "first_shell_change_frame": 7410,
+      "final_support_height_change_m": -0.06411337852478027,
+      "mean_final_roof_shortening_m": 0.0572820925245098,
+      "support_mismatch_with_feedback_m": 0.00683128600027047,
+      "support_mismatch_without_feedback_m": 0.0572820925245098,
+      "maximum_roll_correction_deg": 3.9817817200639936
+    }
+  ],
+  "ablation": "Without rigid feedback the compressed roof loses approximately 5.7\u20135.9 cm of support-height consistency."
+}
