@@ -1,0 +1,7 @@
+{
+  "method": "17x16 grayscale difference hash at one sample per second; compare samples at least six seconds apart",
+  "threshold": "Hamming distance <= 3 of 256 bits",
+  "samples": 300,
+  "near_repeat_pairs": [],
+  "interpretation": "A low hash distance is a review candidate, not proof that a shot was reused. No pairs means no coarse near-repeat at this sampling rate."
+}

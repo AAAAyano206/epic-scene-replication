@@ -1,0 +1,56 @@
+{
+  "file": "research/2026-12-21-braid/outputs/braid.mp4",
+  "sha256": "9f64577132952f5d6bf8b77c027e987afe70df93db4fde319d3e4c01b8ff0728",
+  "duration_seconds": 300.0,
+  "frames": 7200,
+  "fps": 24,
+  "adjacent_duplicate_frames": [],
+  "chapter_boundary_frame": 5680,
+  "chapter_boundary_seconds": 236.66666666666666,
+  "chapter_card": "与此同时 · 东口检查站, frames 5680–5744",
+  "decoded_source_checks": [
+    {
+      "delivered": 0,
+      "source": "research/2026-12-21-foundry/outputs/foundry.mp4",
+      "source_frame": 0,
+      "mean_abs_error": 0.8562710054259799
+    },
+    {
+      "delivered": 5679,
+      "source": "research/2026-12-21-foundry/outputs/foundry.mp4",
+      "source_frame": 5679,
+      "mean_abs_error": 0.9511746166720656
+    },
+    {
+      "delivered": 5745,
+      "source": "research/2026-12-21-braid/outputs/chapter.mp4",
+      "source_frame": 65,
+      "mean_abs_error": 1.2304425986664507
+    },
+    {
+      "delivered": 7199,
+      "source": "research/2026-12-21-braid/outputs/chapter.mp4",
+      "source_frame": 1519,
+      "mean_abs_error": 0.0
+    }
+  ],
+  "sources": [
+    {
+      "file": "research/2026-12-21-foundry/outputs/foundry.mp4",
+      "sha256": "ee5495955835d049f85105e75b73ccf6763596aff877a78285578861f80bd85b",
+      "frames_used": [
+        0,
+        5680
+      ]
+    },
+    {
+      "file": "research/2026-12-21-braid/outputs/chapter.mp4",
+      "sha256": "c293929b8f45f5f61bf6bdc9f72b98c4727d71b76964d4e7a1ae41029166da99",
+      "frames_used": [
+        0,
+        1520
+      ]
+    }
+  ],
+  "limits": "Cadence and source identity only. This check does not establish narrative continuity, physical correctness, or photorealism."
+}

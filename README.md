@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·东口》五分钟追逐研究版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/braid.mp4) · [制作与验收](research/2026-12-21-braid/README.md)
+
+正片 5 分钟，04:28.042 起为连续碰撞。主镜与俯视共用修正后的钢索。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/h3-slow.mp4) · [双机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/sync.mp4) · [120 帧母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/h3-120.mp4)。实拍验收未通过。City of Helsinki Helsinki 3D+ 2017 CC BY 4.0。
+
 ## 《双索·放行》H3 碰撞全段重绘研究版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3.mp4) · [制作与验收](research/2026-12-21-parallax/README.md)
