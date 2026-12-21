@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》四秒碰撞整合试验
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/anchor.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
+
+[物理慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/ground/slow.mp4) · [同刻四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [接地复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4)。侧挤、绊轮、翻滚和倒扣滑行使用同一个物理时钟。十条生成试验和独立审片均保留。未达实拍门槛，不扩片。
+
 ## 《双索》倒扣后的离地间隙
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)

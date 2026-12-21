@@ -19,13 +19,14 @@ def read(path):
 def media(k):
  old=root.parent/'2026-12-21-fourway/outputs'
  if k in ('c3','d'):return old/(k+'.mp4')
+ if k=='guide':return root/'ground/guide.mp4'
  if k=='light':return root/'light/light.mp4'
  if k=='settle':return root/'landing/settle.mp4'
  if k=='coupled':return root/'suspension/coupled.mp4'
  if k=='ratchet':return root.parent/'2026-12-21-ratchet/outputs/ratchet.mp4'
  return out/(k+'.mp4')
 def compare(keys,slug):
- names={'plate':'G    同场首尾与常规引导','frame':'H    同场首尾与动态引导','settle':'落地复算    竖直反力','c3':'C3    实拍质感参考','d':'D    运动参照','ratchet':'上一轮    左门保持','coupled':'物理版    右轮与路墩相互作用','plain':'A    六个摄影姿态','print':'B    增加实拍分区测光','impact':'C    加入右轮与路墩反力','dense':'D2    保留首尾，连续物理引导','surface':'E    连续外观','steel':'F    减弱静态明暗约束','light':'路面高光    初试过亮'}
+ names={'guide':'新物理引导    落地与路肩','anchor':'I    首尾与连续物理引导','open':'J    仅首尾和文字','plate':'G    同场首尾与常规引导','frame':'H    同场首尾与动态引导','settle':'落地复算    竖直反力','c3':'C3    实拍质感参考','d':'D    运动参照','ratchet':'上一轮    左门保持','coupled':'物理版    右轮与路墩相互作用','plain':'A    六个摄影姿态','print':'B    增加实拍分区测光','impact':'C    加入右轮与路墩反力','dense':'D2    保留首尾，连续物理引导','surface':'E    连续外观','steel':'F    减弱静态明暗约束','light':'路面高光    初试过亮'}
  assert len(keys)==4
  videos=[read(media(k)) for k in keys]
  font=ImageFont.truetype('/System/Library/Fonts/STHeiti Medium.ttc',25)

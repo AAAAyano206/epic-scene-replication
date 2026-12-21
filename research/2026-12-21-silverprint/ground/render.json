@@ -1,0 +1,51 @@
+{
+  "schema": "silverprint-ground-retake",
+  "source": "Rivet Taurus physical frames 0-479",
+  "native": {
+    "streams": [
+      {
+        "width": 1344,
+        "height": 624,
+        "r_frame_rate": "120/1",
+        "nb_read_frames": "480"
+      }
+    ],
+    "format": {
+      "duration": "4.000000"
+    }
+  },
+  "delivery": {
+    "streams": [
+      {
+        "width": 1344,
+        "height": 624,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "96"
+      }
+    ],
+    "format": {
+      "duration": "4.000000"
+    }
+  },
+  "frame_selection": "0,5,...,475; no interpolation",
+  "damage_zones": {
+    "left_exterior_sheet": "frozen after physical frame 81",
+    "roof_and_window_pillars": "independent ground-load response retained",
+    "opposite_side_road_abrasion": "retained"
+  },
+  "events": {
+    "vault_contact": 72,
+    "vault_separation": 81,
+    "police_side": 124,
+    "roof_contact": 177,
+    "police_inverted": 203
+  },
+  "maximum_live_glass_fragments": 626,
+  "maximum_live_fragment_triangles": 873,
+  "sha256": {
+    "ground-120.mp4": "f4606a9960d2ad6d38ecee342c8e9553df69924f4b2368161fdbf78f8a994aaf",
+    "ground.mp4": "335e5b4294bdd36eef285910309b82dea6b5cb0d93f66b5b1060ca2d0bc56e59"
+  },
+  "renderer": "Apple M5",
+  "elapsed_seconds": 77.211
+}

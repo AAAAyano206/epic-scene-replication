@@ -49,6 +49,16 @@ bash worker/take.sh 3 steel balance 14 0.088 9652242 photo end true lens
 
 所有视频均来自本项目已有场景的研究衍生实验。街景底片沿用 Málaga Urban Dataset Extract 04，署名、许可、原始处理说明及使用范围见 [Fourway](../../2026-12-21-fourway/README.md) 及 [Ratchet](../../2026-12-21-ratchet/README.md)。
 
+## 同场首尾与整合版
+
+G/H 复用 E/F 的编码条件。首尾直接取自同一份引导，先运行以下命令。最后一组使用全新落地轨迹和实体路肩，单独记录在[整合试验](../ground/README.md)。
+
+```bash
+bash worker/pair.sh
+bash worker/take.sh 2 plate balance 14 0.088 9652242 start paired true lens
+bash worker/take.sh 3 frame balance 14 0.088 9652242 start paired true lens
+```
+
 ## 复核
 
 将输出命名为与任务相同的文件名并放入 outputs。以本实验目录为工作目录执行以下命令。审片排版使用 macOS 字体，其他系统需换成本机字体。记录依赖真实任务跟踪信息，不模拟生成回执。
@@ -60,9 +70,11 @@ python light/native.py
 python edit/review.py ab ratchet coupled plain print
 python edit/review.py contact coupled print impact dense
 python edit/review.py compare c3 coupled surface steel
-python edit/flicker.py c3 d ratchet coupled plain print impact dense surface steel
-python edit/measure.py plain print impact dense surface steel
-python edit/timeline.py c3 d ratchet coupled plain print impact dense surface steel
-python edit/panels.py coupled impact dense surface steel
+python edit/flicker.py c3 d ratchet coupled plain print impact dense surface steel plate frame
+python edit/measure.py plain print impact dense surface steel plate frame
+python edit/timeline.py c3 d ratchet coupled plain print impact dense surface steel plate frame
+python edit/panels.py coupled impact dense surface steel plate frame
+python edit/review.py ends surface steel plate frame
+python edit/review.py final c3 guide anchor open
 python edit/verify.py
 ```

@@ -21,9 +21,14 @@ for f in p.rglob('*.md'):
 ledger=json.loads((p/'evidence/jobs.json').read_text())
 for name,job in ledger.items():
  assert job['elapsed_s']>0
- assert [e['step'] for e in job['trace'] if e['event']=='guide']==list(range(14))
+ assert [e['step'] for e in job['trace'] if e['event']=='guide']==(list(range(14)) if job['parameters']['guide'] else [])
  assert rows[f'outputs/{name}.mp4']['frames']==96
-assert len(ledger)==8
+assert len(ledger)==10
+assert ledger['anchor']['parameters']['guide'] and not ledger['open']['parameters']['guide']
+for field in ('seed','key','last','steps','frames'):
+ assert ledger['anchor']['parameters'][field]==ledger['open']['parameters'][field]
+assert ledger['anchor']['parameters']['clip']=='ground.mp4'
+assert rows['ground/guide.mp4']['sha256']==next(x['sha256'] for x in ledger['anchor']['trace'] if x['event']=='frames')
 assert ledger['steel']['parameters']['clip']==ledger['surface']['parameters']['clip']=='balance.mp4'
 for pair in [('surface','steel'),('plate','frame'),('plain','print'),('impact','dense')]:
  a,b=[ledger[k]['parameters'] for k in pair]

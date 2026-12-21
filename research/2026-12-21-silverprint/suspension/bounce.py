@@ -66,7 +66,11 @@ def main() -> None:
     correction = np.load(HERE / "correction.npz")
     records = []
     frames = len(correction["time_s"])
-    for frame in range(165,frames):
+    check_markers='--markers' in sys.argv
+    margins=[]
+    supports=[]
+    paint=np.isin(vertices[:,8],[0,1,2])&(vertices[:,2]>.4)
+    for frame in range(0 if check_markers else 165,frames):
         position = world["pos"][HIT + frame].copy()
         position[3,2]+=dz[frame]
         rotation = world["rot"][HIT + frame]
@@ -88,9 +92,24 @@ def main() -> None:
             parameter(program, name, value)
         array.transform(output, mode=gl.POINTS)
         points = np.frombuffer(output.read(), "f4").reshape(-1, 6)[:, 3:]
+        if check_markers:
+            margins.append((frame,12.06-.351-points[:,0].max()))
+            if frame>=165:
+                heights=points[:,2]
+                low=int(np.argmin(heights))
+                rear=heights[vertices[:,1]<-1.6]
+                supports.append((frame,heights[low],vertices[low,8],*vertices[low,:3],heights[paint].min(),rear.min()))
+            continue
         z=points[:,2]
         assert np.isfinite(z).all()
         records.append((frame,frame/120.,position[3,2],z.min(),np.count_nonzero(z<.015),np.count_nonzero(z<.035)))
+    if check_markers:
+        assert '--landing' in sys.argv
+        np.savetxt(HERE.parent/'ground'/'clearance.tsv',margins,delimiter='\t',fmt=('%d','%.6f'),header='frame\tmin_clearance_to_marker_lane_m',comments='')
+        np.savetxt(HERE.parent/'ground'/'support.tsv',supports,delimiter='\t',fmt=('%d','%.6f','%d',*['%.6f']*5),header='frame\tmin_z\tmaterial_id\tlocal_x\tlocal_y\tlocal_z\ttop_paint_min_z\trear_min_z',comments='')
+        print('minimum lateral margin',min(x[1] for x in margins))
+        context.release()
+        return
     a=np.asarray(records)
     np.savetxt(destination/'height.tsv',a,fmt=('%d','%.6f','%.6f','%.6f','%d','%d'),delimiter='\t',
         header='frame\ttime_s\tcentre_z_m\tlowest_z_m\tvertices_below_15mm\tvertices_below_35mm',comments='')
