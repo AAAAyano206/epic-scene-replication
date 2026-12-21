@@ -30,3 +30,13 @@
 - 在独立 GPU 工位用 `GUIDE_PATH=outputs/print-120.mp4 python worker/student.py print replay firm` 重放权重，将新生成的 `outputs/print.mp4` 放到实验的 `takes/`。运行 `edit/transfer.py print`、`edit/register.py .86`、`edit/picture.py` 和 `edit/sync.py`。从仓库根目录执行 `bash research/2026-12-21-braid/story/build.sh`。
 - 在相同 GPU 工位使用 `GUIDE_PATH=outputs/print-120.mp4 python worker/flow.py raw-120 h3-120`，把运动表从 logs 送回 evidence。运行 `edit/outline.py raw-120 h3-120`、`edit/report.py`、`edit/h3-check.py`、`edit/review.py`。首遍三组模型各 5.75 秒，选中模型复跑 5.75 秒，独立新增碰撞时长仍为 5.75 秒。
 - 用户本轮无需画罩或选种子。代理负责镜头审阅、资产整合、街区选址、编排及退回，程序执行求解缓存读取、渲染、训练、剪辑和验证。没有独立 GPT-6.3-Astra 或真人盲审记录。实付与设备摊销未知，不能计算与每秒十万元的成本比。新增实拍级合格时长 **0 秒**。取得同车型破坏件、同地近景多视角观测或在同一碰撞时间轴上通过重绘复核后再升级结论。
+
+## 直接重绘复测与退回
+
+[播放同帧三栏慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/comparison.mp4) · [三处关键帧](evidence/comparison.jpg) · [未校正片段](takes/pass2.mp4) · [校正候选](takes/rail2.mp4) · [配对比较](evidence/paired.json)
+
+完成上面的整片后，又复核了一条新生成的 H3 片段。把并发的两份大模型降为单卡单副本，对原始引导改用内存映射。重试第 2 窗，连续帧 133–290 共 158 张，在第 2 号卡完成。首尾图加每帧的结构、轮廓、近地带、钢索和深度条件，使用初剪前的 `guide-120.mp4`。MiniMax-H3 fl2va，1344 × 768，种子 9652243，6 步，流偏移 3.8，锚定下限 0.59。编码为 47 个潜在时刻。设备号以实际重试为准，计划中第 2 窗原分配到第 3 号卡。累计两次提交中断，一次重试生成成功，直接重绘内容未通过一次，未替换正片。[实测 225 秒](evidence/jobs.json)，相当于 1.317 秒动作，24 帧播放为 6.583 秒。服务启动及预热另计。设备已释放。
+
+- 第 177 帧车顶接地时，直接输出省掉了玻璃与路面的部分亮点。第 203 帧触地反光变成一片雾。第 249 帧底盘纵梁与排气件变暗。[直接输出测量](evidence/pass2-test.json)有 98.63% 强边缘在邻域内找到对应，但运动块仅 90.98% 误差不超过 4 像素。
+- 试用 `edit/retake.py` 只移入警车内部的同刻材质变化，保留第二遍的街区、车壳轮廓和索线。以终剪物理图和两种候选都可辨的 8,512 个警车运动块比较。正片均差 0.714 像素，新候选 0.857。车顶触地到倒扣区间共 2,074 个共同样本，从 0.716 增至 0.994。**退回替换**，正片、母片、慢放及双机位保持同一选片。
+- 重放检查时从 `.runtime/braid/masks.npy` 取 `[133:291,:,:,0] == 204`，以键名 `police` 存入工位 `clips/police.npz`。执行 `worker/paired.py` 比较共同有效块，`edit/compare.py` 导出同刻固定裁切。三栏 158 帧逐帧解码，没有相邻重复。片段城市层的署名、许可和改动沿用上文。
