@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·留一条路》锻造版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/forge.mp4) · [制作与验收](research/2026-12-18-forge/README.md)
+
+重拍正片 04:26–04:46，修正钢索穿车。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/impact-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/impact-120.mp4) · [同刻对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/comparison.mp4) · [固定远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/longview.mp4) · [路沿机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/curbside.mp4)。写实度未通过验收。
+
 ## 《双索·留一条路》雨街修订版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-grit/outputs/grit.mp4) · [制作与验收](research/2026-12-18-grit/README.md)

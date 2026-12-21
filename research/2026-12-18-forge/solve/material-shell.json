@@ -1,0 +1,55 @@
+{
+  "schema": "forge-material-shell-v1",
+  "passed": true,
+  "hz": 120,
+  "frames": 1561,
+  "nodes_per_vehicle": 225,
+  "members_per_vehicle": 708,
+  "vehicles": [
+    "police8",
+    "police9"
+  ],
+  "maximum_displacement_m": [
+    0.241211,
+    0.234375
+  ],
+  "maximum_plastic_strain": [
+    0.161499,
+    0.171753
+  ],
+  "failed_spotweld_connectors": [
+    4,
+    2
+  ],
+  "materials": {
+    "dp600_skin": {
+      "E_pa": 210000000000.0,
+      "nu": 0.3,
+      "yield_pa": 380000000.0,
+      "ultimate_pa": 640000000.0,
+      "thickness_m": 0.00075,
+      "failure_strain": 0.2
+    },
+    "dp780_aperture": {
+      "E_pa": 210000000000.0,
+      "nu": 0.3,
+      "yield_pa": 520000000.0,
+      "ultimate_pa": 810000000.0,
+      "thickness_m": 0.00125,
+      "failure_strain": 0.16
+    },
+    "dp980_rail": {
+      "E_pa": 210000000000.0,
+      "nu": 0.3,
+      "yield_pa": 700000000.0,
+      "ultimate_pa": 1010000000.0,
+      "thickness_m": 0.0017,
+      "failure_strain": 0.12
+    }
+  },
+  "limits": [
+    "one-way local shell substructure; no force feedback to the accepted rigid-body trajectory",
+    "generic DP-steel values and assumed thickness, not a measured police-car body-in-white",
+    "truss membrane and bounded fold modes; no continuum shell buckling or strain-rate calibration"
+  ]
+}
