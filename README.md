@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·放行》
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/passage.mp4) · [制作与验收](research/2026-12-21-deadline/README.md)
+
+警察要查一辆货车。两台皮卡拖着金库出现，他接到另一条命令。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-deadline/timeline.md)。
+
 ## 《双索·中间那条路》Crosshaul 分镜重拍
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-crosshaul-recut/outputs/crosshaul-recut.mp4) · [制作与验收](research/2026-12-21-crosshaul-recut/README.md)
