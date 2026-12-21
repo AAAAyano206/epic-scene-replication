@@ -1,0 +1,49 @@
+{
+  "schema": "ratchet-object-control-v1",
+  "frames": 96,
+  "width": 1344,
+  "height": 624,
+  "fps": 24,
+  "source_hz": 120,
+  "physical_step": 5,
+  "source": {
+    "path": ".runtime/rivet/path.npz",
+    "sha256": "87f4aa810e90380d5df5aea3c1d79dd2afd3705f04de0d27e7a1445b100319d2",
+    "camera_sha256": "5fe1a0c5f410d2c6c3cf5b895995966e9e036abd5bc2eee5a076f9b37232662f",
+    "ids_sha256": "228955b4de26287bf9bd94e704da57db381354d4e9c41be7577e918a229d154e"
+  },
+  "event_rounding_max_native_frames": 2,
+  "object_visible_mask_fraction": {
+    "gold": 0.4166666666666667,
+    "blue": 1.0,
+    "vault": 1.0,
+    "police": 1.0
+  },
+  "cable": {
+    "tension_source": "Rivet solver cache, newtons",
+    "slack_proxy": "max(0, rest length - endpoint chord); derived, not a force measurement",
+    "tension_range_n": [
+      0.0,
+      60734.8125
+    ],
+    "slack_proxy_range_m": [
+      0.0,
+      1.1148672103881836
+    ],
+    "visible_sample_fraction": 0.16652590090090091
+  },
+  "visibility_codes": {
+    "0": "outside frame",
+    "1": "expected ID nearby",
+    "2": "covered by another ID",
+    "3": "unresolved/subpixel"
+  },
+  "curb_gap_note": "right-wheel centre to curb planes; diagnostic only, excludes tyre radius and contact patch",
+  "outputs": {
+    "control.npz": "843c8b61e0d071ce7342581493d97ba3ebbb8629ccdd53c5ef5dc8b7072b5f8e",
+    "control.csv": "dbf0859a81add07a7dd15b9eb7e00b1f9e90747c062f3dcf4cfe8fbae3d0a6b8",
+    "cables.csv": "81353586a7fc33ce37f4db2c259c6bbecd7e54968d566f860d6938876d709d73",
+    "events.csv": "70bfe3962af948846ffd395e912dbb8a226a76bae17e0bc07a01ee4c9008be77",
+    "track-overlay.mp4": "ab1732920614325752107d98d6859b1c6b2c1a0d46d501d8c813033907efbca3"
+  }
+}

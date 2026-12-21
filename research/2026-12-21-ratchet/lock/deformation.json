@@ -1,0 +1,38 @@
+{
+  "schema": "ratchet-independent-damage-zones-v1",
+  "source_sha256": "056fbd55e5b0b7274086bda5b1b53b1770c628062be23f0090c9ad22fd88b024",
+  "output_sha256": "c98e5857325318dfd29a2699bed7c6e2bdf1333d239538973cc102afb94157ce",
+  "contact_frame_range": [
+    72,
+    81
+  ],
+  "contact_seconds": [
+    0.6,
+    0.675
+  ],
+  "locked_region": {
+    "vehicle_side": "negative_local_x (vehicle left)",
+    "x_m": [
+      -1.15,
+      0.05
+    ],
+    "y_m": [
+      -2.15,
+      1.45
+    ],
+    "z_m": [
+      -0.65,
+      0.65
+    ],
+    "halo_reason": "one 0.1 m cell for GPU trilinear sampling",
+    "cells": 5616
+  },
+  "maximum_original_left_increment_after_separation_m": 0.04405207931995392,
+  "maximum_locked_left_increment_after_separation_m": 0.0,
+  "maximum_roof_increment_after_roof_contact_m": 0.043714869767427444,
+  "direct_contact_samples_bit_identical": true,
+  "non_locked_cells_bit_identical": true,
+  "rigid_pose_changed": false,
+  "camera_changed": false,
+  "rope_changed": false
+}

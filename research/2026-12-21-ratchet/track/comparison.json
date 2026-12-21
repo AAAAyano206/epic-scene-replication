@@ -1,0 +1,93 @@
+{
+  "method": "Canny 25/65 after 5x5 Gaussian; target ID boundary supported within four pixels",
+  "warning": "edge support is a drift diagnostic, not segmentation, identity, contact or realism proof",
+  "events": {
+    "contact": 14,
+    "lift": 17,
+    "side": 25,
+    "roof": 35,
+    "inverted": 41
+  },
+  "videos": {
+    "D": {
+      "mean_boundary_edge_support": {
+        "gold": 0.9680835604667664,
+        "blue": 0.9738976955413818,
+        "vault": 0.9257950782775879,
+        "police": 0.9162814021110535
+      },
+      "event_boundary_edge_support": {
+        "contact": {
+          "gold": 0.977642297744751,
+          "blue": 0.9963503479957581,
+          "vault": 0.9327563047409058,
+          "police": 0.9599999785423279
+        },
+        "lift": {
+          "gold": 0.9880383014678955,
+          "blue": 0.9609755873680115,
+          "vault": 0.9146039485931396,
+          "police": 0.8760399222373962
+        },
+        "side": {
+          "gold": 0.9415584206581116,
+          "blue": 0.932624101638794,
+          "vault": 0.9345165491104126,
+          "police": 0.9095314741134644
+        },
+        "roof": {
+          "gold": 1.0,
+          "blue": 0.9941691160202026,
+          "vault": 0.9267516136169434,
+          "police": 0.9208053946495056
+        },
+        "inverted": {
+          "gold": null,
+          "blue": 0.9069400429725647,
+          "vault": 0.9526938199996948,
+          "police": 0.9518072009086609
+        }
+      }
+    },
+    "C3": {
+      "mean_boundary_edge_support": {
+        "gold": 0.6306145787239075,
+        "blue": 0.6280789971351624,
+        "vault": 0.5698569416999817,
+        "police": 0.6521686911582947
+      },
+      "event_boundary_edge_support": {
+        "contact": {
+          "gold": 0.7987805008888245,
+          "blue": 0.3333333432674408,
+          "vault": 0.4533954858779907,
+          "police": 0.590833306312561
+        },
+        "lift": {
+          "gold": 0.6411483287811279,
+          "blue": 0.36097562313079834,
+          "vault": 0.46039605140686035,
+          "police": 0.6039933562278748
+        },
+        "side": {
+          "gold": 0.08441558480262756,
+          "blue": 0.588652491569519,
+          "vault": 0.4938800632953644,
+          "police": 0.6526656150817871
+        },
+        "roof": {
+          "gold": 1.0,
+          "blue": 0.6880466341972351,
+          "vault": 0.47452229261398315,
+          "police": 0.6516778469085693
+        },
+        "inverted": {
+          "gold": null,
+          "blue": 0.613564670085907,
+          "vault": 0.5098554491996765,
+          "police": 0.5615796446800232
+        }
+      }
+    }
+  }
+}

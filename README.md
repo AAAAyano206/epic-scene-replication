@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索》四秒侧撞与局部车损
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/ratchet.mp4) · [制作与验收](research/2026-12-21-ratchet/README.md)
+
+[车损近看](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/damage.mp4) · [同步对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/compare.mp4) · [120 帧物理版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/rigid/locked-120.mp4) · [轨迹与接触](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/track/track-overlay.mp4)。记录左侧塑性损伤、车顶接地与玻璃碎裂的不同时间。四秒未过，不扩片。
+
 ## 《双索》四秒碰撞实测
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/compare.mp4) · [制作与验收](research/2026-12-21-fourway/README.md)
