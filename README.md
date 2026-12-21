@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·放行》惯性版研究样片
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/recoil.mp4) · [制作与验收](research/2026-12-21-recoil/README.md)
+
+金库侧撞、警车翻覆、压顶和滑停在一个连续镜头里完成。保留跨镜头观感差异的审片记录。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/slow.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-recoil/timeline.md)。
+
 ## 《双索·放行》连续镜头版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/tandem.mp4) · [制作与验收](research/2026-12-21-tandem/README.md)

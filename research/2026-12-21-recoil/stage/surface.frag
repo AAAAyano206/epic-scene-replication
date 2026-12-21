@@ -1,0 +1,69 @@
+#version 330
+in vec3 w;
+uniform sampler2D roadmap,rough,mirror,shadow,scrape;
+uniform vec3 eye,caster;
+uniform vec2 size;
+uniform float span;
+out vec4 col;
+float occ(vec2 p,float lod){return textureLod(shadow,p,lod).r;}
+float stripe(float d,float width){
+ float feather=clamp(fwidth(d),.005,.12);
+ return 1.-smoothstep(width-.5*feather,width+feather,abs(d));
+}
+void main(){
+ vec2 p=w.xy;
+ vec2 uv=p/8.4;
+ vec3 v=normalize(eye-w);
+ vec3 t=texture(roadmap,uv).rgb;
+ float m=texture(rough,uv).r;
+ float broad=texture(rough,p*.029).g;
+ float wet=smoothstep(.32,.59,broad);
+ float tint=.19+wet*.08;
+ vec3 base=vec3(.063,.071,.068)+t*(.63+.27*broad);
+ float track=abs(fract((p.x+1.85)/3.7)-.5)*3.7;
+ float crack=stripe(fract((p.y+1.5)/8.2)-.5,.002);
+ base*=1.-.13*crack;
+ float d=abs(abs(p.x+1.82)-.127);
+ float dash=stripe(track,.083)*(1.-smoothstep(2.9,2.98,mod(p.y,8.)));
+ float line=max(stripe(d,.064),stripe(abs(p.x)-12.7,.087));
+ vec3 paint=mix(vec3(.88,.895,.863),vec3(.974,.709,.214),line);
+ base=mix(base,paint,max(line,dash)*smoothstep(.07,.46,t.r+.092));
+ base*=.83+.17*smoothstep(-12.,-3.,p.x);
+ float island=abs(p.x-5.803);
+ float limits=smoothstep(-.4,.2,p.y)*(1.-smoothstep(15.,17.,p.y));
+ float chevron=stripe(mod(p.y+island*1.1,1.03)-.515,.115);
+ float divider=max(stripe(island-.52,.069),chevron*(1.-smoothstep(.41,.49,island)));
+ base=mix(base,vec3(.95,.67,.16),.85*divider*limits);
+ float depth=length(w-eye);
+ float perturb=(m-.58)+.25*(t.g-.4);
+ vec2 scr=gl_FragCoord.xy/size;
+ vec2 delta=vec2(perturb*.015,perturb*.075+(broad-.51)*.017);
+ vec3 reflection=textureLod(mirror,clamp(scr+delta,.001,.999),.9+1.8*m).rgb;
+ reflection+=textureLod(mirror,clamp(scr+delta*.47,.001,.999),2.+1.2*m).rgb;
+ reflection*=.5;
+ vec2 clip=.5+(p-caster.xy)/span;
+ float coverage=step(.007,min(clip.x,clip.y))*step(max(clip.x,clip.y),.993);
+ float contact=occ(clip,1.45);
+ float soft=occ(clip,4.15);
+ float aa=occ(clip,5.45);
+ float grounded=clamp(1.-coverage*(.48*contact+.4*soft+.24*aa),.056,1.);
+ float fine=texture(rough,p*.98).r;
+ float spec=clamp(.24+.207*wet+.46*pow(1.-max(0.,v.z),3.)-.32*m+.47*(.52-fine),.04,.76);
+ vec2 contactUV=(p-caster.xy)/span+.5;
+ float contactMap=occ(contactUV,3.);
+ base*=.86+.44*(.67-fine);
+ base*=.88+.12*smoothstep(-12.,-7.,p.x);
+ base*=1.-.24*exp(-pow(abs(track-1.05)/.32,2.));
+
+ float shade=.68+.32*smoothstep(-10.,3.,p.x);
+ vec3 c=mix(base*grounded*shade,reflection*(.11+.89*grounded),spec);
+ float pool=smoothstep(.2,.44,broad+.27*(fine-.47)+.18*(t.b-.4));
+ c+=vec3(.36,.38,.41)*pow(1.-v.z,3.)*pool*grounded*shade;
+ c=mix(c,vec3(.89,.89,.88),.18*grounded*smoothstep(.49,.69,fine));
+ c*=.87+.31*smoothstep(.23,.69,t.g);
+ c=mix(c,vec3(.816,.835,.87),1.-exp(-.005*max(depth-10.,0.)));
+ vec2 mark=(p+vec2(12.,32.))/vec2(24.,96.);
+ if(min(mark.x,mark.y)>0.&&max(mark.x,mark.y)<1.) c*=1.-texture(scrape,mark).r*(.4+.4*fine);
+ c*=1.-.71*exp(-max(0.,island-.17)*10.)*smoothstep(5.78,6.,p.y)*(1.-smoothstep(13.5,13.68,p.y));
+ col=vec4(c,1.);
+}

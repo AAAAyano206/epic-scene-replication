@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索·放行》惯性版研究样片](2026-12-21-recoil/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/recoil.mp4)　金库侧撞、警车翻覆、压顶和滑停在一个连续镜头里完成。保留跨镜头观感差异的审片记录。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/slow.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-recoil/timeline.md)。
+
 [《双索·放行》连续镜头版](2026-12-21-tandem/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/tandem.mp4)　重拍金库碰撞和桥上同步松索。两段分别使用一条连续素材，残余问题见审片记录。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-tandem/timeline.md)。
 
 [《双索·放行》](2026-12-21-deadline/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/passage.mp4)　警察要查一辆货车。两台皮卡拖着金库出现，他接到另一条命令。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-deadline/timeline.md)。
