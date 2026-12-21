@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·中间那条路》Crosshaul 分镜重拍
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-crosshaul-recut/outputs/crosshaul-recut.mp4) · [制作与验收](research/2026-12-21-crosshaul-recut/README.md)
+
+按照金库戏拆解稿重拍城市追逐。双车先过，后面的金库能否过去？[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-crosshaul-recut/outputs/screen.mp4) · [剪辑表](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-crosshaul-recut/edit/cut.tsv)。
+
 ## 《双索·留一条路》路沿翻滚版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/foundry.mp4) · [制作与验收](research/2026-12-21-foundry/README.md)
