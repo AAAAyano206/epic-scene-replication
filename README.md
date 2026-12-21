@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索·放行》连续镜头版
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/tandem.mp4) · [制作与验收](research/2026-12-21-tandem/README.md)
+
+重拍金库碰撞和桥上同步松索。两段分别使用一条连续素材，残余问题见审片记录。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-tandem/timeline.md)。
+
 ## 《双索·放行》
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/passage.mp4) · [制作与验收](research/2026-12-21-deadline/README.md)

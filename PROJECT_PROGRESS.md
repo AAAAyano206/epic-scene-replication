@@ -1,5 +1,7 @@
 # 进展账本
 
+**2026-12-21　[《双索·放行》连续镜头版](research/2026-12-21-tandem/README.md)**　重拍金库碰撞和桥上同步松索。两段分别使用一条连续素材，残余问题见审片记录。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-tandem/timeline.md)。
+
 **2026-12-21　[《双索·放行》](research/2026-12-21-deadline/README.md)**　警察要查一辆货车。两台皮卡拖着金库出现，他接到另一条命令。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-deadline/timeline.md)。
 
 **2026-12-21　[《双索·中间那条路》Crosshaul 分镜重拍](research/2026-12-21-crosshaul-recut/README.md)**　按照金库戏拆解稿重拍城市追逐。双车先过，后面的金库能否过去？[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-crosshaul-recut/outputs/screen.mp4) · [剪辑表](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-crosshaul-recut/edit/cut.tsv)。
