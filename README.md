@@ -1,5 +1,11 @@
 # 大场面复刻
 
+## 《双索 · 河口》五分钟全片重拍
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet.mp4) · [制作与验收](research/2026-12-21-rivet/README.md)
+
+全片 36,000 个原生时刻，04:28.042 起为连续翻滚长镜头。[120 帧完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet-120.mp4) · [五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/slow.mp4) · [碰撞母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/impact-120.mp4)。实拍验收未通过。街区局部使用 The Málaga Urban Dataset，CC BY 4.0，署名与改动见报告。
+
 ## 《双索·东口》五分钟追逐研究版
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/braid.mp4) · [制作与验收](research/2026-12-21-braid/README.md)

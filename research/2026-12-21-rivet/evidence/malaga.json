@@ -1,0 +1,69 @@
+{
+  "schema": "rivet-malaga-stereo-gaussians-v1",
+  "source": "M\u00e1laga Urban Dataset Extract 04",
+  "license": "CC BY 4.0",
+  "credit": "The M\u00e1laga Urban Dataset, Blanco-Claraco, Moreno-Due\u00f1as and Gonz\u00e1lez-Jim\u00e9nez",
+  "frames": 208,
+  "duration_s": 20.0,
+  "stereo_resolution": [
+    800,
+    600
+  ],
+  "fx_px": 621.18428,
+  "baseline_m": 0.119471,
+  "gps_samples": 32,
+  "route_origin": [
+    0.0,
+    0.0
+  ],
+  "route_forward": [
+    0.04706505294659101,
+    0.9988918263711716
+  ],
+  "gaussians": 1066944,
+  "bounds_m": [
+    [
+      -10.607218742370605,
+      -9.466023445129395,
+      -0.4499122202396393
+    ],
+    [
+      57.6959228515625,
+      98.79313659667969,
+      20.302160263061523
+    ]
+  ],
+  "colour_percentiles": [
+    [
+      0.0313725508749485,
+      0.0313725508749485,
+      0.03529411926865578
+    ],
+    [
+      0.3607843220233917,
+      0.37254902720451355,
+      0.3764705955982208
+    ],
+    [
+      0.8274509906768799,
+      0.9843137264251709,
+      1.0
+    ]
+  ],
+  "scale_percentiles_m": [
+    0.012000000104308128,
+    0.04447247087955475,
+    0.08381350338459015
+  ],
+  "input_sha256": {
+    "malaga-urban-dataset-extract-04_all-sensors_GPS.txt": "fa2af8982af7740213bfa94731d81f61572b3ec8f85b4c0ace1dfaaeab467d1a"
+  },
+  "archive_sha256": "4e34950f9dac07c1d8734ec6cebaec3ab0c4d6803e115cdebbdd30c9bd1aebd2",
+  "output_sha256": "4fcb49ac6303bea6fc80d4a719a9fdffab042778090054f43e3abea511252730",
+  "limits": [
+    "Camera poses use interpolated 2 Hz GPS positions and the straight-entry route direction.",
+    "Depth is rectified stereo SGBM; the five laser streams are not fused in this first field.",
+    "Moving traffic can leave isolated samples and requires a temporal outlier pass before final use.",
+    "Gaussian scale is the image-space footprint, not a trained covariance."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "rivet-sound-build-v1",
+  "dialogue_free": true,
+  "duration_seconds": 300.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "total_samples_per_channel": 14400000,
+  "seed": 573821,
+  "timeline_sha256": "6614ddda336827d2803061c6a32f162a5c2c9732ca123f2347be22bdd74ee822",
+  "recoil_sha256": "09afca077776c2474c793a1bf5fd62a80c4adb7943b300e6a6fa30ea637a28cc",
+  "library_sha256": "9f5d9c56dd16d14bed96bc012c2a593a4904ffa57969651742053f80d942bc88",
+  "sources": {
+    "glass_short": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-glass-short.ogg",
+      "sha256": "1a767c588055d9db08b548fbe32e0fb5ef9d998318fda269973e31f2d459c431",
+      "license": "CC0-1.0"
+    },
+    "glass_tail": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-glass-tail.ogg",
+      "sha256": "4bd640a2bd50919f78076b4f204a63dabf76915e74e9e6e8457444a40fee737f",
+      "license": "CC0-1.0"
+    },
+    "metal_cold": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-metal-cold.ogg",
+      "sha256": "8f52c3a878e87ea2abb8f7a9fba90d0ec32034393661ddf87ba2b2b086024195",
+      "license": "CC0-1.0"
+    },
+    "metal_short": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-metal-short.ogg",
+      "sha256": "545c2d698e72e1a3f0f22407fc0567a1f1041d9dbeff528bef0947284b45fdf2",
+      "license": "CC0-1.0"
+    },
+    "slam_heavy": {
+      "path": "research/2026-12-16-keel/sound/samples/recorded-slam-heavy.ogg",
+      "sha256": "2bb8a5ddbe612ca930f449c05c60c0f80af023f497e9aef4af1ba5303fca30fd",
+      "license": "CC0-1.0"
+    }
+  },
+  "stems": {
+    "ambience": {
+      "peak": 0.13610891997814178,
+      "rms": 0.011247104447910274
+    },
+    "vehicles": {
+      "peak": 0.16458290815353394,
+      "rms": 0.030661286231693435
+    },
+    "tow": {
+      "peak": 0.3865377902984619,
+      "rms": 0.030936387867366074
+    },
+    "effects": {
+      "peak": 1.6092013120651245,
+      "rms": 0.026321834263846246
+    },
+    "score": {
+      "peak": 0.19414590299129486,
+      "rms": 0.01611507691311826
+    }
+  },
+  "normalization": {
+    "input_lufs": -27.62,
+    "input_true_peak_dbtp": -0.27,
+    "input_lra_lu": 8.5,
+    "post_gain_correction_db": -0.01,
+    "output_lufs": -16.99,
+    "output_true_peak_dbtp": -1.49,
+    "output_lra_lu": 6.3
+  },
+  "render_stats": {
+    "melody_note_count": 523,
+    "tow_contact_count": 1071,
+    "crash_count": 3,
+    "barrel_tumble_count": 0,
+    "rollover_count": 1,
+    "siren_active_seconds": 103.79999999999993,
+    "h3_segment_count": 0
+  },
+  "output": {
+    "path": ".runtime/rivet/sound/mix.wav",
+    "bytes": 86400102,
+    "sha256": "f49f08024d7e619a7b240f549b2e8799c5d25d4aa7f54fa3bc02d207ce67dcf8"
+  },
+  "elapsed_seconds": 36.478
+}
