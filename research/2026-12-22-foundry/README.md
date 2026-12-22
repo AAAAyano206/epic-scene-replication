@@ -74,3 +74,8 @@ G8–G11 合计 6 次真实采样，累计 1,541 任务秒。6 次客户端封�
 | [G12](g12/README.md) | [原速](g12/outputs/seams.mp4) · [慢放](g12/outputs/seams-slow.mp4) | [局部放大](g12/outputs/detail-slow.mp4) · [四路](g12/outputs/comparison.mp4) | 第 31–38 帧的局部边缘强度增加约 17%，顶梁与后柱仍显粘连。旧伤观测不足，机器和盲审都未通过。 |
 | [G13](g13/README.md) | [原速](g13/outputs/yieldbody.mp4) · [慢放](g13/outputs/yieldbody-slow.mp4) | [局部放大](g13/outputs/detail-slow.mp4) · [四路](g13/outputs/comparison.mp4) | 分开控制侧面永久伤和车顶受力，接地区有变化，仍看不清立柱屈曲。旧伤仅 2/7 次可靠，已否决。 |
 | [G14](g14/README.md) | [原速](g14/outputs/values.mp4) · [慢放](g14/outputs/values-slow.mp4) | [局部放大](g14/outputs/detail-slow.mp4) · [四路](g14/outputs/comparison.mp4) | 模型内部执行 33 次局部干预，后围改善 2.40 分，但左门旧伤的边缘偏差持续上升，已否决。 |
+| [G15](g15/README.md) | [原速](g15/outputs/revise.mp4) · [慢放](g15/outputs/revise-slow.mp4) | [局部放大](g15/outputs/detail-slow.mp4) · [四路](g15/outputs/comparison.mp4) | 两台服务器完成 8 条四秒样片。新程序能预测部分跟踪失效，后柱粘连、落顶压溃和旧伤仍未通过。保留 G10，不扩片。 |
+
+[四代同屏原速](g15/reels/four.mp4) · [四代碰撞慢放](g15/reels/four-slow.mp4) · [八次生成汇总](g15/evidence/recap.json) · [反馈代码和新种子验证](g15/README.md)
+
+两台服务器完成 8 次四秒采样，累计 2,068 任务秒。客户端封装异常 8 次，全从原任务恢复。G12–G14 父版复跑与历史片逐字节一致，G15 另用新种子做同轮配对。四个候选均保住时间连续性筛查，均未能晋级。跟踪缺失预测有改善，旧伤和实际压溃证据仍不够。保留 G10，合格 0 秒，跨模板待验证。

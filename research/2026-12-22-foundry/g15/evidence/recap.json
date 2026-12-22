@@ -1,0 +1,127 @@
+{
+  "jobs": 8,
+  "unique_encoded_shots": 6,
+  "seconds": 2068,
+  "mux_errors": 8,
+  "screen_rejects": 4,
+  "review_seconds": 32,
+  "raw_frames": 856,
+  "stages": {
+    "g12": {
+      "parent": "base12",
+      "candidate": "seams",
+      "seed": 9652242,
+      "disposition": "reject",
+      "failed": [
+        "frozen_comparison",
+        "old_visible_and_stable"
+      ],
+      "severity": {
+        "rear_identity_continuity": 79.34,
+        "roof_contact_readability": 45.31,
+        "wheel_structure_continuity": 42.97,
+        "light_appearance_distance": 34.21,
+        "old_damage_continuity": 32.34
+      },
+      "clock": {
+        "still": 0,
+        "abrupt": 1,
+        "last": 1.8142221999643875
+      },
+      "pair_edge": [
+        57.06838798522949,
+        67.00579881668091
+      ],
+      "old_usable": 3,
+      "old_result": "inconclusive",
+      "value_edits": 0
+    },
+    "g13": {
+      "parent": "repeat12",
+      "candidate": "yieldbody",
+      "seed": 9652242,
+      "disposition": "reject",
+      "failed": [
+        "frozen_comparison",
+        "old_visible_and_stable"
+      ],
+      "severity": {
+        "rear_identity_continuity": 79.02,
+        "roof_contact_readability": 45.78,
+        "wheel_structure_continuity": 44.84,
+        "light_appearance_distance": 35.15,
+        "old_damage_continuity": 32.97
+      },
+      "clock": {
+        "still": 0,
+        "abrupt": 1,
+        "last": 1.6721544153184777
+      },
+      "pair_edge": [
+        67.00579881668091,
+        66.83064460754395
+      ],
+      "old_usable": 2,
+      "old_result": "inconclusive",
+      "value_edits": 0
+    },
+    "g14": {
+      "parent": "repeat13",
+      "candidate": "values",
+      "seed": 9652242,
+      "disposition": "reject",
+      "failed": [
+        "frozen_comparison",
+        "old_visible_and_stable"
+      ],
+      "severity": {
+        "rear_identity_continuity": 76.62,
+        "roof_contact_readability": 45.16,
+        "wheel_structure_continuity": 43.59,
+        "light_appearance_distance": 34.5,
+        "old_damage_continuity": 33.12
+      },
+      "clock": {
+        "still": 0,
+        "abrupt": 1,
+        "last": 1.6781930453805454
+      },
+      "pair_edge": [
+        66.83064460754395,
+        66.9039716720581
+      ],
+      "old_usable": 5,
+      "old_result": "suspicious_growth",
+      "value_edits": 33
+    },
+    "g15": {
+      "parent": "base15",
+      "candidate": "revise",
+      "seed": 9652259,
+      "disposition": "reject",
+      "failed": [
+        "frozen_comparison",
+        "old_visible_and_stable"
+      ],
+      "severity": {
+        "rear_identity_continuity": 77.01,
+        "roof_contact_readability": 43.12,
+        "wheel_structure_continuity": 42.66,
+        "light_appearance_distance": 33.84,
+        "old_damage_continuity": 31.87
+      },
+      "clock": {
+        "still": 0,
+        "abrupt": 1,
+        "last": 1.7762491414835164
+      },
+      "pair_edge": [
+        54.712056159973145,
+        64.09371089935303
+      ],
+      "old_usable": 5,
+      "old_result": "suspicious_growth",
+      "value_edits": 33
+    }
+  }
+}

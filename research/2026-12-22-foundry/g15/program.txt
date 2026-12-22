@@ -1,0 +1,20 @@
+"""Compiled sparse per-head intervention. Only receives value features from the hook."""
+import torch
+import torch.nn.functional as F
+def edit(x,prev,other,z,step,layer):
+    a,b,c=[F.normalize(t,dim=-1) for t in (x,prev,other)]
+    early=(z['stamp']<=38).float()
+    pressure,plastic,visibility,old=[z[k] for k in ('pressure','plastic','visibility','old')]
+    risk=RISK
+    shortage=torch.clamp(torch.zeros_like(early)+REGRESS,0.,1.)
+    sim=(a*b).sum(-1,keepdim=True)
+    cross=(a*c).sum(-1,keepdim=True)
+    agreement=torch.sigmoid((sim-.18)*6.)
+    heads=SELECT
+    scale=z['gain']*(1.-.45*shortage)*(1.-.35*pressure)
+    update=GAIN*heads*MEMORY-.32*LOCAL
+    schedule=[0,0,.25,.50,.78,.96,1.,.98,.90,.72,.58,.35,.18,0][step]
+    move=scale[:,None,None]*schedule*update*{12:.7,24:1.,36:.82}[layer]
+    move=move/(1.+move.norm(dim=-1,keepdim=True))
+    changed=x.norm(dim=-1,keepdim=True)*F.normalize(a+move,dim=-1)
+    return torch.where(z['allow'][:,None,None],changed,x)

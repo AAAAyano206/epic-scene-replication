@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》G12–G15 · 四代碰撞对照与自我否决](2026-12-22-foundry/g15/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/reels/four.mp4)　两台服务器完成 8 条四秒样片。新程序能预测部分跟踪失效，后柱粘连、落顶压溃和旧伤仍未通过。保留 G10，不扩片。
+
 [《双索》G14 · 车体部件的注意力值向量控制](2026-12-22-foundry/g14/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g14/outputs/values.mp4)　模型内部执行 33 次局部干预，后围改善 2.40 分，但左门旧伤的边缘偏差持续上升，已否决。
 
 [《双索》G13 · 离载旧伤与接地压溃](2026-12-22-foundry/g13/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g13/outputs/yieldbody.mp4)　分开控制侧面永久伤和车顶受力，接地区有变化，仍看不清立柱屈曲。旧伤仅 2/7 次可靠，已否决。

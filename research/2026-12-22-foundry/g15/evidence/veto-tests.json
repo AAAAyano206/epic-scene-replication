@@ -1,0 +1,52 @@
+{
+  "kind": "simulated diagnostics only",
+  "observer": "aaf26e043bb9dd59c275edcd334e5072d5d12860d9ff4a750190c3fd8af8c0d5",
+  "cases": {
+    "control": {
+      "disposition": "send_for_review",
+      "failed": []
+    },
+    "missing": {
+      "disposition": "reject",
+      "failed": [
+        "old_visible_and_stable"
+      ]
+    },
+    "growth": {
+      "disposition": "reject",
+      "failed": [
+        "old_visible_and_stable"
+      ]
+    },
+    "sudden": {
+      "disposition": "reject",
+      "failed": [
+        "smooth"
+      ]
+    },
+    "stall": {
+      "disposition": "reject",
+      "failed": [
+        "no_stalls"
+      ]
+    },
+    "style": {
+      "disposition": "reject",
+      "failed": [
+        "photography"
+      ]
+    },
+    "noise": {
+      "disposition": "reject",
+      "failed": [
+        "above_repeat"
+      ]
+    },
+    "no_gain": {
+      "disposition": "reject",
+      "failed": [
+        "frozen_comparison"
+      ]
+    }
+  }
+}

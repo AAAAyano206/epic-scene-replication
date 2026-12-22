@@ -1,0 +1,76 @@
+{
+  "denied": [
+    "g12",
+    "g13",
+    "g14"
+  ],
+  "flags": {
+    "sparse": true,
+    "temporal": true,
+    "locality": true
+  },
+  "columns": [
+    "1.0",
+    "early",
+    "pressure",
+    "plastic",
+    "visibility",
+    "risk",
+    "old"
+  ],
+  "observations": 72,
+  "fits": 42,
+  "winning_terms": [
+    "1.0",
+    "plastic",
+    "risk"
+  ],
+  "expression": "(0.0448773*1.0)+(0.5146799*plastic)+(0.5521325*risk)",
+  "objective": 0.1925602786192244,
+  "fold_mae": [
+    0.18102319857565005,
+    0.189145388153807,
+    0.1985122491282161
+  ],
+  "constant_fold_mae": [
+    0.3130698752079867,
+    0.30557577648363843,
+    0.34410090820854133
+  ],
+  "deficit_early": 0.4583333333333333,
+  "deficit_late": 0.8996070833333333,
+  "detail_gain": 1.3833333333333333,
+  "pressure_gain": 1.02,
+  "risk": 0.7832666666666667,
+  "program": "e91cae0cd7a95770783c8082e8be74591264fdb9dccb5a044f1d1ec4d7a13d85",
+  "old_support": {
+    "31": 3,
+    "32": 3,
+    "33": 3,
+    "34": 1,
+    "35": 2,
+    "36": 1,
+    "37": 0,
+    "38": 0
+  },
+  "skipped_old_rows": 19,
+  "inputs": [
+    [
+      "b22e9b2efa26968855c23df3eb3e85136bbe32b623e74c6ff3da056ecc673881",
+      "1ddc21027da0b50e8449ed27733205374fbbe9801819d799178c563369680a3b"
+    ],
+    [
+      "1ddc21027da0b50e8449ed27733205374fbbe9801819d799178c563369680a3b",
+      "8a72fb6d34a942e856486edb65336e35e1272285eea595f4e4caf6a36cf19b1a"
+    ],
+    [
+      "8a72fb6d34a942e856486edb65336e35e1272285eea595f4e4caf6a36cf19b1a",
+      "55e68d903d6c9bc86ecd339c3dee6aa48969a589f87b94730cd171352d1cca54"
+    ]
+  ],
+  "measurements": [
+    "9a4d3bc65ec3072b04875be6dbb8f259113c2868c1fadca1b658052409a83104",
+    "08434d07487b9b433e8de1214ba97d66aadcb70428bb25586944d1e8c1736110",
+    "7e2a9c7bc3bf47f6417dec39c8ea96c4cf71981a10e5043df0e308aa437b702a"
+  ]
+}
