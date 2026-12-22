@@ -1,0 +1,74 @@
+{
+  "name": "g20s",
+  "media": {
+    "file": "g20s.mp4",
+    "sha256": "d438bad67b8c03e5b415975acd7defe15a1d30ca019fc85b82d5ad4df8465bb8",
+    "width": 1344,
+    "height": 624,
+    "frames": 96,
+    "fps": 24.0,
+    "duration_seconds": 4.0
+  },
+  "event_windows": {
+    "approach_and_trip": [
+      8,
+      35
+    ],
+    "rear_identity": [
+      36,
+      45
+    ],
+    "roof_landing": [
+      40,
+      55
+    ],
+    "inverted_slide": [
+      55,
+      95
+    ]
+  },
+  "integrity": {
+    "expected_frames": 96,
+    "expected_fps": 24.0,
+    "frame_count_ok": true,
+    "exact_duplicate_frames": [],
+    "near_duplicate_frames": []
+  },
+  "temporal_flags": {
+    "motion_residual_outliers": [],
+    "exposure_step_outliers": [
+      2
+    ],
+    "blur_outliers": []
+  },
+  "landing_evidence": {
+    "first_ground_orange_frame": 42,
+    "active_frames": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "longest_continuous_run": 14,
+    "warning": "orange light is only an image cue and cannot establish roof support or crush"
+  },
+  "machine_disposition": "needs_visual_review",
+  "hard_failures": [],
+  "mandatory_visual_questions": [
+    "one police car remains one car throughout frames 0-95",
+    "rear plate, lamps and rear panel remain one structure in frames 36-45",
+    "a load-bearing roof contact and subsequent settling are visible in frames 40-55",
+    "old side damage does not grow without a new load after separation",
+    "inverted slide has plausible mass and decay in frames 55-95"
+  ]
+}

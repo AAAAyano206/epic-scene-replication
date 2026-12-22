@@ -17,7 +17,9 @@ if __name__=='__main__':
  r=sys.argv[1];p=d/r/'outputs'
  if r=='g1':
   pairs=[('ref','coherent')]+[('ref',q) for q in ['a','b','c']]+[('p'+str(i),'s'+str(i)) for i in range(3)]
- else:pairs=[(r+str(i)+'p',r+str(i)+'s')for i in range(2)]
+ else:
+  stem=r if len(r)==2 else 'x'+r[1]
+  pairs=[(stem+str(i)+'p',stem+str(i)+'s')for i in range(2)]
  def movie(k):return d.parent/'2026-12-22-keelson/outputs/coherent.mp4' if k=='coherent' else p/(k+'.mp4')
  data={a+'_'+b:diff(movie(a),movie(b)) for a,b in pairs if movie(a).is_file() and movie(b).is_file()}
  for a,b in pairs:

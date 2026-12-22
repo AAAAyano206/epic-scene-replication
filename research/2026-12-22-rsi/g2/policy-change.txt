@@ -1,0 +1,14 @@
+--- parent.py
++++ child.py
+@@ -1,4 +1,10 @@
+ def choose(available):
+     if 'load' in available:
+         return 'load'
+-    return 'held'
++    if 'held' in available:
++        return 'held'
++    if 'rear' in available:
++        return 'rear'
++    if 'damage' in available:
++        return 'damage'
++    return None

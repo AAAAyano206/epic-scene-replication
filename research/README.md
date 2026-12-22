@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》RSI G2 · 子策略改了代码，首选没有改变](2026-12-22-rsi/g2/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2/outputs/comparison.mp4)　亮度扰动与新种子配对。四次独立 H3 输出形成两组逐字节相同的影片，父子均未通过。
+
 [《双索》RSI G1 · 三路控制与新种子复验](2026-12-22-rsi/g1/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g1/outputs/screen.mp4)　父版、后围、载荷、旧伤同刻对照。载荷版初筛的落顶残差降低，独立盲审未见可确认的压溃。未放行长片。
 
 [《双索》RSI G0 · 先检查审片能否发现已知穿帮](2026-12-22-rsi/g0/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g0/outputs/semantic-calibration.mp4)　六条历史片和八条故障或对照副本，独立视觉复核找出三条重复车尾。没有新生成，没有放行长片。评分程序与模型复核分别记录。

@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》RSI G2 · 子策略改了代码，首选没有改变
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2/outputs/comparison.mp4) · [制作与验收](research/2026-12-22-rsi/g2/README.md)
+
+亮度扰动与新种子配对。四次独立 H3 输出形成两组逐字节相同的影片，父子均未通过。
+
 ## 《双索》RSI G1 · 三路控制与新种子复验
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g1/outputs/screen.mp4) · [制作与验收](research/2026-12-22-rsi/g1/README.md)
