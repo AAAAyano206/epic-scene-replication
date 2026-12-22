@@ -1,0 +1,181 @@
+{
+  "replay": {
+    "diagnosis": "g4",
+    "flow": "g4",
+    "expression_sha": "d1c96d8ceb2d64e9e59d5aa941c8a6ef5eeb6756e0d37f8898d7a7ceb96f009b",
+    "field_sha": "15e12db6371bd309fd48afbf54d6af75ca3628eab2d408f248e24fc6b5dda1bb",
+    "terms": [
+      [
+        "roof"
+      ],
+      [
+        "body"
+      ],
+      [
+        "rear"
+      ],
+      [
+        "axle"
+      ],
+      [
+        "error"
+      ],
+      [
+        "roof",
+        "trust"
+      ],
+      [
+        "motion",
+        "contact"
+      ],
+      [
+        "wear"
+      ],
+      [
+        "roof",
+        "reveal",
+        "history"
+      ],
+      [
+        "body",
+        "structure"
+      ]
+    ],
+    "same_equation": true,
+    "same_term_set": true
+  },
+  "change_diagnosis_only": {
+    "diagnosis": "base",
+    "flow": "g4",
+    "expression_sha": "3daa89958ca18ee129d782a09650123179235a12b78b4064771cfdae99c81664",
+    "field_sha": "9c4d5eb15022406760cf11870f80e483d8c6673c723ce56d4b6e7d7ae2102220",
+    "terms": [
+      [
+        "roof"
+      ],
+      [
+        "body"
+      ],
+      [
+        "rear"
+      ],
+      [
+        "axle"
+      ],
+      [
+        "error"
+      ],
+      [
+        "roof",
+        "trust"
+      ],
+      [
+        "wear"
+      ],
+      [
+        "motion",
+        "history"
+      ],
+      [
+        "roof",
+        "reveal",
+        "history"
+      ],
+      [
+        "body",
+        "structure"
+      ]
+    ],
+    "same_equation": false,
+    "same_term_set": false
+  },
+  "change_motion_only": {
+    "diagnosis": "g4",
+    "flow": "g3",
+    "expression_sha": "be8315911c958aeb8fa9be2e2683b66298b3f7a845ee2845376ff8467bed89b3",
+    "field_sha": "09738b3d0b623ea00a3d83c7846e946cd13efe27a24ff061bc8a579396cd6964",
+    "terms": [
+      [
+        "roof"
+      ],
+      [
+        "body"
+      ],
+      [
+        "rear"
+      ],
+      [
+        "axle"
+      ],
+      [
+        "error"
+      ],
+      [
+        "roof",
+        "trust"
+      ],
+      [
+        "motion",
+        "contact"
+      ],
+      [
+        "wear"
+      ],
+      [
+        "roof",
+        "decel"
+      ],
+      [
+        "body",
+        "contact"
+      ]
+    ],
+    "same_equation": false,
+    "same_term_set": false
+  },
+  "replay_prior_data": {
+    "diagnosis": "g3",
+    "flow": "g3",
+    "expression_sha": "442c9c3693b20c132b23462631c2da71fb9e48ba433dffdbf78c4217d814f821",
+    "field_sha": "2c82908324526cc5888d7ac3d5235b9c89340217b23c8c4c65e135b2699235a8",
+    "terms": [
+      [
+        "roof"
+      ],
+      [
+        "body"
+      ],
+      [
+        "rear"
+      ],
+      [
+        "axle"
+      ],
+      [
+        "error"
+      ],
+      [
+        "roof",
+        "trust"
+      ],
+      [
+        "wear"
+      ],
+      [
+        "motion",
+        "history"
+      ],
+      [
+        "roof",
+        "decel"
+      ],
+      [
+        "roof",
+        "reveal",
+        "history"
+      ]
+    ],
+    "same_equation": false,
+    "same_term_set": false
+  }
+}
