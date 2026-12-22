@@ -1,0 +1,22 @@
+{
+  "schema": "rsi-g1-condition-v1",
+  "variant": "rear",
+  "parent": "keelson-coherent",
+  "clip": {
+    "path": "clip.mp4",
+    "sha256": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+    "pixels": "parent photographic guide"
+  },
+  "gates": {
+    "path": "gates.npz",
+    "sha256": "310f090c10f81602078b61bf068fe424961491355824a65e7b6781fe0326e815",
+    "shape": [
+      107,
+      256,
+      448
+    ]
+  },
+  "changed_channel": "identity",
+  "controls": "plate, lamp, rear sill and visible rear hub as one projected group",
+  "limitations": "The landmarks are digitized Light-guide coordinates. This is a robust projected binding mask, not a solved 3D body pose."
+}

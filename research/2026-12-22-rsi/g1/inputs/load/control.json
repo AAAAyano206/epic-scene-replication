@@ -1,0 +1,22 @@
+{
+  "schema": "rsi-g1-condition-v1",
+  "variant": "load",
+  "parent": "keelson-coherent",
+  "clip": {
+    "path": "clip.mp4",
+    "sha256": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+    "pixels": "parent photographic guide"
+  },
+  "gates": {
+    "path": "gates.npz",
+    "sha256": "0a5f58fceea5b869bf1083f098e44b18163efd1639454c779be8c78adcba8fd3",
+    "shape": [
+      107,
+      256,
+      448
+    ]
+  },
+  "changed_channel": "contact",
+  "controls": "roof gap, closure, support correction, crush history and bounded roll response",
+  "limitations": "Load and roll are normalized reduced-order controls. They are not calibrated force, torque or a newly solved rigid-body trajectory."
+}

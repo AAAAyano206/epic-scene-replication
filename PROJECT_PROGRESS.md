@@ -1,5 +1,7 @@
 # 进展账本
 
+**2026-12-22　[《双索》RSI G1 · 三路控制与新种子复验](research/2026-12-22-rsi/g1/README.md)**　父版、后围、载荷、旧伤同刻对照。载荷版初筛的落顶残差降低，独立盲审未见可确认的压溃。未放行长片。
+
 **2026-12-22　[《双索》RSI G0 · 先检查审片能否发现已知穿帮](research/2026-12-22-rsi/g0/README.md)**　六条历史片和八条故障或对照副本，独立视觉复核找出三条重复车尾。没有新生成，没有放行长片。评分程序与模型复核分别记录。
 
 **2026-12-22　[《双索》Keelson · 身份、接地和车损历史分开控制](research/2026-12-22-keelson/README.md)**　同一四秒镜头在两张 RTX 5090 上完成五轮生成与光流复核。第五轮保留 Light 的湿路和车漆质感，翻转时没有再多出一个车尾。首次落顶的压溃和车牌形状仍不可信，暂停扩片。[四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/slow.mp4) · [Light 与后三轮对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/compare.mp4) · [120 Hz 结构回放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/structure-5x.mp4)

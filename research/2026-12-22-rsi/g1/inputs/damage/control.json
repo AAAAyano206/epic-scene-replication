@@ -1,0 +1,22 @@
+{
+  "schema": "rsi-g1-condition-v1",
+  "variant": "damage",
+  "parent": "keelson-coherent",
+  "clip": {
+    "path": "clip.mp4",
+    "sha256": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+    "pixels": "parent photographic guide"
+  },
+  "gates": {
+    "path": "gates.npz",
+    "sha256": "ec4359b09565c57804cc930c94132794f5ff69c0a3c6f16c59b625c459e90274",
+    "shape": [
+      107,
+      256,
+      448
+    ]
+  },
+  "changed_channel": "damage",
+  "controls": "separate permanent side, lower-rear and roof-contact damage histories",
+  "limitations": "Damage zones inherit digitized Light landmarks. They constrain generation but do not prove material strain."
+}

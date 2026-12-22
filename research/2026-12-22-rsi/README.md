@@ -5,3 +5,4 @@
 | 轮次 | 实际工作 | 判定 |
 | --- | --- | --- |
 | [G0](g0/README.md) | [旧片复查](g0/outputs/semantic-calibration.mp4)、[故障注入](g0/outputs/detector-calibration.mp4)、[碰撞慢放](g0/outputs/collision-slow.mp4)、[匿名抽帧复核](g0/blind.md) | 脚本与视觉复核分工。六条旧片均未通过。 |
+| [G1](g1/README.md) | [后围、载荷、旧伤原速](g1/outputs/screen.mp4) · [四倍慢放](g1/outputs/screen-slow.mp4) | 系统选择载荷分支做配对复验，落顶未通过。 |
