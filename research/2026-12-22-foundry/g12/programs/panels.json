@@ -1,0 +1,77 @@
+{
+  "schema": "g12-panel-observations-v1",
+  "parts": [
+    "roof_rail",
+    "rear_pillar",
+    "rear_panel",
+    "old_damage_door",
+    "roof_road_edge",
+    "wheel_arch"
+  ],
+  "shape": {
+    "xy": [
+      96,
+      6,
+      5,
+      2
+    ],
+    "confidence": [
+      96,
+      6,
+      5
+    ]
+  },
+  "input": {
+    "video": "e5ce3cfa8325d07a37f09bde27c703972a20377e452fc05448190dfe45c7f2b9",
+    "geometry": "840567b2f86e5e6b3b22e4fa79e22cc0f55950699f313ea61fa946a384c0cafc",
+    "occlusion": "e1871e944ef6a64dd19710ca08053b47313f819fda7d02df7cabc24c7d4030d8",
+    "phase": "8422bbe75b29ef64ed21e7bfe7238fd202b7ed4c30a2659793da2b3630f97ebe"
+  },
+  "method": "manual keyframes on actual G10 pixels with linear inter-frame propagation",
+  "keyframes": [
+    25,
+    31,
+    34,
+    38,
+    40,
+    45,
+    50,
+    55
+  ],
+  "topology_reference_only": "840567b2f86e5e6b3b22e4fa79e22cc0f55950699f313ea61fa946a384c0cafc",
+  "manual_visibility": {
+    "roof_rail": [
+      25,
+      39
+    ],
+    "rear_pillar": [
+      25,
+      40
+    ],
+    "rear_panel": [
+      25,
+      55
+    ],
+    "old_damage_door": [
+      25,
+      41
+    ],
+    "roof_road_edge": [
+      25,
+      39
+    ],
+    "wheel_arch": [
+      29,
+      55
+    ]
+  },
+  "valid_points_by_part": {
+    "roof_rail": 75,
+    "rear_pillar": 80,
+    "rear_panel": 155,
+    "old_damage_door": 85,
+    "roof_road_edge": 75,
+    "wheel_arch": 135
+  },
+  "warning": "zero confidence is missing visual evidence; do not infer hidden structure"
+}

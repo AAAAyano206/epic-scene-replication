@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》G12 · 翻滚前的板件边界](2026-12-22-foundry/g12/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g12/outputs/comparison.mp4)　第 31–38 帧的局部边缘强度增加约 17%，顶梁与后柱仍显粘连。旧伤观测不足，机器和盲审都未通过。
+
 [《双索》G11 · 四代同屏比较与车顶局部控制](2026-12-22-foundry/g11/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g11/reels/four.mp4)　六次 H3 生成中，G10 的连续相位减少停顿。G11 新项落顶区差值与同种子复跑波动接近，未证实持续正向进化。四秒未通过，暂不扩片。
 
 [《双索》G10 · 四秒翻滚与滑行连续相位](2026-12-22-foundry/g10/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g10/outputs/motion.mp4)　生成片近静止间隔从 8 降至 0，接触与轮组进入视觉复核。第 31–38 帧顶梁与后围仍像揉在一起，未扩片。
