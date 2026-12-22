@@ -1,0 +1,24 @@
+{
+  "schema": "axle-final-mesh-contact-audit-v1",
+  "frames": [
+    165,
+    260
+  ],
+  "vertices": 427334,
+  "roof_vertices": 15662,
+  "left_door_vertices": 16836,
+  "gate_frame": 211,
+  "first_final_any_vertex_at_or_below_5mm": 178,
+  "first_final_top_paint_at_or_below_5mm": 181,
+  "minimum_final_z_before_gate_m": 0.0010688155889511108,
+  "minimum_final_top_paint_z_before_gate_m": 0.0010688155889511108,
+  "minimum_preclamp_z_m": -0.15006059408187866,
+  "minimum_final_z_m": 0.0010595470666885376,
+  "maximum_final_min_difference_from_old_m": 0.07407732674789429,
+  "maximum_top_paint_difference_from_old_m": 0.0820598311367035,
+  "maximum_roof_local_difference_from_old_m": 0.2093111127614975,
+  "maximum_left_door_drift_from_frame81_m": 0.0,
+  "maximum_left_door_drift_after_gate_m": 0.0,
+  "final_mesh_penetrates_ground": false,
+  "note": "preclamp is the transformed panel before the inherited smooth pavement limiter; final is the rendered vertex position"
+}

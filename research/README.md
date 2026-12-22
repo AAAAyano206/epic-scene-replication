@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》Axle · 车轮、接触与摄影对照](2026-12-22-axle/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/compare.mp4)　六条 Cosmos 深度试验和三条 H3 生成片，共用同一段四秒动作。物理帧 181开始压顶。结构底片的左门在首次受损后保持固定，生成画面的四轮、车损和钢索还没通过联合验收。[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/trim.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/slow.mp4) · [部件对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/parts.mp4)
+
 [《双索》Cosmos 3 四秒碰撞对照](2026-12-22-cosmos/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/compare.mp4)　[逐条播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/singles.mp4) · [碰撞局部五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/detail-5x.mp4)　四张 RTX 5090 对同一镜头分别做深度、分割与边缘引导。深度最接近警车轮廓，边缘的街景层次更自然。路墩、轮胎与车身结构仍有穿帮，三条都未通过，未扩片。
 
 第一次读实验记录，建议先看[技术路线入门](../docs/02-技术路线.md)，再读[四秒碰撞整合试验](2026-12-21-silverprint/README.md)。可按[技术分工与实验取舍](../docs/02-技术路线.md#4-各项技术的实验与取舍)查阅实现、失败样例和复测条件。各实验的字母编号只在各自报告中有效。
