@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 四秒碰撞返工 · 让旧伤和车顶分别进入去噪预测
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/retake/outputs/coupled.mp4) · [碰撞放大](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/retake/outputs/detail-slow.mp4) · [制作与验收](research/2026-12-22-stanchion/retake/README.md)
+
+两轮八条 H3。换机复跑与首轮联合版完全一致，车顶控制出现同向的亚像素响应。联合返工的旧伤可靠配准为 4/7，未达到 5/7。支持划线逐帧对照，保留四秒。
+
 ## 四秒碰撞首轮 · 分开检验车门旧伤和车顶压溃
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/first/outputs/comparison.mp4) · [碰撞放大](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/first/outputs/detail-slow.mp4) · [制作与验收](research/2026-12-22-stanchion/first/README.md)

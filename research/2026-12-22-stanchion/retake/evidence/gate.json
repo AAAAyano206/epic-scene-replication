@@ -1,0 +1,284 @@
+{
+ "permit_expansion": false,
+ "results": {
+  "repeat": {
+   "risk": {
+    "rear_identity_continuity": 79.07,
+    "roof_contact_readability": 44.84,
+    "wheel_structure_continuity": 42.19,
+    "light_appearance_distance": 33.84,
+    "old_damage_continuity": 31.72
+   },
+   "clock": {
+    "still": 0,
+    "abrupt": 1,
+    "last": 1.8181205007376882
+   },
+   "usable": 3,
+   "growth": "inconclusive",
+   "checks": {
+    "improved": false,
+    "old": false,
+    "clock": true,
+    "light": true
+   },
+   "delta": {
+    "schema": "foundry-comparison-v1",
+    "severity_deltas": [
+     {
+      "code": "light_appearance_distance",
+      "before": 33.84,
+      "after": 33.84,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "old_damage_continuity",
+      "before": 31.72,
+      "after": 31.72,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "rear_identity_continuity",
+      "before": 79.07,
+      "after": 79.07,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "roof_contact_readability",
+      "before": 44.84,
+      "after": 44.84,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "wheel_structure_continuity",
+      "before": 42.19,
+      "after": 42.19,
+      "delta": 0.0,
+      "change": "inconclusive"
+     }
+    ],
+    "integrity_regression": false,
+    "candidate_for_visual_review": false,
+    "automatic_pass": false,
+    "reason": "no isolated improvement, or another frozen cue regressed",
+    "improved": [],
+    "regressed": []
+   },
+   "verdict": "reject"
+  },
+  "memory": {
+   "risk": {
+    "rear_identity_continuity": 79.07,
+    "roof_contact_readability": 44.22,
+    "wheel_structure_continuity": 42.03,
+    "light_appearance_distance": 33.84,
+    "old_damage_continuity": 31.72
+   },
+   "clock": {
+    "still": 0,
+    "abrupt": 1,
+    "last": 1.8116955382580382
+   },
+   "usable": 3,
+   "growth": "inconclusive",
+   "checks": {
+    "improved": false,
+    "old": false,
+    "clock": true,
+    "light": true,
+    "above_repeat": true
+   },
+   "delta": {
+    "schema": "foundry-comparison-v1",
+    "severity_deltas": [
+     {
+      "code": "light_appearance_distance",
+      "before": 33.84,
+      "after": 33.84,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "old_damage_continuity",
+      "before": 31.72,
+      "after": 31.72,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "rear_identity_continuity",
+      "before": 79.07,
+      "after": 79.07,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "roof_contact_readability",
+      "before": 44.84,
+      "after": 44.22,
+      "delta": -0.62,
+      "change": "inconclusive"
+     },
+     {
+      "code": "wheel_structure_continuity",
+      "before": 42.19,
+      "after": 42.03,
+      "delta": -0.16,
+      "change": "inconclusive"
+     }
+    ],
+    "integrity_regression": false,
+    "candidate_for_visual_review": false,
+    "automatic_pass": false,
+    "reason": "no isolated improvement, or another frozen cue regressed",
+    "improved": [],
+    "regressed": []
+   },
+   "verdict": "reject"
+  },
+  "strain": {
+   "risk": {
+    "rear_identity_continuity": 79.38,
+    "roof_contact_readability": 44.06,
+    "wheel_structure_continuity": 42.97,
+    "light_appearance_distance": 33.84,
+    "old_damage_continuity": 32.03
+   },
+   "clock": {
+    "still": 0,
+    "abrupt": 1,
+    "last": 1.8263944533475784
+   },
+   "usable": 2,
+   "growth": "inconclusive",
+   "checks": {
+    "improved": false,
+    "old": false,
+    "clock": true,
+    "light": true,
+    "above_repeat": true
+   },
+   "delta": {
+    "schema": "foundry-comparison-v1",
+    "severity_deltas": [
+     {
+      "code": "light_appearance_distance",
+      "before": 33.84,
+      "after": 33.84,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "old_damage_continuity",
+      "before": 31.72,
+      "after": 32.03,
+      "delta": 0.31,
+      "change": "inconclusive"
+     },
+     {
+      "code": "rear_identity_continuity",
+      "before": 79.07,
+      "after": 79.38,
+      "delta": 0.31,
+      "change": "inconclusive"
+     },
+     {
+      "code": "roof_contact_readability",
+      "before": 44.84,
+      "after": 44.06,
+      "delta": -0.78,
+      "change": "inconclusive"
+     },
+     {
+      "code": "wheel_structure_continuity",
+      "before": 42.19,
+      "after": 42.97,
+      "delta": 0.78,
+      "change": "inconclusive"
+     }
+    ],
+    "integrity_regression": false,
+    "candidate_for_visual_review": false,
+    "automatic_pass": false,
+    "reason": "no isolated improvement, or another frozen cue regressed",
+    "improved": [],
+    "regressed": []
+   },
+   "verdict": "reject"
+  },
+  "coupled": {
+   "risk": {
+    "rear_identity_continuity": 79.38,
+    "roof_contact_readability": 44.06,
+    "wheel_structure_continuity": 41.56,
+    "light_appearance_distance": 33.84,
+    "old_damage_continuity": 31.56
+   },
+   "clock": {
+    "still": 0,
+    "abrupt": 1,
+    "last": 1.8273392189407816
+   },
+   "usable": 4,
+   "growth": "inconclusive",
+   "checks": {
+    "improved": false,
+    "old": false,
+    "clock": true,
+    "light": true,
+    "above_repeat": true
+   },
+   "delta": {
+    "schema": "foundry-comparison-v1",
+    "severity_deltas": [
+     {
+      "code": "light_appearance_distance",
+      "before": 33.84,
+      "after": 33.84,
+      "delta": 0.0,
+      "change": "inconclusive"
+     },
+     {
+      "code": "old_damage_continuity",
+      "before": 31.72,
+      "after": 31.56,
+      "delta": -0.16,
+      "change": "inconclusive"
+     },
+     {
+      "code": "rear_identity_continuity",
+      "before": 79.07,
+      "after": 79.38,
+      "delta": 0.31,
+      "change": "inconclusive"
+     },
+     {
+      "code": "roof_contact_readability",
+      "before": 44.84,
+      "after": 44.06,
+      "delta": -0.78,
+      "change": "inconclusive"
+     },
+     {
+      "code": "wheel_structure_continuity",
+      "before": 42.19,
+      "after": 41.56,
+      "delta": -0.63,
+      "change": "inconclusive"
+     }
+    ],
+    "integrity_regression": false,
+    "candidate_for_visual_review": false,
+    "automatic_pass": false,
+    "reason": "no isolated improvement, or another frozen cue regressed",
+    "improved": [],
+    "regressed": []
+   },
+   "verdict": "reject"
+  }
+ }
+}

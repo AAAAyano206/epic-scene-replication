@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双索 · 四秒同帧对比</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1470px;padding:2.8vw;background:#0c1116;color:#ecf1f3;font:15px/1.6 system-ui,sans-serif}
+header,nav,.selectors,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}h1{margin:0;font-size:23px;letter-spacing:.08em}small,footer{color:#a4b1be}
+button,select,a{font:inherit;color:inherit;border:1px solid #43515e;background:#17222b;padding:6px 12px;border-radius:6px;text-decoration:none;cursor:pointer}
+select{max-width:100%}button:hover,a:hover,button.on{color:#91f4d3;border-color:#62bfa3}nav{margin:14px 0;gap:7px}
+label{flex:1;min-width:220px}label select{display:block;width:100%}#stage{position:relative;aspect-ratio:1344/624;background:#12181e;margin:14px 0 8px;cursor:ew-resize;touch-action:none;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;top:0;left:0}#rule{position:absolute;top:0;bottom:0;width:1px;background:white;box-shadow:0 0 3px black}
+#status{font-variant-numeric:tabular-nums;color:#94f3d7}#time{width:100%;accent-color:#75e0c1;cursor:pointer}#note{color:#cddbe5;margin:8px 0}footer{margin-top:16px}button:focus-visible,a:focus-visible{outline:2px solid #91f4d3}
+</style>
+<header><h1>双索　<small>两轮同帧对比</small></h1><output id="status">正在定位画面</output></header>
+<div class="selectors"><label>左侧<select id="l"></select></label><button id="swap">交换</button><label>右侧<select id="r"></select></label></div>
+<div id="stage"><canvas width="1344" height="624" id="left"></canvas><canvas width="1344" height="624" id="right"></canvas><div id="rule"></div></div>
+<input id="time" type="range" aria-label="帧号" min="0" max="95" step="1" value="44">
+<nav><button id="prev">← 前一帧</button><button id="next">后一帧 →</button><button data-n="31">F31 旧伤锚点</button><button data-n="37">F37 翻转</button><button data-n="41">F41 触地</button><button data-n="44">F44 落顶</button><button data-n="55">F55 沉降</button><button data-n="81">F81 滑行</button></nav>
+<div id="note"></div>
+<footer>拖动画面移动分界线，按住空格查看完整右图。左右键逐帧。<a href="review.html">播放第二轮</a><a href="../first/review.html">播放第一轮</a></footer>
+<script>
+const $=id=>document.getElementById(id),items=[['../first/outputs/anchor','A　原基线'],['../first/outputs/door','B　仅左门记忆'],['../first/outputs/roof','C　仅车顶受力'],['../first/outputs/both','D　联合控制'],['outputs/repeat','A2　复跑 D'],['outputs/memory','B2　细化左门'],['outputs/strain','C2　细化车顶'],['outputs/coupled','D2　联合返工']]
+let serial=0,split=.5,pressed=false,busy=false,pending=false
+const sel=[$('l'),$('r')],vid=sel.map((s,i)=>{items.forEach(([path,name],k)=>s.add(new Option(name,k)));s.selectedIndex=i?7:3;s.onchange=()=>request();let v=document.createElement('video');v.preload='auto';v.muted=true;v.playsInline=true;return v})
+function reveal(){let x=100*(pressed?0:split);$('right').style.clipPath='inset(0 0 0 '+x+'%)';$('rule').style.left=x+'%'}
+function point(e){let box=$('stage').getBoundingClientRect();split=Math.min(1,Math.max(0,(e.clientX-box.left)/box.width));reveal()}
+$('stage').onpointerdown=e=>{$('stage').setPointerCapture(e.pointerId);point(e)}
+$('stage').onpointermove=e=>{if($('stage').hasPointerCapture(e.pointerId))point(e)}
+function load(v,id,n){return new Promise((ok,fail)=>{
+ let timer=setTimeout(()=>done(false),10000)
+ function done(good){clearTimeout(timer);v.onloadedmetadata=v.onseeked=v.onerror=null;good?ok():fail()}
+ v.onerror=()=>done(false)
+ v.onseeked=()=>done(Math.floor(v.currentTime*24)===n)
+ function seek(){v.currentTime=(n+.2)/24}
+ if(v.dataset.take!==id||v.readyState<1){v.onloadedmetadata=seek;v.dataset.take=id;v.src=items[id][0]+'.mp4'}else seek()
+})}
+async function request(n=+$('time').value){
+ $('time').value=Math.min(95,Math.max(0,n));const job=++serial
+ if(busy){pending=true;return}
+ busy=true;const frame=+$('time').value;$('status').textContent='正在定位 F'+frame
+ try{await Promise.all(vid.map((v,i)=>load(v,sel[i].value,frame)))
+ if(job===serial){
+ vid.forEach((v,i)=>$(i?'right':'left').getContext('2d').drawImage(v,0,0))
+ $('status').textContent='F'+String(frame).padStart(2,'0')+' / 95　'+(frame/24).toFixed(3)+' s'
+ $('note').textContent=frame<31?'沿金库边缘看侧挤与右轮绊墩。':frame<=38?'跟住左后轮拱、白色门皮和尾灯缺口，别把反光当成新增折痕。':frame<=55?'对照下窗框与上方车身的间距。火花和整体落下不能证明车顶压短。':'观察倒扣后的车轮数、底盘、车损和接地位置有没有突变。'
+ document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===frame))
+ }}catch{$('status').textContent='加载失败，请检查两轮 outputs 下的视频是否已下载'}finally{busy=false;if(pending){pending=false;request()}}
+}
+$('time').oninput=()=>request();$('swap').onclick=()=>{let i=sel[0].value;sel[0].value=sel[1].value;sel[1].value=i;request()}
+$('prev').onclick=()=>request(+$('time').value-1);$('next').onclick=()=>request(+$('time').value+1)
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>request(+b.dataset.n))
+onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();pressed=true;reveal()}else if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();request(+$('time').value+(e.code==='ArrowLeft'?-1:1))}}
+onkeyup=e=>{if(e.code==='Space'){pressed=false;reveal()}};onblur=()=>{pressed=false;reveal()}
+reveal();request()
+</script></html>

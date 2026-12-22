@@ -54,3 +54,11 @@ Python 3.11 或以上，NumPy、OpenCV、Pillow、FFmpeg、ffprobe。使用与[�
 **时间定义**　F00 起算。F31 对应 1.292 秒，F38 对应 1.583 秒，F44 对应 1.833 秒，F55 对应 2.292 秒。四倍慢放时乘四。物理历史以 120 Hz 记录，实际视频每秒 24 帧。没有插帧、接镜或后期补绘。实拍视频均为外部比对材料，不计入模型样本。
 
 [运动对照](programs/trajectory.py)复用 [G10 引导预览](../2026-12-22-prism/guides/plain-in.mp4)及 Prism 的取样框。将预览与每条输出分别交给同版 RAFT，保存双向网格，然后运行 `python programs/trajectory.py first 预览光流.npz 输出光流目录`。图像相邻帧的前后向误差小于 2.5 像素且该帧至少 45% 采样可用才计入。先取有效区域运动差的中位数，再取时间中位数。测量受遮挡与明暗变化影响，不是速度计或真实接触力。
+
+## 第二轮 · 在采样器中分开检验旧伤和落顶
+
+[同帧划线对照](retake/compare.html) · [联合返工](retake/outputs/coupled.mp4) · [四路原速](retake/outputs/comparison.mp4) · [四倍慢放](retake/outputs/comparison-slow.mp4) · [局部慢放](retake/outputs/detail-slow.mp4) · [报告](retake/README.md)
+
+首轮修改注意力后，四路的画面仍难区分。第二轮全部保留首轮 D 的控制，分别在 H3 每步干净视频预测中加入左门高频记忆、近地窗框收缩或二者。两轮共用一条四秒引导。划线对照页需要本地同时存在 first 和 retake 的 outputs 目录。默认左侧首轮 D，右侧第二轮 D2。拖动分界线可比对同一帧，左右键切换时间。
+
+**两轮结论**　按同一判据，首轮四条和返工四条均不通过。换机复跑完全一致。第二轮单独开关车顶控制，在两个配对里都测到同向的亚像素位移。车顶永久压短不能辨认，旧伤最多可靠配准 4/7。没有扩大时长。详见[每条的证据与局限](retake/README.md)。
