@@ -1,0 +1,695 @@
+{
+  "schema": "bearing-contact-camera-audit-v1",
+  "summary": {
+    "decoded_frames": 96,
+    "distinct_decoded_frames": 96,
+    "mean_absolute_change": 2.6077,
+    "plate_detected_frames": 96,
+    "plate_sharpness_ratio_mean": 0.995385,
+    "plate_sharpness_ratio_min": 0.98067,
+    "car_sharpness_ratio_mean": 0.9617,
+    "tyre_rim_sharpness_ratio_mean": 0.873965,
+    "temporal_delta_ratio_mean": 0.978042,
+    "temporal_delta_ratio_max": 1.003445
+  },
+  "checks": {
+    "all_frames_distinct": true,
+    "plate_mean_retains_90pct": true,
+    "car_mean_retains_75pct": true,
+    "no_temporal_spike_over_10pct": true
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "mean_absolute_change": 1.92,
+      "plate_sharpness_ratio": 0.99971,
+      "car_sharpness_ratio": 1.002232,
+      "tyre_rim_sharpness_ratio": 0.994019
+    },
+    {
+      "frame": 1,
+      "mean_absolute_change": 2.29421,
+      "plate_sharpness_ratio": 1.002183,
+      "car_sharpness_ratio": 0.975755,
+      "tyre_rim_sharpness_ratio": 0.746179
+    },
+    {
+      "frame": 2,
+      "mean_absolute_change": 2.30138,
+      "plate_sharpness_ratio": 0.991438,
+      "car_sharpness_ratio": 0.979355,
+      "tyre_rim_sharpness_ratio": 0.793267
+    },
+    {
+      "frame": 3,
+      "mean_absolute_change": 2.39635,
+      "plate_sharpness_ratio": 0.991549,
+      "car_sharpness_ratio": 0.976085,
+      "tyre_rim_sharpness_ratio": 0.795387
+    },
+    {
+      "frame": 4,
+      "mean_absolute_change": 2.36285,
+      "plate_sharpness_ratio": 1.00372,
+      "car_sharpness_ratio": 0.978362,
+      "tyre_rim_sharpness_ratio": 0.757209
+    },
+    {
+      "frame": 5,
+      "mean_absolute_change": 2.4261,
+      "plate_sharpness_ratio": 0.98966,
+      "car_sharpness_ratio": 0.974739,
+      "tyre_rim_sharpness_ratio": 0.738366
+    },
+    {
+      "frame": 6,
+      "mean_absolute_change": 2.42567,
+      "plate_sharpness_ratio": 0.995372,
+      "car_sharpness_ratio": 0.970984,
+      "tyre_rim_sharpness_ratio": 0.747923
+    },
+    {
+      "frame": 7,
+      "mean_absolute_change": 2.43091,
+      "plate_sharpness_ratio": 0.998913,
+      "car_sharpness_ratio": 0.96242,
+      "tyre_rim_sharpness_ratio": 0.714922
+    },
+    {
+      "frame": 8,
+      "mean_absolute_change": 2.43038,
+      "plate_sharpness_ratio": 0.993631,
+      "car_sharpness_ratio": 0.969711,
+      "tyre_rim_sharpness_ratio": 0.687058
+    },
+    {
+      "frame": 9,
+      "mean_absolute_change": 2.47174,
+      "plate_sharpness_ratio": 0.990934,
+      "car_sharpness_ratio": 0.961451,
+      "tyre_rim_sharpness_ratio": 0.666223
+    },
+    {
+      "frame": 10,
+      "mean_absolute_change": 2.45805,
+      "plate_sharpness_ratio": 0.998467,
+      "car_sharpness_ratio": 0.957533,
+      "tyre_rim_sharpness_ratio": 0.671467
+    },
+    {
+      "frame": 11,
+      "mean_absolute_change": 2.52365,
+      "plate_sharpness_ratio": 1.003724,
+      "car_sharpness_ratio": 0.963001,
+      "tyre_rim_sharpness_ratio": 0.689078
+    },
+    {
+      "frame": 12,
+      "mean_absolute_change": 2.38316,
+      "plate_sharpness_ratio": 0.993618,
+      "car_sharpness_ratio": 0.964165,
+      "tyre_rim_sharpness_ratio": 0.683657
+    },
+    {
+      "frame": 13,
+      "mean_absolute_change": 2.54396,
+      "plate_sharpness_ratio": 0.98651,
+      "car_sharpness_ratio": 0.945506,
+      "tyre_rim_sharpness_ratio": 0.679553
+    },
+    {
+      "frame": 14,
+      "mean_absolute_change": 2.56043,
+      "plate_sharpness_ratio": 0.992396,
+      "car_sharpness_ratio": 0.914589,
+      "tyre_rim_sharpness_ratio": 0.68507
+    },
+    {
+      "frame": 15,
+      "mean_absolute_change": 2.6415,
+      "plate_sharpness_ratio": 0.98437,
+      "car_sharpness_ratio": 0.933302,
+      "tyre_rim_sharpness_ratio": 0.729734
+    },
+    {
+      "frame": 16,
+      "mean_absolute_change": 2.60423,
+      "plate_sharpness_ratio": 0.986078,
+      "car_sharpness_ratio": 0.956777,
+      "tyre_rim_sharpness_ratio": 0.764618
+    },
+    {
+      "frame": 17,
+      "mean_absolute_change": 2.55642,
+      "plate_sharpness_ratio": 0.98851,
+      "car_sharpness_ratio": 0.955673,
+      "tyre_rim_sharpness_ratio": 0.759178
+    },
+    {
+      "frame": 18,
+      "mean_absolute_change": 2.56549,
+      "plate_sharpness_ratio": 1.000515,
+      "car_sharpness_ratio": 0.956923,
+      "tyre_rim_sharpness_ratio": 0.728924
+    },
+    {
+      "frame": 19,
+      "mean_absolute_change": 2.58847,
+      "plate_sharpness_ratio": 0.991908,
+      "car_sharpness_ratio": 0.957585,
+      "tyre_rim_sharpness_ratio": 0.743666
+    },
+    {
+      "frame": 20,
+      "mean_absolute_change": 2.5466,
+      "plate_sharpness_ratio": 0.999672,
+      "car_sharpness_ratio": 0.980102,
+      "tyre_rim_sharpness_ratio": 0.839703
+    },
+    {
+      "frame": 21,
+      "mean_absolute_change": 2.68277,
+      "plate_sharpness_ratio": 0.996913,
+      "car_sharpness_ratio": 0.978836,
+      "tyre_rim_sharpness_ratio": 0.857565
+    },
+    {
+      "frame": 22,
+      "mean_absolute_change": 2.60632,
+      "plate_sharpness_ratio": 0.990341,
+      "car_sharpness_ratio": 0.979649,
+      "tyre_rim_sharpness_ratio": 0.893949
+    },
+    {
+      "frame": 23,
+      "mean_absolute_change": 2.5351,
+      "plate_sharpness_ratio": 0.98644,
+      "car_sharpness_ratio": 0.977671,
+      "tyre_rim_sharpness_ratio": 0.905113
+    },
+    {
+      "frame": 24,
+      "mean_absolute_change": 2.5568,
+      "plate_sharpness_ratio": 0.99905,
+      "car_sharpness_ratio": 0.985817,
+      "tyre_rim_sharpness_ratio": 0.952513
+    },
+    {
+      "frame": 25,
+      "mean_absolute_change": 2.55504,
+      "plate_sharpness_ratio": 0.994726,
+      "car_sharpness_ratio": 0.973567,
+      "tyre_rim_sharpness_ratio": 0.933936
+    },
+    {
+      "frame": 26,
+      "mean_absolute_change": 2.53324,
+      "plate_sharpness_ratio": 0.986974,
+      "car_sharpness_ratio": 0.973558,
+      "tyre_rim_sharpness_ratio": 0.94218
+    },
+    {
+      "frame": 27,
+      "mean_absolute_change": 2.54678,
+      "plate_sharpness_ratio": 0.98067,
+      "car_sharpness_ratio": 0.963316,
+      "tyre_rim_sharpness_ratio": 0.945107
+    },
+    {
+      "frame": 28,
+      "mean_absolute_change": 2.53801,
+      "plate_sharpness_ratio": 0.994632,
+      "car_sharpness_ratio": 0.935359,
+      "tyre_rim_sharpness_ratio": 0.866019
+    },
+    {
+      "frame": 29,
+      "mean_absolute_change": 2.62978,
+      "plate_sharpness_ratio": 0.990859,
+      "car_sharpness_ratio": 0.928133,
+      "tyre_rim_sharpness_ratio": 0.9038
+    },
+    {
+      "frame": 30,
+      "mean_absolute_change": 2.61573,
+      "plate_sharpness_ratio": 0.988419,
+      "car_sharpness_ratio": 0.951347,
+      "tyre_rim_sharpness_ratio": 0.94671
+    },
+    {
+      "frame": 31,
+      "mean_absolute_change": 2.61903,
+      "plate_sharpness_ratio": 0.991155,
+      "car_sharpness_ratio": 0.930173,
+      "tyre_rim_sharpness_ratio": 0.689501
+    },
+    {
+      "frame": 32,
+      "mean_absolute_change": 2.70068,
+      "plate_sharpness_ratio": 0.999315,
+      "car_sharpness_ratio": 0.930494,
+      "tyre_rim_sharpness_ratio": 0.6905
+    },
+    {
+      "frame": 33,
+      "mean_absolute_change": 2.71611,
+      "plate_sharpness_ratio": 0.990672,
+      "car_sharpness_ratio": 0.931675,
+      "tyre_rim_sharpness_ratio": 0.742365
+    },
+    {
+      "frame": 34,
+      "mean_absolute_change": 2.77982,
+      "plate_sharpness_ratio": 0.997142,
+      "car_sharpness_ratio": 0.963635,
+      "tyre_rim_sharpness_ratio": 0.860415
+    },
+    {
+      "frame": 35,
+      "mean_absolute_change": 2.74497,
+      "plate_sharpness_ratio": 0.993591,
+      "car_sharpness_ratio": 0.881534,
+      "tyre_rim_sharpness_ratio": 0.793677
+    },
+    {
+      "frame": 36,
+      "mean_absolute_change": 2.72415,
+      "plate_sharpness_ratio": 0.996065,
+      "car_sharpness_ratio": 0.961548,
+      "tyre_rim_sharpness_ratio": 0.915721
+    },
+    {
+      "frame": 37,
+      "mean_absolute_change": 2.7491,
+      "plate_sharpness_ratio": 0.993193,
+      "car_sharpness_ratio": 0.96003,
+      "tyre_rim_sharpness_ratio": 0.871918
+    },
+    {
+      "frame": 38,
+      "mean_absolute_change": 2.83294,
+      "plate_sharpness_ratio": 0.989359,
+      "car_sharpness_ratio": 0.961445,
+      "tyre_rim_sharpness_ratio": 0.883478
+    },
+    {
+      "frame": 39,
+      "mean_absolute_change": 2.84715,
+      "plate_sharpness_ratio": 0.991189,
+      "car_sharpness_ratio": 0.941812,
+      "tyre_rim_sharpness_ratio": 0.851128
+    },
+    {
+      "frame": 40,
+      "mean_absolute_change": 2.80012,
+      "plate_sharpness_ratio": 0.994399,
+      "car_sharpness_ratio": 0.934621,
+      "tyre_rim_sharpness_ratio": 0.807609
+    },
+    {
+      "frame": 41,
+      "mean_absolute_change": 2.76947,
+      "plate_sharpness_ratio": 0.992147,
+      "car_sharpness_ratio": 0.888394,
+      "tyre_rim_sharpness_ratio": 0.733886
+    },
+    {
+      "frame": 42,
+      "mean_absolute_change": 2.7919,
+      "plate_sharpness_ratio": 0.994038,
+      "car_sharpness_ratio": 0.816039,
+      "tyre_rim_sharpness_ratio": 0.705589
+    },
+    {
+      "frame": 43,
+      "mean_absolute_change": 2.80252,
+      "plate_sharpness_ratio": 0.989618,
+      "car_sharpness_ratio": 0.778861,
+      "tyre_rim_sharpness_ratio": 0.692819
+    },
+    {
+      "frame": 44,
+      "mean_absolute_change": 2.79236,
+      "plate_sharpness_ratio": 0.995002,
+      "car_sharpness_ratio": 0.77085,
+      "tyre_rim_sharpness_ratio": 0.675636
+    },
+    {
+      "frame": 45,
+      "mean_absolute_change": 2.92605,
+      "plate_sharpness_ratio": 0.992804,
+      "car_sharpness_ratio": 0.853916,
+      "tyre_rim_sharpness_ratio": 0.802075
+    },
+    {
+      "frame": 46,
+      "mean_absolute_change": 2.8626,
+      "plate_sharpness_ratio": 0.996388,
+      "car_sharpness_ratio": 0.943001,
+      "tyre_rim_sharpness_ratio": 0.908689
+    },
+    {
+      "frame": 47,
+      "mean_absolute_change": 2.7186,
+      "plate_sharpness_ratio": 0.993375,
+      "car_sharpness_ratio": 0.955057,
+      "tyre_rim_sharpness_ratio": 0.902957
+    },
+    {
+      "frame": 48,
+      "mean_absolute_change": 2.59423,
+      "plate_sharpness_ratio": 0.99886,
+      "car_sharpness_ratio": 0.978211,
+      "tyre_rim_sharpness_ratio": 0.938673
+    },
+    {
+      "frame": 49,
+      "mean_absolute_change": 2.64421,
+      "plate_sharpness_ratio": 0.995954,
+      "car_sharpness_ratio": 0.97793,
+      "tyre_rim_sharpness_ratio": 0.94829
+    },
+    {
+      "frame": 50,
+      "mean_absolute_change": 2.64256,
+      "plate_sharpness_ratio": 0.999649,
+      "car_sharpness_ratio": 0.983062,
+      "tyre_rim_sharpness_ratio": 0.954145
+    },
+    {
+      "frame": 51,
+      "mean_absolute_change": 2.63359,
+      "plate_sharpness_ratio": 1.001602,
+      "car_sharpness_ratio": 0.985182,
+      "tyre_rim_sharpness_ratio": 0.96833
+    },
+    {
+      "frame": 52,
+      "mean_absolute_change": 2.58926,
+      "plate_sharpness_ratio": 1.00401,
+      "car_sharpness_ratio": 0.996959,
+      "tyre_rim_sharpness_ratio": 0.991125
+    },
+    {
+      "frame": 53,
+      "mean_absolute_change": 2.60571,
+      "plate_sharpness_ratio": 0.996382,
+      "car_sharpness_ratio": 0.990288,
+      "tyre_rim_sharpness_ratio": 0.980024
+    },
+    {
+      "frame": 54,
+      "mean_absolute_change": 2.60986,
+      "plate_sharpness_ratio": 0.998503,
+      "car_sharpness_ratio": 0.994291,
+      "tyre_rim_sharpness_ratio": 0.987018
+    },
+    {
+      "frame": 55,
+      "mean_absolute_change": 2.61577,
+      "plate_sharpness_ratio": 0.997928,
+      "car_sharpness_ratio": 0.993738,
+      "tyre_rim_sharpness_ratio": 0.986419
+    },
+    {
+      "frame": 56,
+      "mean_absolute_change": 2.59752,
+      "plate_sharpness_ratio": 1.006168,
+      "car_sharpness_ratio": 1.000302,
+      "tyre_rim_sharpness_ratio": 0.996081
+    },
+    {
+      "frame": 57,
+      "mean_absolute_change": 2.6318,
+      "plate_sharpness_ratio": 1.000858,
+      "car_sharpness_ratio": 0.992662,
+      "tyre_rim_sharpness_ratio": 0.980384
+    },
+    {
+      "frame": 58,
+      "mean_absolute_change": 2.6698,
+      "plate_sharpness_ratio": 0.997313,
+      "car_sharpness_ratio": 0.99436,
+      "tyre_rim_sharpness_ratio": 0.987908
+    },
+    {
+      "frame": 59,
+      "mean_absolute_change": 2.6875,
+      "plate_sharpness_ratio": 0.996373,
+      "car_sharpness_ratio": 0.989637,
+      "tyre_rim_sharpness_ratio": 0.98115
+    },
+    {
+      "frame": 60,
+      "mean_absolute_change": 2.64191,
+      "plate_sharpness_ratio": 0.996808,
+      "car_sharpness_ratio": 0.993101,
+      "tyre_rim_sharpness_ratio": 0.981999
+    },
+    {
+      "frame": 61,
+      "mean_absolute_change": 2.68367,
+      "plate_sharpness_ratio": 0.996824,
+      "car_sharpness_ratio": 0.987139,
+      "tyre_rim_sharpness_ratio": 0.962344
+    },
+    {
+      "frame": 62,
+      "mean_absolute_change": 2.70923,
+      "plate_sharpness_ratio": 0.996252,
+      "car_sharpness_ratio": 0.982256,
+      "tyre_rim_sharpness_ratio": 0.957467
+    },
+    {
+      "frame": 63,
+      "mean_absolute_change": 2.72679,
+      "plate_sharpness_ratio": 0.98933,
+      "car_sharpness_ratio": 0.978071,
+      "tyre_rim_sharpness_ratio": 0.95352
+    },
+    {
+      "frame": 64,
+      "mean_absolute_change": 2.65696,
+      "plate_sharpness_ratio": 0.999221,
+      "car_sharpness_ratio": 0.987122,
+      "tyre_rim_sharpness_ratio": 0.961092
+    },
+    {
+      "frame": 65,
+      "mean_absolute_change": 2.59167,
+      "plate_sharpness_ratio": 0.997766,
+      "car_sharpness_ratio": 0.975394,
+      "tyre_rim_sharpness_ratio": 0.938028
+    },
+    {
+      "frame": 66,
+      "mean_absolute_change": 2.59729,
+      "plate_sharpness_ratio": 0.997771,
+      "car_sharpness_ratio": 0.971887,
+      "tyre_rim_sharpness_ratio": 0.930345
+    },
+    {
+      "frame": 67,
+      "mean_absolute_change": 2.62496,
+      "plate_sharpness_ratio": 0.991624,
+      "car_sharpness_ratio": 0.962249,
+      "tyre_rim_sharpness_ratio": 0.910997
+    },
+    {
+      "frame": 68,
+      "mean_absolute_change": 2.64419,
+      "plate_sharpness_ratio": 0.999778,
+      "car_sharpness_ratio": 0.961396,
+      "tyre_rim_sharpness_ratio": 0.885214
+    },
+    {
+      "frame": 69,
+      "mean_absolute_change": 2.66271,
+      "plate_sharpness_ratio": 0.994293,
+      "car_sharpness_ratio": 0.93517,
+      "tyre_rim_sharpness_ratio": 0.839588
+    },
+    {
+      "frame": 70,
+      "mean_absolute_change": 2.63195,
+      "plate_sharpness_ratio": 0.995412,
+      "car_sharpness_ratio": 0.938076,
+      "tyre_rim_sharpness_ratio": 0.870283
+    },
+    {
+      "frame": 71,
+      "mean_absolute_change": 2.60475,
+      "plate_sharpness_ratio": 0.992855,
+      "car_sharpness_ratio": 0.95338,
+      "tyre_rim_sharpness_ratio": 0.869666
+    },
+    {
+      "frame": 72,
+      "mean_absolute_change": 2.52823,
+      "plate_sharpness_ratio": 0.998074,
+      "car_sharpness_ratio": 0.955455,
+      "tyre_rim_sharpness_ratio": 0.88548
+    },
+    {
+      "frame": 73,
+      "mean_absolute_change": 2.60018,
+      "plate_sharpness_ratio": 0.992967,
+      "car_sharpness_ratio": 0.960565,
+      "tyre_rim_sharpness_ratio": 0.909189
+    },
+    {
+      "frame": 74,
+      "mean_absolute_change": 2.59624,
+      "plate_sharpness_ratio": 0.991674,
+      "car_sharpness_ratio": 0.975494,
+      "tyre_rim_sharpness_ratio": 0.944344
+    },
+    {
+      "frame": 75,
+      "mean_absolute_change": 2.56655,
+      "plate_sharpness_ratio": 0.992429,
+      "car_sharpness_ratio": 0.981857,
+      "tyre_rim_sharpness_ratio": 0.953011
+    },
+    {
+      "frame": 76,
+      "mean_absolute_change": 2.56265,
+      "plate_sharpness_ratio": 0.999201,
+      "car_sharpness_ratio": 0.988244,
+      "tyre_rim_sharpness_ratio": 0.964341
+    },
+    {
+      "frame": 77,
+      "mean_absolute_change": 2.61194,
+      "plate_sharpness_ratio": 0.995009,
+      "car_sharpness_ratio": 0.983879,
+      "tyre_rim_sharpness_ratio": 0.960421
+    },
+    {
+      "frame": 78,
+      "mean_absolute_change": 2.59473,
+      "plate_sharpness_ratio": 0.996507,
+      "car_sharpness_ratio": 0.985379,
+      "tyre_rim_sharpness_ratio": 0.965736
+    },
+    {
+      "frame": 79,
+      "mean_absolute_change": 2.58037,
+      "plate_sharpness_ratio": 0.995382,
+      "car_sharpness_ratio": 0.980707,
+      "tyre_rim_sharpness_ratio": 0.959291
+    },
+    {
+      "frame": 80,
+      "mean_absolute_change": 2.58519,
+      "plate_sharpness_ratio": 0.997345,
+      "car_sharpness_ratio": 0.989509,
+      "tyre_rim_sharpness_ratio": 0.972179
+    },
+    {
+      "frame": 81,
+      "mean_absolute_change": 2.58426,
+      "plate_sharpness_ratio": 0.991093,
+      "car_sharpness_ratio": 0.976968,
+      "tyre_rim_sharpness_ratio": 0.957834
+    },
+    {
+      "frame": 82,
+      "mean_absolute_change": 2.65535,
+      "plate_sharpness_ratio": 0.995726,
+      "car_sharpness_ratio": 0.977602,
+      "tyre_rim_sharpness_ratio": 0.94988
+    },
+    {
+      "frame": 83,
+      "mean_absolute_change": 2.62004,
+      "plate_sharpness_ratio": 0.996611,
+      "car_sharpness_ratio": 0.972525,
+      "tyre_rim_sharpness_ratio": 0.946637
+    },
+    {
+      "frame": 84,
+      "mean_absolute_change": 2.5719,
+      "plate_sharpness_ratio": 1.004245,
+      "car_sharpness_ratio": 0.978055,
+      "tyre_rim_sharpness_ratio": 0.942694
+    },
+    {
+      "frame": 85,
+      "mean_absolute_change": 2.61894,
+      "plate_sharpness_ratio": 0.997692,
+      "car_sharpness_ratio": 0.971224,
+      "tyre_rim_sharpness_ratio": 0.923016
+    },
+    {
+      "frame": 86,
+      "mean_absolute_change": 2.61274,
+      "plate_sharpness_ratio": 1.001992,
+      "car_sharpness_ratio": 0.983667,
+      "tyre_rim_sharpness_ratio": 0.954255
+    },
+    {
+      "frame": 87,
+      "mean_absolute_change": 2.61128,
+      "plate_sharpness_ratio": 1.007245,
+      "car_sharpness_ratio": 0.988073,
+      "tyre_rim_sharpness_ratio": 0.969254
+    },
+    {
+      "frame": 88,
+      "mean_absolute_change": 2.59813,
+      "plate_sharpness_ratio": 1.003185,
+      "car_sharpness_ratio": 0.991646,
+      "tyre_rim_sharpness_ratio": 0.974112
+    },
+    {
+      "frame": 89,
+      "mean_absolute_change": 2.62159,
+      "plate_sharpness_ratio": 0.998198,
+      "car_sharpness_ratio": 0.984337,
+      "tyre_rim_sharpness_ratio": 0.962514
+    },
+    {
+      "frame": 90,
+      "mean_absolute_change": 2.65652,
+      "plate_sharpness_ratio": 0.998478,
+      "car_sharpness_ratio": 0.983477,
+      "tyre_rim_sharpness_ratio": 0.964875
+    },
+    {
+      "frame": 91,
+      "mean_absolute_change": 2.63746,
+      "plate_sharpness_ratio": 0.994458,
+      "car_sharpness_ratio": 0.980156,
+      "tyre_rim_sharpness_ratio": 0.952665
+    },
+    {
+      "frame": 92,
+      "mean_absolute_change": 2.64577,
+      "plate_sharpness_ratio": 0.999247,
+      "car_sharpness_ratio": 0.989623,
+      "tyre_rim_sharpness_ratio": 0.959063
+    },
+    {
+      "frame": 93,
+      "mean_absolute_change": 2.67358,
+      "plate_sharpness_ratio": 0.995124,
+      "car_sharpness_ratio": 0.984463,
+      "tyre_rim_sharpness_ratio": 0.957662
+    },
+    {
+      "frame": 94,
+      "mean_absolute_change": 2.64355,
+      "plate_sharpness_ratio": 0.994803,
+      "car_sharpness_ratio": 0.982966,
+      "tyre_rim_sharpness_ratio": 0.952667
+    },
+    {
+      "frame": 95,
+      "mean_absolute_change": 2.65543,
+      "plate_sharpness_ratio": 0.997414,
+      "car_sharpness_ratio": 0.988913,
+      "tyre_rim_sharpness_ratio": 0.96936
+    }
+  ]
+}

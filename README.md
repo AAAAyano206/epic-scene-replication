@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》Bearing · 压溃反馈、倒扣支撑与摄影动态
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/final.mp4) · [制作与验收](research/2026-12-22-bearing/README.md)
+
+四秒连续镜头，未通过联合验收。车顶第 199 帧的离地间隙从 89.44 毫米降到 3.48 毫米。侧挤后逐帧检查了 399 帧，左门受检顶点没有再变形。第 218 帧的局部突变由 96.80 降至 19.69 毫米，尾段仍在滑行。[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/final.mp4) · [四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/slow.mp4) · [原生结构五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/feedback.mp4)
+
 ## 《双索》Axle · 车轮、接触与摄影对照
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/compare.mp4) · [制作与验收](research/2026-12-22-axle/README.md)
