@@ -1,0 +1,71 @@
+{
+  "train_intervals_per_seed": 84,
+  "full": {
+    "interval_count": 95,
+    "constant_mae": 0.13831382989883423,
+    "model_mae": 0.06383855074760592,
+    "per_part_model": [
+      0.08109734882070968,
+      0.058423866159729616,
+      0.07876725588137029,
+      0.0370657321286141
+    ],
+    "per_part_constant": [
+      0.16839154064655304,
+      0.14607998728752136,
+      0.16172660887241364,
+      0.0770571380853653
+    ]
+  },
+  "landing": {
+    "interval_count": 9,
+    "constant_mae": 0.12239061295986176,
+    "model_mae": 0.06835407454448482,
+    "per_part_model": [
+      0.08578134767564315,
+      0.05957780756479641,
+      0.09927382472447316,
+      0.028783318213026488
+    ],
+    "per_part_constant": [
+      0.13868653774261475,
+      0.14249025285243988,
+      0.15799596905708313,
+      0.05038968101143837
+    ]
+  },
+  "static_prior": {
+    "train_count": 10,
+    "slope": 0.9899720290416776,
+    "ratio_sd": 0.023319210161687264,
+    "holdout_model": "2001 Ford Taurus",
+    "observed_ratio": 0.7002093023255814,
+    "absolute_error": 0.28976272671609615,
+    "forecast_pass": false,
+    "prior_discount": 0.033347181120009686,
+    "source": "https://www-nrd.nhtsa.dot.gov/pdf/ESV/Proceedings/19/05-0279-O.pdf#page=11"
+  },
+  "columns": [
+    "wheels",
+    "rear",
+    "roof",
+    "old_door"
+  ],
+  "learner_pass": true,
+  "model_sha": "688c6cf34285b2dfba12f75eadedac529d4c0f29eccf692e006079573892129b",
+  "discount_max_effect": 0.011516541482662679,
+  "strength_range": [
+    [
+      0.26,
+      0.26,
+      0.059127973021958116,
+      0.050125707084900537
+    ],
+    [
+      0.7476577924675895,
+      0.7252948625997924,
+      0.7349863774528356,
+      0.6686923594737655
+    ]
+  ]
+}

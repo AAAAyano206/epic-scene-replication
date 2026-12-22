@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》G9 · 从历史误差学习车身部件权重](2026-12-22-foundry/g9/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g9/outputs/comparison.mp4)　局部失跟风险预测改善，影片后围恢复至 5/19 个有效区间，独立盲审无法分辨，两版都未通过。
+
 [《双索》G8 · H3 注意力层的部件跟踪](2026-12-22-foundry/g8/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g8/outputs/comparison.mp4)　33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。
 
 [《双索》RSI G7 · 从实测失效检索论文并生成部件约束](2026-12-22-foundry/g7/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g7/outputs/comparison.mp4)　同一四秒的重新采样、旧版复现、同步局部慢放和程序变更均可复核。自动评估与匿名审片分别记录。
