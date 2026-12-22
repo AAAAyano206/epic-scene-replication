@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 高端电影质感视频生成方案与流程图
+
+[20 页 PDF](docs/virtual-production/workflow.pdf) · [方案与源码](docs/virtual-production/README.md) · [高清流程图](docs/virtual-production/workflow.png) · [交互演示下载](https://raw.githubusercontent.com/AAAAyano206/epic-scene-replication/main/docs/virtual-production/workflow.html)
+
+第 3 页逐项评估东方影都五号棚的七个系统能否用二维技术逼近。第 4、6 页说明视差与分层，第 19 页给出车内拍窗外的四秒验证方案。
+
 ## 《双索》G12–G15 · 四代碰撞对照与自我否决
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/reels/four.mp4) · [制作与验收](research/2026-12-22-foundry/g15/README.md)
