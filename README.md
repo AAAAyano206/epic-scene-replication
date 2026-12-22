@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》Prism · 四秒分层虚拟拍摄
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-prism/outputs/comparison.mp4) · [制作与验收](research/2026-12-22-prism/README.md)
+
+四组 H3 同镜头对照。加入二维互动光、分层反射、三维受力和旧伤参照。保留对照与慢放，尚未扩片。
+
 ## 高端电影质感视频生成方案与流程图
 
 [20 页方案 PDF](docs/virtual-production/workflow.pdf) · [单页技术总图 PDF](docs/virtual-production/architecture.pdf) · [高清 PNG](docs/virtual-production/workflow.png) · [矢量 SVG](docs/virtual-production/architecture.svg) · [方案与源码](docs/virtual-production/README.md) · [交互演示下载](https://raw.githubusercontent.com/AAAAyano206/epic-scene-replication/main/docs/virtual-production/workflow.html)

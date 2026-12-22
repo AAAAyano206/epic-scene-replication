@@ -1,0 +1,140 @@
+{
+ "file": "depth.mp4",
+ "sha256": "150485ead2e7637bbc77856b44db5dac7ce6ed8962678132729de2cad06baccb",
+ "window": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38
+ ],
+ "decision": "inconclusive",
+ "reason": "fewer than five reliable anchor-to-frame comparisons",
+ "trend": null,
+ "usable_comparisons": 1,
+ "comparisons": [
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 71,
+   "tracked": 60,
+   "inliers": 43,
+   "inlier_fraction": 0.7166666666666667,
+   "fit_median_px": 0.9388218905389952,
+   "fb_median_px": 0.14023655652999878,
+   "valid_pixels": 4911,
+   "excluded_fraction": 0.004863221884498503,
+   "edge_pixels": [
+    792,
+    764
+   ],
+   "edge_match_fraction": 0.9596025702046644,
+   "edge_chamfer_median_px": 0.9550018310546875,
+   "edge_chamfer_p90_px": 1.910003662109375,
+   "photometric_median_255": 5.0,
+   "anchor": 31,
+   "frame": 32,
+   "seconds": 1.333333,
+   "panel_confidence": 0.5888209342956543
+  },
+  {
+   "usable": true,
+   "kind": "projective",
+   "features": 71,
+   "tracked": 41,
+   "inliers": 19,
+   "inlier_fraction": 0.4634146341463415,
+   "fit_median_px": 0.9237954024203935,
+   "fb_median_px": 0.29248353838920593,
+   "valid_pixels": 4153,
+   "excluded_fraction": 0.013304822998336907,
+   "edge_pixels": [
+    725,
+    718
+   ],
+   "edge_match_fraction": 0.9162357122274517,
+   "edge_chamfer_median_px": 0.9550018310546875,
+   "edge_chamfer_p90_px": 2.3242950439453125,
+   "photometric_median_255": 14.0,
+   "anchor": 31,
+   "frame": 33,
+   "seconds": 1.375,
+   "panel_confidence": 0.5990859866142273
+  },
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 71,
+   "tracked": 30,
+   "inliers": 11,
+   "inlier_fraction": 0.36666666666666664,
+   "fit_median_px": 0.8992384278532168,
+   "fb_median_px": 0.25985464453697205,
+   "valid_pixels": 3120,
+   "excluded_fraction": 0.042944785276073594,
+   "edge_pixels": [
+    573,
+    639
+   ],
+   "edge_match_fraction": 0.8456849298232677,
+   "edge_chamfer_median_px": 0.9550018310546875,
+   "edge_chamfer_p90_px": 3.6935882568359375,
+   "photometric_median_255": 19.0,
+   "anchor": 31,
+   "frame": 34,
+   "seconds": 1.416667,
+   "panel_confidence": 0.6670781373977661
+  },
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 71,
+   "tracked": 21,
+   "inliers": 8,
+   "inlier_fraction": 0.38095238095238093,
+   "fit_median_px": 1.1776894778042952,
+   "fb_median_px": 0.4744121730327606,
+   "valid_pixels": 3505,
+   "excluded_fraction": 0.004826802952867637,
+   "edge_pixels": [
+    635,
+    583
+   ],
+   "edge_match_fraction": 0.8072905552329115,
+   "edge_chamfer_median_px": 0.9550018310546875,
+   "edge_chamfer_p90_px": 3.6935882568359375,
+   "photometric_median_255": 21.0,
+   "anchor": 31,
+   "frame": 35,
+   "seconds": 1.458333,
+   "panel_confidence": 0.6858237981796265
+  },
+  {
+   "usable": false,
+   "reason": "fewer than 14 consistent support features",
+   "anchor": 31,
+   "frame": 36,
+   "seconds": 1.5,
+   "panel_confidence": 0.5586478114128113
+  },
+  {
+   "usable": false,
+   "reason": "fewer than 14 consistent support features",
+   "anchor": 31,
+   "frame": 37,
+   "seconds": 1.541667,
+   "panel_confidence": 0.5681453347206116
+  },
+  {
+   "usable": false,
+   "reason": "fewer than 14 consistent support features",
+   "anchor": 31,
+   "frame": 38,
+   "seconds": 1.583333,
+   "panel_confidence": 0.6088625192642212
+  }
+ ]
+}
