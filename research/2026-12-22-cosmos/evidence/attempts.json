@@ -1,0 +1,66 @@
+[
+  {
+    "stage": "start",
+    "requests": 0,
+    "error": "ZMQError: Address already in use",
+    "fix": "move distributed master from HTTP+1 to HTTP+3"
+  },
+  {
+    "stage": "start",
+    "requests": 0,
+    "error": "ZMQError: Address already in use",
+    "fix": "move distributed master from HTTP+1 to HTTP+3"
+  },
+  {
+    "stage": "rollout",
+    "backend": "flashinfer_fa2",
+    "requests": 1,
+    "receipt": {
+      "hint": "depth",
+      "submitted": 1797907529.1425674,
+      "sha256": "18f72b6c1a78b1a6c0550350f202cd8eb2d85111520c73bd076378fe892af5c2",
+      "params": {
+        "model": "nvidia/Cosmos3-Nano-Sim-Transfer",
+        "size": "832x480",
+        "num_frames": "129",
+        "fps": "30",
+        "seed": "9652242",
+        "control_hint": "depth",
+        "extra_params": "{\"emphasize_control_in_prompt\": false}"
+      },
+      "prompt_sha256": "72d87c76d5e4debef05dd366634af7033ce7e7c557cfc3e830fdd6f0fe329a1f",
+      "id": "62c6633e-7eab-4cc9-98fa-36616c0810e6",
+      "status": "in_progress"
+    },
+    "error": "CUDA compiler and CUDA toolkit headers are incompatible",
+    "video_returned": false,
+    "service_stopped": true,
+    "fix": "torch_sdpa"
+  },
+  {
+    "stage": "rollout",
+    "backend": "flashinfer_fa2",
+    "requests": 1,
+    "receipt": {
+      "hint": "seg",
+      "submitted": 1797907521.8978138,
+      "sha256": "7e17d52ce4527864b3aab939f65ebad60dbfe7c1a77af4c90a336741107559f2",
+      "params": {
+        "model": "nvidia/Cosmos3-Nano-Sim-Transfer",
+        "size": "832x480",
+        "num_frames": "129",
+        "fps": "30",
+        "seed": "9652242",
+        "control_hint": "seg",
+        "extra_params": "{\"emphasize_control_in_prompt\": false}"
+      },
+      "prompt_sha256": "72d87c76d5e4debef05dd366634af7033ce7e7c557cfc3e830fdd6f0fe329a1f",
+      "id": "bb58def4-5700-4c48-a371-8c70a5300001",
+      "status": "failed"
+    },
+    "error": "CUDA compiler and CUDA toolkit headers are incompatible",
+    "video_returned": false,
+    "service_stopped": true,
+    "fix": "torch_sdpa"
+  }
+]

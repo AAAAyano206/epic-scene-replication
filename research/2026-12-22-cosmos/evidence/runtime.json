@@ -1,0 +1,41 @@
+{
+  "depth": {
+    "attention_backend": "torch_sdpa",
+    "stage_seconds": {
+      "ControlVideoStage": 0.702,
+      "TransferPrepareStage": 6.2932,
+      "TransferRolloutStage": 20.2437,
+      "TransferDecodingStage": 16.7592
+    },
+    "control_input_frames": 129,
+    "latent_frames": 33,
+    "steps": 4,
+    "guidance": 1.0
+  },
+  "edge": {
+    "attention_backend": "torch_sdpa",
+    "stage_seconds": {
+      "ControlVideoStage": 0.5986,
+      "TransferPrepareStage": 1.4762,
+      "TransferRolloutStage": 8.5228,
+      "TransferDecodingStage": 2.3271
+    },
+    "control_input_frames": 129,
+    "latent_frames": 33,
+    "steps": 4,
+    "guidance": 1.0
+  },
+  "seg": {
+    "attention_backend": "torch_sdpa",
+    "stage_seconds": {
+      "ControlVideoStage": 0.5874,
+      "TransferPrepareStage": 5.918,
+      "TransferRolloutStage": 15.4453,
+      "TransferDecodingStage": 17.6975
+    },
+    "control_input_frames": 129,
+    "latent_frames": 33,
+    "steps": 4,
+    "guidance": 1.0
+  }
+}

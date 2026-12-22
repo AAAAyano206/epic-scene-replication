@@ -1,0 +1,139 @@
+{
+  "source": "ground-120.mp4",
+  "source_sha256": "f4606a9960d2ad6d38ecee342c8e9553df69924f4b2368161fdbf78f8a994aaf",
+  "elapsed_seconds": 11.67,
+  "derived_files": {
+    "depth.mp4": {
+      "sha256": "cfa1beb2ce390af7b190e64c3f986e3eb00d10219a1dc4aef01507aed270bb94",
+      "unique_decoded_frames": 120
+    },
+    "seg.mp4": {
+      "sha256": "eabe46c0208f172db06b217b76b4c304434a9aac26b99c1b77e2ec3c2709eb20",
+      "unique_decoded_frames": 120
+    },
+    "edge.mp4": {
+      "sha256": "d0ee7b9421303b164cf70617bbd5e9c5247e2802c966ad55a75127394dbdfec1",
+      "unique_decoded_frames": 120
+    }
+  },
+  "ids_sha256": "0301f00853044489839e2fa1627491c563f3e5708bb0a7a10f7d3dfe5eeca95a",
+  "shape": [
+    120,
+    624,
+    1344
+  ],
+  "fps": 30,
+  "classes": [
+    [
+      "sky",
+      [
+        70,
+        130,
+        180
+      ]
+    ],
+    [
+      "left pickup",
+      [
+        255,
+        190,
+        30
+      ]
+    ],
+    [
+      "right pickup",
+      [
+        0,
+        92,
+        225
+      ]
+    ],
+    [
+      "vault",
+      [
+        160,
+        60,
+        170
+      ]
+    ],
+    [
+      "patrol car",
+      [
+        0,
+        0,
+        142
+      ]
+    ],
+    [
+      "road",
+      [
+        128,
+        64,
+        128
+      ]
+    ],
+    [
+      "facade",
+      [
+        70,
+        70,
+        70
+      ]
+    ],
+    [
+      "bridge and street furniture",
+      [
+        102,
+        102,
+        156
+      ]
+    ],
+    [
+      "dividing curb",
+      [
+        220,
+        220,
+        0
+      ]
+    ],
+    [
+      "cable",
+      [
+        255,
+        255,
+        255
+      ]
+    ],
+    [
+      "debris",
+      [
+        0,
+        210,
+        180
+      ]
+    ],
+    [
+      "drum",
+      [
+        255,
+        100,
+        0
+      ]
+    ],
+    [
+      "other traffic",
+      [
+        0,
+        0,
+        70
+      ]
+    ]
+  ],
+  "renderer": "Apple M5",
+  "aligned_24_instant_pooled_iou": {
+    "left pickup": 0.947569,
+    "right pickup": 0.956609,
+    "vault": 0.987338,
+    "patrol car": 0.980781
+  }
+}

@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》Cosmos 3 四秒碰撞对照
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/compare.mp4) · [制作与验收](research/2026-12-22-cosmos/README.md)
+
+[逐条播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/singles.mp4) · [碰撞局部五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/detail-5x.mp4)　四张 RTX 5090 对同一镜头分别做深度、分割与边缘引导。深度最接近警车轮廓，边缘的街景层次更自然。路墩、轮胎与车身结构仍有穿帮，三条都未通过，未扩片。
+
 ## 《双索》四秒碰撞整合试验
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/anchor.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
