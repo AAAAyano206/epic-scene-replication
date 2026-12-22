@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》RSI G3 · 四秒碰撞递归改进复验](2026-12-22-rsi/g3/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g3/outputs/overview.mp4)　四秒同刻对照含 Light、G1、G2、G3。三组配对完整保留。两代都未提升联合通过数，维持原制作基线，停止扩片。
+
 [《双索》RSI G2 · 移除共同首选后的独立对照](2026-12-22-rsi/g2x/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2x/outputs/comparison.mp4)　从候选中移除共同失败的首选，验证后备分支。只作诊断，不计入主检验。
 
 [《双索》RSI G2 · 子策略改了代码，首选没有改变](2026-12-22-rsi/g2/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2/outputs/comparison.mp4)　亮度扰动与新种子配对。四次独立 H3 输出形成两组逐字节相同的影片，父子均未通过。

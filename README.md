@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》RSI G3 · 四秒碰撞递归改进复验
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g3/outputs/overview.mp4) · [制作与验收](research/2026-12-22-rsi/g3/README.md)
+
+四秒同刻对照含 Light、G1、G2、G3。三组配对完整保留。两代都未提升联合通过数，维持原制作基线，停止扩片。
+
 ## 《双索》RSI G2 · 移除共同首选后的独立对照
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2x/outputs/comparison.mp4) · [制作与验收](research/2026-12-22-rsi/g2x/README.md)

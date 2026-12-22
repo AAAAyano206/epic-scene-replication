@@ -1,6 +1,6 @@
 # 《双索》递归自我改进试验方案
 
-**状态　待实施。** 这是一份研究设计。文中的门槛和预算是预先提出的试验条件，尚无自我改进实测结果。[当前样片](../../research/2026-12-22-keelson/outputs/final.mp4) · [四倍慢放](../../research/2026-12-22-keelson/outputs/slow.mp4) · [五轮记录](../../research/2026-12-22-keelson/README.md)
+**状态　G0 至 G3 已实测，未证明递归提升。** [结果与影片](../../research/2026-12-22-rsi/README.md)。下文保留原研究设计，实际预算调整与执行偏差见实验记录。以下链接为试验前基线。[当前样片](../../research/2026-12-22-keelson/outputs/final.mp4) · [四倍慢放](../../research/2026-12-22-keelson/outputs/slow.mp4) · [五轮记录](../../research/2026-12-22-keelson/README.md)
 
 **先回答一个问题。在相同的生成次数和资源上限内，经历过上一轮失败的系统，能否比原系统更可靠地修好未见过的四秒碰撞？**
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import json
 import subprocess as sp
 from pathlib import Path
@@ -17,7 +18,7 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     source = args.project / "research/2026-12-22-keelson/outputs/coherent.mp4"
     injected = args.project / ".runtime/rsi-g0-injected"
-    sp.run([str(root / "worker/inject.py"), str(source), str(injected)], check=True)
+    sp.run([sys.executable, str(root / "worker/inject.py"), str(source), str(injected)], check=True)
     old = {
         "light": args.project / "research/2026-12-22-negative/outputs/final.mp4",
         **{
@@ -28,8 +29,8 @@ def main() -> None:
     manifest = json.loads((injected / "manifest.json").read_text())
     videos = [f"{name}={path}" for name, path in old.items()]
     videos += [f"{name}={item['path']}" for name, item in manifest.items()]
-    sp.run([str(root / "worker/judge.py"), "--out", str(args.out), *videos], check=True)
-    sp.run([str(root / "worker/paired.py")], check=True)
+    sp.run([sys.executable, str(root / "worker/judge.py"), "--out", str(args.out), *videos], check=True)
+    sp.run([sys.executable, str(root / "worker/paired.py")], check=True)
     results = {name: json.loads((args.out / f"{name}.json").read_text()) for name in [*old, *manifest]}
     checks = {
         "duplicate_detected": 64 in (

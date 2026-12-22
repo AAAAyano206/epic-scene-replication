@@ -1,0 +1,83 @@
+{
+  "schema": "rsi-g0-paired-fault-calibration-v1",
+  "threshold": {
+    "changed_fraction": 0.001,
+    "pixel_definition": "maximum BGR absolute difference greater than 12"
+  },
+  "cases": {
+    "fault-rear-jump": {
+      "expected_frames": [
+        40,
+        44
+      ],
+      "detected_frames": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_frames_detected": 5,
+      "expected_frame_count": 5,
+      "peak_changed_fraction": 0.055052,
+      "peak_mean_absolute_difference": 3.58351,
+      "detected_expected_window": true
+    },
+    "fault-damage-creep": {
+      "expected_frames": [
+        58,
+        81
+      ],
+      "detected_frames": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "expected_frames_detected": 24,
+      "expected_frame_count": 24,
+      "peak_changed_fraction": 0.068649,
+      "peak_mean_absolute_difference": 4.66269,
+      "detected_expected_window": true
+    },
+    "fault-early-spark": {
+      "expected_frames": [
+        30,
+        34
+      ],
+      "detected_frames": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "expected_frames_detected": 5,
+      "expected_frame_count": 5,
+      "peak_changed_fraction": 0.001644,
+      "peak_mean_absolute_difference": 1.90185,
+      "detected_expected_window": true
+    }
+  },
+  "limitation": "paired difference localizes injected faults only; generated candidates are not pixel-aligned"
+}

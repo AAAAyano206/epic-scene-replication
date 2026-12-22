@@ -5,6 +5,9 @@ from PIL import Image,ImageDraw,ImageFont
 cv.setNumThreads(1)
 D=Path(__file__).resolve().parents[1]
 def video(folder,key):
+ if key in ('g1/b','g2/g20s','g3/g30s'):
+  stage,name=key.split('/')
+  return D/stage/'outputs'/(name+'.mp4')
  if key=='coherent':return D.parent/'2026-12-22-keelson/outputs/coherent.mp4'
  if key=='light':return D.parent/'2026-12-22-negative/outputs/final.mp4'
  return folder/'outputs'/(key+'.mp4')
@@ -47,3 +50,8 @@ if __name__=='__main__':
   modes=dict(held='原版',rear='后围',load='载荷',damage='旧伤')
   labels=[('父策略' if k.endswith('p') else '子策略')+' · '+modes[choices[k]['mode']]+' · 条件 '+str(1+int(k[2])) for k in keys]
   compare(folder,keys,labels,'comparison')
+ elif sys.argv[2]=='overview':
+  assert folder.name=='g3'
+  compare(folder,['light','g1/b','g2/g20s','g3/g30s'],
+          ['Light · 外观基准','G1 · 载荷反馈','G2 · 偏暗参考','G3 · 接触引导提前一帧'],'overview')
+  slow(video(folder,'overview'))
