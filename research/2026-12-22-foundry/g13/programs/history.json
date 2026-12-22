@@ -1,0 +1,178 @@
+{
+  "schema": "foundry-g13-event-history-v1",
+  "parts": [
+    "roof_rail",
+    "rear_pillar",
+    "rear_panel",
+    "old_side_damage",
+    "roof_road_edge",
+    "wheel_arch"
+  ],
+  "events": [
+    "side_impact",
+    "curb_snag",
+    "roof_support"
+  ],
+  "event_windows": {
+    "side_impact": [
+      15,
+      16
+    ],
+    "curb_snag": [
+      17,
+      20
+    ],
+    "roof_support": [
+      38,
+      95
+    ]
+  },
+  "checks": {
+    "shape": {
+      "load": [
+        96,
+        6
+      ],
+      "plastic": [
+        96,
+        6
+      ],
+      "freeze": [
+        96,
+        6
+      ]
+    },
+    "finite": true,
+    "bounded_0_1": true,
+    "plastic_monotone": true,
+    "old_side_last_growth_frame": 16,
+    "old_side_range_after_growth": 0.0,
+    "old_side_frozen_after_growth": true,
+    "roof_last_growth_frame": 45,
+    "roof_range_after_growth": 0.0,
+    "motion_not_in_interface": true
+  },
+  "counterfactual": {
+    "side_impact": {
+      "changed_frames": {
+        "load": [
+          15,
+          16
+        ],
+        "plastic": [
+          15,
+          95
+        ],
+        "freeze": [
+          17,
+          95
+        ]
+      },
+      "changed_frame_count": {
+        "load": 2,
+        "plastic": 81,
+        "freeze": 79
+      },
+      "changed_parts": {
+        "load": [
+          "rear_pillar",
+          "rear_panel",
+          "old_side_damage",
+          "wheel_arch"
+        ],
+        "plastic": [
+          "rear_pillar",
+          "rear_panel",
+          "old_side_damage",
+          "wheel_arch"
+        ],
+        "freeze": [
+          "rear_pillar",
+          "rear_panel",
+          "old_side_damage",
+          "wheel_arch"
+        ]
+      }
+    },
+    "curb_snag": {
+      "changed_frames": {
+        "load": [
+          17,
+          20
+        ],
+        "plastic": null,
+        "freeze": null
+      },
+      "changed_frame_count": {
+        "load": 4,
+        "plastic": 0,
+        "freeze": 0
+      },
+      "changed_parts": {
+        "load": [
+          "roof_rail",
+          "rear_pillar",
+          "rear_panel",
+          "roof_road_edge",
+          "wheel_arch"
+        ],
+        "plastic": [],
+        "freeze": []
+      }
+    },
+    "roof_support": {
+      "changed_frames": {
+        "load": [
+          38,
+          95
+        ],
+        "plastic": [
+          40,
+          95
+        ],
+        "freeze": [
+          42,
+          95
+        ]
+      },
+      "changed_frame_count": {
+        "load": 58,
+        "plastic": 56,
+        "freeze": 54
+      },
+      "changed_parts": {
+        "load": [
+          "roof_rail",
+          "rear_pillar",
+          "rear_panel",
+          "roof_road_edge",
+          "wheel_arch"
+        ],
+        "plastic": [
+          "roof_rail",
+          "rear_pillar",
+          "roof_road_edge"
+        ],
+        "freeze": [
+          "roof_rail",
+          "rear_pillar",
+          "roof_road_edge"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "research/2026-12-22-keelson/physics/control.csv": "577d5f0e334dc0638e8c8652d21ec1742273605eb6102eb572e0079c2d019892",
+    "research/2026-12-22-keelson/physics/state.csv": "3796247da1d1eaeaf1c3d19ffd29d9a292159954214ec275d036586d67524bc6",
+    "research/2026-12-22-keelson/evidence/phase.csv": "5302f0ca10e9761dc1d12159c013fb93117f892991b42e64a4877c42e47eb5e6",
+    "research/2026-12-22-rsi/g1/inputs/load/control.csv": "a11286306db7695221540e2bbc6942aec7ee06604a7fb38e56f82f0c4a095643",
+    "research/2026-12-22-foundry/g10/programs/phase.csv": "8422bbe75b29ef64ed21e7bfe7238fd202b7ed4c30a2659793da2b3630f97ebe"
+  },
+  "limits": [
+    "load is a normalized generation proxy, not force or stress",
+    "curb snag timing is isolated from positive roll acceleration after side damage settles",
+    "curb snag has no permanent-plastic channel because the solve does not isolate one",
+    "freeze preserves local damage appearance only; it does not freeze motion",
+    "six part scopes are authoring groups and do not replace a finite-element material model"
+  ]
+}

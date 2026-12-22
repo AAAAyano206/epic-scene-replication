@@ -72,3 +72,4 @@ G8–G11 合计 6 次真实采样，累计 1,541 任务秒。6 次客户端封�
 | 实验 | 原速与慢放 | 同刻对照 | 结果 |
 | --- | --- | --- | --- |
 | [G12](g12/README.md) | [原速](g12/outputs/seams.mp4) · [慢放](g12/outputs/seams-slow.mp4) | [局部放大](g12/outputs/detail-slow.mp4) · [四路](g12/outputs/comparison.mp4) | 第 31–38 帧的局部边缘强度增加约 17%，顶梁与后柱仍显粘连。旧伤观测不足，机器和盲审都未通过。 |
+| [G13](g13/README.md) | [原速](g13/outputs/yieldbody.mp4) · [慢放](g13/outputs/yieldbody-slow.mp4) | [局部放大](g13/outputs/detail-slow.mp4) · [四路](g13/outputs/comparison.mp4) | 分开控制侧面永久伤和车顶受力，接地区有变化，仍看不清立柱屈曲。旧伤仅 2/7 次可靠，已否决。 |

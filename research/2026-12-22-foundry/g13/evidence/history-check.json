@@ -1,0 +1,136 @@
+{
+  "checks": {
+    "shape": {
+      "load": [
+        96,
+        6
+      ],
+      "plastic": [
+        96,
+        6
+      ],
+      "freeze": [
+        96,
+        6
+      ]
+    },
+    "finite": true,
+    "bounded_0_1": true,
+    "plastic_monotone": true,
+    "old_side_last_growth_frame": 16,
+    "old_side_range_after_growth": 0.0,
+    "old_side_frozen_after_growth": true,
+    "roof_last_growth_frame": 45,
+    "roof_range_after_growth": 0.0,
+    "motion_not_in_interface": true
+  },
+  "counterfactual": {
+    "side_impact": {
+      "changed_frames": {
+        "load": [
+          15,
+          16
+        ],
+        "plastic": [
+          15,
+          95
+        ],
+        "freeze": [
+          17,
+          95
+        ]
+      },
+      "changed_frame_count": {
+        "load": 2,
+        "plastic": 81,
+        "freeze": 79
+      },
+      "changed_parts": {
+        "load": [
+          "rear_pillar",
+          "rear_panel",
+          "old_side_damage",
+          "wheel_arch"
+        ],
+        "plastic": [
+          "rear_pillar",
+          "rear_panel",
+          "old_side_damage",
+          "wheel_arch"
+        ],
+        "freeze": [
+          "rear_pillar",
+          "rear_panel",
+          "old_side_damage",
+          "wheel_arch"
+        ]
+      }
+    },
+    "curb_snag": {
+      "changed_frames": {
+        "load": [
+          17,
+          20
+        ],
+        "plastic": null,
+        "freeze": null
+      },
+      "changed_frame_count": {
+        "load": 4,
+        "plastic": 0,
+        "freeze": 0
+      },
+      "changed_parts": {
+        "load": [
+          "roof_rail",
+          "rear_pillar",
+          "rear_panel",
+          "roof_road_edge",
+          "wheel_arch"
+        ],
+        "plastic": [],
+        "freeze": []
+      }
+    },
+    "roof_support": {
+      "changed_frames": {
+        "load": [
+          38,
+          95
+        ],
+        "plastic": [
+          40,
+          95
+        ],
+        "freeze": [
+          42,
+          95
+        ]
+      },
+      "changed_frame_count": {
+        "load": 58,
+        "plastic": 56,
+        "freeze": 54
+      },
+      "changed_parts": {
+        "load": [
+          "roof_rail",
+          "rear_pillar",
+          "rear_panel",
+          "roof_road_edge",
+          "wheel_arch"
+        ],
+        "plastic": [
+          "roof_rail",
+          "rear_pillar",
+          "roof_road_edge"
+        ],
+        "freeze": [
+          "roof_rail",
+          "rear_pillar",
+          "roof_road_edge"
+        ]
+      }
+    }
+  }
+}
