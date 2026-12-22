@@ -1,5 +1,7 @@
 # 进展账本
 
+**2026-12-22　[技术路线入门](docs/02-技术路线.md)**　整理四秒碰撞的制作流程、同刻对照和接地复核练习。沿用 [Silverprint 实验结论](research/2026-12-21-silverprint/README.md)，未新增生成任务。
+
 **2026-12-21　[《双索》四秒碰撞整合试验](research/2026-12-21-silverprint/README.md)**　[物理慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/ground/slow.mp4) · [同刻四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [接地复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4)。侧挤、绊轮、翻滚和倒扣滑行使用同一个物理时钟。十条生成试验和独立审片均保留。未达实拍门槛，不扩片。
 
 **2026-12-21　[《双索》倒扣后的离地间隙](research/2026-12-21-silverprint/README.md)**　[首尾来源对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ends.mp4) · [120 帧复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/settle-120.mp4)。2.35 秒时最低点离地从 70.4 降到 4.0 毫米，车顶支撑、阴影和火花仍需联合验收。

@@ -1,5 +1,7 @@
 # 大场面复刻
 
+**第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
+
 ## 《双索》四秒碰撞整合试验
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/anchor.mp4) · [制作与验收](research/2026-12-21-silverprint/README.md)
@@ -361,6 +363,8 @@
 
 ## 当前进展
 
+**2026-12-22**　[新成员入门与技术路线](docs/02-技术路线.md)用《双索》的同刻对照解释当前方案。连续物理引导改善了动作，四秒实拍验收仍未通过。[最近一轮实验](research/2026-12-21-silverprint/README.md)
+
 **2026-12-17**　[双索·破阵](research/2026-12-17-breakline/README.md)增加可碰撞街边设施、警车结构形变、航拍与 120 Hz 碰撞复拍。修正坡板擦边起跳，保留两条未通过样片。实拍质感未通过，跨模板待验证。
 
 **2026-12-17**　[双索连续长镜](research/2026-12-17-twinspan/README.md)完成 240 Hz 统一求解和 120 Hz 分机位复拍。保留八次碰撞接触，重拍左右轮反转、路口和末撞出画问题。跨模板待验证。
@@ -529,7 +533,7 @@ GPT-6.3-Astra 设计镜头，MiniMax H3 实际生成 5 条。纯文本 3 条均�
 | 需要做的决策 | 入口 |
 | --- | --- |
 | 本月先做什么、何时扩大投入 | [研究总纲与里程碑](docs/01-研究总纲.md) |
-| 运动、资产和摄影机怎样交给模型 | [技术路线与失败分流](docs/02-技术路线.md) |
+| 第一次接触项目，如何读懂样片与技术选择 | [技术路线与入门练习](docs/02-技术路线.md) |
 | 哪些条件算通过、如何做留出测试 | [R01 至 R08 实验设计](docs/03-实验设计与验收标准.md) |
 | Blender 怎么接入、何时试三维高斯泼溅或自研 | [三维渲染技术选型](docs/04-三维渲染技术选型.md) |
 | 怎样跟踪耗时、失败和返工 | [实验执行记录](docs/05-实验执行记录.md) |
