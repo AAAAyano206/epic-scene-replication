@@ -1,0 +1,356 @@
+{
+  "schema": "old-surface-freeze-v1",
+  "role": "auxiliary visual diagnostic; not a force or material measurement",
+  "inputs": {
+    "panels": "d868e26d29280cb8faa2161f440e5c0475b97345b391b4da40018bd7b763f7f0",
+    "control": "577d5f0e334dc0638e8c8652d21ec1742273605eb6102eb572e0079c2d019892"
+  },
+  "frozen_physics_proxy": {
+    "frames": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "side_damage_range_m": [
+      0.181258366,
+      0.181258366
+    ]
+  },
+  "filters": {
+    "motion": "support-ring affine or materially better homography",
+    "excluded": [
+      "white glare",
+      "emergency-light saturation",
+      "large chroma change",
+      "forward-backward inconsistent tracks"
+    ],
+    "minimum": "five comparisons, 50% RANSAC inliers, 42% retained pixels"
+  },
+  "parent": {
+    "file": "repeat13.mp4",
+    "sha256": "8a72fb6d34a942e856486edb65336e35e1272285eea595f4e4caf6a36cf19b1a",
+    "window": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "decision": "inconclusive",
+    "reason": "fewer than five reliable anchor-to-frame comparisons",
+    "trend": null,
+    "usable_comparisons": 2,
+    "comparisons": [
+      {
+        "usable": true,
+        "kind": "projective",
+        "features": 80,
+        "tracked": 57,
+        "inliers": 39,
+        "inlier_fraction": 0.6842105263157895,
+        "fit_median_px": 0.6004466106895525,
+        "fb_median_px": 0.15389563143253326,
+        "valid_pixels": 4712,
+        "excluded_fraction": 0.01628392484342378,
+        "edge_pixels": [
+          976,
+          894
+        ],
+        "edge_match_fraction": 0.9557879029596215,
+        "edge_chamfer_median_px": 0.9550018310546875,
+        "edge_chamfer_p90_px": 1.910003662109375,
+        "photometric_median_255": 12.0,
+        "anchor": 31,
+        "frame": 32,
+        "seconds": 1.333333,
+        "panel_confidence": 0.5888209342956543
+      },
+      {
+        "usable": true,
+        "kind": "projective",
+        "features": 80,
+        "tracked": 39,
+        "inliers": 23,
+        "inlier_fraction": 0.5897435897435898,
+        "fit_median_px": 0.9253012296756326,
+        "fb_median_px": 0.2701990604400635,
+        "valid_pixels": 4147,
+        "excluded_fraction": 0.04093432007400555,
+        "edge_pixels": [
+          881,
+          816
+        ],
+        "edge_match_fraction": 0.9046385012574838,
+        "edge_chamfer_median_px": 0.9550018310546875,
+        "edge_chamfer_p90_px": 2.3242950439453125,
+        "photometric_median_255": 21.0,
+        "anchor": 31,
+        "frame": 33,
+        "seconds": 1.375,
+        "panel_confidence": 0.5990859866142273
+      },
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 80,
+        "tracked": 35,
+        "inliers": 15,
+        "inlier_fraction": 0.42857142857142855,
+        "fit_median_px": 0.8331254202813072,
+        "fb_median_px": 0.5205116868019104,
+        "valid_pixels": 2884,
+        "excluded_fraction": 0.128174123337364,
+        "edge_pixels": [
+          715,
+          554
+        ],
+        "edge_match_fraction": 0.7973037792532377,
+        "edge_chamfer_median_px": 0.9550018310546875,
+        "edge_chamfer_p90_px": 4.2342987060546875,
+        "photometric_median_255": 36.0,
+        "anchor": 31,
+        "frame": 34,
+        "seconds": 1.416667,
+        "panel_confidence": 0.6670781373977661
+      },
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 80,
+        "tracked": 24,
+        "inliers": 11,
+        "inlier_fraction": 0.4583333333333333,
+        "fit_median_px": 0.965663057235891,
+        "fb_median_px": 0.5903382301330566,
+        "valid_pixels": 3134,
+        "excluded_fraction": 0.10991195683044586,
+        "edge_pixels": [
+          742,
+          439
+        ],
+        "edge_match_fraction": 0.6895587865094033,
+        "edge_chamfer_median_px": 1.369293212890625,
+        "edge_chamfer_p90_px": 8.054306030273438,
+        "photometric_median_255": 36.0,
+        "anchor": 31,
+        "frame": 35,
+        "seconds": 1.458333,
+        "panel_confidence": 0.6858237981796265
+      },
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 80,
+        "tracked": 17,
+        "inliers": 8,
+        "inlier_fraction": 0.47058823529411764,
+        "fit_median_px": 0.8833059511316805,
+        "fb_median_px": 0.5274272561073303,
+        "valid_pixels": 3087,
+        "excluded_fraction": 0.10806125397284017,
+        "edge_pixels": [
+          708,
+          379
+        ],
+        "edge_match_fraction": 0.635852227837157,
+        "edge_chamfer_median_px": 1.910003662109375,
+        "edge_chamfer_p90_px": 9.585052490234375,
+        "photometric_median_255": 37.0,
+        "anchor": 31,
+        "frame": 36,
+        "seconds": 1.5,
+        "panel_confidence": 0.5586478114128113
+      },
+      {
+        "usable": false,
+        "reason": "fewer than 14 consistent support features",
+        "anchor": 31,
+        "frame": 37,
+        "seconds": 1.541667,
+        "panel_confidence": 0.5681453347206116
+      },
+      {
+        "usable": false,
+        "reason": "fewer than 14 consistent support features",
+        "anchor": 31,
+        "frame": 38,
+        "seconds": 1.583333,
+        "panel_confidence": 0.6088625192642212
+      }
+    ]
+  },
+  "candidate": {
+    "file": "values.mp4",
+    "sha256": "55e68d903d6c9bc86ecd339c3dee6aa48969a589f87b94730cd171352d1cca54",
+    "window": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "decision": "suspicious_growth",
+    "reason": "registered edge residual grows monotonically; image evidence cannot prove physical causality",
+    "trend": {
+      "chamfer_slope_px_per_frame": 1.8432907104492189,
+      "spearman_chamfer": 0.9999999999999999,
+      "edge_match_drop": 0.3372259736061096,
+      "first_p90_px": 1.910003662109375,
+      "last_p90_px": 8.468597412109375
+    },
+    "usable_comparisons": 5,
+    "comparisons": [
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 73,
+        "tracked": 53,
+        "inliers": 39,
+        "inlier_fraction": 0.7358490566037735,
+        "fit_median_px": 0.7149691004520572,
+        "fb_median_px": 0.11448934674263,
+        "valid_pixels": 4802,
+        "excluded_fraction": 0.01678951678951679,
+        "edge_pixels": [
+          937,
+          926
+        ],
+        "edge_match_fraction": 0.9630218910128598,
+        "edge_chamfer_median_px": 0.9550018310546875,
+        "edge_chamfer_p90_px": 1.910003662109375,
+        "photometric_median_255": 9.0,
+        "anchor": 31,
+        "frame": 32,
+        "seconds": 1.333333,
+        "panel_confidence": 0.5888209342956543
+      },
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 73,
+        "tracked": 40,
+        "inliers": 21,
+        "inlier_fraction": 0.525,
+        "fit_median_px": 1.0189859225083262,
+        "fb_median_px": 0.31337857246398926,
+        "valid_pixels": 4140,
+        "excluded_fraction": 0.046302695231513424,
+        "edge_pixels": [
+          849,
+          799
+        ],
+        "edge_match_fraction": 0.9100391979963176,
+        "edge_chamfer_median_px": 0.9550018310546875,
+        "edge_chamfer_p90_px": 2.3242950439453125,
+        "photometric_median_255": 18.0,
+        "anchor": 31,
+        "frame": 33,
+        "seconds": 1.375,
+        "panel_confidence": 0.5990859866142273
+      },
+      {
+        "usable": true,
+        "kind": "projective",
+        "features": 73,
+        "tracked": 36,
+        "inliers": 20,
+        "inlier_fraction": 0.5555555555555556,
+        "fit_median_px": 0.5908814637768498,
+        "fb_median_px": 0.4766828715801239,
+        "valid_pixels": 3192,
+        "excluded_fraction": 0.09498157074000568,
+        "edge_pixels": [
+          719,
+          630
+        ],
+        "edge_match_fraction": 0.8397090315031901,
+        "edge_chamfer_median_px": 0.9550018310546875,
+        "edge_chamfer_p90_px": 4.107879638671875,
+        "photometric_median_255": 31.0,
+        "anchor": 31,
+        "frame": 34,
+        "seconds": 1.416667,
+        "panel_confidence": 0.6670781373977661
+      },
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 73,
+        "tracked": 22,
+        "inliers": 11,
+        "inlier_fraction": 0.5,
+        "fit_median_px": 0.840936182443642,
+        "fb_median_px": 0.4830453395843506,
+        "valid_pixels": 3016,
+        "excluded_fraction": 0.11967308814944544,
+        "edge_pixels": [
+          691,
+          438
+        ],
+        "edge_match_fraction": 0.6809071625398965,
+        "edge_chamfer_median_px": 1.369293212890625,
+        "edge_chamfer_p90_px": 7.6400146484375,
+        "photometric_median_255": 37.0,
+        "anchor": 31,
+        "frame": 35,
+        "seconds": 1.458333,
+        "panel_confidence": 0.6858237981796265
+      },
+      {
+        "usable": true,
+        "kind": "affine",
+        "features": 73,
+        "tracked": 16,
+        "inliers": 9,
+        "inlier_fraction": 0.5625,
+        "fit_median_px": 0.5993198006323499,
+        "fb_median_px": 0.5800105333328247,
+        "valid_pixels": 3095,
+        "excluded_fraction": 0.10237819025522044,
+        "edge_pixels": [
+          689,
+          398
+        ],
+        "edge_match_fraction": 0.6257958880031508,
+        "edge_chamfer_median_px": 1.910003662109375,
+        "edge_chamfer_p90_px": 8.468597412109375,
+        "photometric_median_255": 36.0,
+        "anchor": 31,
+        "frame": 36,
+        "seconds": 1.5,
+        "panel_confidence": 0.5586478114128113
+      },
+      {
+        "usable": false,
+        "reason": "fewer than 14 consistent support features",
+        "anchor": 31,
+        "frame": 37,
+        "seconds": 1.541667,
+        "panel_confidence": 0.5681453347206116
+      },
+      {
+        "usable": false,
+        "reason": "fewer than 14 consistent support features",
+        "anchor": 31,
+        "frame": 38,
+        "seconds": 1.583333,
+        "panel_confidence": 0.6088625192642212
+      }
+    ]
+  },
+  "comparison": {
+    "candidate_better": false,
+    "warning": "different or inconclusive classifications require visual review"
+  }
+}

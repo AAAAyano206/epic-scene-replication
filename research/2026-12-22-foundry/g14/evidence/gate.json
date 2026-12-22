@@ -1,0 +1,34 @@
+{
+  "stage": "g14",
+  "parent": "repeat13",
+  "child": "values",
+  "checks": {
+    "frozen_comparison": false,
+    "no_stalls": true,
+    "smooth": true,
+    "photography": true,
+    "above_repeat": true,
+    "old_visible_and_stable": false
+  },
+  "thresholds": {
+    "panel": 0.0001,
+    "roof": 0.0001
+  },
+  "above_noise": {
+    "panel": true,
+    "roof": true
+  },
+  "severity": {
+    "rear_identity_continuity": 76.62,
+    "roof_contact_readability": 45.16,
+    "wheel_structure_continuity": 43.59,
+    "light_appearance_distance": 34.5,
+    "old_damage_continuity": 33.12
+  },
+  "failed": [
+    "frozen_comparison",
+    "old_visible_and_stable"
+  ],
+  "disposition": "reject",
+  "permit_expansion": false
+}
