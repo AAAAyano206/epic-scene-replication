@@ -1,0 +1,30 @@
+{
+  "schema": "foundry-geometry-target-v1",
+  "frames": 96,
+  "fps": 24,
+  "physical_fps": 120,
+  "dimensions": [
+    1344,
+    624
+  ],
+  "landmarks": 29,
+  "edges": 31,
+  "hold_tick": 233,
+  "mean_visible_fraction": 0.997486,
+  "finite": true,
+  "body_local_shape_max_change_after_hold_m": 0.0,
+  "wheel_centroid_local_drift_after_hold_m": 0.0,
+  "sources": {
+    "research/2026-12-22-keelson/physics/hold-input.npz": "63f46b1b772ba2052bf0f90c7c4f69c88bbf5808310dc2faaf71ce0acc120158",
+    ".runtime/bearing-refit/buckle-feedback.npz": "83d5a11570bdb0967a8b1820c3d116e827a66cd5e3ab9cc870d52187bf342d8c",
+    ".runtime/bearing-refit/structure-feedback.npz": "f032d0e358362d20ffc49d5a039bd012d18d92939b220e6faaf01c6d89ef15e0",
+    ".runtime/rivet/camera.npz": "5fe1a0c5f410d2c6c3cf5b895995966e9e036abd5bc2eee5a076f9b37232662f",
+    "research/2026-12-22-bearing/inputs/ids-24.npz": "0c3bbf7644a580517d5c7e8b2ab0c026221cc5720e3ae163427ad229223cab54"
+  },
+  "limits": [
+    "The shell is the existing reduced-order Taurus-shaped asset, not a manufacturer CAD model.",
+    "Wheel landmarks are centroids of the rendered tyre mesh; suspension hardpoints are not available.",
+    "Visibility uses the frozen object-ID render and a seven-pixel raster tolerance.",
+    "Projection uses the locked CG camera. Registration to the generated Light picture is a separate stage."
+  ]
+}

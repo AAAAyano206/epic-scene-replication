@@ -1,0 +1,19 @@
+{
+  "schema": "foundry-mesh-occlusion-v1",
+  "frames": 96,
+  "landmarks": 29,
+  "edges": 31,
+  "mean_visible_landmark_fraction": 0.482759,
+  "mean_visible_edge_fraction": 0.334005,
+  "mean_wheel_edge_visible_fraction": 0.245567,
+  "depth_buffer_coverage_range": [
+    0.039263,
+    0.201488
+  ],
+  "method": "all solid mesh vertices, 3x3 minimum-depth closure, 85 mm depth tolerance; wheel score normalised by 0.35",
+  "limits": [
+    "The depth buffer rasterises dense vertices rather than triangles; 3x3 minimum-depth closure covers sub-pixel holes.",
+    "Wheel scores measure the visible outer 30 percent of projected tyre vertices, not the hidden wheel centre.",
+    "The 85 mm tolerance accommodates vertex spacing and reduced-order shell offsets; it is not a physical clearance."
+  ]
+}

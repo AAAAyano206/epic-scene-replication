@@ -1,0 +1,89 @@
+{
+  "diagnosis_sha256": "1b3041f32964c36001dc3e9d8994c726c133adb0443fabe62d5a4f9f7b045f25",
+  "media_sha256": "934fb93a34a18acc17fb28cbf72f8be496029101bce42e37d335cf9f086930d1",
+  "issues": [
+    {
+      "code": "rear_identity_continuity",
+      "frame_window": [
+        36,
+        55
+      ],
+      "lost_coverage": true,
+      "priority": 83.49,
+      "evidence_frames": [
+        39,
+        37,
+        38
+      ],
+      "object": "rear panel, plate and lamps"
+    },
+    {
+      "code": "roof_contact_readability",
+      "frame_window": [
+        36,
+        56
+      ],
+      "lost_coverage": true,
+      "priority": 66.75,
+      "evidence_frames": [
+        41,
+        47,
+        48,
+        46,
+        40
+      ],
+      "object": "roof contact region"
+    },
+    {
+      "code": "wheel_structure_continuity",
+      "frame_window": [
+        30,
+        56
+      ],
+      "lost_coverage": false,
+      "priority": 45.94,
+      "evidence_frames": [
+        40,
+        45,
+        41,
+        48,
+        46
+      ],
+      "object": "visible wheels and underbody"
+    },
+    {
+      "code": "light_appearance_distance",
+      "frame_window": [
+        0,
+        95
+      ],
+      "lost_coverage": null,
+      "priority": 33.84,
+      "evidence_frames": [],
+      "object": "whole frame appearance"
+    },
+    {
+      "code": "old_damage_continuity",
+      "frame_window": [
+        55,
+        95
+      ],
+      "lost_coverage": false,
+      "priority": 30.94,
+      "evidence_frames": [
+        76,
+        84,
+        75,
+        85,
+        80
+      ],
+      "object": "visible side damage"
+    }
+  ],
+  "query": "video diffusion 3D trajectories occlusion rear panel, plate and lamps roof contact region",
+  "limits": [
+    "do not change judge, test frames, exposure or seed",
+    "reject loss of tracking",
+    "no post-processing of the video"
+  ]
+}
