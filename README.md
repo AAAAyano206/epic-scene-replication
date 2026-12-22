@@ -4,7 +4,11 @@
 
 ## 高端电影质感视频生成方案与流程图
 
-[20 页 PDF](docs/virtual-production/workflow.pdf) · [方案与源码](docs/virtual-production/README.md) · [高清流程图](docs/virtual-production/workflow.png) · [交互演示下载](https://raw.githubusercontent.com/AAAAyano206/epic-scene-replication/main/docs/virtual-production/workflow.html)
+[20 页方案 PDF](docs/virtual-production/workflow.pdf) · [单页技术总图 PDF](docs/virtual-production/architecture.pdf) · [高清 PNG](docs/virtual-production/workflow.png) · [矢量 SVG](docs/virtual-production/architecture.svg) · [方案与源码](docs/virtual-production/README.md) · [交互演示下载](https://raw.githubusercontent.com/AAAAyano206/epic-scene-replication/main/docs/virtual-production/workflow.html)
+
+**第 2 页总览**　从自然语言与实拍参考出发，沿二维表演、分层投影和三维动力学三条路线，读到受控生成、审片交付与 RSI 返工。实心点表示做过试验，菱形表示拟接入或待验证。
+
+[![AI 虚拟制片全链路技术架构](docs/virtual-production/workflow.png)](docs/virtual-production/architecture.pdf)
 
 第 3 页逐项评估东方影都五号棚的七个系统能否用二维技术逼近。第 4、6 页说明视差与分层，第 19 页给出车内拍窗外的四秒验证方案。
 

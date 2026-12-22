@@ -36,3 +36,15 @@ table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;lin
 #page11 footer a{font-size:14.6px}
 #page11 footer>div{word-spacing:-1px;letter-spacing:-.15px}
 #page15 .note{margin-top:15px}
+.page.atlas-page{padding:0;background:#081923}
+.atlas-frame{display:block;width:100%;height:100%;cursor:zoom-in}
+.atlas-frame>svg{display:block;width:100%;height:100%}
+.atlas-frame text{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#viewer{border:0;margin:0;padding:0;background:#071721;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+#pan{width:100%;height:calc(100% - 54px);overflow:auto;touch-action:none;cursor:grab}
+#pan:active{cursor:grabbing}
+#original{display:block;user-select:none}
+.controls{display:flex;height:54px;gap:12px;align-items:center;justify-content:center}
+.controls button{border:0;border-radius:5px;padding:7px 15px;font:16px "PingFang SC",sans-serif;background:#274453;color:#e4f6fe;cursor:pointer}
+.controls button:hover{background:#295e56}
+@media print{#viewer{display:none!important}}

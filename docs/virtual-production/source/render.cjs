@@ -1,2 +1,53 @@
-const {chromium}=require('playwright'),path=require('path'),{pathToFileURL}=require('url');
-(async()=>{const b=await chromium.launch({executablePath:process.env.BROWSER,headless:true});try{const p=await b.newPage({viewport:{width:1470,height:1000}}),base=path.resolve(process.env.OUTPUT_DIR||path.join(__dirname,'..'),'workflow');p.on('pageerror',e=>console.log('error',e));await p.goto(pathToFileURL(base+'.html').href,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.locator('#next').click();await p.waitForTimeout(50);console.log('nav',await p.locator('#status').innerText());await p.locator('#toc').selectOption({label:(await p.locator('#toc option').allTextContents()).find(x=>x.includes('试验，为什么'))});console.log('video',await p.evaluate(async()=>{const v=document.querySelector('video');v.load();try{await v.play();v.pause();return v.duration}catch(e){return e.message}}));await p.locator('#dx').fill('10');console.log('parallax at 10cm',await p.locator('#error').textContent());await p.locator('#dx').fill('15');await p.emulateMedia({media:'print'});console.log('gaps',await p.evaluate(()=>Array.from(document.querySelectorAll('section')).map(s=>Math.round(s.querySelector('footer').getBoundingClientRect().top-s.querySelector('.inside').getBoundingClientRect().bottom))));await p.pdf({path:base+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:true,outline:true});}finally{await b.close()}})()
+// Render the document and its foldout from the same vector source.
+const {chromium} = require('playwright');
+const path = require('path');
+const {pathToFileURL} = require('url');
+const assert = require('node:assert/strict');
+const dir = path.resolve(process.env.OUTPUT_DIR || path.join(__dirname, '..'));
+const file = name => path.join(dir, name);
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.BROWSER, headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1470,height:1080}});
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(pathToFileURL(file('workflow.html')).href);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#next').click();
+    assert.equal(await page.locator('#status').innerText(), '2 / 20');
+    await page.locator('.atlas-frame').click();
+    await page.waitForFunction(() => document.querySelector('#original').naturalWidth > 0);
+    await page.locator('#more').click();
+    assert(await page.locator('#pan').evaluate(e => e.scrollWidth > 2*e.clientWidth));
+    await page.locator('#fit').click();
+    await page.locator('#closemap').click();
+    await page.locator('#toc').selectOption('16');
+    assert.equal(await page.evaluate(async () => {
+      const video = document.querySelector('video');
+      video.load(); await video.play(); video.pause();
+      return video.duration;
+    }), 4);
+    await page.locator('#dx').fill('10');
+    assert.equal(await page.locator('#error').textContent(), '40.50');
+    await page.locator('#dx').fill('15');
+    await page.emulateMedia({media:'print'});
+    const gaps = await page.locator('section:not(.atlas-page)').evaluateAll(ss =>
+      ss.map(s=>s.querySelector('footer').getBoundingClientRect().top-s.querySelector('.inside').getBoundingClientRect().bottom));
+    assert.equal(gaps.length, 19);
+    assert(Math.min(...gaps) > 0);
+    assert.deepEqual(errors, []);
+    const opts={preferCSSPageSize:true, printBackground:true, tagged:true, outline:true};
+    await page.pdf({...opts,path:file('workflow.pdf')});
+    // Render a vector poster at twice the standard document size.
+    const poster=await browser.newPage({viewport:{width:2880,height:1984}, deviceScaleFactor:2});
+    const svg = require('fs').readFileSync(file('architecture.svg'),'utf8');
+    await poster.setContent('<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><title>AI 虚拟制片全链路技术架构</title><style>@page{size:2880px 1984px;margin:0}body{margin:0}svg{width:2880px;height:1984px;display:block}</style>'+svg+'</html>');
+    await poster.evaluate(()=>document.fonts.ready);
+    const overs = await poster.locator('text[data-limit]').evaluateAll(els =>
+      els.filter(n=>n.getComputedTextLength()>Number(n.dataset.limit)).map(n=>n.textContent));
+    assert.deepEqual(overs,[]);
+    await poster.pdf({...opts,path:file('architecture.pdf')});
+    await poster.screenshot({path:file('workflow.png')});
+    console.log('Checked navigation, poster zoom, 4s video, parallax, labels and page spacing.');
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

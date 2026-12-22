@@ -1,6 +1,6 @@
 # 实验索引
 
-[高端电影质感视频生成方案与流程图](../docs/virtual-production/README.md) · [PDF](../docs/virtual-production/workflow.pdf)　五号棚七个子系统的二维逼近、软件接入与车内拍窗外的对照提案。
+[高端电影质感视频生成方案与流程图](../docs/virtual-production/README.md) · [PDF](../docs/virtual-production/workflow.pdf) · [全链路技术总图](../docs/virtual-production/architecture.pdf)　五号棚七个子系统的二维逼近、软件接入与车内拍窗外的对照提案。
 
 [《双索》G12–G15 · 四代碰撞对照与自我否决](2026-12-22-foundry/g15/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/reels/four.mp4)　两台服务器完成 8 条四秒样片。新程序能预测部分跟踪失效，后柱粘连、落顶压溃和旧伤仍未通过。保留 G10，不扩片。
 
