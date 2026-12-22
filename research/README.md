@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》RSI G7 · 从实测失效检索论文并生成部件约束](2026-12-22-foundry/g7/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g7/outputs/comparison.mp4)　同一四秒的重新采样、旧版复现、同步局部慢放和程序变更均可复核。自动评估与匿名审片分别记录。
+
 [《双索》RSI G6 · 让去噪过程记住同一辆车](2026-12-22-foundry/g6/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g6/outputs/comparison.mp4)　四秒同种子对照。记录车轮、后围、车顶和车门的分区记忆如何进入 H3 采样，附碰撞慢放与独立复核。
 
 [《双索》RSI G5 · 从落顶失败到生成接口改写](2026-12-22-foundry/g5/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g5/outputs/comparison.mp4)　新增遮挡与观测可信度条件，交换显卡复跑。两代均未通过联合验收，保留四秒对照与碰撞慢放。

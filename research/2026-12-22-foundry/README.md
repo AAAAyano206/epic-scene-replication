@@ -46,3 +46,6 @@ flowchart TD
 | 实验 | 算法 | 影片 | 结论 |
 | --- | --- | --- | --- |
 | [G6](g6/README.md) | 按结构与载荷分段的时序记忆 | [原速](g6/outputs/memory.mp4) · [慢放](g6/outputs/memory-slow.mp4) · [局部对照](g6/outputs/detail-slow.mp4) | 轮组与旧伤小幅改善，后围失跟，未晋级。 |
+| [G7](g7/README.md) | 从实际诊断检索公开研究，生成同帧结构关系约束 | [原速](g7/outputs/adapt.mp4) · [慢放](g7/outputs/adapt-slow.mp4) · [局部对照](g7/outputs/detail-slow.mp4) | 反馈改变了算法。局部误差受失跟影响，独立盲审无优胜。 |
+
+G6、G7 共 4 次独立采样，产生 3 条不同的四秒视频和 1 条完全复现的对照。4 次完整生成，均从封装异常中恢复。累计 1027 任务秒，交付试验画面 16 秒，联合通过 0 秒。未更改验收标准，未扩片。研究代理负责挑选技术方向和实现接口，脚本能依赖实际反馈生成约束程序及自动提交，持续正向提升尚未得到证明。详见[反馈依赖](g7/evidence/ablation.json)、[同点复核](g7/evidence/common.json)和[运行编排](g7/workflow/README.md)。

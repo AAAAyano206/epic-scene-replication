@@ -1,0 +1,39 @@
+{
+  "video": "0594c6ff2f6326d350b6b0d96e64105e04e1f03584049692831722c1c46e7773",
+  "flow": "cdab40a262eb051a3404668c2b55788728367ee431fa251329d4fcf772951d4d",
+  "guide": "d222cbb94af09763d165c417ba3d3042d28d3952f25c543a86fe1b079014b375",
+  "trigger": "rear_identity_continuity",
+  "sources": [
+    "https://arxiv.org/abs/2403.12002v2"
+  ],
+  "generated": "ca89ab485bd91e227de66d3a17ff5a6e6a599a6964d4b2e9d4459db957b0c052",
+  "state": "9370acddf5d3c6038910a149efc7ecdbe043bcb1e62f9ffe146ad3f81250ea87",
+  "clauses": {
+    "rear_identity_continuity": {
+      "coverage": 0.21053,
+      "expression": "(torch.tanh(2*(0.54053*(actual-consensus)+0.45947*(actual-source)))*.5*(1+.4*spread))",
+      "weight": 0.79301
+    },
+    "roof_contact_readability": {
+      "coverage": 0.35,
+      "expression": "((0.60050*(actual-consensus)+0.39950*(actual-source))*(1+.4*spread))",
+      "weight": 0.75389
+    },
+    "wheel_structure_continuity": {
+      "coverage": 1.0,
+      "expression": "(actual-consensus)",
+      "weight": 0.61426
+    },
+    "old_damage_continuity": {
+      "coverage": 1.0,
+      "expression": "(actual-consensus)",
+      "weight": 0.54298
+    }
+  },
+  "active_by_part": [
+    110,
+    792,
+    360,
+    603
+  ]
+}
