@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》G10 · 四秒翻滚与滑行连续相位](2026-12-22-foundry/g10/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g10/outputs/motion.mp4)　生成片近静止间隔从 8 降至 0，接触与轮组进入视觉复核。第 31–38 帧顶梁与后围仍像揉在一起，未扩片。
+
 [《双索》G9 · 从历史误差学习车身部件权重](2026-12-22-foundry/g9/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g9/outputs/comparison.mp4)　局部失跟风险预测改善，影片后围恢复至 5/19 个有效区间，独立盲审无法分辨，两版都未通过。
 
 [《双索》G8 · H3 注意力层的部件跟踪](2026-12-22-foundry/g8/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g8/outputs/comparison.mp4)　33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。

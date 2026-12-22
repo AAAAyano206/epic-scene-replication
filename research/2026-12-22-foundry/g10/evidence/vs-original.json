@@ -1,0 +1,49 @@
+{
+  "schema": "foundry-comparison-v1",
+  "severity_deltas": [
+    {
+      "code": "light_appearance_distance",
+      "before": 35.84,
+      "after": 34.0,
+      "delta": -1.84,
+      "change": "inconclusive"
+    },
+    {
+      "code": "old_damage_continuity",
+      "before": 32.66,
+      "after": 32.66,
+      "delta": 0.0,
+      "change": "inconclusive"
+    },
+    {
+      "code": "rear_identity_continuity",
+      "before": 81.16,
+      "after": 79.72,
+      "delta": -1.44,
+      "change": "inconclusive"
+    },
+    {
+      "code": "roof_contact_readability",
+      "before": 75.19,
+      "after": 45.31,
+      "delta": -29.88,
+      "change": "improved"
+    },
+    {
+      "code": "wheel_structure_continuity",
+      "before": 47.5,
+      "after": 41.72,
+      "delta": -5.78,
+      "change": "improved"
+    }
+  ],
+  "integrity_regression": false,
+  "candidate_for_visual_review": true,
+  "automatic_pass": false,
+  "reason": "one or more cues improved without a measured regression; visual and physical review remains mandatory",
+  "improved": [
+    "roof_contact_readability",
+    "wheel_structure_continuity"
+  ],
+  "regressed": []
+}

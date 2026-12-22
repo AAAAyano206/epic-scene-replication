@@ -1,0 +1,247 @@
+{
+ "old_guide_repeats": 11,
+ "old_guide_skips": 11,
+ "landing_source_stride": [
+  1.5703774017749978,
+  1.5658296938427299,
+  1.5635400367029462,
+  1.5302144052174427,
+  1.485822713521074,
+  1.4099102398518468,
+  1.2968706423094645
+ ],
+ "max_anchor_shift": {
+  "plate": {
+   "median_change_px": 9.804562339299443,
+   "peak_change_px": 32.17264919288465,
+   "peak_frame": 94
+  },
+  "lamp": {
+   "median_change_px": 11.453936162454152,
+   "peak_change_px": 39.55441937695114,
+   "peak_frame": 94
+  },
+  "hub": {
+   "median_change_px": 6.707318488045557,
+   "peak_change_px": 31.883849622673818,
+   "peak_frame": 91
+  },
+  "sill": {
+   "median_change_px": 7.923210428059893,
+   "peak_change_px": 72.53274087847909,
+   "peak_frame": 36
+  },
+  "lock": {
+   "median_change_px": 10.072518475633181,
+   "peak_change_px": 76.04216045487222,
+   "peak_frame": 77
+  }
+ },
+ "calibration": "same coefficients and 120 Hz ticks, old maps exactly recovered",
+ "flow_sha": "7f34ab9638c9da4b863502085d4668e96ca8c179cb505e996fbc824b0ef9177a",
+ "gates_sha": "9454e261de2d27cddbd42244dcc84238a8c0889086d58abee6a394e48a5f97da",
+ "phase_sha": "8422bbe75b29ef64ed21e7bfe7238fd202b7ed4c30a2659793da2b3630f97ebe",
+ "light": {
+  "file": "final.mp4",
+  "sha": "7d51b5bd49f9a09adcfe0633a557d3a20227b3557205923591fb5866c09035e7",
+  "stream": {
+   "codec_name": "h264",
+   "codec_type": "video",
+   "width": 1344,
+   "height": 624,
+   "avg_frame_rate": "24/1",
+   "duration": "4.000000",
+   "nb_frames": "96"
+  },
+  "static_pairs": [
+   90,
+   91,
+   92,
+   93,
+   94
+  ],
+  "min_mae": 0.11100300162800163,
+  "near_repeat_count": 5,
+  "heavy_stutter_count": 1,
+  "differences_p95": 4.457667883693274,
+  "landing": {
+   "mae": [
+    7,
+    14.74172048293142
+   ],
+   "plate": [
+    5,
+    3.3321471214294434
+   ],
+   "relative": [
+    5,
+    22.78167152404785
+   ]
+  },
+  "slide": {
+   "mae": [
+    19,
+    8.95034595034595
+   ],
+   "plate": [
+    19,
+    4.448391437530518
+   ],
+   "relative": [
+    19,
+    4.8706955909729
+   ]
+  },
+  "end": {
+   "mae": [
+    20,
+    3.0141967226928164
+   ],
+   "plate": [
+    20,
+    1.0356343388557434
+   ],
+   "relative": [
+    20,
+    1.307178556919098
+   ]
+  }
+ },
+ "held": {
+  "file": "held.mp4",
+  "sha": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+  "stream": {
+   "codec_name": "h264",
+   "codec_type": "video",
+   "width": 1344,
+   "height": 624,
+   "avg_frame_rate": "24/1",
+   "duration": "4.000000",
+   "nb_frames": "96"
+  },
+  "static_pairs": [
+   14,
+   46,
+   51,
+   55,
+   59,
+   64,
+   69,
+   74,
+   79,
+   85,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94
+  ],
+  "min_mae": 0.021593279405779407,
+  "near_repeat_count": 16,
+  "heavy_stutter_count": 17,
+  "differences_p95": 9.941990995115994,
+  "landing": {
+   "mae": [
+    7,
+    18.944645559879934
+   ],
+   "plate": [
+    5,
+    13.239530563354492
+   ],
+   "relative": [
+    5,
+    41.412269592285156
+   ]
+  },
+  "slide": {
+   "mae": [
+    19,
+    6.9120175614316235
+   ],
+   "plate": [
+    19,
+    3.1935157775878906
+   ],
+   "relative": [
+    19,
+    2.874558210372925
+   ]
+  },
+  "end": {
+   "mae": [
+    20,
+    2.244599494111213
+   ],
+   "plate": [
+    20,
+    0.7155391275882721
+   ],
+   "relative": [
+    20,
+    0.7459544539451599
+   ]
+  }
+ },
+ "motion": {
+  "file": "motion.mp4",
+  "sha": "e5ce3cfa8325d07a37f09bde27c703972a20377e452fc05448190dfe45c7f2b9",
+  "stream": {
+   "codec_name": "h264",
+   "codec_type": "video",
+   "width": 1344,
+   "height": 624,
+   "avg_frame_rate": "24/1",
+   "duration": "4.000000",
+   "nb_frames": "96"
+  },
+  "static_pairs": [],
+  "min_mae": 2.4799902065527064,
+  "near_repeat_count": 0,
+  "heavy_stutter_count": 1,
+  "differences_p95": 4.049453053456958,
+  "landing": {
+   "mae": [
+    7,
+    16.75471707112332
+   ],
+   "plate": [
+    5,
+    12.74880599975586
+   ],
+   "relative": [
+    5,
+    32.28097915649414
+   ]
+  },
+  "slide": {
+   "mae": [
+    19,
+    6.958967284162597
+   ],
+   "plate": [
+    19,
+    3.179049491882324
+   ],
+   "relative": [
+    19,
+    3.3617873191833496
+   ]
+  },
+  "end": {
+   "mae": [
+    20,
+    4.087575636892042
+   ],
+   "plate": [
+    20,
+    1.5133017897605896
+   ],
+   "relative": [
+    20,
+    2.0150076150894165
+   ]
+  }
+ }
+}

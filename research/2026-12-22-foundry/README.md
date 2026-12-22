@@ -58,3 +58,4 @@ G6、G7 共 4 次独立采样，产生 3 条不同的四秒视频和 1 条完全
 | --- | --- | --- | --- |
 | [G8](g8/README.md) | [原速](g8/outputs/anchor.mp4) · [慢放](g8/outputs/anchor-slow.mp4) | [局部放大](g8/outputs/detail-slow.mp4) · [四路](g8/outputs/comparison.mp4) | 33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。 |
 | [G9](g9/README.md) | [原速](g9/outputs/learned.mp4) · [慢放](g9/outputs/learned-slow.mp4) | [局部放大](g9/outputs/detail-slow.mp4) · [四路](g9/outputs/comparison.mp4) | 局部失跟风险预测改善，影片后围恢复至 5/19 个有效区间，独立盲审无法分辨，两版都未通过。 |
+| [G10](g10/README.md) | [原速](g10/outputs/motion.mp4) · [慢放](g10/outputs/motion-slow.mp4) | [局部放大](g10/outputs/detail-slow.mp4) · [四路](g10/outputs/comparison.mp4) | 生成片近静止间隔从 8 降至 0，接触与轮组进入视觉复核。第 31–38 帧顶梁与后围仍像揉在一起，未扩片。 |
