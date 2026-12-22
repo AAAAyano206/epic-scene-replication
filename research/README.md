@@ -1,5 +1,7 @@
 # 实验索引
 
+[四秒碰撞首轮 · 分开检验车门旧伤和车顶压溃](2026-12-22-stanchion/first/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/first/outputs/comparison.mp4)　同种子四路 H3，分开修改左门与车顶的模型内部特征。提供原速、四倍慢放、同帧切换及局部位移检查。旧伤和落顶未通过联合验收，继续仅验证四秒。
+
 [《双索》Prism · 四秒分层虚拟拍摄](2026-12-22-prism/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-prism/outputs/comparison.mp4)　四组 H3 同镜头对照。加入二维互动光、分层反射、三维受力和旧伤参照。保留对照与慢放，尚未扩片。
 
 [高端电影质感视频生成方案与流程图](../docs/virtual-production/README.md) · [PDF](../docs/virtual-production/workflow.pdf) · [全链路技术总图](../docs/virtual-production/architecture.pdf)　五号棚七个子系统的二维逼近、软件接入与车内拍窗外的对照提案。
