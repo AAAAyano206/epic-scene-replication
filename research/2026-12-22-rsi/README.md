@@ -8,3 +8,4 @@
 | [G1](g1/README.md) | [后围、载荷、旧伤原速](g1/outputs/screen.mp4) · [四倍慢放](g1/outputs/screen-slow.mp4) | 系统选择载荷分支做配对复验，落顶未通过。 |
 | [G1 复验](g1/README.md#复验结果) | [第一对](g1/outputs/pair-0.mp4) · [第二对](g1/outputs/pair-1.mp4) · [第三对](g1/outputs/pair-2.mp4) | 三对均未通过。两对落顶残差改善，侧门误差也增加。 |
 | [G2](g2/README.md) | [两个亮度条件与两种策略](g2/outputs/comparison.mp4) · [慢放](g2/outputs/comparison-slow.mp4) | 程序变了，首选没变。两组逐字节相同，均未通过。 |
+| [G2 补测](g2x/README.md) | [移除共同首选](g2x/outputs/comparison.mp4) · [慢放](g2x/outputs/comparison-slow.mp4) | 两个后备选择确实不同。落顶残差一升一降，均未通过。仅作诊断。 |
