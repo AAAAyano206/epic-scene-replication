@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》Negative · 去掉整车渲染覆盖后，翻滚还在吗？
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/final.mp4) · [制作与验收](research/2026-12-22-negative/README.md)
+
+**仅四秒，未通过联合验收。** 撤掉整车渲染覆盖，重新用 C3 首尾图和 Cosmos 动作引导生成。Light 的车漆和湿路恢复了层次，局部返工压低了蓝紫色反光。倒扣后的车损仍在变。Firm 的轮廓更接近目标，却出现了两个车尾。[四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/slow.mp4) · [引导强度对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/compare.mp4) · [上轮逐层排查](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/layers.mp4)
+
 ## 《双索》Bearing · 压溃反馈、倒扣支撑与摄影动态
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/final.mp4) · [制作与验收](research/2026-12-22-bearing/README.md)
