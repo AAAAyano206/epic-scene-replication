@@ -1,6 +1,6 @@
 # 进展账本
 
-**2026-12-22　[技术路线入门](docs/02-技术路线.md)**　整理四秒碰撞的制作流程、同刻对照和接地复核练习。沿用 [Silverprint 实验结论](research/2026-12-21-silverprint/README.md)，未新增生成任务。
+**2026-12-22　[技术路线入门](docs/02-技术路线.md)**　补齐[技术架构与制作流程](docs/02-技术路线.md#技术架构图)，按导演、渲染、街区、碰撞、生成、合成、图像增强、声画与验收整理实验取舍，保留同刻对照和接地复核练习。沿用 [Silverprint 实验结论](research/2026-12-21-silverprint/README.md)，未新增生成任务。
 
 **2026-12-21　[《双索》四秒碰撞整合试验](research/2026-12-21-silverprint/README.md)**　[物理慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/ground/slow.mp4) · [同刻四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [接地复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4)。侧挤、绊轮、翻滚和倒扣滑行使用同一个物理时钟。十条生成试验和独立审片均保留。未达实拍门槛，不扩片。
 

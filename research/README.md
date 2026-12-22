@@ -1,6 +1,6 @@
 # 实验索引
 
-第一次读实验记录，建议先看[技术路线入门](../docs/02-技术路线.md)，再读[四秒碰撞整合试验](2026-12-21-silverprint/README.md)。各实验的字母编号只在各自报告中有效。
+第一次读实验记录，建议先看[技术路线入门](../docs/02-技术路线.md)，再读[四秒碰撞整合试验](2026-12-21-silverprint/README.md)。可按[技术分工与实验取舍](../docs/02-技术路线.md#4-各项技术的实验与取舍)查阅实现、失败样例和复测条件。各实验的字母编号只在各自报告中有效。
 
 [《双索》四秒碰撞整合试验](2026-12-21-silverprint/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/anchor.mp4)　[物理慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/ground/slow.mp4) · [同刻四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [接地复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4)。侧挤、绊轮、翻滚和倒扣滑行使用同一个物理时钟。十条生成试验和独立审片均保留。未达实拍门槛，不扩片。
 
