@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》G11 · 四代同屏比较与车顶局部控制](2026-12-22-foundry/g11/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g11/reels/four.mp4)　六次 H3 生成中，G10 的连续相位减少停顿。G11 新项落顶区差值与同种子复跑波动接近，未证实持续正向进化。四秒未通过，暂不扩片。
+
 [《双索》G10 · 四秒翻滚与滑行连续相位](2026-12-22-foundry/g10/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g10/outputs/motion.mp4)　生成片近静止间隔从 8 降至 0，接触与轮组进入视觉复核。第 31–38 帧顶梁与后围仍像揉在一起，未扩片。
 
 [《双索》G9 · 从历史误差学习车身部件权重](2026-12-22-foundry/g9/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g9/outputs/comparison.mp4)　局部失跟风险预测改善，影片后围恢复至 5/19 个有效区间，独立盲审无法分辨，两版都未通过。

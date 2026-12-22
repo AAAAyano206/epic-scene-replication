@@ -1,0 +1,26 @@
+{
+  "actual": {
+    "program": "d755e4f6f5c4920f6ef030707375bc4a2372dfeda1879ffce56fb3f5e5ffaaf6",
+    "missing": 0.43333333333333335,
+    "variation": 30.97,
+    "reference_enabled": true,
+    "expression": "(sim-target).clamp(-.45,.45)",
+    "rate": 0.3360566666666667
+  },
+  "perfect_tracking": {
+    "program": "9bb29ad30f957e1ae500dd0f8c0d3dde7acc38362c4e0de2e3fe32b6371936bc",
+    "missing": 0.0,
+    "variation": 30.97,
+    "reference_enabled": true,
+    "expression": "(sim-target).clamp(-.45,.45)",
+    "rate": 0.25
+  },
+  "no_source": {
+    "program": "8a24c960e33db2d55bde0034c098b7825d356b13307f45ca61eb11c5cc8aaafa",
+    "missing": 0.43333333333333335,
+    "variation": 30.97,
+    "reference_enabled": false,
+    "expression": "sim.clamp(min=0.,max=.4)",
+    "rate": 0.3360566666666667
+  }
+}

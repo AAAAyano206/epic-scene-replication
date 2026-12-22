@@ -1,0 +1,128 @@
+{
+  "jobs": {
+    "73ea2689-88d": {
+      "name": "ref8",
+      "stage": "g8",
+      "elapsed": 271,
+      "output": "5985c4fc6580b544dfbcef16643ed29310e767ac6dbf79efeeb8a5bca00bb851",
+      "client": 1
+    },
+    "52b2076a-1f9": {
+      "name": "anchor",
+      "stage": "g8",
+      "elapsed": 272,
+      "output": "6f0f41cf1b971b2ed83a040e5313ff3b8aabcb2da49ce27391b3de4346f72e9c",
+      "client": 1
+    },
+    "df49cfca-fbc": {
+      "name": "learned",
+      "stage": "g9",
+      "elapsed": 243,
+      "output": "a44e60e289c171902afce95585f94ed425edfda809cc99e5ee697639deefc8bf",
+      "client": 1
+    },
+    "e473ef69-7d3": {
+      "name": "motion",
+      "stage": "g10",
+      "elapsed": 268,
+      "output": "b22e9b2efa26968855c23df3eb3e85136bbe32b623e74c6ff3da056ecc673881",
+      "client": 1
+    },
+    "407818df-f46": {
+      "name": "ref11",
+      "stage": "g11",
+      "elapsed": 243,
+      "output": "f213c9d934851e0d8b0eea42d421242978cfe92768d3e0e6aa6d3ada9f521d58",
+      "client": 1
+    },
+    "f8adb84b-4bd": {
+      "name": "evolve",
+      "stage": "g11",
+      "elapsed": 244,
+      "output": "ad741c0204897ea1752090c55bd2d19d153bf0aa5e9cd6644cc51abf42a2bfd2",
+      "client": 1
+    }
+  },
+  "metrics": {
+    "g8": {
+      "guide": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+      "hooks": 33,
+      "severity": {
+        "rear_identity_continuity": 84.15,
+        "roof_contact_readability": 76.28,
+        "wheel_structure_continuity": 47.34,
+        "light_appearance_distance": 36.33,
+        "old_damage_continuity": 32.5
+      }
+    },
+    "g9": {
+      "guide": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+      "hooks": 33,
+      "severity": {
+        "rear_identity_continuity": 81.2,
+        "roof_contact_readability": 75.5,
+        "wheel_structure_continuity": 47.81,
+        "light_appearance_distance": 36.34,
+        "old_damage_continuity": 32.66
+      }
+    },
+    "g10": {
+      "guide": "e5ce3cfa8325d07a37f09bde27c703972a20377e452fc05448190dfe45c7f2b9",
+      "hooks": 0,
+      "severity": {
+        "rear_identity_continuity": 79.72,
+        "roof_contact_readability": 45.31,
+        "wheel_structure_continuity": 41.72,
+        "light_appearance_distance": 34.0,
+        "old_damage_continuity": 32.66
+      }
+    },
+    "g11": {
+      "guide": "471898813edf7df5af4561daebeb5ca6779c17e4565960af6b8fca0212a17c52",
+      "hooks": 33,
+      "severity": {
+        "rear_identity_continuity": 81.51,
+        "roof_contact_readability": 76.28,
+        "wheel_structure_continuity": 47.19,
+        "light_appearance_distance": 36.34,
+        "old_damage_continuity": 33.12
+      }
+    }
+  },
+  "screened": [
+    "g10"
+  ],
+  "task_seconds": 1541,
+  "packaging_errors": 6,
+  "unique_exports": 6,
+  "sampled_seconds": 24,
+  "common": {
+    "count": 142,
+    "total": 434,
+    "median_p90": {
+      "ref8": 1.961905543910629,
+      "anchor": 1.8003748621185973,
+      "learned": 2.280318376746331,
+      "motion": 2.114201217091514,
+      "ref11": 2.367412314952953,
+      "evolve": 1.870587766569437
+    }
+  },
+  "timing": {
+    "visual_window": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "local_term_stamps": [
+      41,
+      44
+    ],
+    "direct_overlap": []
+  }
+}

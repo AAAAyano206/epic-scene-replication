@@ -59,3 +59,8 @@ G6、G7 共 4 次独立采样，产生 3 条不同的四秒视频和 1 条完全
 | [G8](g8/README.md) | [原速](g8/outputs/anchor.mp4) · [慢放](g8/outputs/anchor-slow.mp4) | [局部放大](g8/outputs/detail-slow.mp4) · [四路](g8/outputs/comparison.mp4) | 33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。 |
 | [G9](g9/README.md) | [原速](g9/outputs/learned.mp4) · [慢放](g9/outputs/learned-slow.mp4) | [局部放大](g9/outputs/detail-slow.mp4) · [四路](g9/outputs/comparison.mp4) | 局部失跟风险预测改善，影片后围恢复至 5/19 个有效区间，独立盲审无法分辨，两版都未通过。 |
 | [G10](g10/README.md) | [原速](g10/outputs/motion.mp4) · [慢放](g10/outputs/motion-slow.mp4) | [局部放大](g10/outputs/detail-slow.mp4) · [四路](g10/outputs/comparison.mp4) | 生成片近静止间隔从 8 降至 0，接触与轮组进入视觉复核。第 31–38 帧顶梁与后围仍像揉在一起，未扩片。 |
+| [G11](g11/README.md) | [原速](g11/outputs/evolve.mp4) · [慢放](g11/outputs/evolve-slow.mp4) | [局部放大](g11/outputs/detail-slow.mp4) · [四路](g11/outputs/comparison.mp4) | 六次 H3 生成中，G10 的连续相位减少停顿。G11 新项落顶区差值与同种子复跑波动接近，未证实持续正向进化。四秒未通过，暂不扩片。 |
+
+[四代同屏原速](g11/reels/four.mp4) · [四代碰撞局部慢放](g11/reels/four-slow.mp4) · [单看 G10](g10/outputs/motion.mp4) · [同种子复跑误差](g11/evidence/repeated.json) · [反馈调度源码](g11/workflow/README.md)
+
+G8–G11 合计 6 次真实采样，累计 1,541 任务秒。6 次客户端封装异常都从原任务恢复，得到 6 条独立的四秒输出，共 24 秒，联合通过 0 秒。第一台空闲工位负责 H3、双向光流与算子检查。第二台检查时 8 卡均满载，用其中央处理器编码。实际费用未知。仅 G10 进入视觉复核，未达到实拍要求。保留 G10 的时钟改进，后续需先对准第 31–38 帧的板件失真并验证改动超过复跑波动。没有扩片，没有开展新种子晋级或跨模板复验。

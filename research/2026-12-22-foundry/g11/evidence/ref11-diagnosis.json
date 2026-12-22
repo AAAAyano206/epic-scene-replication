@@ -1,0 +1,867 @@
+{
+  "schema": "foundry-diagnosis-v1",
+  "frozen_revision": "1",
+  "media": {
+    "file": "ref11.mp4",
+    "sha256": "f213c9d934851e0d8b0eea42d421242978cfe92768d3e0e6aa6d3ada9f521d58",
+    "frames": 96,
+    "fps": 24.0,
+    "width": 1344,
+    "height": 624
+  },
+  "reference": {
+    "role": "Light appearance baseline",
+    "sha256": "7d51b5bd49f9a09adcfe0633a557d3a20227b3557205923591fb5866c09035e7"
+  },
+  "overall_severity": 81.6,
+  "disposition": "fail",
+  "ranked_problems": [
+    {
+      "code": "rear_identity_continuity",
+      "object": "rear panel, plate and lamps",
+      "frame_window": [
+        36,
+        55
+      ],
+      "seconds": [
+        1.5,
+        2.292
+      ],
+      "severity": 81.6,
+      "status": "fail",
+      "metrics": {
+        "features": 141,
+        "samples": 5,
+        "expected": 19,
+        "coverage": 0.26316,
+        "endpoint_feature_fraction": 0.26241,
+        "median_p90_residual_px": 12.1043,
+        "max_p90_residual_px": 21.0954,
+        "worst_frames": [
+          41,
+          40,
+          39,
+          37,
+          38
+        ],
+        "series": [
+          {
+            "frame": 37,
+            "retained": 79,
+            "coverage": 0.56028,
+            "p90_residual_px": 10.8783
+          },
+          {
+            "frame": 38,
+            "retained": 48,
+            "coverage": 0.34043,
+            "p90_residual_px": 10.2725
+          },
+          {
+            "frame": 39,
+            "retained": 44,
+            "coverage": 0.31206,
+            "p90_residual_px": 12.1043
+          },
+          {
+            "frame": 40,
+            "retained": 39,
+            "coverage": 0.2766,
+            "p90_residual_px": 19.4967
+          },
+          {
+            "frame": 41,
+            "retained": 37,
+            "coverage": 0.26241,
+            "p90_residual_px": 21.0954
+          }
+        ]
+      },
+      "evidence_scope": "image-space structural continuity cue",
+      "not_proven": "identity, geometry, force, material damage and physical correctness"
+    },
+    {
+      "code": "roof_contact_readability",
+      "object": "roof contact region",
+      "frame_window": [
+        36,
+        56
+      ],
+      "seconds": [
+        1.5,
+        2.333
+      ],
+      "severity": 76.44,
+      "status": "fail",
+      "metrics": {
+        "features": 160,
+        "samples": 7,
+        "expected": 20,
+        "coverage": 0.35,
+        "endpoint_feature_fraction": 0.3125,
+        "median_p90_residual_px": 25.0484,
+        "max_p90_residual_px": 45.5366,
+        "worst_frames": [
+          43,
+          41,
+          42,
+          40,
+          39
+        ],
+        "series": [
+          {
+            "frame": 37,
+            "retained": 122,
+            "coverage": 0.7625,
+            "p90_residual_px": 4.8337
+          },
+          {
+            "frame": 38,
+            "retained": 93,
+            "coverage": 0.58125,
+            "p90_residual_px": 10.261
+          },
+          {
+            "frame": 39,
+            "retained": 88,
+            "coverage": 0.55,
+            "p90_residual_px": 14.6323
+          },
+          {
+            "frame": 40,
+            "retained": 74,
+            "coverage": 0.4625,
+            "p90_residual_px": 25.0484
+          },
+          {
+            "frame": 41,
+            "retained": 71,
+            "coverage": 0.44375,
+            "p90_residual_px": 35.949
+          },
+          {
+            "frame": 42,
+            "retained": 56,
+            "coverage": 0.35,
+            "p90_residual_px": 34.4314
+          },
+          {
+            "frame": 43,
+            "retained": 50,
+            "coverage": 0.3125,
+            "p90_residual_px": 45.5366
+          }
+        ]
+      },
+      "evidence_scope": "trackability around the expected landing",
+      "not_proven": "identity, geometry, force, material damage and physical correctness"
+    },
+    {
+      "code": "wheel_structure_continuity",
+      "object": "visible wheels and underbody",
+      "frame_window": [
+        30,
+        56
+      ],
+      "seconds": [
+        1.25,
+        2.333
+      ],
+      "severity": 47.34,
+      "status": "fail",
+      "metrics": {
+        "features": 160,
+        "samples": 26,
+        "expected": 26,
+        "coverage": 1.0,
+        "endpoint_feature_fraction": 0.30625,
+        "median_p90_residual_px": 87.0988,
+        "max_p90_residual_px": 111.1294,
+        "worst_frames": [
+          46,
+          49,
+          48,
+          47,
+          50
+        ],
+        "series": [
+          {
+            "frame": 31,
+            "retained": 133,
+            "coverage": 0.83125,
+            "p90_residual_px": 10.5397
+          },
+          {
+            "frame": 32,
+            "retained": 131,
+            "coverage": 0.81875,
+            "p90_residual_px": 16.4939
+          },
+          {
+            "frame": 33,
+            "retained": 128,
+            "coverage": 0.8,
+            "p90_residual_px": 25.4256
+          },
+          {
+            "frame": 34,
+            "retained": 128,
+            "coverage": 0.8,
+            "p90_residual_px": 26.5649
+          },
+          {
+            "frame": 35,
+            "retained": 121,
+            "coverage": 0.75625,
+            "p90_residual_px": 44.4694
+          },
+          {
+            "frame": 36,
+            "retained": 120,
+            "coverage": 0.75,
+            "p90_residual_px": 47.6724
+          },
+          {
+            "frame": 37,
+            "retained": 110,
+            "coverage": 0.6875,
+            "p90_residual_px": 53.7311
+          },
+          {
+            "frame": 38,
+            "retained": 102,
+            "coverage": 0.6375,
+            "p90_residual_px": 58.6245
+          },
+          {
+            "frame": 39,
+            "retained": 99,
+            "coverage": 0.61875,
+            "p90_residual_px": 73.2041
+          },
+          {
+            "frame": 40,
+            "retained": 75,
+            "coverage": 0.46875,
+            "p90_residual_px": 81.9247
+          },
+          {
+            "frame": 41,
+            "retained": 74,
+            "coverage": 0.4625,
+            "p90_residual_px": 88.6904
+          },
+          {
+            "frame": 42,
+            "retained": 69,
+            "coverage": 0.43125,
+            "p90_residual_px": 78.0034
+          },
+          {
+            "frame": 43,
+            "retained": 69,
+            "coverage": 0.43125,
+            "p90_residual_px": 85.5072
+          },
+          {
+            "frame": 44,
+            "retained": 51,
+            "coverage": 0.31875,
+            "p90_residual_px": 103.81
+          },
+          {
+            "frame": 45,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 68.3792
+          },
+          {
+            "frame": 46,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 111.1294
+          },
+          {
+            "frame": 47,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 110.3074
+          },
+          {
+            "frame": 48,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 110.5079
+          },
+          {
+            "frame": 49,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 110.7321
+          },
+          {
+            "frame": 50,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 110.2107
+          },
+          {
+            "frame": 51,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 108.4695
+          },
+          {
+            "frame": 52,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 108.7969
+          },
+          {
+            "frame": 53,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 91.734
+          },
+          {
+            "frame": 54,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 93.5255
+          },
+          {
+            "frame": 55,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 94.5627
+          },
+          {
+            "frame": 56,
+            "retained": 49,
+            "coverage": 0.30625,
+            "p90_residual_px": 94.9817
+          }
+        ]
+      },
+      "evidence_scope": "image-space wheel/underbody continuity cue",
+      "not_proven": "identity, geometry, force, material damage and physical correctness"
+    },
+    {
+      "code": "light_appearance_distance",
+      "object": "whole frame appearance",
+      "frame_window": [
+        0,
+        95
+      ],
+      "seconds": [
+        0.0,
+        3.958
+      ],
+      "severity": 36.25,
+      "status": "needs_visual_review",
+      "metrics": {
+        "normalized_feature_distance_median": 0.3552,
+        "normalized_feature_distance_p90": 1.6478,
+        "dimensions": [
+          "lab_l",
+          "lab_a",
+          "lab_b",
+          "lab_l_std",
+          "lab_a_std",
+          "lab_b_std",
+          "edge_rms",
+          "luma_p05",
+          "luma_p95"
+        ],
+        "limitation": "global appearance statistics cannot certify photographic realism"
+      },
+      "evidence_scope": "distance of global colour, contrast, edge and luma distributions from Light",
+      "not_proven": "photographic realism, material correctness or observer preference"
+    },
+    {
+      "code": "old_damage_continuity",
+      "object": "visible side damage",
+      "frame_window": [
+        55,
+        95
+      ],
+      "seconds": [
+        2.292,
+        3.958
+      ],
+      "severity": 32.66,
+      "status": "needs_visual_review",
+      "metrics": {
+        "features": 160,
+        "samples": 40,
+        "expected": 40,
+        "coverage": 1.0,
+        "endpoint_feature_fraction": 0.89375,
+        "median_p90_residual_px": 19.6418,
+        "max_p90_residual_px": 21.2727,
+        "worst_frames": [
+          80,
+          79,
+          78,
+          81,
+          77
+        ],
+        "series": [
+          {
+            "frame": 56,
+            "retained": 160,
+            "coverage": 1.0,
+            "p90_residual_px": 0.2854
+          },
+          {
+            "frame": 57,
+            "retained": 160,
+            "coverage": 1.0,
+            "p90_residual_px": 1.1277
+          },
+          {
+            "frame": 58,
+            "retained": 160,
+            "coverage": 1.0,
+            "p90_residual_px": 1.7593
+          },
+          {
+            "frame": 59,
+            "retained": 160,
+            "coverage": 1.0,
+            "p90_residual_px": 2.707
+          },
+          {
+            "frame": 60,
+            "retained": 160,
+            "coverage": 1.0,
+            "p90_residual_px": 2.6864
+          },
+          {
+            "frame": 61,
+            "retained": 160,
+            "coverage": 1.0,
+            "p90_residual_px": 3.7304
+          },
+          {
+            "frame": 62,
+            "retained": 157,
+            "coverage": 0.98125,
+            "p90_residual_px": 5.9466
+          },
+          {
+            "frame": 63,
+            "retained": 157,
+            "coverage": 0.98125,
+            "p90_residual_px": 7.4623
+          },
+          {
+            "frame": 64,
+            "retained": 156,
+            "coverage": 0.975,
+            "p90_residual_px": 9.3962
+          },
+          {
+            "frame": 65,
+            "retained": 156,
+            "coverage": 0.975,
+            "p90_residual_px": 9.4274
+          },
+          {
+            "frame": 66,
+            "retained": 156,
+            "coverage": 0.975,
+            "p90_residual_px": 11.4255
+          },
+          {
+            "frame": 67,
+            "retained": 156,
+            "coverage": 0.975,
+            "p90_residual_px": 14.8704
+          },
+          {
+            "frame": 68,
+            "retained": 156,
+            "coverage": 0.975,
+            "p90_residual_px": 16.6874
+          },
+          {
+            "frame": 69,
+            "retained": 147,
+            "coverage": 0.91875,
+            "p90_residual_px": 11.717
+          },
+          {
+            "frame": 70,
+            "retained": 147,
+            "coverage": 0.91875,
+            "p90_residual_px": 11.7955
+          },
+          {
+            "frame": 71,
+            "retained": 147,
+            "coverage": 0.91875,
+            "p90_residual_px": 14.3731
+          },
+          {
+            "frame": 72,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 16.7999
+          },
+          {
+            "frame": 73,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 18.2674
+          },
+          {
+            "frame": 74,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 19.2716
+          },
+          {
+            "frame": 75,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 19.5083
+          },
+          {
+            "frame": 76,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 20.3136
+          },
+          {
+            "frame": 77,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 20.8986
+          },
+          {
+            "frame": 78,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 21.0342
+          },
+          {
+            "frame": 79,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 21.1997
+          },
+          {
+            "frame": 80,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 21.2727
+          },
+          {
+            "frame": 81,
+            "retained": 146,
+            "coverage": 0.9125,
+            "p90_residual_px": 21.0213
+          },
+          {
+            "frame": 82,
+            "retained": 144,
+            "coverage": 0.9,
+            "p90_residual_px": 20.2745
+          },
+          {
+            "frame": 83,
+            "retained": 144,
+            "coverage": 0.9,
+            "p90_residual_px": 20.3902
+          },
+          {
+            "frame": 84,
+            "retained": 144,
+            "coverage": 0.9,
+            "p90_residual_px": 20.319
+          },
+          {
+            "frame": 85,
+            "retained": 144,
+            "coverage": 0.9,
+            "p90_residual_px": 20.2967
+          },
+          {
+            "frame": 86,
+            "retained": 144,
+            "coverage": 0.9,
+            "p90_residual_px": 20.1099
+          },
+          {
+            "frame": 87,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.7932
+          },
+          {
+            "frame": 88,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.8167
+          },
+          {
+            "frame": 89,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.8684
+          },
+          {
+            "frame": 90,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.8182
+          },
+          {
+            "frame": 91,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.7855
+          },
+          {
+            "frame": 92,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.7815
+          },
+          {
+            "frame": 93,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.784
+          },
+          {
+            "frame": 94,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.7758
+          },
+          {
+            "frame": 95,
+            "retained": 143,
+            "coverage": 0.89375,
+            "p90_residual_px": 19.7753
+          }
+        ]
+      },
+      "evidence_scope": "image-space persistence cue after separation",
+      "not_proven": "identity, geometry, force, material damage and physical correctness"
+    }
+  ],
+  "integrity": {
+    "exact_duplicate_frames": [],
+    "near_duplicate_frames": [],
+    "severe_blur_frames": [],
+    "exposure_step_frames": [
+      2
+    ],
+    "adjacent_mae_median": 8.82039
+  },
+  "landing_image_cue": {
+    "first_active_frame": 40,
+    "active_frame_count": 16,
+    "max_center_jump_px": 150,
+    "series": [
+      {
+        "frame": 36,
+        "pixels": 9,
+        "center_x": null,
+        "center_y": null
+      },
+      {
+        "frame": 37,
+        "pixels": 0,
+        "center_x": null,
+        "center_y": null
+      },
+      {
+        "frame": 38,
+        "pixels": 0,
+        "center_x": null,
+        "center_y": null
+      },
+      {
+        "frame": 39,
+        "pixels": 0,
+        "center_x": null,
+        "center_y": null
+      },
+      {
+        "frame": 40,
+        "pixels": 744,
+        "center_x": 766,
+        "center_y": 514
+      },
+      {
+        "frame": 41,
+        "pixels": 0,
+        "center_x": null,
+        "center_y": null
+      },
+      {
+        "frame": 42,
+        "pixels": 406,
+        "center_x": 689,
+        "center_y": 532
+      },
+      {
+        "frame": 43,
+        "pixels": 3013,
+        "center_x": 539,
+        "center_y": 540
+      },
+      {
+        "frame": 44,
+        "pixels": 2726,
+        "center_x": 513,
+        "center_y": 527
+      },
+      {
+        "frame": 45,
+        "pixels": 2228,
+        "center_x": 517,
+        "center_y": 529
+      },
+      {
+        "frame": 46,
+        "pixels": 1442,
+        "center_x": 526,
+        "center_y": 524
+      },
+      {
+        "frame": 47,
+        "pixels": 1344,
+        "center_x": 529,
+        "center_y": 524
+      },
+      {
+        "frame": 48,
+        "pixels": 1586,
+        "center_x": 533,
+        "center_y": 529
+      },
+      {
+        "frame": 49,
+        "pixels": 1611,
+        "center_x": 493,
+        "center_y": 524
+      },
+      {
+        "frame": 50,
+        "pixels": 2132,
+        "center_x": 473,
+        "center_y": 522
+      },
+      {
+        "frame": 51,
+        "pixels": 2621,
+        "center_x": 509,
+        "center_y": 531
+      },
+      {
+        "frame": 52,
+        "pixels": 2729,
+        "center_x": 507,
+        "center_y": 530
+      },
+      {
+        "frame": 53,
+        "pixels": 1516,
+        "center_x": 486,
+        "center_y": 524
+      },
+      {
+        "frame": 54,
+        "pixels": 1385,
+        "center_x": 502,
+        "center_y": 518
+      },
+      {
+        "frame": 55,
+        "pixels": 1340,
+        "center_x": 520,
+        "center_y": 514
+      },
+      {
+        "frame": 56,
+        "pixels": 1319,
+        "center_x": 522,
+        "center_y": 514
+      }
+    ],
+    "limitation": "orange pixels are only an image cue and do not establish contact or force"
+  },
+  "appearance_distance_to_light": {
+    "normalized_feature_distance_median": 0.3552,
+    "normalized_feature_distance_p90": 1.6478,
+    "dimensions": [
+      "lab_l",
+      "lab_a",
+      "lab_b",
+      "lab_l_std",
+      "lab_a_std",
+      "lab_b_std",
+      "edge_rms",
+      "luma_p05",
+      "luma_p95"
+    ],
+    "limitation": "global appearance statistics cannot certify photographic realism"
+  },
+  "actionable_feedback": [
+    {
+      "rank": 1,
+      "code": "rear_identity_continuity",
+      "severity": 81.6,
+      "worst_frames": [
+        41,
+        40,
+        39,
+        37,
+        38
+      ],
+      "next_observable": "provide one projected rear structure and keep plate/lamp topology bound to it",
+      "must_hold_fixed": "camera, timing, Light appearance source, evaluator and four-second duration"
+    },
+    {
+      "rank": 2,
+      "code": "roof_contact_readability",
+      "severity": 76.44,
+      "worst_frames": [
+        43,
+        41,
+        42,
+        40,
+        39
+      ],
+      "next_observable": "provide a visible target contact contour and post-load roof shape, including occlusion order",
+      "must_hold_fixed": "camera, timing, Light appearance source, evaluator and four-second duration"
+    },
+    {
+      "rank": 3,
+      "code": "wheel_structure_continuity",
+      "severity": 47.34,
+      "worst_frames": [
+        46,
+        49,
+        48,
+        47,
+        50
+      ],
+      "next_observable": "bind wheel centres, axles and underbody visibility to one projected 3D structure",
+      "must_hold_fixed": "camera, timing, Light appearance source, evaluator and four-second duration"
+    }
+  ],
+  "decision_rule": "coverage loss increases severity; optical flow never certifies semantics or physics",
+  "mandatory_visual_review": [
+    "one vehicle remains one vehicle",
+    "one continuous load-bearing roof contact is visible",
+    "damage changes only under a new local load",
+    "wheel and underbody topology remains coherent",
+    "the result retains Light's photographic appearance"
+  ]
+}
