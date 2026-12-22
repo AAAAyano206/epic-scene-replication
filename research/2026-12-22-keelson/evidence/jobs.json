@@ -1,0 +1,147 @@
+{
+  "identity": {
+    "job": "d6b68ca8-961",
+    "elapsed_seconds": 270,
+    "parameters": {
+      "name": "identity",
+      "guide": true,
+      "clip": "phase.mp4",
+      "map": "identity.npz",
+      "first": 0,
+      "frames": 107,
+      "anchor": 0.96,
+      "early": true,
+      "seed": 9652242,
+      "steps": 14,
+      "key": "hero",
+      "last": "end"
+    },
+    "prompt": "stunt.txt",
+    "prompt_hash": "47a9db239252c05c7c57d042e7d3e56c84e54a65d667987b06e0f67e088bbf43",
+    "channels": [
+      true,
+      false,
+      false
+    ],
+    "steps": 14,
+    "peak_scene_mix": 0,
+    "source_sha256": "be76d266c1205e0c52753e6d082d23c6e82400f5574a9a449626210aa1d1464d",
+    "video_sha256": "dcbc82c4ab17ed3f2bfaedd19119e04136ea95a4a31199857f24d9d81e5642f0"
+  },
+  "touch": {
+    "job": "6cae53b5-b9e",
+    "elapsed_seconds": 246,
+    "parameters": {
+      "name": "touch",
+      "guide": true,
+      "clip": "phase.mp4",
+      "map": "touch.npz",
+      "first": 0,
+      "frames": 107,
+      "anchor": 0.96,
+      "early": true,
+      "seed": 9652242,
+      "steps": 14,
+      "key": "hero",
+      "last": "end"
+    },
+    "prompt": "stunt.txt",
+    "prompt_hash": "47a9db239252c05c7c57d042e7d3e56c84e54a65d667987b06e0f67e088bbf43",
+    "channels": [
+      true,
+      true,
+      false
+    ],
+    "steps": 14,
+    "peak_scene_mix": 0,
+    "source_sha256": "c0f659309963b20df2ebfedb8e3ebf64333ef629d7f7d3e1ebde1e704c10654d",
+    "video_sha256": "03387a5efe61b30969661ed974655e7c83951285ef57738b220a84bbfb7386cf"
+  },
+  "memory": {
+    "job": "c620108f-506",
+    "elapsed_seconds": 261,
+    "parameters": {
+      "name": "memory",
+      "guide": true,
+      "clip": "held.mp4",
+      "map": "memory.npz",
+      "first": 0,
+      "frames": 107,
+      "anchor": 0.96,
+      "early": true,
+      "seed": 9652242,
+      "steps": 14,
+      "key": "hero",
+      "last": "end"
+    },
+    "prompt": "stunt.txt",
+    "prompt_hash": "47a9db239252c05c7c57d042e7d3e56c84e54a65d667987b06e0f67e088bbf43",
+    "channels": [
+      true,
+      true,
+      true
+    ],
+    "steps": 14,
+    "peak_scene_mix": 0,
+    "source_sha256": "bf157046c4785e7e13b7ea716f43767745d203e37a8ef57b21a6a269e6c1034e",
+    "video_sha256": "e0b8a0c60ef36f47b696eea461f5ce533a2b8c06582536a21519938f68f9fff4"
+  },
+  "retake": {
+    "job": "e2169196-07b",
+    "elapsed_seconds": 246,
+    "parameters": {
+      "name": "retake",
+      "guide": true,
+      "clip": "held.mp4",
+      "map": "retake.npz",
+      "first": 0,
+      "frames": 107,
+      "anchor": 0.96,
+      "early": true,
+      "seed": 9652242,
+      "steps": 14,
+      "key": "hero",
+      "last": "end"
+    },
+    "prompt": "timing.txt",
+    "prompt_hash": "52fa97d4db4ccfa2e5aa8aa4cb54069e2aa3ec7c4990e54162db3d8d11688f5f",
+    "channels": [
+      true,
+      true,
+      true
+    ],
+    "steps": 14,
+    "peak_scene_mix": 0.0,
+    "source_sha256": "391dc19e1a2ed7f97a6a9fe57c51c247fdbb2d4204111a28b99981634aa6393c",
+    "video_sha256": "fee3b3944447975aca8b7f3edeab786a38477fc857cff027848594b7f1686489"
+  },
+  "coherent": {
+    "job": "78f5a1de-ded",
+    "elapsed_seconds": 245,
+    "parameters": {
+      "name": "coherent",
+      "guide": true,
+      "clip": "held.mp4",
+      "map": "coherent.npz",
+      "first": 0,
+      "frames": 107,
+      "anchor": 0.96,
+      "early": true,
+      "seed": 9652242,
+      "steps": 14,
+      "key": "hero",
+      "last": "end"
+    },
+    "prompt": "timing.txt",
+    "prompt_hash": "52fa97d4db4ccfa2e5aa8aa4cb54069e2aa3ec7c4990e54162db3d8d11688f5f",
+    "channels": [
+      true,
+      true,
+      true
+    ],
+    "steps": 14,
+    "peak_scene_mix": 0.98,
+    "source_sha256": "596391bc9211c9ec4fabae21c8a77d8b30e17b0605674a5dfcfbb2023c331062",
+    "video_sha256": "c629121cdc83e1c1cf453e011f9a1a897bc012dddf4cdba11f3c8241ec60238a"
+  }
+}

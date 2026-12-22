@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## 《双索》Keelson · 身份、接地和车损历史分开控制
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/final.mp4) · [制作与验收](research/2026-12-22-keelson/README.md)
+
+同一四秒镜头在两张 RTX 5090 上完成五轮生成与光流复核。第五轮保留 Light 的湿路和车漆质感，翻转时没有再多出一个车尾。首次落顶的压溃和车牌形状仍不可信，暂停扩片。[四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/slow.mp4) · [Light 与后三轮对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/compare.mp4) · [120 Hz 结构回放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/structure-5x.mp4)
+
 ## 《双索》Negative · 去掉整车渲染覆盖后，翻滚还在吗？
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/final.mp4) · [制作与验收](research/2026-12-22-negative/README.md)

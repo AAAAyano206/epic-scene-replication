@@ -1,0 +1,61 @@
+{
+  "schema": "keelson-contact-damage-state-v1",
+  "frames": 480,
+  "fps": 120.0,
+  "measurement": {
+    "roof_gap_m": "minimum final top-paint world z from Refit contact-final.tsv",
+    "roof_deformation_m": "maximum local top-paint vertex displacement from tick 176",
+    "side_deformation_m": "maximum local left-door vertex displacement from tick 0",
+    "speed_m_s": "central finite difference of XY position at 120 Hz",
+    "roof_active": "roof_gap_m <= 0.0067; proximity proxy, not force"
+  },
+  "control_derivation": {
+    "vehicle_identity": "police-taurus-01 for all 480 ticks",
+    "side_history": "running maximum, frozen after tick 81",
+    "roof_history": "running maximum only on active ticks, frozen after tick 233",
+    "warning": "control.csv is a generation constraint, not a physical measurement"
+  },
+  "events": {
+    "first_side_deformation_over_1mm_tick": 72,
+    "side_settled_tick": 81,
+    "first_roof_active_tick": 198,
+    "last_local_refit_tick": 233,
+    "rejoin_tick": 234
+  },
+  "checks": {
+    "side_deformation_range_after_tick_81_m": 0.0,
+    "lower_rear_deformation_range_after_tick_81_m": 0.0,
+    "roof_deformation_range_from_tick_234_m": 0.0058944820000000064,
+    "roof_deformation_jump_at_rejoin_tick_234_m": 0.014612749000000008,
+    "response_index_changes_after_tick_233": 60,
+    "last_speed_m_s": 2.958986641155924
+  },
+  "sources": {
+    "surface": {
+      "path": ".runtime/bearing-refit/buckle-feedback.npz",
+      "sha256": "83d5a11570bdb0967a8b1820c3d116e827a66cd5e3ab9cc870d52187bf342d8c"
+    },
+    "structure": {
+      "path": ".runtime/bearing-refit/structure-feedback.npz",
+      "sha256": "f032d0e358362d20ffc49d5a039bd012d18d92939b220e6faaf01c6d89ef15e0"
+    },
+    "motion": {
+      "path": "research/2026-12-22-bearing/refit/motion.npz",
+      "sha256": "2062c5260a8b4a4a25c348c3ba56bd08cf4340cf71f4e0208476951cf234bab6"
+    },
+    "contact": {
+      "path": "research/2026-12-22-bearing/refit/contact-final.tsv",
+      "sha256": "c08be98fff07465acd279c258e2c09a5d34fed70bb0afe1fa46f1b506951f8aa"
+    },
+    "abrasion": {
+      "path": "research/2026-12-22-bearing/evidence/abrasion-refit.tsv",
+      "sha256": "60108eb40a43b76840a6ffd8e2b3392cb7a93fb691e15ae0625a62848b3c18fc"
+    }
+  },
+  "limits": [
+    "surface displacement comes from the reduced-order Taurus renderer",
+    "roof active is a clearance threshold and does not measure contact force",
+    "contact x/y/z is the abrasion pass near-minimum roof patch proxy",
+    "lower rear is a coordinate mask, not a semantic panel annotation"
+  ]
+}

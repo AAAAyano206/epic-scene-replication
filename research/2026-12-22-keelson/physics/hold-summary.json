@@ -1,0 +1,56 @@
+{
+  "schema": "keelson-damage-hold-replay-v1",
+  "frames": 480,
+  "fps": 120.0,
+  "hold_tick": 233,
+  "hold_from_tick": 234,
+  "frozen": [
+    "surface lattice",
+    "structure state",
+    "crush",
+    "damage"
+  ],
+  "preserved": [
+    "XY position",
+    "rotation",
+    "wheel spin",
+    "wear",
+    "speed timeline"
+  ],
+  "vertical_approximation": "one-sided vertical support raises the held shell only when its roof would cross the 1.5 mm road clearance; it does not solve a new force impulse",
+  "checks": {
+    "raw_minimum_roof_gap_from_tick_234_m": -0.014705766,
+    "corrected_minimum_roof_gap_from_tick_234_m": 0.0015,
+    "maximum_support_z_m": 0.016205766,
+    "support_active_ticks": 246,
+    "roof_surface_range_from_tick_234_m": 0.0,
+    "left_door_surface_range_from_tick_234_m": 0.0,
+    "lower_rear_surface_range_from_tick_234_m": 0.0,
+    "wheel_spin_change_from_tick_234_rad": 19.080078125,
+    "last_speed_m_s": 2.958986641155924
+  },
+  "inputs": {
+    "surface": {
+      "path": ".runtime/bearing-refit/buckle-feedback.npz",
+      "sha256": "83d5a11570bdb0967a8b1820c3d116e827a66cd5e3ab9cc870d52187bf342d8c"
+    },
+    "structure": {
+      "path": ".runtime/bearing-refit/structure-feedback.npz",
+      "sha256": "f032d0e358362d20ffc49d5a039bd012d18d92939b220e6faaf01c6d89ef15e0"
+    },
+    "motion": {
+      "path": "research/2026-12-22-bearing/refit/motion.npz",
+      "sha256": "2062c5260a8b4a4a25c348c3ba56bd08cf4340cf71f4e0208476951cf234bab6"
+    },
+    "replay": {
+      "path": "research/2026-12-22-keelson/physics/hold-input.npz",
+      "sha256": "63f46b1b772ba2052bf0f90c7c4f69c88bbf5808310dc2faaf71ce0acc120158"
+    }
+  },
+  "limits": [
+    "the hold begins after an existing reduced-order solution and does not recompute impact forces",
+    "vertical support is kinematic and one-sided; it can prevent penetration but cannot create bounce",
+    "contact center is the median of roof vertices within 4 mm of the lowest point",
+    "the lower rear check is a coordinate mask, not a semantic part label"
+  ]
+}
