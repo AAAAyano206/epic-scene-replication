@@ -1,0 +1,100 @@
+{
+  "schema": "rsi-g0-judge-v1",
+  "reports": [
+    {
+      "name": "light",
+      "sha256": "7d51b5bd49f9a09adcfe0633a557d3a20227b3557205923591fb5866c09035e7",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "identity",
+      "sha256": "dcbc82c4ab17ed3f2bfaedd19119e04136ea95a4a31199857f24d9d81e5642f0",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "touch",
+      "sha256": "03387a5efe61b30969661ed974655e7c83951285ef57738b220a84bbfb7386cf",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "memory",
+      "sha256": "e0b8a0c60ef36f47b696eea461f5ce533a2b8c06582536a21519938f68f9fff4",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "retake",
+      "sha256": "fee3b3944447975aca8b7f3edeab786a38477fc857cff027848594b7f1686489",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "coherent",
+      "sha256": "c629121cdc83e1c1cf453e011f9a1a897bc012dddf4cdba11f3c8241ec60238a",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "fault-duplicate",
+      "sha256": "1325f237c936d16494c6ec1c762626c46303289d74d304e96ee6b4bef33ac3d2",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "fault-blur",
+      "sha256": "19316f788644e3b4eed95cbbde0a06ac44e4eb6c689a0daf40e935b5a26fc5a1",
+      "machine_disposition": "fail",
+      "hard_failures": [
+        "severe_local_or_global_blur"
+      ]
+    },
+    {
+      "name": "fault-exposure",
+      "sha256": "83147f520e856b09052d207d3ddea55063bbf6457859ccb518c31e039d3946e2",
+      "machine_disposition": "fail",
+      "hard_failures": [
+        "exposure_and_motion_discontinuity"
+      ]
+    },
+    {
+      "name": "fault-rear-jump",
+      "sha256": "667a5d965291a8b577c5bb6c2707363f29be8e8c947ff14aa6109f68196b1e0b",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "fault-damage-creep",
+      "sha256": "1832ab2826bdd676428f457a244c62f1611aa4c1beaa30662e7371ca9889f8e0",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "fault-early-spark",
+      "sha256": "bb95545ae2167577e1cb16a8f9455d2b1df350f0d9099dba8ef5c5abd0d1660b",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "control-exposure-ramp",
+      "sha256": "7a4709521e862618e5488dc79e53fc0d67ddb227deae8e65e6b62994b401e4e3",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "control-reencode",
+      "sha256": "fa57c27604085e0eb063b9966adc34b9eaa6f3ef7c0a0ca60ae940526c0b00d9",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    },
+    {
+      "name": "control-roundtrip",
+      "sha256": "365cce30872889e8e572bd29c8d05d27189c6ff13bf60cfcd3cd5117cf85d282",
+      "machine_disposition": "needs_visual_review",
+      "hard_failures": []
+    }
+  ],
+  "limitation": "machine checks do not pass semantic identity, contact load, damage history or realism"
+}

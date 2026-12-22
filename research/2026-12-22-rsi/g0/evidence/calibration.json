@@ -1,0 +1,18 @@
+{
+  "schema": "rsi-g0-calibration-v1",
+  "checks": {
+    "duplicate_detected": true,
+    "blur_detected": true,
+    "exposure_detected": true,
+    "reencode_not_hard_failed": true,
+    "smooth_exposure_not_hard_failed": true
+  },
+  "passed": true,
+  "known_limits": {
+    "fault-rear-jump": "retained as visual calibration; generic temporal flags do not prove object identity",
+    "fault-damage-creep": "retained as visual calibration; a car-coordinate damage tracker is required",
+    "fault-early-spark": "orange-pixel timing is evidence only and cannot prove physical contact",
+    "historical-double-tail": "requires blind semantic review; not claimed as machine-detected",
+    "historical-roof-landing": "requires blind semantic review; not claimed as machine-detected"
+  }
+}
