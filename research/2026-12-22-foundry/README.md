@@ -49,3 +49,11 @@ flowchart TD
 | [G7](g7/README.md) | 从实际诊断检索公开研究，生成同帧结构关系约束 | [原速](g7/outputs/adapt.mp4) · [慢放](g7/outputs/adapt-slow.mp4) · [局部对照](g7/outputs/detail-slow.mp4) | 反馈改变了算法。局部误差受失跟影响，独立盲审无优胜。 |
 
 G6、G7 共 4 次独立采样，产生 3 条不同的四秒视频和 1 条完全复现的对照。4 次完整生成，均从封装异常中恢复。累计 1027 任务秒，交付试验画面 16 秒，联合通过 0 秒。未更改验收标准，未扩片。研究代理负责挑选技术方向和实现接口，脚本能依赖实际反馈生成约束程序及自动提交，持续正向提升尚未得到证明。详见[反馈依赖](g7/evidence/ablation.json)、[同点复核](g7/evidence/common.json)和[运行编排](g7/workflow/README.md)。
+
+## 注意力内部更新与连续运动参考
+
+[统一实验条件与流程图](g8/protocol.md) · [冻结的验收和停止条件](g8/plan.md)
+
+| 实验 | 原速与慢放 | 同刻对照 | 结果 |
+| --- | --- | --- | --- |
+| [G8](g8/README.md) | [原速](g8/outputs/anchor.mp4) · [慢放](g8/outputs/anchor-slow.mp4) | [局部放大](g8/outputs/detail-slow.mp4) · [四路](g8/outputs/comparison.mp4) | 33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。 |

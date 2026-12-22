@@ -1,5 +1,7 @@
 # 实验索引
 
+[《双索》G8 · H3 注意力层的部件跟踪](2026-12-22-foundry/g8/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g8/outputs/comparison.mp4)　33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。
+
 [《双索》RSI G7 · 从实测失效检索论文并生成部件约束](2026-12-22-foundry/g7/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g7/outputs/comparison.mp4)　同一四秒的重新采样、旧版复现、同步局部慢放和程序变更均可复核。自动评估与匿名审片分别记录。
 
 [《双索》RSI G6 · 让去噪过程记住同一辆车](2026-12-22-foundry/g6/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g6/outputs/comparison.mp4)　四秒同种子对照。记录车轮、后围、车顶和车门的分区记忆如何进入 H3 采样，附碰撞慢放与独立复核。

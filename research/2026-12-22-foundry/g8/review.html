@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双索 · 四秒审片</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1115;color:#dbe2e5;margin:0;font:15px system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:18px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}h1{font-size:23px;margin:0}small{color:#9bafbb}video{display:block;margin:10px auto 14px;max-height:67vh;width:100%;background:#040608;border-radius:5px}button,select{background:#202c33;color:#deedf2;border:1px solid #324249;border-radius:5px;padding:9px 13px;font:inherit;cursor:pointer}button:hover,button:focus,select:focus{border-color:#efb755}input{accent-color:#ffbe5f;flex:1;min-width:130px}output{font:600 15px monospace;color:#ffc56c}nav{margin:14px 0}p{line-height:1.8;color:#bdcbd1}strong{color:#e7ecee}#play{color:#0d1115;background:#ffc56c}a{color:#9ccef8}
+</style><main><header><h1>双索　<small>四秒碰撞 / 逐帧审片</small></h1><select aria-label="镜头" id="clip"></select></header>
+<video id="film" muted playsinline preload="auto"></video>
+<div class="line"><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><input aria-label="画格" type="range" min="0" max="95" step="1" id="frame" value="0"><output id="time"></output></div>
+<nav id="jump"></nav><p id="note"></p>
+<small>四秒 / 96 帧　·　左右键逐帧　·　空格播放　·　改换片源保留同一帧序号　·　慢放只改变播放时长</small></main>
+<script>
+const el=id=>document.getElementById(id),f=el('film'),menu=el('clip'),r=el('frame')
+const sources=[['detail-slow','碰撞放大 · ¼ 速'],['comparison','四路同步 · 原速'],['comparison-slow','四路同步 · ¼ 速'],['anchor','候选 · 原速'],['anchor-slow','候选 · ¼ 速'],['ref8','父版 · 原速']]
+sources.forEach(([a,b])=>menu.add(new Option('G8　'+b,a)))
+let fps=6, handle=0
+const idx=()=>Math.max(0,Math.min(95,Math.floor(f.currentTime*fps+.00001)))
+function label(n){r.value=n;el('time').textContent='F'+String(n).padStart(2,'0')+' / 95　'+(n/24).toFixed(3)+' s'
+el('note').textContent=n<17?'侧挤与绊轮。观察金库与左门首次接触，以及近侧车轮和分隔墩之间的关系。':n<38?'车身受力翻转。已损坏的车门有没有在离开金库后继续皱缩？后围、轮胎和底盘能否连续辨认？':n<56?'车顶落地。对照车牌四角与尾灯，留意车顶接地、压溃、沉降和反弹能否按顺序看清。火花只能提示接触。':'倒扣滑行。核对后围与车轮身份、旧伤是否重置、车体与车道线的相对速度是否自然。'}
+function seek(n){f.pause();n=Math.max(0,Math.min(95,n));f.currentTime=(n+.1)/fps;label(n)}
+function change(){let n=+r.value;f.pause();fps=menu.value.endsWith('slow')?6:24;f.onloadedmetadata=()=>seek(n);f.src='outputs/'+menu.value+'.mp4'}
+menu.onchange=change;r.oninput=()=>seek(+r.value);el('prev').onclick=()=>seek(+r.value-1);el('next').onclick=()=>seek(+r.value+1)
+function tick(){if(f.paused)return;label(idx());handle=requestAnimationFrame(tick)}
+f.onplaying=()=>{el('play').textContent='暂停';tick()};f.onpause=()=>{cancelAnimationFrame(handle);el('play').textContent='播放'}
+el('play').onclick=()=>{if(!f.paused)return f.pause();if(idx()===95)f.currentTime=0;f.play()}
+for(const [a,n] of [['侧挤',10],['绊轮',17],['翻转',31],['尾牌',38],['落顶',43],['压溃',48],['倒滑',66],['末段',88]]){let b=document.createElement('button');b.textContent=a+' · '+n;b.onclick=()=>seek(n);el('jump').append(b)}
+document.addEventListener('keydown',e=>{if(e.target===menu)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(+r.value+(e.key==='ArrowLeft'?-1:1))}if(e.code==='Space'){e.preventDefault();el('play').click()}})
+label(0);change()
+</script></html>
