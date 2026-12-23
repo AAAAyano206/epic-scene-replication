@@ -10,7 +10,7 @@ OUT = HERE / "outputs"
 selected = json.loads((HERE / "evidence/audit.json").read_text())["selected"]
 for suffix in ("", "-120", "-slow"):
     shutil.copyfile(OUT / f"{selected}{suffix}.mp4", OUT / f"light{suffix}.mp4")
-for suffix, fps in (("", 24), ("-slow", 6)):
+for suffix, fps in (("", 24), ("-slow", 30)):
     sp.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(OUT / f"neutral{suffix}.mp4"),
             "-i", str(OUT / f"light{suffix}.mp4"), "-filter_complex",
             "[0:v][1:v]hstack=inputs=2[v]", "-map", "[v]", "-r", str(fps), "-threads", "3",
