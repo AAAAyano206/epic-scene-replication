@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G43 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [运动与结构分离对照](2026-12-23-forge/g43-motion/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g43-motion/outputs/paired-0-slow.mp4)　翻滚误差下降，滑行退步，底盘结构投影降至 0.0896。六条未过。
+**Forge G44 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [实拍材质监督与 H3 对照](2026-12-23-forge/g44-surface/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g44-surface/outputs/paired-0-slow.mp4)　三维条件的轮胎改善未传到生成片，落顶误差降至 4.86 像素，结构投影退至 0.0658。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
