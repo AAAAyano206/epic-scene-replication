@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G26 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [实拍材质五屏对照](2026-12-23-forge/g26-material/outputs/final-compare.mp4) · [慢放](2026-12-23-forge/g26-material/outputs/final-compare-slow.mp4)　同编码基线下，轮胎归中误差 3.97 → 2.99。最差帧轮廓退步，未过。
+**Forge G30 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [顶柱与空路面错位对照](2026-12-23-forge/g30-local/outputs/three-way.mp4) · [慢放](2026-12-23-forge/g30-local/outputs/three-way-slow.mp4)　第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

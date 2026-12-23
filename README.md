@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G26 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [实拍材质五屏对照](research/2026-12-23-forge/g26-material/outputs/final-compare.mp4) · [慢放](research/2026-12-23-forge/g26-material/outputs/final-compare-slow.mp4)　同编码基线下，轮胎归中误差 3.97 → 2.99。最差帧轮廓退步，未过。
+**Forge G30 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [顶柱与空路面错位对照](research/2026-12-23-forge/g30-local/outputs/three-way.mp4) · [慢放](research/2026-12-23-forge/g30-local/outputs/three-way-slow.mp4)　第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 
