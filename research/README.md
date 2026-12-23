@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G32 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型因果校准](2026-12-23-forge/g32-causal/outputs/compare.mp4) · [慢放](2026-12-23-forge/g32-causal/outputs/compare-slow.mp4)　首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。
+**Forge G31 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [光照与材质分解](2026-12-23-forge/g31-light/outputs/compare.mp4) · [慢放](2026-12-23-forge/g31-light/outputs/compare-slow.mp4)　同编码基线 10.959，候选 10.978。只改材质没有消除建模感，未采用。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

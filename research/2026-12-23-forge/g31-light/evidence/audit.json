@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "name": "neutral",
+    "mean_centered_error": 10.959016586538464,
+    "parts": [
+      {
+        "material": 1,
+        "centered_error": 1.670215384615384,
+        "pixels": 473179
+      },
+      {
+        "material": 2,
+        "centered_error": 13.855446153846154,
+        "pixels": 22016
+      },
+      {
+        "material": 3,
+        "centered_error": 5.750438461538461,
+        "pixels": 63508
+      },
+      {
+        "material": 4,
+        "centered_error": 22.559966346153857,
+        "pixels": 33220
+      }
+    ],
+    "background_mae": 0.0,
+    "boundary_mae": 0.0,
+    "temporal_delta_p95": 0.0
+  },
+  "previous_g26_metric": {
+    "mean_centered_error": 12.106001658653845,
+    "edge_max": 1.399993896484375
+  },
+  "candidates": [
+    {
+      "name": "light-a",
+      "mean_centered_error": 10.977765384615394,
+      "parts": [
+        {
+          "material": 1,
+          "centered_error": 1.670215384615384,
+          "pixels": 473179
+        },
+        {
+          "material": 2,
+          "centered_error": 13.9016,
+          "pixels": 22016
+        },
+        {
+          "material": 3,
+          "centered_error": 5.750438461538461,
+          "pixels": 63508
+        },
+        {
+          "material": 4,
+          "centered_error": 22.58880769230773,
+          "pixels": 33220
+        }
+      ],
+      "background_mae": 0.1143011053463458,
+      "boundary_mae": 0.5830078709983939,
+      "temporal_delta_p95": 0.538873153924942
+    },
+    {
+      "name": "light-b",
+      "mean_centered_error": 10.980851923076923,
+      "parts": [
+        {
+          "material": 1,
+          "centered_error": 1.6855999999999995,
+          "pixels": 473179
+        },
+        {
+          "material": 2,
+          "centered_error": 13.9016,
+          "pixels": 22016
+        },
+        {
+          "material": 3,
+          "centered_error": 5.781207692307691,
+          "pixels": 63508
+        },
+        {
+          "material": 4,
+          "centered_error": 22.555000000000003,
+          "pixels": 33220
+        }
+      ],
+      "background_mae": 0.2295186889469974,
+      "boundary_mae": 1.2003764036971736,
+      "temporal_delta_p95": 0.6128060817718506
+    }
+  ],
+  "selected": "light-a",
+  "eligible": [
+    "light-a"
+  ],
+  "accepted": false
+}

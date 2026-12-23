@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G32 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型因果校准](research/2026-12-23-forge/g32-causal/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g32-causal/outputs/compare-slow.mp4)　首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。
+**Forge G31 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [光照与材质分解](research/2026-12-23-forge/g31-light/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g31-light/outputs/compare-slow.mp4)　同编码基线 10.959，候选 10.978。只改材质没有消除建模感，未采用。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

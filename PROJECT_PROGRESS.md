@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G32 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型因果校准](research/2026-12-23-forge/g32-causal/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g32-causal/outputs/compare-slow.mp4)　首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。
+**Forge G31 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [光照与材质分解](research/2026-12-23-forge/g31-light/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g31-light/outputs/compare-slow.mp4)　同编码基线 10.959，候选 10.978。只改材质没有消除建模感，未采用。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
