@@ -1,0 +1,178 @@
+{
+  "question": "Does a roof-only structural change feed back into the full police-car trajectory?",
+  "method": "full Sheave scene replay; roof restorative force scaled from the substep after first roof/road contact; door and pre-contact integration unchanged",
+  "summaries": {
+    "0.9": {
+      "rest_lengths": [
+        9.2,
+        9.2
+      ],
+      "pulse": 0,
+      "side": [
+        12.0,
+        15.2
+      ],
+      "trip": [
+        13.2,
+        28.2
+      ],
+      "roof": [
+        39.6,
+        95.8
+      ],
+      "roll": [
+        26.9,
+        57.4,
+        75.5,
+        102.1,
+        132.7,
+        164.1,
+        185.3,
+        184.1
+      ],
+      "door_mm": 198.6,
+      "roof_mm": [
+        113.1,
+        11.1,
+        125.0,
+        15.3
+      ],
+      "gap": [
+        2.76,
+        5.7,
+        10.45,
+        22.35
+      ],
+      "speed": [
+        17.4,
+        15.51,
+        12.64,
+        4.95
+      ],
+      "end_z": 0.662
+    },
+    "1.0": {
+      "rest_lengths": [
+        9.2,
+        9.2
+      ],
+      "pulse": 0,
+      "side": [
+        12.0,
+        15.2
+      ],
+      "trip": [
+        13.2,
+        28.2
+      ],
+      "roof": [
+        39.6,
+        95.8
+      ],
+      "roll": [
+        26.9,
+        57.4,
+        75.5,
+        102.1,
+        132.7,
+        164.4,
+        185.9,
+        184.1
+      ],
+      "door_mm": 198.6,
+      "roof_mm": [
+        112.6,
+        10.4,
+        119.7,
+        13.5
+      ],
+      "gap": [
+        2.76,
+        5.7,
+        10.46,
+        22.37
+      ],
+      "speed": [
+        17.4,
+        15.51,
+        12.64,
+        4.96
+      ],
+      "end_z": 0.663
+    },
+    "1.1": {
+      "rest_lengths": [
+        9.2,
+        9.2
+      ],
+      "pulse": 0,
+      "side": [
+        12.0,
+        15.2
+      ],
+      "trip": [
+        13.2,
+        28.2
+      ],
+      "roof": [
+        39.6,
+        95.8
+      ],
+      "roll": [
+        26.9,
+        57.4,
+        75.5,
+        102.1,
+        132.8,
+        164.6,
+        186.0,
+        183.8
+      ],
+      "door_mm": 198.6,
+      "roof_mm": [
+        110.2,
+        5.1,
+        108.6,
+        15.0
+      ],
+      "gap": [
+        2.76,
+        5.71,
+        10.48,
+        22.39
+      ],
+      "speed": [
+        17.4,
+        15.51,
+        12.58,
+        4.98
+      ],
+      "end_z": 0.667
+    }
+  },
+  "comparisons_to_100": {
+    "0.9": {
+      "max_position_delta_before_tick_190_m": 0.0,
+      "max_position_delta_after_tick_190_m": 0.022036280437897696,
+      "end_position_delta_m": 0.017600169411167616,
+      "max_roll_delta_after_tick_190_deg": 1.0248232157488046,
+      "end_roll_delta_deg": -0.009253088776453783,
+      "max_plastic_roof_delta_mm": 23.436927001897644,
+      "end_speed_m_per_s": 4.785316139384539,
+      "door_end_mm": 198.60763735726644,
+      "door_peak_to_peak_after_tick_120_mm": 0.0
+    },
+    "1.1": {
+      "max_position_delta_before_tick_190_m": 0.0,
+      "max_position_delta_after_tick_190_m": 0.03282008358267018,
+      "end_position_delta_m": 0.03217141696476001,
+      "max_roll_delta_after_tick_190_deg": 1.3249302139140289,
+      "end_roll_delta_deg": -0.27696283906969305,
+      "max_plastic_roof_delta_mm": 18.79245124972573,
+      "end_speed_m_per_s": 4.758247713758704,
+      "door_end_mm": 198.60763735726644,
+      "door_peak_to_peak_after_tick_120_mm": 0.0
+    }
+  },
+  "decision": "feedback exists if post-impact pose changes exceed pre-impact numerical variation; neither perturbation is a calibrated material candidate"
+}

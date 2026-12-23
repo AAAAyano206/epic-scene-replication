@@ -1,0 +1,39 @@
+{
+  "result": "Cosmos3-Nano-Sim-Transfer failure control: object ID plane submitted as depth",
+  "frames": 120,
+  "fps": 30,
+  "duration_s": 4,
+  "unique_decoded_frames": 120,
+  "visible_boundary_edge_coverage_mean": 0.963293,
+  "visible_boundary_edge_coverage_min": 0.910979,
+  "mean_adjacent_gray_change": 5.676143,
+  "max_adjacent_gray_change": 11.880452,
+  "limitations": [
+    "W1 selected object ID channel 0 instead of camera-depth channel 2; this is not a valid depth experiment",
+    "boundary coverage measures image edges near projected visible geometry, not identity or damage correctness",
+    "background depth is an analytic road/horizon prior, not a measured street reconstruction",
+    "single seed and single camera; no cross-template claim"
+  ],
+  "files": {
+    "compare.mp4": {
+      "bytes": 2833806,
+      "sha256": "e6735accedbe72e6c5358f85e87ea9d263a8e104b03246e30c840f1302a8363b"
+    },
+    "world-slow.mp4": {
+      "bytes": 2215523,
+      "sha256": "f8344a512d3f10a40a1ec58f48e2da39ee850601bbcdec611d45b6364299d6c2"
+    },
+    "compare-slow.mp4": {
+      "bytes": 4774191,
+      "sha256": "f816848b3aaae1291760af46cd63252d7107bdf13da4b9b239959caee85a97a1"
+    },
+    "physical-30.mp4": {
+      "bytes": 1850539,
+      "sha256": "209c82dfb25d99f94d71f28ded9ab9221fdcf794b376de1e9454a4a51ce9750c"
+    },
+    "world.mp4": {
+      "bytes": 1616952,
+      "sha256": "653f5dac01bdde7f1caaacb7cb242cbc27b1247f3d1c9c9c03b010d896cf8888"
+    }
+  }
+}

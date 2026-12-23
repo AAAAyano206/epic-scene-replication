@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G17 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [神经材质慢放](research/2026-12-23-forge/neural/outputs/material-slow.mp4)　训练改善了颜色误差，车顶代理在子步峰值下退步，暂不扩片。
+**Forge G18 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [动态高斯与神经材质慢放](research/2026-12-23-forge/joint/joint-slow.mp4)　顶柱反馈影响整车运动。Cosmos 首次输入误用了对象编号，保留为失败样本。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

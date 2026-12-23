@@ -19,4 +19,4 @@ for i in range(96):
         cv.putText(out,f'F{i:02d}   /   {i/24:.3f} s',(561+j*768,36),cv.FONT_HERSHEY_DUPLEX,.59,(193,202,203),1,cv.LINE_AA)
     p.stdin.write(out.tobytes())
 p.stdin.close();assert p.wait()==0
-sp.run(['ffmpeg','-nostdin','-loglevel','error','-y','-itsscale','4','-i',str(D/'outputs/condition.mp4'),'-c','copy','-movflags','+faststart',str(D/'outputs/condition-slow.mp4')],check=True)
+sp.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i',str(D/'outputs/condition.mp4'),'-vf','setpts=N/(6*TB)','-r','6','-c:v','libx264','-crf','15','-threads','2','-movflags','+faststart',str(D/'outputs/condition-slow.mp4')],check=True)
