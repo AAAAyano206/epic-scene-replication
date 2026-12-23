@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "min_gain_px": 1.0,
   "orange_flag_px": 120,
   "revision_log": [
@@ -47,6 +47,25 @@
           "beats_zero_update_ablation"
         ]
       }
+    },
+    {
+      "version": 4,
+      "trigger": "g003:no_unsourced_glow",
+      "change": "Add late-glow rule: impose dark-region anchoring on inverted frames and keep orange blob detector as a required review trigger.",
+      "round": "g003",
+      "evidence": {
+        "gains_vs_bare_px": [
+          1.539,
+          1.554,
+          1.708
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow"
+        ]
+      }
     }
   ],
   "rules": [
@@ -86,6 +105,13 @@
       "trigger": "beats_zero_update_ablation",
       "priority": 20,
       "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."
+    },
+    {
+      "id": "late-glow-v4",
+      "added_version": 4,
+      "trigger": "no_unsourced_glow",
+      "priority": 15,
+      "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
     }
   ]
 }

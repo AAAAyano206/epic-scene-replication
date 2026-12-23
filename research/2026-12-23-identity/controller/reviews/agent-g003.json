@@ -1,0 +1,37 @@
+{
+  "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+  "role": "agent",
+  "reviewed_at": "2026-12-23T22:50:45+08:00",
+  "videos_sha256": [
+    "b990bde2dca114a2b1e3e17469cc1abe26c6131f6eadf2adceb9163105a1a377",
+    "13fca5e3d7b8682fd1a73d0bf3a7c1d5f465ab9492ac0dd37f1a2f8fd7d5f64c",
+    "8c1dc6464d2b209680152dcdcd3f0a27db9788901159bbee2ea11137c39ad0f7"
+  ],
+  "per_seed": {
+    "3": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "4": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "5": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    }
+  },
+  "witnesses": [
+    "g003-3 F56 two handwheels on adjacent vault faces",
+    "g003-4 F24 two handwheels on adjacent faces",
+    "g003-5 F84 bright orange blob over inverted chassis",
+    "timing delayed vs G44 F31-38, same qualitative timeline as bare"
+  ],
+  "note": "agent visual proxy, not human acceptance. Auto probe beats_zero PASSED for g003 (gain 1.539/1.554/1.708 px) but other gates failed; no aggregate can hide them."
+}

@@ -98,3 +98,9 @@
 - 原始回执：`outputs/g001-*.receipt.txt`、`outputs/g001-*.jsonl`（逐帧字段与每步 `event: identity/guide`）。
 - 复现：`prepare.py`（生成实例图集，`instance.npz` 已落盘）、`constraint.py`（g001 约束）、`tests/`（8 项测试）；远端 `takes/g001-*.mp4`、`logs/g001-*.{receipt,clock,digest,trace,jsonl}`；首轮失败证据远端 `failed-run1/`。
 - 参考基线：`.runtime/g47/stage/clips/identity.mp4`、`research/2026-12-23-forge/g46-evolve/outputs/`、`evidence/g44-surface-*.jpg`、协调端独立审片记录 2026-12-23 22:38:42。
+
+## 自动证据与控制器裁决（2026-12-23 22:48，追加）
+
+- 真实视频探针 `controller/probe.py --round g001` 输出 `controller/evidence/probe-g001.json`：g001 与同种子裸 H3 的平均像素差（336×156 RGB，0..255）为 **4.642 / 5.662 / 6.248**；到 G44 参考的平均误差由 bare 的 **48.750 / 51.446 / 58.452** 变为 **48.717 / 51.408 / 58.302**，参考改善仅 **0.033 / 0.038 / 0.150 像素**，无一粒种子达到 1.0 像素门槛。晚段 70–95 帧橙色高亮像素簇最大为 **21 / 471 / 181**（阈值 120），-4/-5 触发候选亮斑评审；-5 的 F76 目检确认悬空亮斑。
+- 决策记录 `controller/state.json`：`g001` → **REJECTED**；失败门禁 `vault_handwheel_unique, flip_direction_and_roof_chassis_visibility_correct, timing_within_tolerance, no_unsourced_glow, beats_zero_update_ablation`；`code_gate` 缺失，`identity_unique_car_vault` 的代理目检 true 不足以晋级。代理评审 `controller/reviews/agent-g001.json` 与成片哈希绑定。
+- 结论维持：**不晋级**；自动数据与协调端审片一致，g001 的画面的确近乎裸 H3 先验。

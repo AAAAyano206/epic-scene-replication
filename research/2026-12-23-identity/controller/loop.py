@@ -178,6 +178,8 @@ def revise_policy(policy, record):
         if "no_unsourced_glow" in failed:
             trigger = f"{record['round']}:no_unsourced_glow"
             change = "Add late-glow rule: impose dark-region anchoring on inverted frames and keep orange blob detector as a required review trigger."
+            policy["_pending_glow"] = {"id": f"late-glow-v{policy['version'] + 1}", "added_version": policy["version"] + 1, "trigger": "no_unsourced_glow", "priority": 15,
+                "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."}
     if trigger is None: return False
     for r in policy.get("revision_log", []):
         if r.get("trigger", "").startswith(record["round"] + ":"): return False
@@ -190,6 +192,8 @@ def revise_policy(policy, record):
         policy["rules"] = [r for r in policy["rules"] if r.get("id") != "counterfactual-control-v2"]
         policy["rules"].append({"id": "counterfactual-control-v2", "added_version": v, "trigger": "beats_zero_update_ablation", "priority": 20,
                                 "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."})
+    if "_pending_glow" in policy:
+        g = policy.pop("_pending_glow"); policy["rules"] = [r for r in policy["rules"] if r.get("id") != g["id"]]; policy["rules"].append(g)
     return True
 
 def proposals(state, policy):

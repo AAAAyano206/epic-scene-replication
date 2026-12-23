@@ -41,3 +41,8 @@
 - `g002` = strength-only ablation；门禁拒绝仅调参，不占“新机制改写”名额；不晋级。
 - `state.json` / `controller/loop.py` 记录：`attempts` 中 g002 判 `REJECTED`，失败标签沿用 `vault_handwheel_unique / flip_direction_and_roof_chassis_visibility_correct / timing_within_tolerance / no_unsourced_glow / beats_zero_update_ablation`（注意上一段为人工代理目检，未做逐像素自动判定）。
 - 结论：g002 仅作 η 对照；g003 必须不同计算机制并通过门禁。
+
+## 自动证据与控制器裁决（2026-12-23 22:48，追加）
+
+- `controller/evidence/probe-g002.json`：g002 与裸 H3 的平均像素差 **5.762 / 5.477 / 9.595**；到 G44 参考 MAE **48.717 / 51.437 / 58.337**（bare：48.750 / 51.446 / 58.452），参考改善 **0.033 / 0.008 / 0.115 像素**，三粒均远低于 1.0 门槛；晚段橙色高亮像素最多 **21 / 395 / 357**（阈值 120），-4/-5 触发评审。
+- `controller/state.json`：`g002` → **ABLATION_ONLY_NOT_FOR_PROMOTION**（代码门禁 `REJECT_TUNING_ONLY`）；失败门禁同 g001；不是可计数的机制迭代，也不得因 latent clean_loss 更低而称成功。

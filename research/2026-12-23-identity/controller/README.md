@@ -55,4 +55,5 @@ python3 -m unittest discover -s research/2026-12-23-identity/controller/tests -v
 - g001 `REJECTED`：`vault_handwheel_unique / flip_direction_and_roof_chassis_visibility_correct / timing_within_tolerance / no_unsourced_glow / beats_zero_update_ablation` 失败；`frames_96=true`、`identity_unique_car_vault` 的代理目检为 true 但代码门禁缺失且其他项否决。
 - g002 `ABLATION_ONLY_NOT_FOR_PROMOTION`：代码门禁 `REJECT_TUNING_ONLY`；同样多项失败。
 - bare `ABLATION_ONLY_NOT_FOR_PROMOTION`：零更新对照；自身亦有重复手轮/亮斑/时序问题。
-- g003：见 `state.json` 的 `g003` 条目与 `g003/README.md`（若尚未记录则 `next` 提示需要运行探针和评审；不得写成通过）。
+- g003 `REJECTED`：机制门禁 `PASS_MECHANISM_DIFF`（g002→g003）；自动探针 `frames_96=true`、`beats_zero_update_ablation=true`（参考改善 +1.539/+1.554/+1.708 px，相对 bare MAE 约 5.1–8.4），即 LRAG 首次有可测因果增量；但 `vault_handwheel_unique=false`（g003-3 F56、g003-4 F24 重复手轮）、`flip_direction_and_roof_chassis_visibility_correct=false`（时点/朝向仍错）、`timing_within_tolerance=false`、`no_unsourced_glow=false`（g003-4 430 px、g003-5 320 px 触发，-5 F84 目检亮斑）——全种子 AND 下 **REJECTED**。记录后 policy 升至 **v4**：因 `no_unsourced_glow` 追加 `late-glow-v4` 规则（priority 15）；`next` 的 actions 变为 `late-glow-v4 / vault_handwheel_unique / flip_direction_and_roof_chassis_visibility_correct / timing_within_tolerance`。
+- 策略修订日志最终为 v1→v4：v2/v3 由 g001/g002 的增益不足触发 `counterfactual-control-v2`；v4 由 g003 的亮斑失败触发 `late-glow-v4`；每一步都绑定真实 probe 数值与评审 sha。
