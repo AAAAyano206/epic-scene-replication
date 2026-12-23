@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G36 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [两组底盘深度和摄影描述](research/2026-12-23-forge/g36-look/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g36-look/outputs/compare-slow.mp4)　新结构改变了细节，管路与钢索跨帧不稳，金库离地，未过。
+**Forge G34 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [H3 独立部件对照](research/2026-12-23-forge/g34-parts/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g34-parts/outputs/paired-0-slow.mp4)　新种子接触外亮点累计下降 55.7%，落顶改善，翻滚配准六条超限，未晋级。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

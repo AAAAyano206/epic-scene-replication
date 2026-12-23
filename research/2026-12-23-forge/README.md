@@ -19,6 +19,7 @@
 | [G31](g31-light/README.md) | [光照与材质分解](g31-light/outputs/compare.mp4) · [慢放](g31-light/outputs/compare-slow.mp4) | 同编码基线 10.959，候选 10.978。只改材质没有消除建模感，未采用。 |
 | [G32](g32-causal/README.md) | [世界模型因果校准](g32-causal/outputs/compare.mp4) · [慢放](g32-causal/outputs/compare-slow.mp4) | 首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。 |
 | [G33](g33-parent/README.md) | [底盘机械结构新旧对照](g33-parent/outputs/compare.mp4) · [慢放](g33-parent/outputs/compare-slow.mp4) | 用 7,160 个三角面重建可见机械总成，沿用原运动解，未过实拍验收。 |
+| [G34](g34-parts/README.md) | [H3 独立部件对照](g34-parts/outputs/paired-0.mp4) · [慢放](g34-parts/outputs/paired-0-slow.mp4) | 新种子接触外亮点累计下降 55.7%，落顶改善，翻滚配准六条超限，未晋级。 |
 | [G36](g36-look/README.md) | [两组底盘深度和摄影描述](g36-look/outputs/compare.mp4) · [慢放](g36-look/outputs/compare-slow.mp4) | 新结构改变了细节，管路与钢索跨帧不稳，金库离地，未过。 |
 <!-- retakes -->
 
