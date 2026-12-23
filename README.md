@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G40 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [门板与顶框动态高斯记忆](research/2026-12-23-forge/g40-memory/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g40-memory/outputs/compare-slow.mp4)　840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。
+**Forge G37 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [真实底盘资产](research/2026-12-23-forge/g37-asset/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g37-asset/outputs/compare-slow.mp4)　排气和副车架能分辨，统一着色仍显建模感，未通过。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

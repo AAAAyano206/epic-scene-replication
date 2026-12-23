@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G40 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [门板与顶框动态高斯记忆](2026-12-23-forge/g40-memory/outputs/compare.mp4) · [慢放](2026-12-23-forge/g40-memory/outputs/compare-slow.mp4)　840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。
+**Forge G37 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [真实底盘资产](2026-12-23-forge/g37-asset/outputs/compare.mp4) · [慢放](2026-12-23-forge/g37-asset/outputs/compare-slow.mp4)　排气和副车架能分辨，统一着色仍显建模感，未通过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
