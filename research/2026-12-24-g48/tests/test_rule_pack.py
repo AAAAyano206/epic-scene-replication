@@ -61,5 +61,17 @@ class RulePackTests(unittest.TestCase):
             f = copy.deepcopy(self.facts); f["mechanism"]["family"] = "forward_adapter"
             self.assertFalse(L.match_rule(self.rule, f, f["failure_keys"])[0])
 
+    def test_rule_pack_evidence_hash_is_real_and_policy_binds_pack_hash(self):
+        import hashlib
+        ev = (ROOT / "evidence/round-p2b.json").read_bytes()
+        h = hashlib.sha256(ev).hexdigest()
+        self.assertRegex(self.pack["source_evidence_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(self.pack["source_evidence_sha256"], h)
+        pack = (ROOT / "controller/rule_packs/p2b-mixed-residual.json").read_bytes()
+        pol = json.loads((ROOT / "controller/policy-v3.json").read_text())
+        self.assertEqual(pol["lineage"].get("rule_pack_sha256"), hashlib.sha256(pack).hexdigest())
+        # And the rule pack sha must be the run-time recorded file, not a placeholder word.
+        self.assertNotIn("see evidence", Path(ROOT / "controller/rule_packs/p2b-mixed-residual.json").read_text())
+
 if __name__ == "__main__":
     unittest.main()
