@@ -1,0 +1,156 @@
+--- direct.py
++++ split.py
+@@ -64,22 +63,0 @@
+- # The main input is G38. Encode the old parent, measured structure and street independently.
+- def encode_aux(label):
+-  video=HOME/'clips'/(label+'.mp4')
+-  with open(video.with_suffix('.rgb'),'rb') as handle:
+-   a=np.fromfile(handle,dtype='u1').reshape(107,768,1344,3)
+-  aux,tt,hh,ww=minimax_h3_encode_reference_video_rows(stage.video_vae,a,stage.vae_arch_config)
+-  assert (tt,hh//2,ww//2)==(t,h,w)
+-  emit(log,event='aux',source=label,digest=hashlib.sha256(video.read_bytes()).hexdigest())
+-  return aux
+- parent=encode_aux('parent')
+- chassis=encode_aux('asset')
+- street=encode_aux('street')
+- fields=HOME/'clips'/(Path(spec['clip']).stem+'-fields.npz')
+- with np.load(fields,allow_pickle=False) as data:
+-  memory=torch.from_numpy(data['memory'].reshape(-1,1))
+-  old=torch.from_numpy(data['old'].reshape(-1,1))
+-  parts=torch.from_numpy(data['parts'].reshape(4,-1,1))
+-  angle=torch.from_numpy(data['angle'].reshape(-1,1))
+-  spark=torch.from_numpy(data[spec['name'].split('-')[-1]].reshape(-1,1))
+-  contact=torch.from_numpy(data['contact'].reshape(-1,1))
+- emit(log,event='fields',digest=hashlib.sha256(fields.read_bytes()).hexdigest())
+- control=(rows,maps,t,h,w,log,spec,parent,chassis,parts,angle,spark,contact,street,memory,old)
+@@ -86,0 +65,13 @@
++ # Keep the same encoded G38 plate for the paired residual. Seed is scoped in H3.
++ atlas=HOME/'clips'/'zones.npz'
++ with np.load(atlas,allow_pickle=False)as data:
++  zones={k:torch.from_numpy(data[k].copy())for k in data.files}
++ base=HOME/'clips'/'split.mp4'
++ file=Path((HOME/'ramdir').read_text().strip())/('lit-'+str(DEVICE)+'.npy')
++ if spec['clip']=='split.mp4':
++  with file.open('xb')as stream:np.save(stream,rows.float().cpu().numpy())
++ original=torch.from_numpy(np.load(file,allow_pickle=False))
++ assert original.shape==rows.shape
++ emit(log,event='fields',digest=hashlib.sha256(atlas.read_bytes()).hexdigest(),
++      base=hashlib.sha256(base.read_bytes()).hexdigest(),latent=hashlib.sha256(file.read_bytes()).hexdigest())
++ control=(rows,maps,t,h,w,log,spec,original,zones)
+@@ -92 +83 @@
+- rows,maps,t,h,w,log,spec,parent,chassis,parts,angle,spark,contact,street,memory,old=control
++ rows,maps,t,h,w,log,spec,original,zones=control
+@@ -129 +120,2 @@
+- p={'vision': 0.05292, 'light': 0.4125, 'body': 0.0893, 'hardware': 0.56, 'contact': 0.64, 'emission': 0.22, 'feedback': 0.04, 'step_limit': 0.23119, 'roll': 0.64736, 'slide': 0.06, 'old': 0.99, 'edge': 0.28}
++
++ p={'metal': 0.985, 'projection': 0.68, 'innovation': 0.09, 'skin': 1.0, 'near': 0.0, 'temporal': 0.0, 'stretch': 1.0, 'orthogonal': 1.0, 'detail': 0.0, 'contact': 0.0, 'lamp': 0.0, 'history': 0.0}
+@@ -131,25 +123,14 @@
+- tyre,glass,paint,gear=parts.to(dev).unbind(0)
+- memory,old,angle,spark,contact=[z.to(dev)for z in (memory,old,angle,spark,contact)]
+- parent,chassis,street=[z.to(dev,dtype=torch.float32)for z in (parent,chassis,street)]
+- tau=torch.arange(t,device=dev).view(-1,1,1).expand(t,h*w,1).reshape(-1,1)
+- # These are time bins in the VAE, not exact contact frames. Use the frozen
+- # contact field for spatial support. Do not activate old damage from a timer.
+- roll=((tau>=8)&(tau<=11)).float()
+- slide=(tau>=16).float()
+- area=(tyre+glass+paint+gear).clamp(0.,1.)
+- exposure=(glass*(.6+.4*angle)+paint*.56+tyre*.25).clamp(0.,1.)
+- history=(1.-p['old']*memory)*(1.-old)
+- pressure=contact.pow(1.2)
+- emission=spark.float()*(contact<.003).float()
+- support=((area+pressure+emission)>0)&(tau>=2)&(tau<=28)&(old<.05)
+- def low(v):
+-  return F.avg_pool2d(v.reshape(t,h,w,-1).permute(0,3,1,2),3,1,1,count_include_pad=False).permute(0,2,3,1).reshape_as(v)
+- # G37 minus parent carries shape, G38 minus G37 carries the illumination
+- # measurement, the changed road contributes only to reflective materials.
+- hardware=chassis-parent
+- detail=hardware-p['edge']*low(hardware)
+- lighting=ref-chassis
+- environment=low(street-chassis)
+- geom=gear*p['hardware']*detail
+- light=area*p['light']*lighting+exposure*p['vision']*environment
+- material=(tyre+glass+paint)*p['body']*hardware
++ def expand(z):return z.to(dev).unsqueeze(1).expand(-1,24,4).reshape(-1,96)
++ def plane(z):
++  return z.reshape(t,h,w,24,2,2).permute(0,1,4,2,5,3).reshape(t,2*h,2*w,24)
++ def packed(z):
++  return z.reshape(t,h,2,w,2,24).permute(0,1,3,5,2,4).reshape(-1,96)
++ def gradient(z,axis):
++  r=.5*(torch.roll(z,-1,axis)-torch.roll(z,1,axis))
++  r.select(axis,0).zero_()
++  r.select(axis,r.shape[axis]-1).zero_()
++  return r
++ def unit(z):
++  return z/torch.sqrt(z.square().sum(-1,keepdim=True)+1.e-6)
++ # Derivatives of the unmodified matched prediction span a tangent to local
++ # displacements. Remove their component from the proposed appearance step.
+@@ -157,28 +138,32 @@
+- local=(geom+light+material)*history
+- active=pressure*p['contact']+emission*p['emission']
+- impulse=active*(parent-clean)
+- # The proposal is bounded relative to the same seed at this exact step.
+- model=target.float()+s*velocity.float()-clean
+- gate=(1.+(p['roll']-1.)*roll)*(1.+(p['slide']-1.)*slide)
+- delta=(local+impulse+p['feedback']*model*history)*gate
+- limit=p['step_limit']
+- delta=delta*torch.where(roll>0,(.20+.80*gear.pow(2)),1.)
+- delta=torch.where((memory>.08)|(old>0),0.,delta)
+- support=support&((slide==0)|(emission>0))
+- delta=delta*min(1.,.05+step/7.)
+- support=support&((tau>=8)|(gear>.20))
+- delta=delta-(delta*v0.float()).mean(1,keepdim=True)*v0.float()/(v0.float().square().mean(1,keepdim=True)+1.e-5)
+- delta=torch.where(pressure>.01,impulse*.72+local*.08,delta)
+- delta=(limit*torch.tanh(delta/limit))*support
+- # Blend in clean-prediction space. At the final step, integrate toward the
+- # proposed clean target rather than restoring all details to zero.
+- schedule=.26+.74*stage
+- desired=clean+schedule*delta
+- # Anchor the new, lit assembly directly in clean prediction space.
+- # Avoid roll timing by clock alone. Verify actual visible geometry as well.
+- metal=(gear*2.8).clamp(0.,1.)*(1.-old)*(1.-memory)
+- eligible=(tau>=8)&(tau<=12)&(contact<.003)&(old<.05)&support
+- alpha=(0.96*metal.clamp(0.,1.)*eligible).float()
+- desired=desired+alpha*(ref-desired)
+- emit(log,event='direct',step=step,cover=int((alpha>0).sum()),peak=float(alpha.max()),
+-      added=float((alpha*(ref-clean-schedule*delta)).square().mean().sqrt()))
++ guessed=target.float()+s*velocity.float()
++ surface=original.to(dev,dtype=torch.float32)
++ q=plane(clean)
++ ex=unit(gradient(q,2))
++ dy=gradient(q,1)
++ ey=unit(dy-(dy*ex).sum(-1,keepdim=True)*ex)
++ dt=gradient(q,0)
++ et=unit(dt-(dt*ex).sum(-1,keepdim=True)*ex-(dt*ey).sum(-1,keepdim=True)*ey)
++ def strip(v):
++  y=plane(v)
++  return packed(sum((y*e).sum(-1,keepdim=True)*e for e in (ex,ey,et)))
++ z={k:v.to(dev)for k,v in zones.items()}
++ metal=z['structure']
++ allowed=z['paintable']
++ tau=torch.arange(t,device=dev).view(t,1).expand(t,h*w).reshape(-1,1)
++ ratio=(z['glass']*1.4+z['paint']+z['rubber']*.40).clamp(0.,1.)
++ skin=allowed*ratio
++ barrier=z['hard']>0
++ texture=surface-clean
++ material=ref-surface
++ # Local model contribution is bounded, and no decoded pixels are composited.
++ residual=.42*torch.tanh((guessed-clean)/.42)
++ # No adaptive operators yet.
++ m=(metal*p['metal']).clamp(0.,1.)*(~barrier)
++ b=((skin+p['near']*metal).clamp(0.,1.)*p['skin'])*(~barrier)
++ geo=texture-p['projection']*strip(texture)
++ color=material-p['orthogonal']*strip(material)
++ mix=expand(m)*geo+expand(b+m*(1.-b.clamp_max(1.)))*color
++ mix=mix+p['innovation']*expand(torch.maximum(m,b.clamp_max(1.)))*(residual-strip(residual))
++ support=expand(((m>0)|(b>0)).float()).bool()
++ # Full replay outside channels of an eligible subcell, including momentum.
++ desired=clean+mix*(.75+.25*(1.-stage))
+@@ -189,3 +174,5 @@
+- emit(log,event='isolate',step=step,off_error=float(off),cells=int(support.sum()),digest=hashlib.sha256(path.read_bytes()).hexdigest(),
+-      active_memory=int(((memory>0)&support).sum()),innovation_rms=float(delta.square().mean().sqrt()),
+-      channel_sums=[float(v.abs().sum())for v in (geom,light,material,impulse)])
++ assert not torch.any(support&expand(barrier.float()).bool())
++ emit(log,event='isolate',step=step,off_error=float(off),cells=int(support.sum())//24,
++      digest=hashlib.sha256(path.read_bytes()).hexdigest(),metal=int((m>0).sum()),skin=int((b>0).sum()),
++      blocked=int(barrier.sum()),innovation_rms=float(mix.square().mean().sqrt()),
++      motion_removed=float(strip(texture).square().mean().sqrt()),light_delta=float(material.square().mean().sqrt()))

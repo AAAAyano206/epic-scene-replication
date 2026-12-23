@@ -50,6 +50,7 @@ G34 的部件控制让新底盘进入画面，但翻滚配准超出门槛。G35 
 | [G40](g40-memory/README.md) | [门板与顶框动态高斯记忆](g40-memory/outputs/compare.mp4) · [慢放](g40-memory/outputs/compare-slow.mp4) | 840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。 |
 | [G41](g41-bridge/README.md) | [联合条件四屏](g41-bridge/outputs/paired-0.mp4) · [慢放](g41-bridge/outputs/paired-0-slow.mp4) | 同种子六条均未通过。接触外亮点减少，新底盘未能清楚保留，翻滚误差增加。 |
 | [G42](g42-evolve/README.md) | [真实结构与自动返工四屏](g42-evolve/outputs/metal-0.mp4) · [慢放](g42-evolve/outputs/metal-0-slow.mp4) | 新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。 |
+| [G43](g43-motion/README.md) | [运动与结构分离对照](g43-motion/outputs/paired-0.mp4) · [慢放](g43-motion/outputs/paired-0-slow.mp4) | 翻滚误差下降，滑行退步，底盘结构投影降至 0.0896。六条未过。 |
 <!-- retakes -->
 
 ## G16 至 G24 · 初始六项技术验证

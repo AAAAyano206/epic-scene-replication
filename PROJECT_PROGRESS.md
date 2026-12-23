@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G42 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [真实结构与自动返工四屏](research/2026-12-23-forge/g42-evolve/outputs/metal-0.mp4) · [慢放](research/2026-12-23-forge/g42-evolve/outputs/metal-0-slow.mp4)　新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。
+**Forge G43 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [运动与结构分离对照](research/2026-12-23-forge/g43-motion/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g43-motion/outputs/paired-0-slow.mp4)　翻滚误差下降，滑行退步，底盘结构投影降至 0.0896。六条未过。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
