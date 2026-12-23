@@ -1,0 +1,162 @@
+{
+ "file": "seam.mp4",
+ "sha256": "30b58b981bddcfd1e8f07f97d4e9172fe4017167c14469a82b2695313bd2bf75",
+ "window": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38
+ ],
+ "decision": "no_growth_detected",
+ "reason": "registered edge identity remains within the frozen visual threshold",
+ "trend": {
+  "chamfer_slope_px_per_frame": 0.09550018310546886,
+  "spearman_chamfer": 0.8999999999999998,
+  "edge_match_drop": 0.01995241641998291,
+  "first_p90_px": 0.9550018310546875,
+  "last_p90_px": 0.9550018310546875
+ },
+ "usable_comparisons": 5,
+ "comparisons": [
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 104,
+   "tracked": 90,
+   "inliers": 79,
+   "inlier_fraction": 0.8777777777777778,
+   "fit_median_px": 0.5699581085964929,
+   "fb_median_px": 0.09277348220348358,
+   "valid_pixels": 5588,
+   "excluded_fraction": 0.0005365766410302397,
+   "edge_pixels": [
+    531,
+    533
+   ],
+   "edge_match_fraction": 0.9915501567010454,
+   "edge_chamfer_median_px": 0.0,
+   "edge_chamfer_p90_px": 0.9550018310546875,
+   "photometric_median_255": 4.0,
+   "anchor": 31,
+   "frame": 32,
+   "seconds": 1.333333,
+   "panel_confidence": 0.5888209342956543
+  },
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 104,
+   "tracked": 56,
+   "inliers": 41,
+   "inlier_fraction": 0.7321428571428571,
+   "fit_median_px": 0.5028189036498207,
+   "fb_median_px": 0.20987915992736816,
+   "valid_pixels": 5500,
+   "excluded_fraction": 0.001996007984031989,
+   "edge_pixels": [
+    522,
+    485
+   ],
+   "edge_match_fraction": 0.9731800766283525,
+   "edge_chamfer_median_px": 0.0,
+   "edge_chamfer_p90_px": 0.9550018310546875,
+   "photometric_median_255": 6.0,
+   "anchor": 31,
+   "frame": 33,
+   "seconds": 1.375,
+   "panel_confidence": 0.5990859866142273
+  },
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 104,
+   "tracked": 43,
+   "inliers": 35,
+   "inlier_fraction": 0.813953488372093,
+   "fit_median_px": 0.7212231925174775,
+   "fb_median_px": 0.2672528922557831,
+   "valid_pixels": 5516,
+   "excluded_fraction": 0.0025316455696202667,
+   "edge_pixels": [
+    525,
+    502
+   ],
+   "edge_match_fraction": 0.9769246822234869,
+   "edge_chamfer_median_px": 0.0,
+   "edge_chamfer_p90_px": 0.9550018310546875,
+   "photometric_median_255": 7.0,
+   "anchor": 31,
+   "frame": 34,
+   "seconds": 1.416667,
+   "panel_confidence": 0.6670781373977661
+  },
+  {
+   "usable": true,
+   "kind": "projective",
+   "features": 104,
+   "tracked": 29,
+   "inliers": 17,
+   "inlier_fraction": 0.5862068965517241,
+   "fit_median_px": 0.5014655444033036,
+   "fb_median_px": 0.312900573015213,
+   "valid_pixels": 5481,
+   "excluded_fraction": 0.013143680230464527,
+   "edge_pixels": [
+    529,
+    506
+   ],
+   "edge_match_fraction": 0.962622443718852,
+   "edge_chamfer_median_px": 0.9550018310546875,
+   "edge_chamfer_p90_px": 1.910003662109375,
+   "photometric_median_255": 14.0,
+   "anchor": 31,
+   "frame": 35,
+   "seconds": 1.458333,
+   "panel_confidence": 0.6858237981796265
+  },
+  {
+   "usable": true,
+   "kind": "affine",
+   "features": 104,
+   "tracked": 21,
+   "inliers": 13,
+   "inlier_fraction": 0.6190476190476191,
+   "fit_median_px": 0.6817829410712385,
+   "fb_median_px": 0.5511678457260132,
+   "valid_pixels": 5488,
+   "excluded_fraction": 0.020699500356887945,
+   "edge_pixels": [
+    529,
+    504
+   ],
+   "edge_match_fraction": 0.9715977285684281,
+   "edge_chamfer_median_px": 0.0,
+   "edge_chamfer_p90_px": 0.9550018310546875,
+   "photometric_median_255": 18.0,
+   "anchor": 31,
+   "frame": 36,
+   "seconds": 1.5,
+   "panel_confidence": 0.5586478114128113
+  },
+  {
+   "usable": false,
+   "reason": "fewer than 14 consistent support features",
+   "anchor": 31,
+   "frame": 37,
+   "seconds": 1.541667,
+   "panel_confidence": 0.5681453347206116
+  },
+  {
+   "usable": false,
+   "reason": "fewer than 14 consistent support features",
+   "anchor": 31,
+   "frame": 38,
+   "seconds": 1.583333,
+   "panel_confidence": 0.6088625192642212
+  }
+ ]
+}

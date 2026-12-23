@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Spindle 第五轮 · 左门、车顶与摩擦火星逐层返工
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/seam.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/final-slow.mp4) · [制作与验收](research/2026-12-23-spindle/finish.md)
+
+无辅助翻车解保留，末段持续滑行。S 在旧伤自动检查中只跟住前五对，最后两帧仍存疑。独立复审否决，不扩片。
+
 ## Spindle 第四轮 · 单独降低左门材料约束
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/passive.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/unassisted-slow.mp4) · [制作与验收](research/2026-12-23-spindle/unassisted.md)

@@ -1,5 +1,8 @@
 # Spindle 第一轮 · 同一场景的车辆、钢索与分区车损
 
+
+**最新第五轮**　[S 原速](outputs/seam.mp4) · [四倍慢放](outputs/seam-slow.mp4) · [同步对照](outputs/final-slow.mp4) · [最终判定](finish.md) · [无辅助翻滚的路墩对照](free/outputs/kerb-slow.mp4)。下文记录第一轮，后续已去掉翻转辅助。整镜仍未通过。
+
 [J 摄影引导原速](outputs/pillar-guide.mp4) · [四倍慢放](outputs/pillar-guide-slow.mp4) · [双机位三维求解](outputs/witness.mp4) · [120 帧逐帧慢放](outputs/witness-slow.mp4) · [H/I/J 同刻对照](outputs/solve.mp4) · [对照慢放](outputs/solve-slow.mp4) · [局部慢放](outputs/solve-detail-slow.mp4)
 
 **门皮塑性状态在侧挤结束后保持，四根顶柱在落地后独立压短。三维解仍需绊轮触发的外加翻转力矩。摄影画面采用原有底片与局部投影，不能把三维解的精度等同于最终观感。** [开工约定](plan.md)
@@ -30,3 +33,5 @@
 [第三轮 · H3 双片同种子对照](model.md)
 
 [第四轮 · 同一无辅助引导下的门皮约束对照](unassisted.md)
+
+[第五轮 · 左门、火星与车顶回弹分层修复](finish.md)

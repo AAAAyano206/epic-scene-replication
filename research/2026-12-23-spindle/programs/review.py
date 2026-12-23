@@ -20,10 +20,10 @@ def header(w,label,color):
 def output(path,size):
     return sp.Popen(['ffmpeg','-nostdin','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',size,'-r','24','-i','-','-c:v','libx264','-crf','14','-threads','3','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path)],stdin=sp.PIPE)
 def compare(title,names):
-    tags={'fleck':'H   /   上轮底片','inertia-guide':'I   /   同步接触，保留原顶梁','pillar-guide':'J   /   按柱压缩，保留旧伤',
+    tags={'seam':'S   /   板件边缘融合、余烬衰减','fleck':'H   /   上轮底片','inertia-guide':'I   /   同步接触，保留原顶梁','pillar-guide':'J   /   按柱压缩，保留旧伤',
           'inertia':'I   /   H3 保留原顶梁','pillar':'J   /   H3 局部压短',
           'passive-guide':'P   /   无辅助翻滚引导','passive':'P   /   H3 原门皮约束','bound':'Q   /   H3 左门强度 35%',
-          'bond':'K   /   局部恢复旧伤','track':'L   /   恢复旧伤与接触火光'}
+          'bond':'K   /   局部恢复旧伤','track':'L   /   恢复旧伤与接触火光','settle':'M   /   旧伤、受力火光与顶柱回弹'}
     paths=[F/'outputs/fleck.mp4' if n=='fleck' else O/(n+'.mp4') for n in names]
     caps=[cv.VideoCapture(str(p)) for p in paths]
     assert all(c.get(7)==96 for c in caps)
@@ -71,9 +71,10 @@ def verify(n):
     return dict(seconds=b-a,steps=14,edits=len(edits),material_steps=len(mat),old_damage=json.loads(path('-surface.json').read_text())['decision'])
 if __name__=='__main__':
     title=sys.argv[1]
-    names={'solve':['fleck','inertia-guide','pillar-guide'],'model':['pillar-guide','inertia','pillar'],'unassisted':['passive-guide','passive','bound'],'finish':['passive','bond','track']}[title]
+    names={'solve':['fleck','inertia-guide','pillar-guide'],'model':['pillar-guide','inertia','pillar'],'unassisted':['passive-guide','passive','bound'],'finish':['passive','bond','settle']}[title]
     compare(title,names)
     target=[*names[1:],title,title+'-detail']
+    if title=='finish':target.append('track')
     for n in target:prev.slow(n)
     records={n:verify(n) for n in names[1:]} if title in ('model','unassisted') else {'phase':title}
     media={str(p.relative_to(D)):prev.inspect(p) for p in sorted(D.rglob('*.mp4')) if 'free' not in p.parts and not p.name.startswith('witness')}

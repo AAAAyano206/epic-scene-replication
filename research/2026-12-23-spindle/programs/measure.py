@@ -17,7 +17,7 @@ def measure(name):
     o=surf.assess(path,p['xy'][:,j],p['confidence'][:,j])
     write(name+'-surface.json',o)
     print(name,'usable',o['usable_comparisons'],'door',o['decision'],o['trend'])
-    cap=cv.VideoCapture(str(path));a=np.genfromtxt((D/'free/evidence' if name in ('passive','bound','bond','track') and D.name!='free' else E)/'emitters.csv',delimiter=',',names=True)
+    cap=cv.VideoCapture(str(path));a=np.genfromtxt((D/'free/evidence' if name in ('passive','bound','bond','track','settle','blend','ember','seam') and D.name!='free' else E)/'emitters.csv',delimiter=',',names=True)
     # Compare the strongest orange high-light in a predefined strip to
     # the activated supports. Cannot classify every spark or measure gap in 3D.
     rows=[]
