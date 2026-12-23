@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G37 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [真实底盘资产](2026-12-23-forge/g37-asset/outputs/compare.mp4) · [慢放](2026-12-23-forge/g37-asset/outputs/compare-slow.mp4)　排气和副车架能分辨，统一着色仍显建模感，未通过。
+**Forge G38 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [底盘材质与入射光](2026-12-23-forge/g38-inverse/outputs/compare.mp4) · [慢放](2026-12-23-forge/g38-inverse/outputs/compare-slow.mp4)　参考分布误差从 9.92 降至 9.70，加强版反升到 10.70，两版均未通过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

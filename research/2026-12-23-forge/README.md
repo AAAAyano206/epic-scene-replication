@@ -35,6 +35,7 @@ G34 的部件控制让新底盘进入画面，但翻滚配准超出门槛。G35 
 | [G35](g35-revise/README.md) | [RSI 多目标自动返工](g35-revise/outputs/paired-0.mp4) · [慢放](g35-revise/outputs/paired-0-slow.mp4) | 三个新种子平均翻滚误差下降 28.5%，滑行退步，两次自动否决，未扩片。 |
 | [G36](g36-look/README.md) | [两组底盘深度和摄影描述](g36-look/outputs/compare.mp4) · [慢放](g36-look/outputs/compare-slow.mp4) | 新结构改变了细节，管路与钢索跨帧不稳，金库离地，未过。 |
 | [G37](g37-asset/README.md) | [真实底盘资产](g37-asset/outputs/compare.mp4) · [慢放](g37-asset/outputs/compare-slow.mp4) | 排气和副车架能分辨，统一着色仍显建模感，未通过。 |
+| [G38](g38-inverse/README.md) | [底盘材质与入射光](g38-inverse/outputs/compare.mp4) · [慢放](g38-inverse/outputs/compare-slow.mp4) | 参考分布误差从 9.92 降至 9.70，加强版反升到 10.70，两版均未通过。 |
 | [G40](g40-memory/README.md) | [门板与顶框动态高斯记忆](g40-memory/outputs/compare.mp4) · [慢放](g40-memory/outputs/compare-slow.mp4) | 840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。 |
 <!-- retakes -->
 

@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G37 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [真实底盘资产](research/2026-12-23-forge/g37-asset/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g37-asset/outputs/compare-slow.mp4)　排气和副车架能分辨，统一着色仍显建模感，未通过。
+**Forge G38 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [底盘材质与入射光](research/2026-12-23-forge/g38-inverse/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g38-inverse/outputs/compare-slow.mp4)　参考分布误差从 9.92 降至 9.70，加强版反升到 10.70，两版均未通过。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
