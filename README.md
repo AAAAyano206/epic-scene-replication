@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Fulcrum 第三轮 · 摩擦光与车顶局部弯折
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fold.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/ground-slow.mp4) · [制作与验收](research/2026-12-23-fulcrum/ground.md)
+
+F 版滑行持续，40 帧有可测接地橙光。新增屈曲在触地早期最明显，左门可靠配准仍只有三次。未过联合验收。
+
 ## Fulcrum 第二轮 · 左门旧伤与街景分层
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/panel.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/retake-slow.mp4) · [制作与验收](research/2026-12-23-fulcrum/retake.md)

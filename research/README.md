@@ -1,5 +1,7 @@
 # 实验索引
 
+[Fulcrum 第三轮 · 摩擦光与车顶局部弯折](2026-12-23-fulcrum/ground.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fold.mp4)　F 版滑行持续，40 帧有可测接地橙光。新增屈曲在触地早期最明显，左门可靠配准仍只有三次。未过联合验收。
+
 [Fulcrum 第二轮 · 左门旧伤与街景分层](2026-12-23-fulcrum/retake.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/panel.mp4)　左门引导七次配准均可靠。H3 成片只剩两次，加强左门控制后降到一次。两个版本都保留倒扣滑行。整镜未过，不扩片。
 
 [Fulcrum 第一轮 · 车顶受力与接地火星](2026-12-23-fulcrum/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/load.mp4)　保留四秒。两组 H3 共用旧伤控制与金库分层。加入受力压溃后，F49–56 窗框上、下区域出现约 12 像素的相对变化，尾段滑行仍清楚。左门 4/7，未过验收。

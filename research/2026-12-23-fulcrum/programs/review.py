@@ -21,7 +21,8 @@ def output(path,size):
     return sp.Popen(['ffmpeg','-nostdin','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',size,'-r','24','-i','-','-c:v','libx264','-crf','14','-threads','3','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',str(path)],stdin=sp.PIPE)
 def compare(title,names):
     tags={'coast':'COAST    /    上一版','base':'A    /    分离金库、旧伤与接触火星','load':'B    /    加入受力压溃与回弹',
-          'panel':'C    /    车门局部透视重建','lock':'D    /    车门局部透视与特征保持'}
+          'panel':'C    /    车门局部透视重建','lock':'D    /    车门局部透视与特征保持',
+          'heat':'E    /    摩擦亮斑与金库投影','fold':'F    /    叠加车顶局部弯折'}
     paths=[C/'outputs/glide.mp4' if n=='coast' else O/(n+'.mp4') for n in names]
     caps=[cv.VideoCapture(str(p)) for p in paths]
     assert all(c.get(7)==96 for c in caps)
@@ -69,7 +70,7 @@ def verify(n):
     return dict(seconds=b-a,steps=14,edits=len(edits),material_steps=len(mat),old_damage=json.loads(path('-surface.json').read_text())['decision'])
 if __name__=='__main__':
     title=sys.argv[1]
-    names={'comparison':['coast','base','load'],'retake':['load','panel','lock']}[title]
+    names={'comparison':['coast','base','load'],'retake':['load','panel','lock'],'ground':['panel','heat','fold']}[title]
     compare(title,names)
     target=[*names[1:],title,title+'-detail']
     for n in target:prev.slow(n)
