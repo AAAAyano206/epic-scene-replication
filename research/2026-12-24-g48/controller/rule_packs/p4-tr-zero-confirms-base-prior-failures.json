@@ -1,0 +1,110 @@
+{
+ "schema": "g48.rule-pack.v1",
+ "pack_id": "p4-tr-zero-confirms-base-prior-failures",
+ "source_round": "p4-tr-zero",
+ "source_evidence_sha256": "b75e2e90462b6b8b41623c4d414ead1d838d1df0db16fd5a78055c9e919521a7",
+ "created": "2026-12-24T01:52+08:00",
+ "author": "research agent (lead), written from real p4-tr-zero three-seed evidence & actual zero-update logs; applied mechanically by controller/loop.py revise",
+ "rules": [
+  {
+   "id": "p4-zero-reproduces-bare-base-prior-failures",
+   "priority": 1,
+   "description": "真实 p4-tr-zero（policy-v4 绑定、三粒经 .done/.code/.sha+实物哈希验证）：14/14 步 zero_control=true 且 applied_rms 非零计数 0；对同种子 bare 逐帧 MAE 仅 1.575/1.636/1.578 px（近同一输出）；对同种子 PRS-TR p3-tr 逐帧 MAE 5.091/6.653/9.938 px；独立目检三片全 FAIL 且失败键与 p3-tr 完全一致 [single_handwheel, roof_contact_timing, late_orange_candidate]（s1 无橙光，s2/s3 有；单警车/单金库与翻滚方向为 pass）。结合 p3-tr-shuf 三种子（正确/打乱目标均同失败）与 encoder holdout 弱（fg_owner_acc=0.4953, iou_vault=0.3370）可见：PRS-TR 族的局部图像变干净/像素变化既没有修正动作缺陷，也不证明依赖正确时间对齐；残余失败存在于 H3 基础先验+弱 adapter/encoder，而此次零对照直接复现 bare。证据驱动决定：停止 reverse_energy_gradient / PRS / PRS-TR 全族调参（含步长/权重/回滚/信任域），不再把干净感当结构成功；下一方向转向显式实例/部件几何条件（单一金库手轮、实例掩码/部件归属、接触与翻滚时刻表）或先换有留出泛化的更强 encoder，并做跨模板验证。该下一假设尚未实现，next_round_spec=null；不得自动再次发射同族生成。",
+   "when": {
+    "all": [
+     {
+      "fact": "any_fail",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "fact": "mode",
+      "op": "eq",
+      "value": "prs-tr-zero"
+     },
+     {
+      "fact": "mechanism.family",
+      "op": "eq",
+      "value": "control_ablation"
+     },
+     {
+      "fact": "failure_keys",
+      "op": "contains_all",
+      "value": [
+       "single_handwheel",
+       "roof_contact_timing"
+      ]
+     },
+     {
+      "fact": "failure_keys",
+      "op": "not_contains_any",
+      "value": [
+       "single_vehicle_single_vault",
+       "roll_direction_matches_geometry"
+      ]
+     },
+     {
+      "fact": "failure_keys",
+      "op": "subset_of",
+      "value": [
+       "single_handwheel",
+       "roof_contact_timing",
+       "late_orange_candidate"
+      ]
+     },
+     {
+      "fact": "diagnostics.adapter.holdout_weak",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "fact": "diagnostics.encoder.holdout_weak",
+      "op": "eq",
+      "value": true
+     }
+    ]
+   },
+   "then": {
+    "decision": "targeted_hypothesis",
+    "match_keys": [
+     "single_handwheel",
+     "roof_contact_timing",
+     "late_orange_candidate"
+    ],
+    "next_mechanism": {
+     "family": "explicit_geometry_conditioning",
+     "name": "G48 STOP PRS family — explicit instance geometry or stronger holdout encoder",
+     "mode": "bare",
+     "algorithm": "STOP PRS/PRS-TR family (evidence: p4-tr-zero reproduces bare MAE 1.57-1.64px, same 3 failure keys; PRS-TR artifacts cleaned but actions unchanged). Next hypothesis H-G48-v5: explicit per-instance/per-part geometry constraints (single vault handwheel, part ownership/occlusion masks, contact/roof-impact schedule) or a stronger holdout-validated encoder before any generation. NOT IMPLEMENTED; next_round_spec=null. mode='bare' is only the controller schema placeholder for a non-executable hypothesis; it must NOT be auto-launched as a candidate.",
+     "description": "停止 PRS / PRS-TR 族调参：零梯度对照复现 bare 且仍失败于单手轮/落顶时序/橙光，p3-tr 只是把局部伪影变少（相对 zero 有像素变化但同一失败键；shuffle 三 seed 也同失败）。残余归因到 H3 基础先验 + 弱 adapter/encoder（holdout v_cos 0.43-0.58, x0_rmse_max 1.28；encoder fg_owner_acc 0.4953, iou_vault 0.3370），不能再靠 PRS 步长/权重/回滚续调。下一步应先补可泛化留出：显式部件/实例几何条件（手轮唯一、金库/警车部件掩码、接触时刻表）或更强且留出达标的 encoder；须通过离线留出与跨模板小样本后才能再动生成。当前仅写方向与停止线，没有实现新算法，也不声称任何改善。",
+     "hypothesis_id": "H-G48-v5-explicit-geometry-or-stronger-encoder",
+     "claims": "停止线+下一假设（待实现、未声称成功）：PRS-TR 的局部改善不等于缺陷修复，零对照与 bare 同失败，残余属基础先验/弱编码器；继续调同族参数无效。下一候选需显式实例/部件几何或更强 holdout encoder；未实现前不发射任何新轮，评估标准不改。",
+     "preconditions": [
+      "p4-tr-zero 三 seed 都已收回真实成片（.done/.code/.sha 与实物哈希一致），logs/p4 14/14 步 zero_control=true、applied_rms 非零 0 次；证据 evidence/round-p4-tr-zero.json sha256=b75e2e90462b6b8b41623c4d414ead1d838d1df0db16fd5a78055c9e919521a7",
+      "PRS-TR 族（rev/energy gradient、PRS、PRS-TR、prs-tr-zero/shuffle 已有对照）停止继续调参；p3-tr-shuf s1 与 p3-tr-shuf-bc s2/s3 皆为 manual(policy=null) 对照，不可追认为策略自主",
+      "下一步先离线实现并验证显式几何/部件条件或更强 encoder；encoder 当前 holdout fg_owner_acc=0.4953、iou_vault=0.3370 均弱于路由阈值，不得先靠同族梯度补",
+      "本 policy-v5 next_round_spec=null；mode='bare' 仅为控制器 schema 占位，计划器不得据此自动发射；重新生成前须另立新 policy 与预注册单变量/同种子 zero+shuffle 对照、并经代理复核",
+      "固定验收门与冻结评估器 tools/evaluate.py(g48-eval-1) 不改；本轮不得把任何分数/平均/局部变干净写成通过"
+     ],
+     "ablation_required": [
+      {
+       "id": "zero",
+       "mode": "prs-tr-zero",
+       "same_seeds": true,
+       "must_be_recorded": true,
+       "description": "已执行并回收 p4-tr-zero 三粒（policy-v4 绑定）；逐粒与同种子 bare MAE 1.57-1.64px，全部同失败键。"
+      },
+      {
+       "id": "shuffle",
+       "mode": "prs-tr-shuffle",
+       "same_seeds": true,
+       "must_be_recorded": true,
+       "description": "已执行 manual 对照 p3-tr-shuf（s1/seed9653171）与 p3-tr-shuf-bc（种子9653172/9653173），三粒均同失败键；均为 manual policy=null，不可追认为 policy 发起。"
+      }
+     ],
+     "next_round_spec": null
+    }
+   }
+  }
+ ]
+}

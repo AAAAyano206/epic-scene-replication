@@ -1192,5 +1192,61 @@ class TestPlanStatusAndRealArtifacts(ControllerTestBase):
         self.assertIn("G48_SUBMIT_CMD", r4.stderr)
 
 
+class TestPolicyV5ZeroControlStopRule(unittest.TestCase):
+    """真实 p4-tr-zero 三 seed 证据 → policy-v5 的停止线规则及反例（补充自回归测试）。"""
+
+    def _load(self):
+        ev = json.loads((ROOT / "evidence" / "round-p4-tr-zero.json").read_text())
+        pol = json.loads((ROOT / "controller" / "policy-v5.json").read_text())
+        pol_parent = json.loads((ROOT / "controller" / "policy-v4.json").read_text())
+        pack = json.loads((ROOT / "controller" / "rule_packs" / "p4-tr-zero-confirms-base-prior-failures.json").read_text())
+        return ev, pol, pack, pol_parent
+
+    def test_policy_v5_is_bound_to_real_p4_evidence_and_not_a_success_claim(self):
+        ev, pol, pack, pol_parent = self._load()
+        import hashlib
+        sha = hashlib.sha256((ROOT / "evidence" / "round-p4-tr-zero.json").read_bytes()).hexdigest()
+        self.assertEqual(pol["version"], 5)
+        self.assertEqual(pol["decision"], "targeted_hypothesis")
+        self.assertEqual(pol["lineage"]["round"], "p4-tr-zero")
+        self.assertEqual(pol["lineage"]["parent_version"], 4)
+        self.assertEqual(pol["lineage"]["evidence_sha256"], sha)
+        self.assertEqual(pol["lineage"]["rule_id"], "p4-zero-reproduces-bare-base-prior-failures")
+        self.assertEqual(pol["lineage"]["rule_source"], "controller/rule_packs/p4-tr-zero-confirms-base-prior-failures.json")
+        self.assertEqual(pol["rule_trace"]["addresses_failure_keys"], ["single_handwheel", "roof_contact_timing", "late_orange_candidate"])
+        self.assertEqual(pol["mechanism"]["family"], "explicit_geometry_conditioning")
+        self.assertEqual(pol["hypothesis"]["status"], "pending_validation")
+        self.assertFalse(pol["hypothesis"]["claimed_success"])
+        self.assertIsNone(pol["next_round_spec"])  # 仅停止线/方向，无自动可执行候选
+        self.assertEqual(pol["fixed_gates"], loop.FIXED_GATES)
+        self.assertEqual(ev["round_verdict"], "FAIL")
+        self.assertEqual(pack["source_evidence_sha256"], sha)
+        # 反例守卫：不是全体失败都走这条规则；必须同时是零对照、只有三个既有失败键、坏在 handwheel+timing
+        facts, derived = loop.build_facts(ev, pol_parent)
+        rule = pack["rules"][0]
+        ok, trace = loop.match_rule(rule, facts, facts["failure_keys"])
+        self.assertTrue(ok, trace)
+        self.assertEqual(facts["failure_keys"], ["single_handwheel", "roof_contact_timing", "late_orange_candidate"])
+
+    def test_rule_counterexamples_do_not_trigger_stop_rule(self):
+        ev, pol, pack, pol_parent = self._load()
+        rule = pack["rules"][0]
+        facts, _ = loop.build_facts(ev, pol_parent)
+        base_ok, _ = loop.match_rule(rule, facts, facts["failure_keys"])
+        self.assertTrue(base_ok)
+        # 反例1：没有 roof_contact_timing（只有双手轮）→ 不触发
+        f1 = copy.deepcopy(facts); f1["failure_keys"] = ["single_handwheel"]
+        self.assertFalse(loop.match_rule(rule, f1, f1["failure_keys"])[0])
+        # 反例2：新增单实例失败（不能只修一部分/停在同一结论）→ 不触发
+        f2 = copy.deepcopy(facts); f2["failure_keys"] = list(facts["failure_keys"]) + ["single_vehicle_single_vault"]
+        self.assertFalse(loop.match_rule(rule, f2, f2["failure_keys"])[0])
+        # 反例3：不是零对照（例如真实 prs-tr 候选）→ 不触发
+        f3 = copy.deepcopy(facts); f3["mode"] = "prs-tr"
+        self.assertFalse(loop.match_rule(rule, f3, f3["failure_keys"])[0])
+        # 反例4：任一种子 ABSTAIN / 未知 → 控制器先走 needs_more_evidence，不改策略
+        self.assertEqual(pol["hypothesis"]["status"], "pending_validation")
+        self.assertEqual(facts["any_abstain"], False)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

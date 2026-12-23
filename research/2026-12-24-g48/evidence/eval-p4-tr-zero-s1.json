@@ -1,0 +1,73 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "media/p4-tr-zero-s1-96.mp4",
+  "sha256": "51febf2e09fa63f37c076f2d76af4b9359f700714e70b45535630d523878d188",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 23,
+    "late_orange_peak_frame": 71,
+    "late_orange_candidate": false,
+    "late_orange_rows": {
+      "70": 8,
+      "71": 23,
+      "72": 12,
+      "73": 9,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0,
+      "79": 0,
+      "80": 0,
+      "81": 0,
+      "82": 0,
+      "83": 0,
+      "84": 0,
+      "85": 0,
+      "86": 0,
+      "87": 0,
+      "88": 0,
+      "89": 0,
+      "90": 0,
+      "91": 0,
+      "92": 0,
+      "93": 0,
+      "94": 0,
+      "95": 0
+    }
+  },
+  "review": {
+    "provided": false
+  },
+  "verdict": "ABSTAIN",
+  "reasons": [
+    "no_blinded_review_evidence"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}

@@ -2,11 +2,13 @@
 
 **Forge G46 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [自动返工与摄影对照](2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
+**G48 · PRS/PRS-TR 停止线与证据闭环（12-24 凌晨）**　[逐轮成片、指标、代际对比与停止线](2026-12-24-g48/README.md)　本轮无通过样片：CPFA 崩坏；PRS 保结构但离流形伪影；PRS-TR-v2 三片保持单警车/单金库与方向但均双手轮+落顶晚（s2/s3 橙光候选）；时间打乱 shuffle 三 seed 同失败。policy-v4 真实生成的零对照 `p4-tr-zero` 三片 14/14 步零更新，对 bare 逐帧 MAE 1.57–1.64 px、对 p3-tr 5.09–9.94 px，复现 bare 同一组失败键 → 残余归因 H3+弱 encoder；证据规则经控制器生成 **policy-v5**，停止 PRS/PRS-TR 族（next_round_spec=null），下一方向显式实例/部件几何或更强留出 encoder（未实现）。34 项测试 OK；审片为代理目检，非真人盲审；对比视频见 [p4 零对照 vs bare](2026-12-24-g48/review/compare-bare-vs-p4-tr-zero.mp4)。
+
 **接手复核 · 12-23**　[“局部实拍”和 RSI 为什么停](2026-12-23-takeover/README.md)　摄影外观只在 open 分支头一两帧成立、第 4–8 帧破；RSI 是两代有界选参、不是常驻循环。方向：停续采样器参数搜索，先量摄影持有窗口，再换显式身份/遮挡条件。
 
 **G47 · 身份/结构引导（12-23）**　[H3 同题逐轮实测与对比](2026-12-23-identity/README.md)　g001–g007 均否决：g004 高像素增益实为双车双金库重影，g005/g006 等价失败；policy v7 停潜空间距离锚点续调。g006 的“提前 12 帧/0.5 秒”已更正为 32 格 latent 索引 +12（保留原算法/sha，因果父代 g003）；g007 改为按编码器 17 帧→5 token 的下一 chunk 对齐（时间对齐对照，非新算法；末端回退影响未知），实测 gain 1.340/1.473/1.738 px、橙光 16/389/250 px，与 g006/g003 同失败键 → REJECTED、policy v8、预算耗尽；同类 LRAG/参考潜空间锚点停止，重开须换控制轴并先实测编码-显示帧映射。[全轮次同种子三列原速](2026-12-23-identity/media/all-rounds-seed3cols-orig.mp4) · [4× 慢放](2026-12-23-identity/media/all-rounds-seed3cols-slow4x.mp4)
 
-按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
+按研究问题收录 78 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
 **当前重点**　[Rebar 部件版](2026-12-23-rebar/physical.md) · [核验与复现](2026-12-23-rebar/reproduce.md) · [四秒主镜](2026-12-23-rebar/outputs/support.mp4) · [实际受力曲线](2026-12-23-rebar/outputs/loads-slow.mp4) · [下一轮](../docs/08-后续研究方向.md)
 
@@ -32,6 +34,7 @@
 ## 生成模型与自我改进
 
 | 12-23 | identity / G47 | [同一警车同一金库：IECG→LRAG→LSRA→LSMA→TW-LRAG 逐轮否决与证据](2026-12-23-identity/README.md) |
+| 12-24 | g48 | [G48 · PRS/PRS-TR 停止线、零引导归因与 34 项门禁测试](2026-12-24-g48/README.md) |
 比较外观、结构和运动能否同时保留。两个 Foundry 分别是长片与算法研究。
 
 | 日期 | 代号 | 实验记录 |

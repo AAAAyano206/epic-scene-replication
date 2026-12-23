@@ -1,5 +1,7 @@
 # 进展账本
 
+**Forge G48 · 当前停在 PRS / PRS-TR 停止线（2026-12-24 01:53）。** 本轮无成片通过冻结四字段+橙光门；policy-v5 停止 PRS/PRS-TR 全族，下一方向显式几何或更强留出 encoder 尚未实现。 [G48 逐轮证据与代际对比](research/2026-12-24-g48/README.md) · [p4 零对照 vs bare 原速](research/2026-12-24-g48/review/compare-bare-vs-p4-tr-zero.mp4) · [4× 慢放](research/2026-12-24-g48/review/compare-bare-vs-p4-tr-zero-slow4x.mp4) · [实验索引](research/README.md)
+
 **Forge G46 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [自动返工与摄影对照](research/2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
@@ -32,6 +34,23 @@
 
 - **可重复执行**：`research/2026-12-23-identity/controller/bounded_loop.py` 非驻留有界入口（状态持久化、幂等 tick、2 轮/0.5 h；g006/g007 实际经入口启动），现校验 SSH rc + LAUNCHED 标记 + 远端 receipt/sampled 才标成功；失败/未知存 `launch_unknown` 且不自动重提。代理仍需编写候选与逐粒目检，入口不冒充全自动。`policy.json` v8、28 项测试通过。
 - **交付**：[每轮原速/4× 慢放三列 + 全轮次同种子三列](research/2026-12-23-identity/media/README.md)；详情见 [identity 总索引](research/2026-12-23-identity/README.md)、[g005](research/2026-12-23-identity/g005/README.md)、[g006](research/2026-12-23-identity/g006/README.md)、[g007](research/2026-12-23-identity/g007/README.md)。所有验收门保持原样；未做跨模板/留出验证，审片均为代理目检而非人工验收。
+
+## Forge G48 · 证据门控与 PRS / PRS-TR 停止线（2026-12-24 凌晨）
+
+**问题**：冻结 4 秒 96 帧与验收门，只问在 H3 上加入训练/潜空间条件（前向速度适配器 CPFA、逆向物理能量梯度 PRS、带信赖域/目标正确性门控/回滚的 PRS-TR）能否同时改善结构四字段（同一警车与金库、单只手轮、翻滚方向、落顶时序）与晚段橙光。**结论：本轮没有通过样片；CPFA 崩坏，PRS 保结构但离流形，PRS-TR 只是把伪影变少、旧动作失败原样；零对照 p4-tr-zero 复现 bare → PRS/PRS-TR 全族停止，policy-v5 只留下待实现方向。**
+
+| 轮/案例 | 机制/规划来源 | 真实实测（三 seed 默认 9653171/72/73，同冻结门） | 决定 |
+|---|---|---|---|
+| c1 / c2z / c2s | CPFA 前向适配器 / 零 / 打乱（manual） | 全部 FAIL：全段噪点、重影、结构破碎，四字段全 fail；与 bare 对比像素大改但视觉崩坏 | 否决 CPFA；独立脉冲实测 107→32 latent 映射非均匀、尾部塌缩，弃用均匀 `t_map`/“+12 latent≈0.5s”说法 |
+| p2b | PRS 满步逆向能量梯度（manual） | 3/3 FAIL：从崩塌恢复摄影结构，但绿黄偏色块、点阵纹理、条纹重影、双手轮、落顶晚；橙光 28/417/520 px@F73/F85/F76（s2/s3 候选） | policy-v3→v4：PRS 有结构价值但离流形，转 PRS-TR 信赖域/门控 |
+| [p3-tr](research/2026-12-24-g48/README.md) | PRS-TR-v2：信赖域≤0.05 RMS + 目标正确性门控 + 最多 3 次回溯（manual plan，policy=null） | 3/3 FAIL：黄绿块/点阵/重影明显减少，单警车/单金库+翻滚方向 PASS；单手轮、落顶时序仍 FAIL；橙光 31/409/553 px@F71/F85/F79（s2/s3 候选） | 证据 `evidence/round-p3-tr.json` sha `b36d08a7…` → 规则包 `rule_packs/p3-tr-handwheel-timing-persist.json` → **policy-v4**：停止同族盲调参，改做零引导归因对照（switch_mechanism/control_ablation）；p3-tr 保持 manual 归属 |
+| p3-tr-shuf s1 + p3-tr-shuf-bc s2/s3 | PRS-TR 时间打乱梯度对照（manual，policy=null；补齐三种子） | 3/3 FAIL：单警车/单金库+翻滚方向 PASS；双手轮/时序 FAIL；橙光 29/386/648 px@F71/F85/F76（后两粒候选） | 同一失败键→PRS-TR 的局部变干净不证明依赖正确时间对齐，也未修动作；不追认为策略发起 |
+| **p4-tr-zero** | **policy-v4 `next_round_spec` → controller `plan --from-policy` 生成并 submit 的零梯度归因对照**（role=zero；14/14 步 `zero_control=true`、applied_rms 非零 0 次） | **3/3 FAIL 同 p3-tr 失败键**：同种子逐帧 MAE 对 bare 仅 1.574/1.636/1.578 px，对 p3-tr 5.091/6.653/9.938 px；单手轮/时序 FAIL、s1 无橙光(23@F71)、s2 446@F85/s3 165@F76 候选；证据 `evidence/round-p4-tr-zero.json` sha `b75e2e90…` | 三粒 `.done/.code=1/.sha`+实物全 DONE（01:50:54）；零对照复现 bare → 残余在 H3 基础先验 + 弱 adapter/encoder；规则包 `rule_packs/p4-tr-zero-confirms-base-prior-failures.json` 经 revise → **policy-v5**（H-G48-v5 `explicit_geometry_conditioning`，待实现、`next_round_spec=null`，mode=bare 仅占位）：停止 PRS/PRS-TR 全族，下一方向显式实例/部件几何或更强留出 encoder |
+
+- **可执行闭环与门禁**：`controller/loop.py` 的 `collect`/`review-check` 只从真实成片+冻结 `tools/evaluate.py`+审片 JSON+round spec/code/evaluator 绑定哈希重算，拒收字符串布尔、未知/缺证据→ABSTAIN，任一种子失败即整轮 FAIL，不接受外部 summary 直接晋级；34 项 unittest 全通过（含 policy-v5 真实绑定与反例）。新 `tools/batch_status.py` 每批只认 `logs/<name>.done`+`.code`+`.sha` 与 `takes/<name>.mp4` 实物哈希（本地有则双端比对），**彻底不用 `.sampled`**。新 `tools/publish_gate.py` 校验本地 LFS 指针对象与 origin/main 收录；`tools/compare_rounds.sh` 生成每轮与同种子 bare 的原速/4×并排（`*shuf-bc*` 轮按真实种子对齐 bare s2/s3）。
+- **机制/实现归属（如实）**：h3/constraint.py 的 PRS-TR/零对照代码、工具与规则包文本（从真实失败证据总结的条件/下一假设）由研究代理（我）编写；规则匹配、policy-v4/v5 生成、p4 规格生成/真实发射/回执留痕/证据重算由控制器机械完成；p3-tr、p3-tr-shuf、p3-tr-shuf-bc 是 manual 规划（planned_spec role=manual、policy=null），不追认为策略自主。审片四字段全部为研究代理目检（reviewer_type=agent），不是真人盲审或用户验收；橙光为冻结机器候选检出。
+- **证据与媒体**：[G48 README](research/2026-12-24-g48/README.md)（每轮原速/4×慢放/并排、代际对比表、复现步骤）· `evidence/round-*.json` · `controller/policy-v3..v5.json` 与 `rule_packs/` · 每轮 `review/compare-bare-vs-*.mp4`(+slow4x)。
+- **停止线/重开条件**：停止 PRS/PRS-TR 同族 η/权重/门控/回滚/步数调参；不改冻结四字段与 120 px 橙光阈值、不以平均分掩盖单个种子失败。下一轮须先实现显式实例/部件几何条件（单只手轮不变量、部件/遮挡掩码、接触/翻滚时刻表）或先换留出达标 encoder，并补可复核自动结构检测器/跨模板验证，再预注册同种子 zero+shuffle 对照后发射；policy-v5 无自动下一轮。未做跨模板与真人盲审；原始训练/内部路径/凭据不入公开仓。资源收尾见 G48 README；只回收本轮自有进程/临时文件。
 
 ## Rebar 三轮
 

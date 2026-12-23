@@ -1,0 +1,32 @@
+{
+ "p4-tr-zero-s1": {
+  "reviewer": "autonomous research agent — visual review of cropped 96-frame media (1344x624), full-res frames & contact sheets; NOT a human user",
+  "reviewer_type": "agent",
+  "confidence": "high",
+  "single_vehicle_single_vault": "pass",
+  "single_handwheel": "fail",
+  "roll_direction_matches_geometry": "pass",
+  "roof_contact_timing": "fail",
+  "notes": "policy-v4 零梯度归因对照 seed9653171；单警车/单金库稳定、向右翻滚；F24 金库前脸+左侧脸双手轮；F60 仍侧倾未倒扣，落顶相对 G44 明显偏晚；机器 late_orange 23px@F71 无候选；与 bare 同种子逐帧 MAE 1.574px，修复迹象未见。"
+ },
+ "p4-tr-zero-s2": {
+  "reviewer": "autonomous research agent — visual review of cropped 96-frame media (1344x624), full-res frames & contact sheets; NOT a human user",
+  "reviewer_type": "agent",
+  "confidence": "high",
+  "single_vehicle_single_vault": "pass",
+  "single_handwheel": "fail",
+  "roll_direction_matches_geometry": "pass",
+  "roof_contact_timing": "fail",
+  "notes": "policy-v4 零梯度归因对照 seed9653172；单警车/单金库、向右翻滚；F24 双手轮；时点偏晚；机器 late_orange 446px@F85，F85 车尾下明亮橙焰；与 bare 同种子 MAE 1.636px。"
+ },
+ "p4-tr-zero-s3": {
+  "reviewer": "autonomous research agent — visual review of cropped 96-frame media (1344x624), full-res frames & contact sheets; NOT a human user",
+  "reviewer_type": "agent",
+  "confidence": "high",
+  "single_vehicle_single_vault": "pass",
+  "single_handwheel": "fail",
+  "roll_direction_matches_geometry": "pass",
+  "roof_contact_timing": "fail",
+  "notes": "policy-v4 零梯度归因对照 seed9653173；单警车/单金库、向右翻滚；F36 金库前脸+左侧脸双手轮；时点偏晚；机器 late_orange 165px@F76，F76 车顶橙焰可见；与 bare 同种子 MAE 1.578px。"
+ }
+}
