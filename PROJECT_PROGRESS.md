@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G31 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [光照与材质分解](research/2026-12-23-forge/g31-light/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g31-light/outputs/compare-slow.mp4)　同编码基线 10.959，候选 10.978。只改材质没有消除建模感，未采用。
+**Forge G33 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [底盘机械结构新旧对照](research/2026-12-23-forge/g33-parent/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g33-parent/outputs/compare-slow.mp4)　用 7,160 个三角面重建可见机械总成，沿用原运动解，未过实拍验收。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

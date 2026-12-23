@@ -18,6 +18,7 @@
 | [G30](g30-local/README.md) | [顶柱与空路面错位对照](g30-local/outputs/three-way.mp4) · [慢放](g30-local/outputs/three-way-slow.mp4) | 第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。 |
 | [G31](g31-light/README.md) | [光照与材质分解](g31-light/outputs/compare.mp4) · [慢放](g31-light/outputs/compare-slow.mp4) | 同编码基线 10.959，候选 10.978。只改材质没有消除建模感，未采用。 |
 | [G32](g32-causal/README.md) | [世界模型因果校准](g32-causal/outputs/compare.mp4) · [慢放](g32-causal/outputs/compare-slow.mp4) | 首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。 |
+| [G33](g33-parent/README.md) | [底盘机械结构新旧对照](g33-parent/outputs/compare.mp4) · [慢放](g33-parent/outputs/compare-slow.mp4) | 用 7,160 个三角面重建可见机械总成，沿用原运动解，未过实拍验收。 |
 <!-- retakes -->
 
 ## G16 至 G24 · 初始六项技术验证
