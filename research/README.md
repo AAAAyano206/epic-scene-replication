@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G27 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [父版复跑与新种子](2026-12-23-forge/g27-anchor/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g27-anchor/outputs/paired-0-slow.mp4)　旧种子 3/3 原始视频一致，新种子翻滚误差最高 41.70 像素，未过。
+**Forge G28 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [局部修正与父版对照](2026-12-23-forge/g28-guard/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g28-guard/outputs/paired-0-slow.mp4)　一条接触外亮团从 351 缩至 8 像素，落顶误差反增 0.94 像素。未晋级。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
