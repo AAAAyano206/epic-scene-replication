@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G38 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [底盘材质与入射光](research/2026-12-23-forge/g38-inverse/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g38-inverse/outputs/compare-slow.mp4)　参考分布误差从 9.92 降至 9.70，加强版反升到 10.70，两版均未通过。
+**Forge G41 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [联合条件四屏](research/2026-12-23-forge/g41-bridge/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g41-bridge/outputs/paired-0-slow.mp4)　同种子六条均未通过。接触外亮点减少，新底盘未能清楚保留，翻滚误差增加。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
