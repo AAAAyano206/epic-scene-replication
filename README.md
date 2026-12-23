@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G33 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [底盘机械结构新旧对照](research/2026-12-23-forge/g33-parent/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g33-parent/outputs/compare-slow.mp4)　用 7,160 个三角面重建可见机械总成，沿用原运动解，未过实拍验收。
+**Forge G36 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [两组底盘深度和摄影描述](research/2026-12-23-forge/g36-look/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g36-look/outputs/compare-slow.mp4)　新结构改变了细节，管路与钢索跨帧不稳，金库离地，未过。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

@@ -1,0 +1,163 @@
+{
+  "experiment": "g36-look",
+  "condition_evidence": {
+    "changed_frames": 129,
+    "maximum_changed_pixels": 5724,
+    "chassis_depth_sha256": "8a50812e4ef519cf2dad599e2025e831f59f7281092adb7087b35a456d6b2bb5"
+  },
+  "jobs": {
+    "a-plain": {
+      "elapsed_s": 15.21,
+      "control_sha256": "5d5f49a42271d78de933d3636686f9843911f63819dc07244a63eda4dd183044",
+      "prompt_sha256": "9d9ce584d269897ceced0eff202f83f4551634c4a99430d58adb0431355a9c0d",
+      "result": {
+        "sha256": "8c1f96f8ae56184a4a94663cb8b887e34453eca3664f6707d0a15e07e6ba4eff",
+        "bytes": 625690,
+        "width": 832,
+        "height": 480,
+        "fps": "30/1",
+        "frames": 129,
+        "duration_s": 4.3
+      }
+    },
+    "a-chassis": {
+      "elapsed_s": 15.18,
+      "control_sha256": "8a50812e4ef519cf2dad599e2025e831f59f7281092adb7087b35a456d6b2bb5",
+      "prompt_sha256": "9d9ce584d269897ceced0eff202f83f4551634c4a99430d58adb0431355a9c0d",
+      "result": {
+        "sha256": "44571d9d67bbc9883b88b7e7122caf9bddc5f24a250ef898bc637565dd6c5f86",
+        "bytes": 656946,
+        "width": 832,
+        "height": 480,
+        "fps": "30/1",
+        "frames": 129,
+        "duration_s": 4.3
+      }
+    },
+    "b-plain": {
+      "elapsed_s": 15.19,
+      "control_sha256": "5d5f49a42271d78de933d3636686f9843911f63819dc07244a63eda4dd183044",
+      "prompt_sha256": "d5f371fbb14c11d3b6ccc3cce668aae35647b4fcfc18865994509f842d27e2fa",
+      "result": {
+        "sha256": "32971c58b49060d911b905b663754e3b6c0a32e0a8e3f963aeacbd0bf0da64d5",
+        "bytes": 712059,
+        "width": 832,
+        "height": 480,
+        "fps": "30/1",
+        "frames": 129,
+        "duration_s": 4.3
+      }
+    },
+    "b-chassis": {
+      "elapsed_s": 15.19,
+      "control_sha256": "8a50812e4ef519cf2dad599e2025e831f59f7281092adb7087b35a456d6b2bb5",
+      "prompt_sha256": "d5f371fbb14c11d3b6ccc3cce668aae35647b4fcfc18865994509f842d27e2fa",
+      "result": {
+        "sha256": "9a4295b52b79c73c278aa50fbcd240437627ccbff9277b76e7be2392f36218c3",
+        "bytes": 731887,
+        "width": 832,
+        "height": 480,
+        "fps": "30/1",
+        "frames": 129,
+        "duration_s": 4.3
+      }
+    }
+  },
+  "deliverables": {
+    "a-chassis-slow.mp4": {
+      "sha256": "24b48c4673ef3f009a8d405db5bf7a2074b0060c85bb2813638d79929bd0c3cd",
+      "bytes": 3219629,
+      "width": 832,
+      "height": 386,
+      "fps": "6/1",
+      "frames": 120,
+      "duration_s": 20.0
+    },
+    "a-chassis.mp4": {
+      "sha256": "8bc36323589c0b1ae2793ff2f3b54467f47917de862e6f969efeddbbb76e0060",
+      "bytes": 1922866,
+      "width": 832,
+      "height": 386,
+      "fps": "30/1",
+      "frames": 120,
+      "duration_s": 4.0
+    },
+    "a-plain-slow.mp4": {
+      "sha256": "03904b11c4877fb823b368e9cacfcc65a2d9bbcf9d0c5f9423751cdcc79eb2b2",
+      "bytes": 2818005,
+      "width": 832,
+      "height": 386,
+      "fps": "6/1",
+      "frames": 120,
+      "duration_s": 20.0
+    },
+    "a-plain.mp4": {
+      "sha256": "eea07bfeab3c4ed73c9866a755d382e8307c847ddb1bd92e2d0cd374380b4bf3",
+      "bytes": 1819262,
+      "width": 832,
+      "height": 386,
+      "fps": "30/1",
+      "frames": 120,
+      "duration_s": 4.0
+    },
+    "b-chassis-slow.mp4": {
+      "sha256": "f25dbfa1139379b68a64b3659dcac65ae2e3a4e77f0c8132117ca7f348c9c78b",
+      "bytes": 3173872,
+      "width": 832,
+      "height": 386,
+      "fps": "6/1",
+      "frames": 120,
+      "duration_s": 20.0
+    },
+    "b-chassis.mp4": {
+      "sha256": "0f9d79c53b7dffa9c7333de089c939658bd1e796a6061e418ef26c06261484b8",
+      "bytes": 2236918,
+      "width": 832,
+      "height": 386,
+      "fps": "30/1",
+      "frames": 120,
+      "duration_s": 4.0
+    },
+    "b-plain-slow.mp4": {
+      "sha256": "6aa4258356051ed2e38e73c40715695ae6b71adba87f856ccccb3193117dc565",
+      "bytes": 3399394,
+      "width": 832,
+      "height": 386,
+      "fps": "6/1",
+      "frames": 120,
+      "duration_s": 20.0
+    },
+    "b-plain.mp4": {
+      "sha256": "97caf6b712fa5fed2c178ddc4e5c9a581486acc666cf19389d9e66deeffa1ef0",
+      "bytes": 2153271,
+      "width": 832,
+      "height": 386,
+      "fps": "30/1",
+      "frames": 120,
+      "duration_s": 4.0
+    },
+    "compare-slow.mp4": {
+      "sha256": "d6a9c56c354402b86a44f32f13a1d95722c8aa8bd3095e06fac51de83d505a0a",
+      "bytes": 7410814,
+      "width": 1248,
+      "height": 648,
+      "fps": "6/1",
+      "frames": 120,
+      "duration_s": 20.0
+    },
+    "compare.mp4": {
+      "sha256": "059d9d52ffc3fb7cbd2f3f55e20cb15ed69ced8964207d53f6a417f6e78d57e7",
+      "bytes": 5379057,
+      "width": 1248,
+      "height": 648,
+      "fps": "30/1",
+      "frames": 120,
+      "duration_s": 4.0
+    }
+  },
+  "checks": [
+    "all four jobs completed with the same model and seed",
+    "every job input, prompt, and output hash matches its request record",
+    "all public videos decode to 120 frames at the documented duration"
+  ]
+}

@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G33 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [底盘机械结构新旧对照](2026-12-23-forge/g33-parent/outputs/compare.mp4) · [慢放](2026-12-23-forge/g33-parent/outputs/compare-slow.mp4)　用 7,160 个三角面重建可见机械总成，沿用原运动解，未过实拍验收。
+**Forge G36 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [两组底盘深度和摄影描述](2026-12-23-forge/g36-look/outputs/compare.mp4) · [慢放](2026-12-23-forge/g36-look/outputs/compare-slow.mp4)　新结构改变了细节，管路与钢索跨帧不稳，金库离地，未过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
