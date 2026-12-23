@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 IDENT = HERE.parent
 ROOT = IDENT.parents[1]
 SEEDS = {3: 9653171, 4: 9653172, 5: 9653173}
+PROXY_GAIN_RETIRE_PX = 5.0  # policy-only research threshold: retire a mechanism that buys large MAE proximity but fails visual review; never an acceptance gate
 GATES = ["frames_96", "identity_unique_car_vault", "vault_handwheel_unique",
          "flip_direction_and_roof_chassis_visibility_correct", "timing_within_tolerance",
          "no_unsourced_glow", "beats_zero_update_ablation"]
@@ -192,7 +193,15 @@ def revise_policy(policy, record):
         trigger = f"{record['round']}:beats_zero_update_ablation(max_gain_px={max(numeric):.3f}<min_gain_px={policy['min_gain_px']})"
         change = ("Add counterfactual-control rule at top priority: when every seed's gain over zero-update H3 is below min_gain_px, no visual credit is allowed. "
                   "The next proposal must name a structural control change (e.g. stronger local latent anchoring) AND report per-seed vs_bare_mae/gain; a same-mechanism strength tweak is registered as ablation only, never as an accepted new iteration.")
-    else:
+    proxy_retire = False
+    review_keys = ("identity_unique_car_vault", "vault_handwheel_unique", "flip_direction_and_roof_chassis_visibility_correct", "timing_within_tolerance")
+    geom_fail = [g for g in review_keys if g in failed]
+    if (trigger is None and record.get("kind") == "mechanism" and len(numeric) == 3
+            and min(numeric) >= PROXY_GAIN_RETIRE_PX and len(geom_fail) >= 2):
+        trigger = f"{record['round']}:proxy_gain_without_fidelity(min_gain_px={min(numeric):.3f}>=retire_px={PROXY_GAIN_RETIRE_PX})"
+        change = ("Reference-latent pull (LSRA) bought 7-10 px MAE proximity but introduced double-exposure/ghosted vehicles and duplicated vault faces; retire that mechanism. Next hypothesis must keep g003 LRAG as parent, target occlusion/unique geometry, and pass decoded-frame review; a pixel-MAE gain can never override a review veto.")
+        proxy_retire = True
+    elif trigger is None:
         # if glow caused failure without control failure, add/reinforce a rule
         if "no_unsourced_glow" in failed:
             trigger = f"{record['round']}:no_unsourced_glow"
@@ -213,6 +222,16 @@ def revise_policy(policy, record):
                                 "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."})
     if "_pending_glow" in policy:
         g = policy.pop("_pending_glow"); policy["rules"] = [r for r in policy["rules"] if r.get("id") != g["id"]]; policy["rules"].append(g)
+    if proxy_retire:
+        rules = []
+        for r in policy["rules"]:
+            if r.get("trigger") in geom_fail:
+                r = dict(r)
+                r["proposal"] = ("v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. " + r.get("proposal", ""))
+            rules.append(r)
+        rules.append({"id": f"visual-fidelity-v{v}", "added_version": v, "trigger": geom_fail[0], "priority": 30,
+                      "proposal": ("evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review.")})
+        policy["rules"] = rules
     return True
 
 def proposals(state, policy):

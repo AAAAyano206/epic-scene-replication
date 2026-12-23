@@ -1,0 +1,37 @@
+{
+  "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+  "role": "agent",
+  "reviewed_at": "2026-12-23T22:59:00+08:00",
+  "videos_sha256": [
+    "e9924bea3367bed4f2d9948bd13d074c6a17a57051fee53001304b0cc350baf0",
+    "43ab8e55e77377dc1ee4889140728ecb88e21f521db675a8217ce03a082b9897",
+    "be8be3ded32ef0b71ed21167865f72ed3c06ec1fdc1a58bc096177a6d7f11b5f"
+  ],
+  "per_seed": {
+    "3": {
+      "identity_unique_car_vault": false,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "4": {
+      "identity_unique_car_vault": false,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "5": {
+      "identity_unique_car_vault": false,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    }
+  },
+  "witnesses": [
+    "g004-3 F0/F12/F24: vault left edge doubled / two vault faces, car rear ghosted and smeared",
+    "g004-4 F12/F24/F36: vault panels doubled; car body and door double-exposed/smeared",
+    "g004-5 F48: two cars and two vaults simultaneously (one vertical, one lateral); ghost outlines at F60/F72",
+    "g004-3 sheet F48-F72: car interior/roof smeared, duplicated roof edges; timing ambiguous because two exposures overlap"
+  ],
+  "note": "LSRA raised pixel proximity (gain over bare 7.68/9.04/9.70 px) yet visibly destroyed uniqueness via double exposure. No acceptance gate was relaxed; auto orange count below 120 px only means glow probe did not fire, not that video passed."
+}

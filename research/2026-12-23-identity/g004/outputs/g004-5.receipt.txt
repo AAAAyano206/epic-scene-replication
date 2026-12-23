@@ -1,0 +1,7 @@
+Video job: 00cef323-8799-4860-ac87-dd572f089b40
+Traceback (most recent call last):
+  File "/mnt/sfs_turbo/export/g47-rk1U5WjM/client-2.py", line 124, in <module>
+    main()
+  File "/mnt/sfs_turbo/export/g47-rk1U5WjM/client-2.py", line 111, in main
+    raise RuntimeError(json.dumps(job, ensure_ascii=False))
+RuntimeError: {"id": "00cef323-8799-4860-ac87-dd572f089b40", "object": "video", "model": "MiniMaxAI/MiniMax-H3", "status": "failed", "progress": 99, "created_at": 1798037607, "size": "1344x768", "seconds": "4.458333", "quality": "exact", "url": null, "urls": null, "remixed_from_video_id": null, "completed_at": null, "expires_at": null, "error": {"message": "Video generation failed"}, "file_path": null, "file_paths": null, "num_outputs": null, "peak_memory_mb": null, "inference_time_s": null, "revised_prompt": null, "action": null, "lidar": null}

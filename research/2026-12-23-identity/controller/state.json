@@ -528,42 +528,174 @@
       "unverified": [],
       "policy_version_at_adjudication": 4,
       "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score"
+    },
+    "g004": {
+      "round": "g004",
+      "kind": "mechanism",
+      "verdict": "REJECTED",
+      "failed_gates": [
+        "identity_unique_car_vault",
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance"
+      ],
+      "per_seed": {
+        "3": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": false,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": true,
+            "beats_zero_update_ablation": true
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 14,
+            "late_orange_peak_frame": 78,
+            "vs_bare_mae": 14.226,
+            "vs_ref_mae": 41.074,
+            "bare_vs_ref_mae": 48.75,
+            "gain_vs_bare_px": 7.676
+          }
+        },
+        "4": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": false,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": true,
+            "beats_zero_update_ablation": true
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 45,
+            "late_orange_peak_frame": 70,
+            "vs_bare_mae": 16.566,
+            "vs_ref_mae": 42.403,
+            "bare_vs_ref_mae": 51.446,
+            "gain_vs_bare_px": 9.043
+          }
+        },
+        "5": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": false,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": true,
+            "beats_zero_update_ablation": true
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 39,
+            "late_orange_peak_frame": 77,
+            "vs_bare_mae": 17.882,
+            "vs_ref_mae": 48.757,
+            "bare_vs_ref_mae": 58.452,
+            "gain_vs_bare_px": 9.695
+          }
+        }
+      },
+      "all_seed_AND": {
+        "frames_96": true,
+        "identity_unique_car_vault": false,
+        "vault_handwheel_unique": false,
+        "flip_direction_and_roof_chassis_visibility_correct": false,
+        "timing_within_tolerance": false,
+        "no_unsourced_glow": true,
+        "beats_zero_update_ablation": true
+      },
+      "code_gate": {
+        "required_for_mechanism": true,
+        "passed": true,
+        "verdict": "PASS_MECHANISM_DIFF",
+        "evidence": "research/2026-12-23-identity/controller/evidence/gate-g003-to-g004.json",
+        "parent_sha256": "93ddfcd56a6c361a8b501081b2560fefa48a4c1858631de899eca7815b3dfb57",
+        "candidate_sha256": "a6096cda15f32118a195333cbf1beb77d2cf0f2c89f0fc19cf16e63cd8d88309"
+      },
+      "video_check": {
+        "3": {
+          "path": "research/2026-12-23-identity/g004/outputs/g004-3.mp4",
+          "sha256": "e9924bea3367bed4f2d9948bd13d074c6a17a57051fee53001304b0cc350baf0",
+          "bytes": 6130951,
+          "seed": 9653171
+        },
+        "4": {
+          "path": "research/2026-12-23-identity/g004/outputs/g004-4.mp4",
+          "sha256": "43ab8e55e77377dc1ee4889140728ecb88e21f521db675a8217ce03a082b9897",
+          "bytes": 7200657,
+          "seed": 9653172
+        },
+        "5": {
+          "path": "research/2026-12-23-identity/g004/outputs/g004-5.mp4",
+          "sha256": "be8be3ded32ef0b71ed21167865f72ed3c06ec1fdc1a58bc096177a6d7f11b5f",
+          "bytes": 6570176,
+          "seed": 9653173
+        }
+      },
+      "probe": {
+        "path": "research/2026-12-23-identity/controller/evidence/probe-g004.json",
+        "sha256": "08f7c5627de443b3b9f5c833b0e9d8df583c0581630caa34eac8e33a0dca6514"
+      },
+      "reviews": [
+        {
+          "path": "research/2026-12-23-identity/controller/reviews/agent-g004.json",
+          "sha256": "9762a5a7955a893f42345a837d8e5ec16d361fd7cb596d4c35e0cc5bf65e6532",
+          "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+          "role": "agent",
+          "reviewed_at": "2026-12-23T22:59:00+08:00"
+        }
+      ],
+      "constraint_path": "research/2026-12-23-identity/g004/constraint.py",
+      "constraint_sha256": "a6096cda15f32118a195333cbf1beb77d2cf0f2c89f0fc19cf16e63cd8d88309",
+      "unverified": [],
+      "policy_version_at_adjudication": 4,
+      "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score",
+      "policy_revised_after": 5
     }
   },
-  "policy_version": 4,
-  "last_round": "g003",
+  "policy_version": 5,
+  "last_round": "g004",
   "next": {
-    "round": "g004",
-    "last_round": "g003",
+    "round": "g005",
+    "last_round": "g004",
     "last_verdict": "REJECTED",
     "failures": [
+      "identity_unique_car_vault",
       "vault_handwheel_unique",
       "flip_direction_and_roof_chassis_visibility_correct",
-      "timing_within_tolerance",
-      "no_unsourced_glow"
+      "timing_within_tolerance"
     ],
     "unverified": [],
-    "policy_version": 4,
+    "policy_version": 5,
     "actions": [
       {
-        "rule": "late-glow-v4",
-        "priority": 15,
-        "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
+        "rule": "visual-fidelity-v5",
+        "priority": 30,
+        "proposal": "evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review."
       },
       {
         "rule": "vault_handwheel_unique",
         "priority": 8,
-        "proposal": "vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
+        "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
       },
       {
         "rule": "flip_direction_and_roof_chassis_visibility_correct",
         "priority": 7,
-        "proposal": "orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
+        "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
       },
       {
         "rule": "timing_within_tolerance",
         "priority": 7,
-        "proposal": "temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
+        "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
       }
     ],
     "still_needs_agent": [

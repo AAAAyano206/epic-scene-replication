@@ -149,6 +149,33 @@ class T(unittest.TestCase):
         self.assertFalse(rec["per_seed"]["4"]["gates"]["vault_handwheel_unique"])
         self.assertFalse(rec["per_seed"]["5"]["gates"]["no_unsourced_glow"])
 
+    def test_g004_proxy_gain_cannot_hide_review_veto(self):
+        obs = load_obs("g004")
+        rec = L.adjudicate(obs, self.policy)
+        self.assertEqual(rec["verdict"], "REJECTED")
+        self.assertTrue(rec["per_seed"]["3"]["gates"]["beats_zero_update_ablation"])
+        self.assertTrue(rec["per_seed"]["3"]["gates"]["no_unsourced_glow"])
+        self.assertFalse(rec["per_seed"]["3"]["gates"]["identity_unique_car_vault"])
+        self.assertFalse(rec["per_seed"]["4"]["gates"]["vault_handwheel_unique"])
+        self.assertFalse(rec["per_seed"]["5"]["gates"]["flip_direction_and_roof_chassis_visibility_correct"])
+
+    def test_high_gain_ghosting_revises_policy_and_next_hypothesis(self):
+        obs = load_obs("g004")
+        st = {"last_round": "g004", "rounds": {"g004": L.adjudicate(obs, self.policy)}}
+        pol = json.loads(json.dumps(self.policy))
+        self.assertTrue(L.revise_policy(pol, st["rounds"]["g004"]))
+        self.assertEqual(pol["version"], 5)
+        na = L.next_action(st, pol)
+        self.assertEqual(na["actions"][0]["rule"], "visual-fidelity-v5")
+        self.assertIn("Retire reference-latent pull", na["actions"][0]["proposal"])
+        self.assertTrue(any("retire-LSRA guidance" in a["proposal"] for a in na["actions"][1:]))
+        # idempotent: same round/appended revision does not re-bump
+        self.assertFalse(L.revise_policy(pol, st["rounds"]["g004"]))
+        # counterexample: g003 small gain (1.5 px) must NOT trigger the high-gain retire rule
+        pol3 = json.loads(json.dumps(self.policy)); st3 = {"rounds": {"g003": L.adjudicate(load_obs("g003"), pol3)}}
+        self.assertFalse(L.revise_policy(pol3, st3["rounds"]["g003"]))
+        self.assertFalse(any(r.get("id") == "visual-fidelity-v5" for r in pol3["rules"]))
+
     def test_next_uses_actual_failure_keys(self):
         st = {"rounds": {"gx": {"verdict": "REJECTED", "failed_gates": ["vault_handwheel_unique"]}}, "last_round": "gx"}
         rules = [x["rule"] for x in L.proposals(st, self.policy)]

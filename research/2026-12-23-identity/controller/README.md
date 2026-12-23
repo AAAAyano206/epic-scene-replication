@@ -19,7 +19,7 @@
 | `state.json` | 当前记录：g001、g002、bare（及随后 g003），绑定 sha/评审/门禁/探针 |
 | `reviews/agent-*.json` | 代理逐种子目检记录（`role: agent`，非人工验收）；绑定三片视频 sha |
 | `evidence/obs-*.json` | 给 `record` 的观察记录，只引用真实证据文件 |
-| `tests/test_controller.py` | 16 个反例/绑定测试（见下） |
+| `tests/test_controller.py` | 18 个反例/绑定测试（见下） |
 
 复跑测量（在仓库根目录，Python 用 `.runtime/splats/env/bin/python`）：
 
@@ -59,3 +59,11 @@ python3 -m unittest discover -s research/2026-12-23-identity/controller/tests -v
 - bare `ABLATION_ONLY_NOT_FOR_PROMOTION`：零更新对照；自身亦有重复手轮/亮斑/时序问题。
 - g003 `REJECTED`：机制门禁 `PASS_MECHANISM_DIFF`（g002→g003）；自动探针 `frames_96=true`、`beats_zero_update_ablation=true`（参考改善 +1.539/+1.554/+1.708 px，相对 bare MAE 约 5.1–8.4），即 LRAG 首次有可测因果增量；但 `vault_handwheel_unique=false`（g003-3 F56、g003-4 F24 重复手轮）、`flip_direction_and_roof_chassis_visibility_correct=false`（时点/朝向仍错）、`timing_within_tolerance=false`、`no_unsourced_glow=false`（g003-4 430 px、g003-5 320 px 触发，-5 F84 目检亮斑）——全种子 AND 下 **REJECTED**。记录后 policy 升至 **v4**：因 `no_unsourced_glow` 追加 `late-glow-v4` 规则（priority 15）；`next` 的 actions 变为 `late-glow-v4 / vault_handwheel_unique / flip_direction_and_roof_chassis_visibility_correct / timing_within_tolerance`。
 - 策略修订日志最终为 v1→v4：v2/v3 由 g001/g002 的增益不足触发 `counterfactual-control-v2`；v4 由 g003 的亮斑失败触发 `late-glow-v4`；每一步都绑定真实 probe 数值与评审 sha。
+
+
+## policy v5：高增益重影的证据驱动退役（g004 之后）
+
+- 触发签名：`kind=mechanism`；三粒实测 `gain_vs_bare_px` 均 ≥ `PROXY_GAIN_RETIRE_PX=5.0`（g004=7.676/9.043/9.695）；同时至少 2 个审片几何/实例门失败。`revise_policy` 自动升到 **v5** 并追加 `visual-fidelity-v5`（priority 30），把高增益当“代理奖励被攻破”的证据而非进展：**退役 reference-latent pull（LSRA），不重复不微调**；回到 g003 LRAG 父本改其他控制机制；在把所有旧规则的建议前加 `v5 retire-LSRA guidance` 警示。
+- 反例：g003 的 gain 1.539/1.554/1.708 <5.0，不触发 v5；g004 即使 `beats_zero_update_ablation=true` 且 `no_unsourced_glow=true`（橙光峰值 14/45/39 <120），四道审片门全 false，verdict 仍 `REJECTED`。`test_proxy_gain_cannot_hide_review_veto`、`test_high_gain_ghosting_revises_policy_and_next_hypothesis`、`test_g004_proxy_gain_cannot_hide_review_veto` 等 18 项测试全 OK。
+- `record` 之后 `state.json last_round=g004`；`next.actions` 首项 `visual-fidelity-v5`，其余 `vault_handwheel_unique` / `flip_direction_and_roof_chassis_visibility_correct` / `timing_within_tolerance` 都带退役警示。下一轮 g005 按此执行（g005 源码见 `../g005/`，结果见其 README）。
+- 评审门、帧数、对照基线、最小增益阈值（1.0 px）均**未放宽**；新增的 5.0 px 只是“研究策略何时退役被攻破机制”的触发阈值，不是验收标准。

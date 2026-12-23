@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "min_gain_px": 1.0,
   "orange_flag_px": 120,
   "revision_log": [
@@ -66,6 +66,25 @@
           "no_unsourced_glow"
         ]
       }
+    },
+    {
+      "version": 5,
+      "trigger": "g004:proxy_gain_without_fidelity(min_gain_px=7.676>=retire_px=5.0)",
+      "change": "Reference-latent pull (LSRA) bought 7-10 px MAE proximity but introduced double-exposure/ghosted vehicles and duplicated vault faces; retire that mechanism. Next hypothesis must keep g003 LRAG as parent, target occlusion/unique geometry, and pass decoded-frame review; a pixel-MAE gain can never override a review veto.",
+      "round": "g004",
+      "evidence": {
+        "gains_vs_bare_px": [
+          7.676,
+          9.043,
+          9.695
+        ],
+        "failed_gates": [
+          "identity_unique_car_vault",
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance"
+        ]
+      }
     }
   ],
   "rules": [
@@ -77,17 +96,17 @@
     {
       "trigger": "vault_handwheel_unique",
       "priority": 8,
-      "proposal": "vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
     },
     {
       "trigger": "flip_direction_and_roof_chassis_visibility_correct",
       "priority": 7,
-      "proposal": "orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
     },
     {
       "trigger": "timing_within_tolerance",
       "priority": 7,
-      "proposal": "temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
     },
     {
       "trigger": "no_unsourced_glow",
@@ -97,7 +116,7 @@
     {
       "trigger": "identity_unique_car_vault",
       "priority": 5,
-      "proposal": "instance exclusivity: keep one police car and one vault through the shot."
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. instance exclusivity: keep one police car and one vault through the shot."
     },
     {
       "id": "counterfactual-control-v2",
@@ -112,13 +131,20 @@
       "trigger": "no_unsourced_glow",
       "priority": 15,
       "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
+    },
+    {
+      "id": "late-glow-v5",
+      "added_version": 5,
+      "trigger": "no_unsourced_glow",
+      "priority": 15,
+      "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
+    },
+    {
+      "id": "visual-fidelity-v5",
+      "added_version": 5,
+      "trigger": "identity_unique_car_vault",
+      "priority": 30,
+      "proposal": "evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review."
     }
-  ],
-  "_pending_glow": {
-    "id": "late-glow-v5",
-    "added_version": 5,
-    "trigger": "no_unsourced_glow",
-    "priority": 15,
-    "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
-  }
+  ]
 }
