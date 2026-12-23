@@ -18,7 +18,7 @@
 
 ## Forge G47 · 身份/结构引导（2026-12-23 深夜）
 
-**问题**：冻结电影质感，只验四秒 96 帧中同一警车与同一金库从侧挤、翻滚到倒扣滑行的唯一实例与正确前后遮挡。**结果：g001–g005 全部否决，尚无通过轮次。**
+**问题**：冻结电影质感，只验四秒 96 帧中同一警车与同一金库从侧挤、翻滚到倒扣滑行的唯一实例与正确前后遮挡。**结果：g001–g007 全部否决（g007 时间对齐对照亦等价失败，policy v8，预算 2/2 用完），尚无通过轮次；同类 LRAG/参考潜空间锚点停止，重开条件见身份实验 README。**
 
 | 轮次 | 改变 | 实测/审片 | 决定 |
 |---|---|---|---|
@@ -27,9 +27,10 @@
 | g003 | LRAG 逐格参考特征余弦锚点 | 增益 1.54/1.55/1.71 px；[F54 双手轮](research/2026-12-23-identity/g003/outputs/g003-3-f54.jpg)、[F84 亮斑](research/2026-12-23-identity/g003/outputs/g003-5-f81.jpg) | 否决；policy v4 |
 | g004 | LSRA 直接拉潜变量 | 增益 7.68/9.04/9.70 px 但[双车双金库/重影](research/2026-12-23-identity/g004/outputs/g004-5-sheet.jpg) | 否决；v5 退役 LSRA，像素增益不能压过审片 |
 | g005 | LSMA 潜空间 MSE 损失项 | 增益 1.50/1.64/1.68 px，与 g003 失败键相同、逐粒差 ≤0.081 px | 等价失败；v6 冻结潜空间参考距离锚点族，要求换控制时刻表 |
-| g006 | TW-LRAG：仅局部几何锚点读参考时间前移 12 帧 | 由 `bounded_loop.py` 启动 | 待回收；若等价失败则停止本族，转解码帧/显式遮挡条件 |
+| g006 | 诊断：参考行 latent 索引 `t→min(t+12,31)`（不得写作“12 帧/0.5 s”；因果父代 g003） | gain 1.424/1.517/1.705 px；[双手轮](research/2026-12-23-identity/g006/outputs/g006-3-f56.jpg)、[亮斑](research/2026-12-23-identity/g006/outputs/g006-5-f84.jpg) | REJECTED；v7 等价失败，原算法/sha 保留并更正 [README](research/2026-12-23-identity/g006/README.md) |
+| g007 | Chunk-17 LRAG 时间对齐对照：每 17 源帧→5 latent tokens，局部锚点取下一个 encoder chunk 的同位置 token（末端 29→31→30 回退，影响未知） | gain 1.340/1.473/1.738 px；橙光 16/389/250 px；[双手轮](research/2026-12-23-identity/g007/outputs/g007-3-f56.jpg)、[亮斑](research/2026-12-23-identity/g007/outputs/g007-5-f84.jpg) | REJECTED；与 g006/g003 等价失败，policy v8，预算 2/2 耗尽；停止 LRAG 续调；[README](research/2026-12-23-identity/g007/README.md) |
 
-- **可重复执行**：`research/2026-12-23-identity/controller/bounded_loop.py` 是非驻留有界入口（状态持久化、幂等 tick、2 轮/0.5 h 预算）；代理仍需编写候选与逐粒目检，入口不冒充全自动。`policy.json` v6、26 项反例测试通过。
+- **可重复执行**：`research/2026-12-23-identity/controller/bounded_loop.py` 非驻留有界入口（状态持久化、幂等 tick、2 轮/0.5 h；g006/g007 实际经入口启动），现校验 SSH rc + LAUNCHED 标记 + 远端 receipt/sampled 才标成功；失败/未知存 `launch_unknown` 且不自动重提。代理仍需编写候选与逐粒目检，入口不冒充全自动。`policy.json` v7、28 项测试通过。
 - **交付**：[每轮原速/4× 慢放三列 + 全轮次同种子三列](research/2026-12-23-identity/media/README.md)；详情见 [identity 总索引](research/2026-12-23-identity/README.md)、[g005](research/2026-12-23-identity/g005/README.md)、[g006](research/2026-12-23-identity/g006/README.md)。所有验收门保持原样；未做跨模板/留出验证，审片均为代理目检而非人工验收。
 
 ## Rebar 三轮

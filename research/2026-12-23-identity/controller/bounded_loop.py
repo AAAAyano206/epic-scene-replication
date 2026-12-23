@@ -19,7 +19,7 @@ What it cannot do (reported as needs_agent / needs_agent_review):
 It is a reproducible controller loop, NOT a fully unattended system.
 """
 from __future__ import annotations
-import argparse, fcntl, hashlib, json, os, subprocess, sys, time
+import argparse, fcntl, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -139,6 +139,38 @@ def poll_remote(names):
             stats[parts[0]] = {"guides": g, "state": parts[2]}
     return rc, stats, err
 
+
+def launch_round_remote(rec):
+    """Submit only names lacking a remote receipt, verify SSH rc AND launch marker,
+    then require a remote receipt/sampled marker. Never return success on an
+    unknown SSH outcome; callers persist launch_unknown and must not auto-resubmit."""
+    errors = {}
+    for i, name in enumerate(rec["names"]):
+        rc0, probe_out, probe_err = rem(f"test -e logs/{name}.receipt && echo yes || echo no")
+        if rc0 != 0:
+            errors[name] = f"preflight_rc={rc0} err={probe_err[-160:]}"; continue
+        if probe_out.strip() == "yes": continue
+        cmd = (f"nohup setsid bash worker/sample.sh {rec['gpus'][i]} {name} identity {rec['seeds'][i]} "
+               f"</dev/null >{name}.trace 2>&1 & echo LAUNCHED:$!")
+        rc, out, err = rem(cmd)
+        if rc != 0 or not re.search(r"^LAUNCHED:\d+$", out, re.M):
+            errors[name] = f"submit_rc={rc} out={out[-120:]} err={err[-160:]}"
+    if errors:
+        return False, {"reason": "submit_failed_or_unknown", "errors": errors}
+    last_stats, last_err = {}, ""
+    for attempt in range(6):
+        rc, stats, err = poll_remote(rec["names"])
+        last_stats, last_err = stats, err
+        if rc == 0 and len(stats) == 3 and all(stats[n]["state"] in ("receipt_only", "sampled") for n in rec["names"]):
+            return True, {"poll": stats}
+        time.sleep(2)
+    return False, {"reason": "receipt_not_observed_after_launch", "poll": last_stats, "err": last_err[-160:]}
+
+def recheck_unknown_round(rec):
+    rc, stats, err = poll_remote(rec["names"])
+    ok = rc == 0 and len(stats) == 3 and all(stats[n]["state"] in ("receipt_only", "sampled") for n in rec["names"])
+    return ok, {"rc": rc, "poll": stats, "err": err[-160:]}
+
 def tick(st: dict) -> dict:
     """Advance one bounded step. Reads/writes persistent state through caller."""
     bs = budget_status(st)
@@ -167,17 +199,28 @@ def tick(st: dict) -> dict:
         if up.returncode != 0: raise RuntimeError(f"upload failed: {up.stderr[-800:]}")
         rc, out, err = rem("sha256sum worker/constraint.py"); remote_sha = out.split()[0] if out else ""
         if remote_sha != rec["constraint_sha256"]: raise RuntimeError(f"remote sha mismatch {remote_sha} != {rec['constraint_sha256']}")
-        # idempotent launch: never relaunch a name whose receipt already exists
-        for i, name in enumerate(rec["names"]):
-            rc, exists_out, _ = rem(f"test -e logs/{name}.receipt && echo yes || echo no")
-            if exists_out.strip() == "yes": continue
-            cmd = f"nohup setsid bash worker/sample.sh {rec['gpus'][i]} {name} identity {rec['seeds'][i]} </dev/null >{name}.trace 2>&1 &"
-            rem(cmd)
+        # idempotent launch; SSH rc + marker + remote receipt must all be verified.
+        ok_launch, info = launch_round_remote(rec)
+        if not ok_launch:
+            rec["stage"] = "launch_unknown"; rec["launch_check"] = info; rec["unknown_at"] = iso(); save(st)
+            return {"status": "needs_agent_unknown_submission", "round": round_name, "detail": info, "budget": budget_status(st), "still_needs_agent": ["SSH/remote state unknown: inspect logs/<name>.receipt and .trace; loop will NOT auto-resubmit"]}
+        rec["launch_check"] = {"verified_receipt_states": info.get("poll")}
         rec["stage"] = "launched"; rec["launched_at"] = iso()
         if not rec.get("launch_charged"):
             st["launched_count"] = st.get("launched_count", 0) + 1; rec["launch_charged"] = True
         st["in_flight_round"] = round_name; save(st)
         return {"status": "launched", "round": round_name, "names": rec["names"], "constraint_sha256": rec["constraint_sha256"], "budget": budget_status(st), "still_needs_agent": []}
+    if stage == "launch_unknown":
+        ok_recover, info = recheck_unknown_round(rec)
+        rec["launch_recheck"] = info; rec["polled_at"] = iso()
+        if ok_recover:
+            rec["stage"] = "launched"; rec["launched_at"] = rec.get("launched_at") or iso()
+            if not rec.get("launch_charged"):
+                st["launched_count"] = st.get("launched_count", 0) + 1; rec["launch_charged"] = True
+            st["in_flight_round"] = round_name; save(st)
+            return {"status": "launched", "round": round_name, "recovered_from": "launch_unknown", "names": rec["names"], "constraint_sha256": rec["constraint_sha256"], "budget": budget_status(st), "still_needs_agent": []}
+        save(st)
+        return {"status": "needs_agent_unknown_submission", "round": round_name, "detail": info, "budget": budget_status(st), "still_needs_agent": ["remote receipt/sampled not observed; do NOT blindly resubmit; inspect trace on worker"]}
     if stage == "launched":
         rc, stats, err = poll_remote(rec["names"]); rec["poll"] = stats; rec["polled_at"] = iso()
         if len(stats) != 3 or not all(v["state"] == "sampled" for v in stats.values()):

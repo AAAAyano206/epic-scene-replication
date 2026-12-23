@@ -4,7 +4,7 @@
 
 **接手复核 · 12-23**　[“局部实拍”和 RSI 为什么停](2026-12-23-takeover/README.md)　摄影外观只在 open 分支头一两帧成立、第 4–8 帧破；RSI 是两代有界选参、不是常驻循环。方向：停续采样器参数搜索，先量摄影持有窗口，再换显式身份/遮挡条件。
 
-**G47 · 身份/结构引导（12-23）**　[H3 同题逐轮实测与对比](2026-12-23-identity/README.md)　g001–g005 均否决：g004 高像素增益实为双车双金库重影，g005 等价失败；policy v6 冻结参考潜空间距离锚点族，g006 TW-LRAG 经非驻留有界入口 `controller/bounded_loop.py` 实测。[全轮次同种子三列原速](2026-12-23-identity/media/all-rounds-seed3cols-orig.mp4) · [4× 慢放](2026-12-23-identity/media/all-rounds-seed3cols-slow4x.mp4)
+**G47 · 身份/结构引导（12-23）**　[H3 同题逐轮实测与对比](2026-12-23-identity/README.md)　g001–g007 均否决：g004 高像素增益实为双车双金库重影，g005/g006 等价失败；policy v7 停潜空间距离锚点续调。g006 的“提前 12 帧/0.5 秒”已更正为 32 格 latent 索引 +12（保留原算法/sha，因果父代 g003）；g007 改为按编码器 17 帧→5 token 的下一 chunk 对齐（时间对齐对照，非新算法；末端回退影响未知），实测 gain 1.340/1.473/1.738 px、橙光 16/389/250 px，与 g006/g003 同失败键 → REJECTED、policy v8、预算耗尽；同类 LRAG/参考潜空间锚点停止，重开须换控制轴并先实测编码-显示帧映射。[全轮次同种子三列原速](2026-12-23-identity/media/all-rounds-seed3cols-orig.mp4) · [4× 慢放](2026-12-23-identity/media/all-rounds-seed3cols-slow4x.mp4)
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

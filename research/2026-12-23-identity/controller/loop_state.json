@@ -1,21 +1,21 @@
 {
   "loop_id": "g47-bounded-v1",
   "created_at": "2026-12-23T23:05:45+0800",
-  "updated_at": "2026-12-23T23:06:57+0800",
+  "updated_at": "2026-12-23T23:18:05+0800",
   "budget": {
     "max_rounds": 2,
     "max_wall_seconds": 1800.0,
     "deadline": 1798040145.1256618
   },
-  "parent": "g005",
-  "current_round": "g006",
-  "launched_count": 1,
-  "in_flight_round": "g006",
-  "status": "active",
+  "parent": "g006",
+  "current_round": "g007",
+  "launched_count": 2,
+  "in_flight_round": null,
+  "status": "budget_exhausted",
   "rounds": {
     "g006": {
-      "stage": "launched",
-      "parent": "g005",
+      "stage": "recorded",
+      "parent": "g003",
       "created_at": "2026-12-23T23:05:45+0800",
       "gpus": [
         0,
@@ -38,19 +38,97 @@
       "launch_charged": true,
       "poll": {
         "g006-3": {
-          "guides": 4,
-          "state": "receipt_only"
+          "guides": 14,
+          "state": "sampled"
         },
         "g006-4": {
-          "guides": 4,
-          "state": "receipt_only"
+          "guides": 14,
+          "state": "sampled"
         },
         "g006-5": {
-          "guides": 4,
-          "state": "receipt_only"
+          "guides": 14,
+          "state": "sampled"
         }
       },
-      "polled_at": "2026-12-23T23:06:57+0800"
+      "polled_at": "2026-12-23T23:10:27+0800",
+      "evidence": "research/2026-12-23-identity/controller/evidence/probe-g006.json",
+      "causal_parent_note": "g006 copied g003 and removed no g003 term; g005 added MSE not present in g006; compare vs g003 only",
+      "recorded_obs_sha": "8b62601084e08a69475666be3c0f7625344e81e1cd70e4f39569756891c4d561",
+      "verdict": "REJECTED",
+      "failed_gates": [
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance",
+        "no_unsourced_glow"
+      ],
+      "policy_version": 7,
+      "recorded_at": "2026-12-23T23:11:48+0800"
+    },
+    "g007": {
+      "stage": "recorded",
+      "parent": "g006",
+      "created_at": "2026-12-23T23:11:48+0800",
+      "gpus": [
+        0,
+        1,
+        2
+      ],
+      "seeds": [
+        9653171,
+        9653172,
+        9653173
+      ],
+      "names": [
+        "g007-3",
+        "g007-4",
+        "g007-5"
+      ],
+      "gate": "PASS_MECHANISM_DIFF",
+      "constraint_sha256": "f812df4d144c0d2921a0eaff496bec3a90a97065d62099749b6ca4081b2b3a98",
+      "launch_check": {
+        "verified_receipt_states": {
+          "g007-3": {
+            "guides": 0,
+            "state": "receipt_only"
+          },
+          "g007-4": {
+            "guides": 0,
+            "state": "receipt_only"
+          },
+          "g007-5": {
+            "guides": 0,
+            "state": "receipt_only"
+          }
+        }
+      },
+      "launched_at": "2026-12-23T23:12:58+0800",
+      "launch_charged": true,
+      "poll": {
+        "g007-3": {
+          "guides": 14,
+          "state": "sampled"
+        },
+        "g007-4": {
+          "guides": 14,
+          "state": "sampled"
+        },
+        "g007-5": {
+          "guides": 14,
+          "state": "sampled"
+        }
+      },
+      "polled_at": "2026-12-23T23:17:23+0800",
+      "evidence": "research/2026-12-23-identity/controller/evidence/probe-g007.json",
+      "recorded_obs_sha": "20acb853091c8363e09edb1f56ff195eaa1e6c0cbb607b341bc26e0d79e447d5",
+      "verdict": "REJECTED",
+      "failed_gates": [
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance",
+        "no_unsourced_glow"
+      ],
+      "policy_version": 8,
+      "recorded_at": "2026-12-23T23:18:05+0800"
     }
   },
   "still_needs_agent": [
@@ -58,5 +136,6 @@
     "perform per-seed visual review and write controller/reviews/agent-<round>.json (needs_agent_review)",
     "coordinator independent review / human acceptance, not performed by this loop"
   ],
-  "note": "non-resident: no process keeps running; the agent invokes `tick` and supplies candidate + visual review."
+  "note": "non-resident: no process keeps running; the agent invokes `tick` and supplies candidate + visual review.",
+  "last_recorded_round": "g007"
 }

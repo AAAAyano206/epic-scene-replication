@@ -213,7 +213,7 @@ class T(unittest.TestCase):
         self.assertTrue(any(r.get("id") == "research-strategy-v6" for r in pol["rules"]))
         st = {"rounds": {"g005": rec}, "last_round": "g005"}
         na = L.next_action(st, pol); self.assertTrue(na["actions"][0].get("directive"))
-        self.assertIn("FREEZE", na["actions"][0]["proposal"]); self.assertIn("W=12", na["actions"][0]["proposal"])
+        self.assertIn("FREEZE", na["actions"][0]["proposal"]); self.assertIn("STOP the homogeneous LRAG", na["actions"][0]["proposal"])
         self.assertFalse(L.revise_policy(pol, rec))  # idempotent
         # counterexample 1: g004 high-gain ghosting is a different signal, not an equivalent failure
         pol4 = json.loads(json.dumps(self.policy)); pol4["version"] = 4

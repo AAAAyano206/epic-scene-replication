@@ -282,15 +282,14 @@ def revise_policy(policy, record):
         policy["rules"] = rules
     if equiv is not None:
         directive = (
-            f"evidence-revised v{v} research-strategy rule: {record['round']} (latent-MSE loss on g005) and {equiv['round']} "
-            f"(LRAG gradient) failed the SAME gates {sorted(failed)} with gains over bare within {equiv['max_gain_delta_px']} px/seed; "
-            "two mechanism rounds after g001 opened no gate. FREEZE the reference-latent distance-anchor family: do not tune eta/weight, "
-            "do not repeat direct latent pull (LSRA), and do not log another identical glow rule as progress. "
-            "Next hypothesis must change the CONTROL SCHEDULE, not the weight, and name one primary failed gate: keep same-time semantic "
-            "prototypes for appearance, but temporally shift ONLY the local owner-cell geometry anchor ahead (W=12 frames, ~0.5 s) so the "
-            "collision/roll is pulled earlier; predict timing_within_tolerance improves while identity/handwheel uniqueness do not regress. "
-            "Run the same-seed three-card test as a mechanism (code gate) and state falsification up front. Pixel gain never overrides any "
-            "review veto; an equivalent failure ends this family rather than buying another round.")
+            f"evidence-revised v{v} research-strategy rule: {record['round']} and {equiv['round']} failed the SAME gates {sorted(failed)} "
+            f"with gains over bare within {equiv['max_gain_delta_px']} px/seed. FREEZE and STOP the homogeneous LRAG / reference-latent "
+            "distance-anchor family: do not tune eta/weight/time index again, do not repeat direct latent pull (LSRA), and do not log "
+            "another identical glow rule as progress. When the bounded budget is exhausted no further round is authorized. Reopen only "
+            "with (1) a materially different control axis (decoded-frame/source-frame explicit occlusion or instance consistency, not "
+            "latent row pull), (2) measured encoding-to-display frame mapping, (3) a new code-gate mechanism diff and pre-registered "
+            "per-gate falsification including uniqueness, handwheel, flip/underbody and timing. Pixel gain never overrides any review veto; "
+            "an equivalent failure ends this family rather than buying another round.")
         policy["rules"] = [r for r in policy["rules"] if r.get("trigger") != STRATEGY_TRIGGER]
         policy["rules"].append({"id": f"research-strategy-v{v}", "added_version": v, "trigger": STRATEGY_TRIGGER,
                                 "priority": 40, "proposal": directive})

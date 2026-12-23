@@ -69,5 +69,52 @@ class BoundedLoopTests(unittest.TestCase):
         self.assertEqual(rec["stage"], "launched"); self.assertEqual(st["launched_count"], 1)
 
 
+    def test_launch_ssh_failure_or_missing_marker_is_unknown_not_success(self):
+        rec = {"names": ["g900-3", "g900-4", "g900-5"], "gpus": [0, 1, 2], "seeds": [1, 2, 3]}
+        old = bl.rem
+        try:
+            # SSH rc non-zero on preflight: no submit command may be sent.
+            calls = []
+            def ssh_down(cmd):
+                calls.append(cmd); return (255, "", "ssh timeout")
+            bl.rem = ssh_down
+            ok, info = bl.launch_round_remote(rec)
+            self.assertFalse(ok); self.assertEqual(info["reason"], "submit_failed_or_unknown")
+            self.assertEqual(len(calls), 3); self.assertFalse(any("nohup" in c for c in calls))
+            # Submit returns rc=0 but no LAUNCHED:<pid> marker: still unknown.
+            calls.clear()
+            def no_marker(cmd):
+                calls.append(cmd)
+                if "nohup" in cmd: return (0, "", "shell swallowed output")
+                return (0, "no", "")
+            bl.rem = no_marker
+            ok, info = bl.launch_round_remote(rec)
+            self.assertFalse(ok); self.assertEqual(info["reason"], "submit_failed_or_unknown")
+            self.assertEqual(len(info["errors"]), 3)
+        finally:
+            bl.rem = old
+
+    def test_launch_unknown_recheck_never_resubmits(self):
+        rec = {"names": ["g900-3", "g900-4", "g900-5"], "gpus": [0, 1, 2], "seeds": [1, 2, 3]}
+        oldrem, oldsleep = bl.rem, bl.time.sleep
+        try:
+            bl.time.sleep = lambda s: None
+            calls = []
+            seq = iter([
+                (0, "g900-3 0 queued\ng900-4 0 queued\ng900-5 0 queued\n", ""),
+                (0, "g900-3 2 receipt_only\ng900-4 1 receipt_only\ng900-5 3 sampled\n", ""),
+            ])
+            def fake(cmd):
+                calls.append(cmd); return next(seq)
+            bl.rem = fake
+            ok, info = bl.recheck_unknown_round(rec)
+            self.assertFalse(ok)
+            ok, info = bl.recheck_unknown_round(rec)
+            self.assertTrue(ok)
+            self.assertTrue(all("nohup" not in c for c in calls))
+        finally:
+            bl.rem, bl.time.sleep = oldrem, oldsleep
+
+
 if __name__ == "__main__":
     unittest.main()

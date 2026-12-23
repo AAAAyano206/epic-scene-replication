@@ -26,7 +26,7 @@ def src(round_name, seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rounds", nargs="+", default=["bare", "g001", "g002", "g003", "g004", "g005"])
+    ap.add_argument("--rounds", nargs="+", default=["bare", "g001", "g002", "g003", "g004", "g005", "g006", "g007"])
     ap.add_argument("--out", default="research/2026-12-23-identity/media")
     ap.add_argument("--no-grid", action="store_true")
     a = ap.parse_args()
