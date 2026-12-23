@@ -75,7 +75,7 @@ if __name__=='__main__':
     target=[*names[1:],title,title+'-detail']
     for n in target:prev.slow(n)
     records={n:verify(n) for n in names[1:]} if title=='model' else {'phase':title}
-    media={str(p.relative_to(D)):prev.inspect(p) for p in sorted(D.rglob('*.mp4')) if not p.name.startswith('witness')}
+    media={str(p.relative_to(D)):prev.inspect(p) for p in sorted(D.rglob('*.mp4')) if 'free' not in p.parts and not p.name.startswith('witness')}
     for n in target:assert media['outputs/'+n+'.mp4']['decoded']==media['outputs/'+n+'-slow.mp4']['decoded']
     audit=dict(permit_expansion=False,jobs=records,media=media,hashes={str(p.relative_to(D.parent)):prev.sha(p) for p in [F/'outputs/fold.mp4',F/'outputs/fleck.mp4',C/'evidence/camera.csv',E/'states.csv',E/'contacts.csv',E/'model.xml',*sorted((D/'programs').glob('*.py'))]})
     (E/(title+'-audit.json')).write_text(json.dumps(audit,indent=1)+'\n')

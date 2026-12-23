@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Spindle 第二轮 · 翻车还需要辅助力矩吗？
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/free/outputs/passive-guide.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/free/outputs/kerb-slow.mp4) · [制作与验收](research/2026-12-23-spindle/free.md)
+
+同一组初始条件，移走路墩后仍有门伤，但没有翻车。两侧均无辅助力矩。摄影引导仍需返工，保持四秒。
+
 ## Spindle 第一轮 · 双车牵引、翻滚与车损统一求解
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/pillar-guide.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/solve-slow.mp4) · [制作与验收](research/2026-12-23-spindle/README.md)

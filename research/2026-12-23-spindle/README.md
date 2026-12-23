@@ -24,3 +24,5 @@
 在本目录用 Python 3.11、MuJoCo 4.2.0、NumPy 执行 `python programs/world.py 49000`，再运行 `python programs/sweep.py` 可输出对照。另需 OpenCV、Pillow、FFmpeg、项目内原始底片和前序实验数据。先执行 witness.py、projection.py、check.py，再运行 `python programs/measure.py inertia-guide pillar-guide`、`python programs/aperture.py inertia-guide pillar-guide`、Coast 的 motion-check.py 和 `python programs/review.py solve`。复跑目录应与发布目录隔离。中文标签默认使用 macOS 黑体，可指定 FONT。输入及媒体哈希见[摄影核验](evidence/solve-audit.json)、[双机位核验](evidence/witness-audit.json)。
 
 本轮为物理与摄影引导，H3 推理另计。两个引导共 8 秒，一个双视角诊断 4 秒，未计合格时长。两台机器均可访问，第一台两张空闲 RTX 5090 用于随后配对采样，第二台八张卡有其他任务，利用其 CPU 做独立计算。早期试错和预热无精确单项费用。用户无需补素材或标注。代理建模、选参和审片，程序求解、合成并测量。无人工验收，无独立 Astra。跨模板待验证。
+
+[第二轮 · 去掉辅助力矩后的路墩对照](free.md)
