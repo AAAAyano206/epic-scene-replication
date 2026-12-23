@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Fulcrum 第四轮 · 四秒倒扣滑行与门皮旧伤
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fleck.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/finish-slow.mp4) · [制作与验收](research/2026-12-23-fulcrum/finish.md)
+
+保留滑行。重绘后恢复门皮让可靠配准从三次升至七次，边缘变化仍超限。加尾迹后接地橙光更明显，也有两帧偏离。车顶新伤与金库分离未过盲审，不扩片。
+
 ## Fulcrum 第三轮 · 摩擦光与车顶局部弯折
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fold.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/ground-slow.mp4) · [制作与验收](research/2026-12-23-fulcrum/ground.md)

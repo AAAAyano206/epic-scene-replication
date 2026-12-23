@@ -22,7 +22,8 @@ def output(path,size):
 def compare(title,names):
     tags={'coast':'COAST    /    上一版','base':'A    /    分离金库、旧伤与接触火星','load':'B    /    加入受力压溃与回弹',
           'panel':'C    /    车门局部透视重建','lock':'D    /    车门局部透视与特征保持',
-          'heat':'E    /    摩擦亮斑与金库投影','fold':'F    /    叠加车顶局部弯折'}
+          'heat':'E    /    摩擦亮斑与金库投影','fold':'F    /    叠加车顶局部弯折',
+          'skin':'G    /    重绘后恢复旧伤','fleck':'H    /    恢复旧伤与摩擦颗粒'}
     paths=[C/'outputs/glide.mp4' if n=='coast' else O/(n+'.mp4') for n in names]
     caps=[cv.VideoCapture(str(p)) for p in paths]
     assert all(c.get(7)==96 for c in caps)
@@ -70,11 +71,11 @@ def verify(n):
     return dict(seconds=b-a,steps=14,edits=len(edits),material_steps=len(mat),old_damage=json.loads(path('-surface.json').read_text())['decision'])
 if __name__=='__main__':
     title=sys.argv[1]
-    names={'comparison':['coast','base','load'],'retake':['load','panel','lock'],'ground':['panel','heat','fold']}[title]
+    names={'comparison':['coast','base','load'],'retake':['load','panel','lock'],'ground':['panel','heat','fold'],'finish':['fold','skin','fleck']}[title]
     compare(title,names)
     target=[*names[1:],title,title+'-detail']
     for n in target:prev.slow(n)
-    records={n:verify(n) for n in names[1:]}
+    records={n:verify(n) for n in names[1:]} if title!='finish' else {'fold':verify('fold'),'post_only':names[1:]}
     media={str(p.relative_to(D)):prev.inspect(p) for p in sorted(D.rglob('*.mp4'))}
     for n in target:assert media['outputs/'+n+'.mp4']['decoded']==media['outputs/'+n+'-slow.mp4']['decoded']
     audit=dict(permit_expansion=False,jobs=records,media=media,hashes={str(p.relative_to(D.parent)):prev.sha(p) for p in [C/'outputs/glide.mp4',C/'evidence/camera.csv',D.parent/'2026-12-22-keelson/physics/hold.csv',*sorted((D/'programs').glob('*.py'))]})

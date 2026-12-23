@@ -1,5 +1,7 @@
 # 实验索引
 
+[Fulcrum 第四轮 · 四秒倒扣滑行与门皮旧伤](2026-12-23-fulcrum/finish.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fleck.mp4)　保留滑行。重绘后恢复门皮让可靠配准从三次升至七次，边缘变化仍超限。加尾迹后接地橙光更明显，也有两帧偏离。车顶新伤与金库分离未过盲审，不扩片。
+
 [Fulcrum 第三轮 · 摩擦光与车顶局部弯折](2026-12-23-fulcrum/ground.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fold.mp4)　F 版滑行持续，40 帧有可测接地橙光。新增屈曲在触地早期最明显，左门可靠配准仍只有三次。未过联合验收。
 
 [Fulcrum 第二轮 · 左门旧伤与街景分层](2026-12-23-fulcrum/retake.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/panel.mp4)　左门引导七次配准均可靠。H3 成片只剩两次，加强左门控制后降到一次。两个版本都保留倒扣滑行。整镜未过，不扩片。
