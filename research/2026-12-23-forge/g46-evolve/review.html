@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碰撞实验 · G43 至 G46</title>
+<style>
+*{box-sizing:border-box}body{color:#ecf1f3;background:#0c1115;font:15px/1.6 system-ui,sans-serif;margin:0}main{max-width:1320px;margin:auto;padding:22px 3vw}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(22px,3vw,31px);font-weight:650;margin:0}small,output{color:#95e2d1;font:14px ui-monospace,monospace}select,button,a{font:inherit;color:inherit;border:1px solid #39444c;border-radius:6px;background:#151e24;padding:6px 12px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{border-color:#8fd2c3}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8fd2c3}button[aria-pressed=true]{background:#1b433b;color:#adf4e3}
+.bar{margin:14px 0}video{display:block;width:100%;max-height:65vh;background:#050607;border-radius:6px}#readout{margin-left:auto}p{color:#b4c0c6;margin:8px 0}.flag{color:#ffd1a2}span{font-size:13px;color:#a4b9c8}section{border-top:1px solid #263139;padding-top:8px}option{background:#172228}label{display:flex;gap:6px;align-items:center}
+</style>
+
+<main>
+<header><div><small>FORGE　/　G43 — G46　/　04.00 s</small><h1>车底结构与翻滚能否同时保住</h1></div><b class="flag">四秒联合验收未通过</b></header>
+<div class="bar">
+<label>实验<select id="view"></select></label>
+<label>复验<select id="seed"><option value="0">9653171</option><option value="1">9653172</option><option value="2">9653173</option></select></label>
+<button id="speed" aria-pressed="false">四倍慢放</button><a id="file">单独打开</a><output id="readout">0.000 s</output>
+</div>
+<div class="bar" id="direct"><small>同刻切换</small></div>
+<video muted playsinline loop controls preload="metadata" id="v"></video>
+<div class="bar" id="cuts"></div>
+<section><p id="note"></p><p>先看车轮离地后，排气管和横梁是否仍能分开。再看左侧旧伤、车顶首次触地和车尾亮点。切换时保留原速时间。左右方向键在暂停时逐帧检查。</p>
+<span>H3 原生每秒 24 帧，Cosmos 每秒 30 帧。G44 材质参考单片的四倍慢放保留每秒 120 个物理时刻。各版本按秒对齐，动作可能偏移。帧号从零开始。请保留本地目录及 Git LFS 影片。</span></section>
+</main>
+<script>
+const entries=[
+ [
+  "G46　两次自动返工",
+  "g46-evolve/outputs/paired-#",
+  4,
+  24,
+  "上排为 G42 C 与 G44 生成片，下排为第一次自动修改和读回结果后的第二次修改。先在底盘处暂停，再切单片查看。"
+ ],
+ [
+  "G46 B　第二次返工",
+  "g46-evolve/outputs/refine-@",
+  4,
+  24,
+  "核对第 31–38 帧金属横梁和轮胎之间的空间，之后观察倒扣车向前滑行。"
+ ],
+ [
+  "G46 A　第一次返工",
+  "g46-evolve/outputs/tune-@",
+  4,
+  24,
+  "系统读取 G43、G44 开发样本后的第一次自动修改。"
+ ],
+ [
+  "G44　材质生成片",
+  "g44-surface/outputs/finish-@",
+  4,
+  24,
+  "同一运动约束下，单独换成实拍统计监督过的材质条件。"
+ ],
+ [
+  "G43　分离控制",
+  "g43-motion/outputs/split-@",
+  4,
+  24,
+  "冻结门板、轮胎、车体外缘和接触条件后，检查身位是否仍受外观变化影响。"
+ ],
+ [
+  "G42 C　结构参照",
+  "g42-evolve/outputs/direct-@",
+  4,
+  24,
+  "此前的结构优先方案，作为底盘细节基准。"
+ ],
+ [
+  "G33　动作参照",
+  "g43-motion/outputs/parent-@",
+  4,
+  24,
+  "本轮复跑的动作基准，与早先同种子输出逐字节一致。"
+ ],
+ [
+  "G43　运动对照",
+  "g43-motion/outputs/paired-#",
+  4,
+  24,
+  "左上是动作父版，右上 G42 C，左下 G38 三维条件，右下分离控制。"
+ ],
+ [
+  "G44　材质对照",
+  "g44-surface/outputs/paired-#",
+  4,
+  24,
+  "上排为 G42 C 与 G43，下排为材质参考与 H3 的生成结果。"
+ ],
+ [
+  "G44　材质参考单片",
+  "g44-surface/outputs/surface",
+  4,
+  24,
+  "这是三维条件。慢放包含全部 480 个时刻，仅用于检查材料和运动。"
+ ],
+ [
+  "G45　因果干预",
+  "g45-causal/outputs/compare",
+  5,
+  30,
+  "同种子控制，比较改变物理条件前后、接触前后和解码前后的差异。"
+ ],
+ [
+  "G46　摄影参考压力测试",
+  "g46-evolve/outputs/camera-#",
+  4,
+  24,
+  "上排为 G42 C 和 G44 生成片，下排是更换首尾帧后分别保护和放开车体的两个诊断版本。"
+ ],
+ [
+  "G46　保护车体",
+  "g46-evolve/outputs/street-@",
+  4,
+  24,
+  "新首尾图和街景条件同时送入模型。重点检查车辆与外界是否出现割裂。"
+ ],
+ [
+  "G46　释放车体",
+  "g46-evolve/outputs/open-@",
+  4,
+  24,
+  "主动放宽锁定的失败压力测试。看身份、撞击位置和落地时机。"
+ ],
+ [
+  "G46　首次返工对照",
+  "g46-evolve/outputs/first-#",
+  4,
+  24,
+  "上排 G42 C 和 G43，下排 G44 和 G46 A。"
+ ],
+ [
+  "G46　摄影参考返工对照",
+  "g46-evolve/outputs/repair-#",
+  4,
+  24,
+  "左上 G42 C，右上放开车体的失败样本。下排是两种低频保留强度，优先检查车尾、树和湿路是否出现双影。"
+ ],
+ [
+  "G46　结构优先返工",
+  "g46-evolve/outputs/phase-@",
+  4,
+  24,
+  "只抑制 14% 低频修正，受力区域随时间软约束。"
+ ],
+ [
+  "G46　光照优先返工",
+  "g46-evolve/outputs/wash-@",
+  4,
+  24,
+  "抑制 76% 低频修正，让更多环境光留在模型中。"
+ ],
+ [
+  "G45　关闭编码前视",
+  "g45-causal/outputs/zero-compare",
+  5,
+  30,
+  "左边基准，右边物理条件有改动。第 49 帧开始分叉，仍比第 50 帧的条件变化早一帧。"
+ ]
+];
+const $=id=>document.getElementById(id),v=$('v'),seed=$('seed'),view=$('view'),speed=$('speed');
+entries.forEach(([label],i)=>view.add(new Option(label,i)));
+let mult=1,time=0,hz=24;
+function setVideo(){
+ const [label,key,slow,rate,note]=entries[+view.value];
+ if(v.readyState>=1)time=v.currentTime/mult;
+ for(const b of $('direct').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.idx===view.value));
+ const playing=!v.paused;
+ mult=speed.getAttribute('aria-pressed')==='true'?slow:1;
+ hz=[9].includes(+view.value) && mult>1?120:rate;
+ speed.textContent=mult>1?'返回原速':slow===5?'五倍慢放':'四倍慢放';
+ seed.disabled=!/[#@]/.test(key);
+ const path='../'+key.replace('#',seed.value).replace('@',3+Number(seed.value))+(mult>1?'-slow':'')+'.mp4';
+ $('file').href=path;$('note').textContent=note;
+ v.onloadedmetadata=()=>{v.currentTime=Math.min(time*mult,v.duration-.001);if(playing)v.play().catch(()=>{})};v.src=path;
+}
+function seek(t){v.pause();time=Math.max(0,Math.min(4-1/hz,t));v.currentTime=time*mult}
+for(const [t,label] of [[.54,'侧挤'],[31/24,'翻滚'],[35/24,'底盘'],[1.65,'触地'],[2.09,'摩擦'],[2.55,'倒扣'],[3.4,'滑行']]){
+ let b=document.createElement('button');b.textContent=label;b.onclick=()=>seek(t);$('cuts').appendChild(b)
+}
+document.addEventListener('keydown',e=>{if(v.paused&&!['SELECT','VIDEO'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek((Math.round(v.currentTime/mult*hz)+(e.key==='ArrowLeft'?-1:1))/hz)}});
+v.ontimeupdate=()=>{$('readout').textContent=(v.currentTime/mult).toFixed(3)+' s  ·  F'+Math.floor(v.currentTime/mult*hz+0.00001)};
+speed.onclick=()=>{speed.setAttribute('aria-pressed',String(mult===1));setVideo()};
+for(const [idx,label] of [[6,'动作'],[5,'结构 C'],[4,'G43'],[3,'G44'],[10,'因果'],[18,'无前视'],[2,'RSI A'],[1,'RSI B'],[0,'返工对照'],[11,'摄影对照'],[12,'保护'],[13,'释放'],[15,'摄影返工'],[16,'结构优先'],[17,'光照优先']]){
+ const btn=document.createElement('button');btn.textContent=label;btn.dataset.idx=String(idx);
+ btn.onclick=()=>{view.value=String(idx);setVideo()};$('direct').appendChild(btn)
+}
+view.onchange=seed.onchange=setVideo;setVideo();
+</script></html>

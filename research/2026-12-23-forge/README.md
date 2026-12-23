@@ -4,6 +4,14 @@
 
 ## G25 起 · 同一个四秒镜头的复验与返工
 
+### G43–G46　保住真实底盘，翻滚和滑行还能对齐吗？
+
+[本地同步审片](g46-evolve/review.html) · [自动返工四屏](g46-evolve/outputs/paired-0.mp4) · [四倍慢放](g46-evolve/outputs/paired-0-slow.mp4) · [摄影外观压力测试](g46-evolve/outputs/camera-0.mp4) · [摄影返工失败样例](g46-evolve/outputs/repair-0.mp4) · [全部实测与逐种子结论](g46-evolve/README.md)
+
+四秒未通过。两台服务器共回收 42 条有效 H3 记录和 6 条有效 Cosmos 记录，含 6 条 H3 父版复跑。G46 B 对比 G42 C 翻滚误差从 30.01 降到 17.90 像素，滑行从 5.00 升到 5.51，结构投影从 0.2096 降到 0.1253。摄影参考改善部分材质，同时出现重复车尾。没有版本同时达到结构、动作、外观要求。
+
+[G43 运动投影](g43-motion/README.md) · [G44 实拍材质学习](g44-surface/README.md) · [G45 世界模型因果](g45-causal/README.md) · [G46 自动返工与摄影实验](g46-evolve/README.md)
+
 ### G37–G42　新零件进了模型，观众能看见吗？
 
 [打开本地同步审片页](g42-evolve/review.html) · [四屏原速](g42-evolve/outputs/paired-0.mp4) · [四屏慢放](g42-evolve/outputs/paired-0-slow.mp4) · [直接约束对照](g42-evolve/outputs/metal-0.mp4) · [放大看车底](g42-evolve/outputs/direct-transfer.jpg) · [逐次结果与代码](g42-evolve/README.md)
@@ -53,6 +61,7 @@ G34 的部件控制让新底盘进入画面，但翻滚配准超出门槛。G35 
 | [G43](g43-motion/README.md) | [运动与结构分离对照](g43-motion/outputs/paired-0.mp4) · [慢放](g43-motion/outputs/paired-0-slow.mp4) | 翻滚误差下降，滑行退步，底盘结构投影降至 0.0896。六条未过。 |
 | [G44](g44-surface/README.md) | [实拍材质监督与 H3 对照](g44-surface/outputs/paired-0.mp4) · [慢放](g44-surface/outputs/paired-0-slow.mp4) | 三维条件的轮胎改善未传到生成片，落顶误差降至 4.86 像素，结构投影退至 0.0658。 |
 | [G45](g45-causal/README.md) | [世界模型因果与编码前视复验](g45-causal/outputs/zero-compare.mp4) · [慢放](g45-causal/outputs/zero-compare-slow.mp4) | 关闭前视后首差由第 37 帧推迟到第 49 帧，仍比条件变化早一帧，视觉未过。 |
+| [G46](g46-evolve/README.md) | [自动返工与摄影对照](g46-evolve/outputs/paired-0.mp4) · [慢放](g46-evolve/outputs/paired-0-slow.mp4) | 两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。 |
 <!-- retakes -->
 
 ## G16 至 G24 · 初始六项技术验证

@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G45 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型因果与编码前视复验](2026-12-23-forge/g45-causal/outputs/zero-compare.mp4) · [慢放](2026-12-23-forge/g45-causal/outputs/zero-compare-slow.mp4)　关闭前视后首差由第 37 帧推迟到第 49 帧，仍比条件变化早一帧，视觉未过。
+**Forge G46 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [自动返工与摄影对照](2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

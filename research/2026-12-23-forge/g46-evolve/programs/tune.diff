@@ -1,0 +1,12 @@
+--- finish.py
++++ tune.py
+@@ -121 +121 @@
+- p={'metal': 0.985, 'projection': 0.68, 'innovation': 0.09, 'skin': 1.0, 'near': 0.0, 'temporal': 0.0, 'stretch': 1.0, 'orthogonal': 1.0, 'detail': 0.0, 'contact': 0.0, 'lamp': 0.0, 'history': 0.0}
++ p={'metal': 0.998, 'projection': 0.0, 'innovation': 0.0, 'skin': 0.36, 'near': 0.24, 'temporal': 0.52, 'stretch': 1.85, 'orthogonal': 1.0, 'detail': 0.23, 'contact': 0.23, 'lamp': 0.6, 'history': 0.02}
+@@ -160 +160,5 @@
+- # No adaptive operators yet.
++ metal=torch.where(metal>.04,(metal*p['stretch']).clamp(0.,1.),metal)
++ metal=metal*torch.where((tau==8)|(tau==12),p['temporal'],1.)
++ skin=skin*torch.where(tau>=15,p['history'],1.)
++ skin=skin*(1.-F.max_pool2d(z['impact'].reshape(t,h,w,2,2).permute(0,1,3,2,4).reshape(t,1,h*2,w*2),5,1,2).reshape(t,h,2,w,2).permute(0,1,3,2,4).reshape(-1,4).clamp(0,1))
++ material=(1.-p['lamp'])*material+p['lamp']*packed(F.avg_pool2d(plane(material).permute(0,3,1,2),3,1,1,count_include_pad=False).permute(0,2,3,1))

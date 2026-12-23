@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G45 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型因果与编码前视复验](research/2026-12-23-forge/g45-causal/outputs/zero-compare.mp4) · [慢放](research/2026-12-23-forge/g45-causal/outputs/zero-compare-slow.mp4)　关闭前视后首差由第 37 帧推迟到第 49 帧，仍比条件变化早一帧，视觉未过。
+**Forge G46 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [自动返工与摄影对照](research/2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
