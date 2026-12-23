@@ -29,3 +29,6 @@
 - `compare-bare-vs-g003-seed5-frames.jpg`：种子 9653173 的同帧静帧（左 bare-5，右 g003-5；帧 0,24,32,48,54,60,72,81,84,95）。
 
 所有 mp4 走 Git LFS；`git add` 需 `-f`（仓库 `.gitignore` 默认忽略 `*.mp4`）。远端核查：`git ls-remote`、`git lfs ls-files -l <commit>`，公开 `media.githubusercontent.com/media/...` 实际读取并比对 sha256（.mp4 需要加 `?download=1` 若 LFS/CDN 缓存未更新）。
+
+## 收工核验（23:22）
+- main `e7bf6930`：逐轮 16 条 `rounds/<round>-seed3cols-{orig,slow4x}.mp4` 经 `media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/...?...download=1` 实际下载，**16/16 HTTP 200 且 sha256 与本地一致**；本 README 全部链接对应实物在远端可直接打开。
