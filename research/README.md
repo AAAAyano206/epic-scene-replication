@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G39 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型与街景首帧](2026-12-23-forge/g39-causal/outputs/compare.mp4) · [慢放](2026-12-23-forge/g39-causal/outputs/compare-slow.mp4)　四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。
+**Forge G42 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [真实结构与自动返工四屏](2026-12-23-forge/g42-evolve/outputs/metal-0.mp4) · [慢放](2026-12-23-forge/g42-evolve/outputs/metal-0-slow.mp4)　新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

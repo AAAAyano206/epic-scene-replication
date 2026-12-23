@@ -1,0 +1,11 @@
+--- retain.py
++++ direct.py
+@@ -176,0 +177,8 @@
++ # Anchor the new, lit assembly directly in clean prediction space.
++ # Avoid roll timing by clock alone. Verify actual visible geometry as well.
++ metal=(gear*2.8).clamp(0.,1.)*(1.-old)*(1.-memory)
++ eligible=(tau>=8)&(tau<=12)&(contact<.003)&(old<.05)&support
++ alpha=(0.96*metal.clamp(0.,1.)*eligible).float()
++ desired=desired+alpha*(ref-desired)
++ emit(log,event='direct',step=step,cover=int((alpha>0).sum()),peak=float(alpha.max()),
++      added=float((alpha*(ref-clean-schedule*delta)).square().mean().sqrt()))

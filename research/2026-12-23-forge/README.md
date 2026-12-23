@@ -4,7 +4,17 @@
 
 ## G25 起 · 同一个四秒镜头的复验与返工
 
-### G31–G36 先看这里
+### G37–G42　新零件进了模型，观众能看见吗？
+
+[打开本地同步审片页](g42-evolve/review.html) · [四屏原速](g42-evolve/outputs/paired-0.mp4) · [四屏慢放](g42-evolve/outputs/paired-0-slow.mp4) · [直接约束对照](g42-evolve/outputs/metal-0.mp4) · [放大看车底](g42-evolve/outputs/direct-transfer.jpg) · [逐次结果与代码](g42-evolve/README.md)
+
+先停在第 34 帧。G37 排气和副车架换成实车逆向工程结构后，G38 在同一可见区域调整了光照。经过 G41 联合生成，画面却仍接近旧底板。G42 先按开发组失败记录自动改写两次采样器，然后另做了一组直接传入金属结构的诊断。三组复验使用相同种子和四秒动作。旧损伤、轮胎身份、落顶与滑行都保留否决权。
+
+[世界模型单片](g39-causal/outputs/pinned-local.mp4) · [因果对照](g39-causal/outputs/compare.mp4) · [稀疏高斯记忆](g40-memory/outputs/compare.mp4) · [实拍街景与三维前景](g41-bridge/outputs/street.mp4)。街景首帧能改变外观，四组 Cosmos 干预均提前出现像素差异。门板和顶框的视角拟合有所改善，距离实拍重建仍有差距。
+
+两台服务器实际使用 2 张和 6 张空闲 RTX 5090。H3 生成并回收 30 条，含 6 条父版复跑。Cosmos 提交 9 次，8 次成功，其中两条与原条件的输出完全相同。合计 38 条四秒交付样本，包含重复对照，未计三维渲染、诊断图或慢放。**联合验收通过 0 秒，未扩片。** 以单轮报告为准，模型慢放不插帧。跨模板待验证。
+
+### G31–G36 历史对照
 
 [打开本地同步审片页](g35-revise/review.html) · [G35 四屏原速](g35-revise/outputs/paired-0.mp4) · [四屏四倍慢放](g35-revise/outputs/paired-0-slow.mp4) · [G33 机械底盘新旧细节](g33-parent/outputs/chassis.jpg) · [G36 摄影单片](g36-look/outputs/b-chassis.mp4) · [摄影五倍慢放](g36-look/outputs/b-chassis-slow.mp4)
 
@@ -14,7 +24,7 @@
 
 G34 的部件控制让新底盘进入画面，但翻滚配准超出门槛。G35 返工使三个复验样本的平均翻滚误差相对父版下降约 28.5%，滑行退步。自动评估拒绝了这两版。G36 的街景较自然，车底结构、钢索与金库接地仍不连续。
 
-### G25–G30 历史对照
+### G25–G30 历史对照与后续逐轮索引
 
 [打开 G25–G30 同步审片页](g29-fusion/review.html) · [看三组异常亮团](g29-fusion/outputs/detail.png) · [材质和翻滚核验](g29-fusion/README.md)
 
@@ -39,6 +49,7 @@ G34 的部件控制让新底盘进入画面，但翻滚配准超出门槛。G35 
 | [G39](g39-causal/README.md) | [世界模型与街景首帧](g39-causal/outputs/compare.mp4) · [慢放](g39-causal/outputs/compare-slow.mp4) | 四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。 |
 | [G40](g40-memory/README.md) | [门板与顶框动态高斯记忆](g40-memory/outputs/compare.mp4) · [慢放](g40-memory/outputs/compare-slow.mp4) | 840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。 |
 | [G41](g41-bridge/README.md) | [联合条件四屏](g41-bridge/outputs/paired-0.mp4) · [慢放](g41-bridge/outputs/paired-0-slow.mp4) | 同种子六条均未通过。接触外亮点减少，新底盘未能清楚保留，翻滚误差增加。 |
+| [G42](g42-evolve/README.md) | [真实结构与自动返工四屏](g42-evolve/outputs/metal-0.mp4) · [慢放](g42-evolve/outputs/metal-0-slow.mp4) | 新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。 |
 <!-- retakes -->
 
 ## G16 至 G24 · 初始六项技术验证

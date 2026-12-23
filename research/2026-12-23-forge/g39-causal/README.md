@@ -85,6 +85,6 @@ strict 的两条输出分别与第一轮 block 1 的两条输出拥有完全相�
 - [逐帧结果](analysis.json)记录每帧变化像素、接触区、其他车辆区、背景区、边缘和纹理。
 - `runs/`保留八条未经裁切的模型返回，`outputs/`保留裁切后的单条原速、慢放和同步对比。
 
-公开复跑需要相同 Cosmos 权重和 SGLang 运行环境。先运行 [输入和请求程序](programs/run-paired.sh)，再用 [摄影返工程序](programs/run-retake.sh)启动内部补丁并生成 strict 和 pinned 两对，最后运行 [分析程序](programs/analyze.py)、[外观测量](programs/appearance.py)和[交付程序](programs/deliver.py)。公开仓库不包含模型权重，也不包含服务地址、凭据或任务编号。
+公开复跑需要相同 Cosmos 权重和 SGLang 运行环境。先用 [初轮请求程序](programs/run-paired.sh)生成 block 1 与 block 2，在加载 [模型补丁](programs/serve-pinned.py)的服务上运行 [摄影返工请求程序](programs/run-retake.sh)，生成 strict 和 pinned 两对，最后运行 [分析程序](programs/analyze.py)、[外观测量](programs/appearance.py)和[交付程序](programs/deliver.py)。公开仓库不包含模型权重，也不包含服务地址、凭据或任务编号。
 
 结论是 **局部因果注意力、严格前缀控制 VAE 和一张实拍 RGB 历史还不足以同时获得严格因果与实拍质感。** 本轮明确排除了控制 VAE 整段编码这一项嫌疑，也证明实拍首帧可以强烈改变色彩分布，但会带来街景冻结和身份漂移。四秒镜头继续维持未通过状态。

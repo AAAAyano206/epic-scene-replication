@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碰撞实验 · G37 起</title>
+<style>
+*{box-sizing:border-box}body{color:#ecf1f3;background:#0c1115;font:15px/1.6 system-ui,sans-serif;margin:0}main{max-width:1320px;margin:auto;padding:22px 3vw}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(22px,3vw,31px);font-weight:650;margin:0}small,output{color:#95e2d1;font:14px ui-monospace,monospace}select,button,a{font:inherit;color:inherit;border:1px solid #39444c;border-radius:6px;background:#151e24;padding:6px 12px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{border-color:#8fd2c3}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8fd2c3}button[aria-pressed=true]{background:#1b433b;color:#adf4e3}
+.bar{margin:14px 0}video{display:block;width:100%;max-height:65vh;background:#050607;border-radius:6px}#readout{margin-left:auto}p{color:#b4c0c6;margin:8px 0}.flag{color:#ffd1a2}span{font-size:13px;color:#a4b9c8}section{border-top:1px solid #263139;padding-top:8px}option{background:#172228}label{display:flex;gap:6px;align-items:center}
+</style>
+
+<main>
+<header><div><small>FORGE　/　G37 — G42　/　04.00 s</small><h1>结构、光照与动作复验</h1></div><b class="flag">四秒联合验收未通过</b></header>
+<div class="bar">
+<label>实验<select id="view"></select></label>
+<label>复验<select id="seed"><option value="0">9653171</option><option value="1">9653172</option><option value="2">9653173</option></select></label>
+<button id="speed" aria-pressed="false">四倍慢放</button><a id="file">单独打开</a><output id="readout">0.000 s</output>
+</div>
+<div class="bar" id="direct"><small>同刻切换</small></div>
+<video muted playsinline loop controls preload="metadata" id="v"></video>
+<div class="bar" id="cuts"></div>
+<section><p id="note"></p><p>先看车轮离地后，排气管和横梁是否仍能分开。再看左侧旧伤、车顶首次触地和车尾亮点。切换时保留原速时间。左右方向键在暂停时逐帧检查。</p>
+<span>H3 原生每秒 24 帧，Cosmos 每秒 30 帧。三维底盘、街景前景及高斯记忆的四倍慢放保留每秒 120 个物理时刻。各版本按秒对齐，动作可能偏移。帧号从零开始。请保留本地目录及 Git LFS 影片。</span></section>
+</main>
+<script>
+const entries=[
+ [
+  "G42　两次自动返工",
+  "g42-evolve/outputs/paired-#",
+  4,
+  24,
+  "上排为原始父版和 G41，下面是两次自动改写后的 H3 同种子生成片。组别 01、02、03 为本轮的三个复验种子。"
+ ],
+ [
+  "G42B　复验单片",
+  "g42-evolve/outputs/retain-@",
+  4,
+  24,
+  "第二次自动返工。重点观察倒扣后的车身和车尾上方的亮点。"
+ ],
+ [
+  "G42A　返工单片",
+  "g42-evolve/outputs/adapt-@",
+  4,
+  24,
+  "首次自动修改 H3 采样器。用左右箭头逐帧检查车轮和顶框。"
+ ],
+ [
+  "G41　H3 联合生成",
+  "g41-bridge/outputs/bridge-@",
+  4,
+  24,
+  "新资产、光照差、街景反射条件和高斯置信度参与模型采样。"
+ ],
+ [
+  "G41　父版复跑",
+  "g41-bridge/outputs/parent-@",
+  4,
+  24,
+  "同一种子的基准。没有注入本次的新条件。"
+ ],
+ [
+  "G41　摄影街景单片",
+  "g41-bridge/outputs/street",
+  4,
+  24,
+  "相机重投影、粗糙路面和新增机械资产。街景从实拍序列中取得。"
+ ],
+ [
+  "G41　街景返工",
+  "g41-bridge/outputs/photography",
+  4,
+  24,
+  "左上从光心投影，右上校准地平线，左下修复街边遮挡，右下为新底盘。"
+ ],
+ [
+  "G40　高斯身份消融",
+  "g40-memory/outputs/compare",
+  4,
+  24,
+  "比较门板和顶框在遮挡后保留身份与随机重分配的区别。"
+ ],
+ [
+  "G39　世界模型",
+  "g39-causal/outputs/compare",
+  5,
+  30,
+  "世界模型在不同时间块中的同种子干预。对照画面检查碰撞前是否产生差异。"
+ ],
+ [
+  "G38　材质反演",
+  "g38-inverse/outputs/compare",
+  4,
+  24,
+  "只检查材质与照明干预的局部变化。"
+ ],
+ [
+  "G37　真实零件",
+  "g37-asset/outputs/compare",
+  4,
+  24,
+  "左为早期程序化底盘，右为真实结构拟合后的底盘。"
+ ],
+ [
+  "G37　新资产单片",
+  "g37-asset/outputs/asset",
+  4,
+  24,
+  "检查排气和底板在第 31 至 38 帧是否被遮挡。"
+ ],
+ [
+  "G38　反演单片",
+  "g38-inverse/outputs/inverse",
+  4,
+  24,
+  "实拍统计监督的材料与照明对照。"
+ ],
+ [
+  "G41　四屏对照",
+  "g41-bridge/outputs/paired-#",
+  4,
+  24,
+  "上排为父版和光照版，下排为摄影场景和 H3 生成结果。"
+ ],
+ [
+  "G35　此前的基准返工",
+  "g35-revise/outputs/revise-@",
+  4,
+  24,
+  "上一次实验中的对应种子，便于检查退步。"
+ ],
+ [
+  "G42C　结构传递四屏",
+  "g42-evolve/outputs/metal-#",
+  4,
+  24,
+  "左上原父版，右上真实底盘的光照参考。左下自动返工 B，右下直接传入可见零件的诊断 C。"
+ ],
+ [
+  "G42C　结构传递单片",
+  "g42-evolve/outputs/direct-@",
+  4,
+  24,
+  "只在翻滚时直接约束露出的底盘。检查镜头开头、轮胎边缘和落顶是否一起改变。"
+ ],
+ [
+  "G39　因果编码",
+  "g39-causal/outputs/strict-local",
+  5,
+  30,
+  "只让控制编码器读取当前和过去。检查离地、着地和街区变化。"
+ ],
+ [
+  "G39　因果编码与实拍街道首帧",
+  "g39-causal/outputs/pinned-local",
+  5,
+  30,
+  "街景首帧进入模型的历史条件。检查车尾字样、金库门和道路视差。"
+ ],
+ [
+  "G38　强干预对照",
+  "g38-inverse/outputs/strong-compare",
+  4,
+  24,
+  "左侧真实底盘，右侧加强反射的失败样本。"
+ ],
+ [
+  "G42A　返工四屏",
+  "g42-evolve/outputs/rounda-#",
+  4,
+  24,
+  "上排为原父版和 G41 联合生成，下排为街景和首次返工。"
+ ]
+];
+const $=id=>document.getElementById(id),v=$('v'),seed=$('seed'),view=$('view'),speed=$('speed');
+entries.forEach(([label],i)=>view.add(new Option(label,i)));
+let mult=1,time=0,hz=24;
+function setVideo(){
+ const [label,key,slow,rate,note]=entries[+view.value];
+ if(v.readyState>=1)time=v.currentTime/mult;
+ for(const b of $('direct').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.idx===view.value));
+ const playing=!v.paused;
+ mult=speed.getAttribute('aria-pressed')==='true'?slow:1;
+ hz=[5,7,9,10,11,12,19].includes(+view.value) && mult>1?120:rate;
+ speed.textContent=mult>1?'返回原速':slow===5?'五倍慢放':'四倍慢放';
+ seed.disabled=!/[#@]/.test(key);
+ const path='../'+key.replace('#',seed.value).replace('@',3+Number(seed.value))+(mult>1?'-slow':'')+'.mp4';
+ $('file').href=path;$('note').textContent=note;
+ v.onloadedmetadata=()=>{v.currentTime=Math.min(time*mult,v.duration-.001);if(playing)v.play().catch(()=>{})};v.src=path;
+}
+function seek(t){v.pause();time=Math.max(0,Math.min(4-1/hz,t));v.currentTime=time*mult}
+for(const [t,label] of [[.54,'侧挤'],[31/24,'翻滚'],[35/24,'底盘'],[1.65,'触地'],[2.09,'摩擦'],[2.55,'倒扣'],[3.4,'滑行']]){
+ let b=document.createElement('button');b.textContent=label;b.onclick=()=>seek(t);$('cuts').appendChild(b)
+}
+document.addEventListener('keydown',e=>{if(v.paused&&!['SELECT','VIDEO'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek((Math.round(v.currentTime/mult*hz)+(e.key==='ArrowLeft'?-1:1))/hz)}});
+v.ontimeupdate=()=>{$('readout').textContent=(v.currentTime/mult).toFixed(3)+' s  ·  F'+Math.floor(v.currentTime/mult*hz+0.00001)};
+speed.onclick=()=>{speed.setAttribute('aria-pressed',String(mult===1));setVideo()};
+for(const [idx,label] of [[4,'父版'],[11,'真实零件'],[12,'光照反演'],[5,'街景'],[18,'Cosmos'],[3,'H3 联合'],[2,'RSI A'],[1,'RSI B'],[16,'结构 C'],[15,'结构对照'],[0,'四屏对照']]){
+ const btn=document.createElement('button');btn.textContent=label;btn.dataset.idx=String(idx);
+ btn.onclick=()=>{view.value=String(idx);setVideo()};$('direct').appendChild(btn)
+}
+view.onchange=seed.onchange=setVideo;setVideo();
+</script></html>

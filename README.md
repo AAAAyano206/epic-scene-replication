@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G39 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型与街景首帧](research/2026-12-23-forge/g39-causal/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g39-causal/outputs/compare-slow.mp4)　四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。
+**Forge G42 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [真实结构与自动返工四屏](research/2026-12-23-forge/g42-evolve/outputs/metal-0.mp4) · [慢放](research/2026-12-23-forge/g42-evolve/outputs/metal-0-slow.mp4)　新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

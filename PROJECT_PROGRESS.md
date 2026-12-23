@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G39 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型与街景首帧](research/2026-12-23-forge/g39-causal/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g39-causal/outputs/compare-slow.mp4)　四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。
+**Forge G42 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [真实结构与自动返工四屏](research/2026-12-23-forge/g42-evolve/outputs/metal-0.mp4) · [慢放](research/2026-12-23-forge/g42-evolve/outputs/metal-0-slow.mp4)　新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

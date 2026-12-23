@@ -1,0 +1,95 @@
+{
+ "prior": "adapt",
+ "name": "retain",
+ "used_seeds": [
+  9652971,
+  9652972,
+  9652973
+ ],
+ "failure_counts": {
+  "outside-peak": 2,
+  "precontact-change": 3,
+  "roll": 2,
+  "roll-repaint": 3,
+  "slide": 2
+ },
+ "deltas": {
+  "roll": [
+   15.7685,
+   -1.397,
+   2.0205
+  ],
+  "impact": [
+   -1.423,
+   0.0,
+   0.394
+  ],
+  "slide": [
+   1.303,
+   0.603,
+   -0.158
+  ],
+  "unsupported_total": [
+   -28,
+   -7,
+   -29
+  ],
+  "unsupported_peak": [
+   -14,
+   17,
+   12
+  ],
+  "supported_total": [
+   14,
+   -32,
+   54
+  ],
+  "wheel": [
+   -0.0985,
+   0.0,
+   0.403
+  ],
+  "door": [
+   0.0,
+   -0.4,
+   0.2
+  ]
+ },
+ "maximum_registered": 0.3320624828338623,
+ "gain_protection": {
+  "light": true,
+  "glow": false
+ },
+ "operators": [
+  "collar",
+  "conservative",
+  "slide-lock",
+  "late-only",
+  "no-air",
+  "trim-motion",
+  "local-contact"
+ ],
+ "settings": {
+  "vision": 0.05292,
+  "light": 0.4125,
+  "body": 0.0893,
+  "hardware": 0.56,
+  "contact": 0.64,
+  "emission": 0.22,
+  "feedback": 0.04,
+  "step_limit": 0.23119,
+  "roll": 0.64736,
+  "slide": 0.06,
+  "old": 0.99,
+  "edge": 0.28
+ },
+ "remaining": 108,
+ "pareto_count": 26,
+ "surrogate_costs": [
+  0.6189450060045543,
+  0.4277149696,
+  0.0629
+ ],
+ "actual_generated_configurations": 1,
+ "source_sha": "53c1c950a8b00e2d4d28b537d7b9317c4d6297c3846e44e53aa1384e00a3455a"
+}

@@ -1,0 +1,11 @@
+--- bridge.py
++++ adapt.py
+@@ -129 +129 @@
+- p={'vision': 0.3, 'light': 0.55, 'body': 0.24, 'hardware': 0.56, 'contact': 0.29, 'emission': 0.73, 'feedback': 0.23, 'step_limit': 0.38, 'roll': 1.0, 'slide': 0.52, 'old': 0.9, 'edge': 0.28}
++ p={'vision': 0.126, 'light': 0.4125, 'body': 0.1464, 'hardware': 0.56, 'contact': 0.08, 'emission': 0.53, 'feedback': 0.04, 'step_limit': 0.2964, 'roll': 0.68, 'slide': 0.06, 'old': 0.99, 'edge': 0.28}
+@@ -165 +165,4 @@
+- # Initial bounded transport.
++ delta=delta*torch.where(roll>0,(.20+.80*gear.pow(2)),1.)
++ delta=torch.where((memory>.08)|(old>0),0.,delta)
++ support=support&((slide==0)|(emission>0))
++ delta=delta*min(1.,.05+step/7.)

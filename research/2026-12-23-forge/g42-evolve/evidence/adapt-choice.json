@@ -1,0 +1,92 @@
+{
+ "prior": "bridge",
+ "name": "adapt",
+ "used_seeds": [
+  9652971,
+  9652972,
+  9652973
+ ],
+ "failure_counts": {
+  "precontact-change": 3,
+  "roll": 2,
+  "roll-registration": 3,
+  "roll-repaint": 3,
+  "slide": 1
+ },
+ "deltas": {
+  "roll": [
+   8.109,
+   15.503,
+   -3.974
+  ],
+  "impact": [
+   -0.664,
+   -0.803,
+   0.394
+  ],
+  "slide": [
+   -1.394,
+   1.903,
+   0.4395
+  ],
+  "unsupported_total": [
+   -83,
+   -139,
+   -77
+  ],
+  "unsupported_peak": [
+   -34,
+   -13,
+   -4
+  ],
+  "supported_total": [
+   -22,
+   -62,
+   69
+  ],
+  "wheel": [
+   -0.0985,
+   0.0,
+   0.0
+  ],
+  "door": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "maximum_registered": 0.6429441571235657,
+ "gain_protection": {
+  "light": false,
+  "glow": true
+ },
+ "operators": [
+  "collar",
+  "conservative",
+  "slide-lock",
+  "late-only"
+ ],
+ "settings": {
+  "vision": 0.126,
+  "light": 0.4125,
+  "body": 0.1464,
+  "hardware": 0.56,
+  "contact": 0.08,
+  "emission": 0.53,
+  "feedback": 0.04,
+  "step_limit": 0.2964,
+  "roll": 0.68,
+  "slide": 0.06,
+  "old": 0.99,
+  "edge": 0.28
+ },
+ "remaining": 144,
+ "pareto_count": 26,
+ "surrogate_costs": [
+  0.4840048730596834,
+  0.25540999999999997,
+  0.08409999999999997
+ ],
+ "actual_generated_configurations": 1,
+ "source_sha": "eecead6da5fa0c5cbbb29db901085dca8eb842947103e7294c7c6f85a325c9b7"
+}

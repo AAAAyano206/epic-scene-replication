@@ -1,6 +1,6 @@
 # G37　真实车辆结构资产能否降低底盘建模感？
 
-[新旧资产原速对照](outputs/compare.mp4) · [480 帧四倍慢放](outputs/compare-slow.mp4) · [G37 单片](outputs/asset.mp4) · [G37 慢放](outputs/asset-slow.mp4) · [120 帧每秒物理源](outputs/asset-120.mp4)
+[同刻审片图](outputs/review.jpg) · [新旧资产原速对照](outputs/compare.mp4) · [480 帧四倍慢放](outputs/compare-slow.mp4) · [G37 单片](outputs/asset.mp4) · [G37 慢放](outputs/asset-slow.mp4) · [120 帧每秒物理源](outputs/asset-120.mp4)
 
 左侧是 G33 程序化机械结构，右侧是 G37。两侧共用同一条四秒 Rebar F 轨迹、车身损伤历史、相机、光照、接触求解与 480 个曝光时刻。唯一整体变量是底盘结构资产。所有画面均为本项目重新渲染，没有把外部车辆图片贴进画面。
 
