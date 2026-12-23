@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G21 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [神经材质三屏](research/2026-12-23-forge/neural2/outputs/compare.mp4)　两次 Cosmos 输出提供外观监督，主镜保留 480 个物理时刻。强版出现灰雾，保留较弱版供复验。
+**Forge G22 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [三轮四格原速](research/2026-12-23-forge/outputs/paired-2.mp4)　冲量控制降低落顶偏移，翻滚与滑行出现退步，保留反例。四秒未过。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
