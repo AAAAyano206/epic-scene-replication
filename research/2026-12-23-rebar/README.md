@@ -35,3 +35,5 @@ A 与 B 只改网格响应，均沿用同一已经受力的轨迹，A 用来判�
 - 地面使用 Poly Haven [Asphalt 01](https://polyhaven.com/a/asphalt_01) 和 [Concrete Tile Facade](https://polyhaven.com/a/concrete_tile_facade) 摄影纹理，CC0。未输入外部电影镜头。
 
 [第二轮 · H3 双样本重绘](neural.md)
+
+[第三轮 · 四秒主镜、受力慢放与贴地对照](physical.md) · [直接播放主镜](outputs/support.mp4) · [受力慢放](outputs/loads-slow.mp4)

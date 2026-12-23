@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Rebar 第三轮 · 部件接地与整段重渲染
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/support.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/physical-slow.mp4) · [制作与验收](research/2026-12-23-rebar/physical.md)
+
+四秒主镜重算右侧受压、轮胎和灯架接地，保留 18.23 米倒扣滑行。增加受力曲线慢放和贴地检查机。车顶重量和摄影感未通过，不扩片。
+
 ## Rebar 第二轮 · 双强度生成与结构偏移
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/locked.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/neural-slow.mp4) · [制作与验收](research/2026-12-23-rebar/neural.md)

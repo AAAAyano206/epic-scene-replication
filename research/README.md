@@ -1,5 +1,7 @@
 # 实验索引
 
+[Rebar 第三轮 · 部件接地与整段重渲染](2026-12-23-rebar/physical.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/support.mp4)　四秒主镜重算右侧受压、轮胎和灯架接地，保留 18.23 米倒扣滑行。增加受力曲线慢放和贴地检查机。车顶重量和摄影感未通过，不扩片。
+
 [Rebar 第二轮 · 双强度生成与结构偏移](2026-12-23-rebar/neural.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/locked.mp4)　加强约束后警车轮廓误差中位数从 7.17 降到 3.00 像素。两条在 F24 都有悬空火光，均未通过。
 
 [Rebar 第一轮 · 从真实车门网格检查旧伤](2026-12-23-rebar/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/nested.mp4)　门板变形由三维状态驱动。两次内衬穿出后改为结构退让，396 个物理时刻的左门旧伤点冻结。主镜质感仍未通过。

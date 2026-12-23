@@ -220,14 +220,15 @@ def _concrete() -> np.ndarray:
     return texture
 
 
-def _road_plane(backdrop: np.ndarray, frame: int) -> np.ndarray:
+def _road_plane(backdrop: np.ndarray, frame: int, tick=None) -> np.ndarray:
     """Replace the near ground with one camera-matched photographic plane.
 
     The ray intersection is computed from the exact K/R/t returned by
     ``sample``. This is why a vehicle resting at world Z=0 cannot float above
     the visible pavement. The far buildings remain original photographs.
     """
-    tick = frame * 5
+    dynamic=tick is not None
+    if tick is None: tick = frame * 5
     intrinsic, rotation, _translation, eye = sample(tick)
     yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH].astype(np.float64)
     pixels = np.stack((xx, yy, np.ones_like(xx)), axis=-1)
@@ -290,6 +291,15 @@ def _road_plane(backdrop: np.ndarray, frame: int) -> np.ndarray:
     # Feather only near the far horizon. The rest is owned wholly by the road
     # plane, removing the source sequence's parked cars and low trees.
     alpha = cv.GaussianBlur(valid.astype(np.float32), (0, 0), 6.5)
+    if dynamic:
+        # Pitch-reproject the far-field street photograph around its optical centre.
+        horizon=intrinsic[1,2]+intrinsic[1,1]*rotation[2,2]/max(.5,-rotation[1,2])
+        far=cv.warpAffine(backdrop, np.float32([[1,0,0],[0,1,min(0.,horizon-315.)]]),
+                          (WIDTH,HEIGHT), borderMode=cv.BORDER_REPLICATE)
+        # Keep the real shoulder visible beyond the modelled curb.
+        edgeweight=np.clip((road_half_width+1.40-lateral)/1.28,0.,1.)
+        alpha*=edgeweight.astype(np.float32)
+        backdrop=far
     output = backdrop.astype(np.float32)
     output += (road.astype(np.float32) - output) * alpha[..., None]
     output = np.clip(output + 0.5, 0, 255).astype(np.uint8)
@@ -321,7 +331,7 @@ def _road_plane(backdrop: np.ndarray, frame: int) -> np.ndarray:
 
 
 @lru_cache(maxsize=12)
-def plate(frame: int) -> np.ndarray:
+def plate(frame: int, tick=None) -> np.ndarray:
     """Return a full-frame BGR uint8 photographic plate for ``0..95``."""
     if not isinstance(frame, (int, np.integer)) or not 0 <= int(frame) < FRAME_COUNT:
         raise IndexError(frame)
@@ -331,7 +341,7 @@ def plate(frame: int) -> np.ndarray:
         raise ValueError((_source_path(i), None if source is None else source.shape))
     crop = source[CROP_TOP:CROP_TOP + CROP_HEIGHT]
     resized = cv.resize(crop, (WIDTH, HEIGHT), interpolation=cv.INTER_LANCZOS4)
-    return _road_plane(_wet_grade(resized, i), i)
+    return _road_plane(_wet_grade(resized, i), i, tick)
 
 
 def _corners(centre: np.ndarray, half: tuple[float, float, float]) -> np.ndarray:

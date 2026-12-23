@@ -5,7 +5,7 @@ uniform sampler2D env,mark;
 uniform vec3 eye;
 uniform int tag,pass;
 uniform float seconds;
-uniform vec4 neural[8];
+uniform vec4 neural[12];
 layout(location=0) out vec4 result;
 layout(location=1) out vec4 geom;
 float hash(vec3 p){
@@ -97,7 +97,9 @@ void main(){
    rgb*=1.+.065*grit+.06*dirt;
    rgb+=low*.008*vec3(.83,.75,.65)*max(0.,1.+grit);
  }
- vec4 grade=neural[tag];
+ int slot=tag;
+ if(tag==1)slot=glass< -1.5?8:glass< -.5?9:glass>.5?10:1;
+ vec4 grade=neural[slot];
  rgb=rgb*grade.rgb+vec3(grade.a);
  rgb*=.89;
  vec3 film=pow(clamp(rgb,0.,1.),vec3(.4545));
