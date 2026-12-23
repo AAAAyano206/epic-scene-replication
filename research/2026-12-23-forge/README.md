@@ -10,6 +10,7 @@
 |---|---|---|
 | [G25](g25-world/README.md) | [世界模型重复对照](g25-world/outputs/sampling-vs-force.mp4) · [慢放](g25-world/outputs/sampling-vs-force-slow.mp4) | 无损输入将首差从第 19 帧推迟到第 50 帧，原始返回第 29 帧已分叉，未过。 |
 | [G26](g26-material/README.md) | [实拍材质五屏对照](g26-material/outputs/final-compare.mp4) · [慢放](g26-material/outputs/final-compare-slow.mp4) | 同编码基线下，轮胎归中误差 3.97 → 2.99。最差帧轮廓退步，未过。 |
+| [G27](g27-anchor/README.md) | [父版复跑与新种子](g27-anchor/outputs/paired-0.mp4) · [慢放](g27-anchor/outputs/paired-0-slow.mp4) | 旧种子 3/3 原始视频一致，新种子翻滚误差最高 41.70 像素，未过。 |
 | [G30](g30-local/README.md) | [顶柱与空路面错位对照](g30-local/outputs/three-way.mp4) · [慢放](g30-local/outputs/three-way-slow.mp4) | 第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。 |
 <!-- retakes -->
 

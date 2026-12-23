@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G30 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [顶柱与空路面错位对照](research/2026-12-23-forge/g30-local/outputs/three-way.mp4) · [慢放](research/2026-12-23-forge/g30-local/outputs/three-way-slow.mp4)　第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。
+**Forge G27 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [父版复跑与新种子](research/2026-12-23-forge/g27-anchor/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g27-anchor/outputs/paired-0-slow.mp4)　旧种子 3/3 原始视频一致，新种子翻滚误差最高 41.70 像素，未过。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
