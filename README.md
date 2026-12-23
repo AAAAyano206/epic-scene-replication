@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G28 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [局部修正与父版对照](research/2026-12-23-forge/g28-guard/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g28-guard/outputs/paired-0-slow.mp4)　一条接触外亮团从 351 缩至 8 像素，落顶误差反增 0.94 像素。未晋级。
+**Forge G29 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [同种子四屏审片](research/2026-12-23-forge/g29-fusion/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g29-fusion/outputs/paired-0-slow.mp4)　三组轮胎误差平均降低 7.7%，翻滚轮廓保持，落顶未改善且亮团复发，维持四秒。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

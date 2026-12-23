@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四秒碰撞审片室 · Forge</title>
+<style>
+*{box-sizing:border-box}body{color:#ecf1f3;background:#0c1115;font:15px/1.6 system-ui,sans-serif;margin:0}main{max-width:1320px;margin:auto;padding:22px 3vw}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(22px,3vw,31px);font-weight:650;margin:0}small,output{color:#95e2d1;font:14px ui-monospace,monospace}select,button,a{font:inherit;color:inherit;border:1px solid #39444c;border-radius:6px;background:#151e24;padding:6px 12px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{border-color:#8fd2c3}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8fd2c3}button[aria-pressed=true]{background:#1b433b;color:#adf4e3}
+.bar{margin:14px 0}video{display:block;width:100%;max-height:65vh;background:#050607;border-radius:6px}#readout{margin-left:auto}p{color:#b4c0c6;margin:8px 0}.flag{color:#ffd1a2}span{font-size:13px;color:#a4b9c8}section{border-top:1px solid #263139;padding-top:8px}option{background:#172228}label{display:flex;gap:6px;align-items:center}
+</style>
+<main>
+<header><div><small>FORGE　/　G25–30　/　04.00 s</small><h1>火星修正会不会破坏翻滚？</h1></div><b class="flag">联合验收未通过</b></header>
+<div class="bar">
+<label>对照<select id="view">
+<option value="review">G29　四屏同种子对照</option>
+<option value="tyre">G29　轮胎材质条件</option><option value="neutral">G29　同编码中性条件</option>
+<option value="guard">G28　父版与局部约束</option><option value="anchor">G27　复跑与新种子</option>
+<option value="material">G26　实拍材质监督</option><option value="world">G25　世界模型重复验证</option><option value="nativeworld">G30　顶柱与空路面</option></select></label>
+<label>种子<select id="seed"><option value="0" selected>尾号 71</option><option value="1">尾号 72</option><option value="2">尾号 73</option></select></label>
+<button id="speed" aria-pressed="false">四倍慢放</button><a id="file">单独打开</a><output id="readout">0.000 s</output>
+</div>
+<video muted playsinline loop controls preload="metadata" id="v"></video>
+<div class="bar" id="cuts"><span>按原速时间定位</span></div>
+<section><p id="note"></p><p>先看第 31–38 帧底盘和车轮。尾号 71 看第 50 帧，72 看第 83 帧，73 看第 81 帧。倒扣时，亮斑应沿车顶与路面的接触区域出现。切换种子时保持时间位置，检查同一处错误会不会复现。</p>
+<span>帧号按每秒 24 帧、从 0 开始标记。H3 慢放复用原始 96 帧，世界模型以每秒 30 帧生成，定位按钮按原速秒数换算。页面从本地读取视频，需保留目录结构和 Git LFS 媒体。</span><p><a href="outputs/detail.png">查看三组底盘局部</a> <a href="../g28-guard/outputs/detail.png">查看上一轮六组局部</a></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),view=$('view'),seed=$('seed'),speed=$('speed');
+let mult=1;
+function setVideo(){
+ const t=v.currentTime/mult||0,play=!v.paused,key=view.value,i=seed.value;
+ const ratio=['world','nativeworld'].includes(key)?5:4;
+ speed.textContent=ratio===5?'五倍慢放':'四倍慢放';
+ mult=speed.getAttribute('aria-pressed')==='true'?ratio:1;
+ const other={nativeworld:'g30-local/outputs/three-way',world:'g25-world/outputs/sampling-vs-force',material:'g26-material/outputs/final-compare'};
+ seed.disabled=key in other;
+ const directory={anchor:'g27-anchor',guard:'g28-guard',review:'g29-fusion'};
+ const stem=other[key]||(key in directory?directory[key]+'/outputs/paired-'+i:'g29-fusion/outputs/'+key+'-'+(3+Number(i)));
+ const path='../'+stem+(mult>1?'-slow':'')+'.mp4';
+ $('note').textContent=({review:'上排从左到右为 G27 父版、G28 局部约束。下排从左到右为 G29 中性输入、轮胎材质输入。下排只换参考片，可单独打开两条成片。',guard:'左列父版，右列局部约束版。上排开发种子，下排新种子。留意小面积亮点和滑行时后轮的形状。',anchor:'左上物理底片，右上旧生成。左下复跑，右下新种子。',nativeworld:'左到右为基准、顶柱局部干预、空路面错位对照。观察后半段右屏白线。',world:'检查无损输入能否消除接地前的车尾和背景变化。',material:'轮胎暗部只作微调。重点观察翻滚后外轮廓能否保持。'})[key]||view.selectedOptions[0].text;
+ $('file').href=path;
+ v.onloadedmetadata=()=>{v.currentTime=Math.min(t*mult,v.duration-.001);if(play)v.play().catch(()=>{})};v.src=path;
+}
+for(const [i,label] of [[13,'侧挤'],[31,'翻滚'],[38,'落顶前'],[41,'接地'],[49,'摩擦'],[50,'底盘亮团'],[58,'滑行'],[76,'滑行后段'],[81,'车尾'],[83,'排气管']]){
+ const b=document.createElement('button');b.textContent=i+' · '+label;b.onclick=()=>{v.pause();v.currentTime=(i/24+.0002)*mult};$('cuts').appendChild(b)
+}
+v.ontimeupdate=()=>{$('readout').textContent=(v.currentTime/mult).toFixed(3)+' s'};
+speed.onclick=()=>{speed.setAttribute('aria-pressed',String(mult===1));setVideo()};
+view.onchange=seed.onchange=setVideo;setVideo();
+</script></html>

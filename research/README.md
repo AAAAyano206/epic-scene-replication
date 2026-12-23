@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G28 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [局部修正与父版对照](2026-12-23-forge/g28-guard/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g28-guard/outputs/paired-0-slow.mp4)　一条接触外亮团从 351 缩至 8 像素，落顶误差反增 0.94 像素。未晋级。
+**Forge G29 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [同种子四屏审片](2026-12-23-forge/g29-fusion/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g29-fusion/outputs/paired-0-slow.mp4)　三组轮胎误差平均降低 7.7%，翻滚轮廓保持，落顶未改善且亮团复发，维持四秒。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

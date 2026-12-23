@@ -4,7 +4,9 @@
 
 ## G25 起 · 同一个四秒镜头的复验与返工
 
-四秒主镜保持不变。各行按实验编号记录，单击原速或慢放查看动作，进入对应报告可查全部样本、代码与失败证据。重复生成用来测同一输入的波动，不增加模板数。
+[打开 G25–G30 同步审片页](g29-fusion/review.html) · [看三组异常亮团](g29-fusion/outputs/detail.png) · [材质和翻滚核验](g29-fusion/README.md)
+
+四秒主镜保持不变。各行按实验编号记录，单击原速或慢放查看动作，进入对应报告可查全部样本、代码与失败证据。重复生成用来测同一输入的波动，不增加模板数。G30 是 G25 的配套复查，先于 H3 三批任务完成。世界模型共 11 次生成，H3 共 18 次生成，另有 G26 材质对照。18 次 H3 的客户端均在封装环节报错，均从原任务完整像素流恢复，未重复提交。没有新版本通过联合验收。
 
 | 轮次 | 原速与慢放 | 检查结果 |
 |---|---|---|
@@ -12,6 +14,7 @@
 | [G26](g26-material/README.md) | [实拍材质五屏对照](g26-material/outputs/final-compare.mp4) · [慢放](g26-material/outputs/final-compare-slow.mp4) | 同编码基线下，轮胎归中误差 3.97 → 2.99。最差帧轮廓退步，未过。 |
 | [G27](g27-anchor/README.md) | [父版复跑与新种子](g27-anchor/outputs/paired-0.mp4) · [慢放](g27-anchor/outputs/paired-0-slow.mp4) | 旧种子 3/3 原始视频一致，新种子翻滚误差最高 41.70 像素，未过。 |
 | [G28](g28-guard/README.md) | [局部修正与父版对照](g28-guard/outputs/paired-0.mp4) · [慢放](g28-guard/outputs/paired-0-slow.mp4) | 一条接触外亮团从 351 缩至 8 像素，落顶误差反增 0.94 像素。未晋级。 |
+| [G29](g29-fusion/README.md) | [同种子四屏审片](g29-fusion/outputs/paired-0.mp4) · [慢放](g29-fusion/outputs/paired-0-slow.mp4) | 三组轮胎误差平均降低 7.7%，翻滚轮廓保持，落顶未改善且亮团复发，维持四秒。 |
 | [G30](g30-local/README.md) | [顶柱与空路面错位对照](g30-local/outputs/three-way.mp4) · [慢放](g30-local/outputs/three-way-slow.mp4) | 第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。 |
 <!-- retakes -->
 

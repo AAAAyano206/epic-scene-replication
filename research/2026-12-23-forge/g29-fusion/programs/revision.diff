@@ -1,0 +1,26 @@
+--- rsi/candidate.py
++++ fusion.py
+@@ -98,2 +98,23 @@
+  emit(log,event='guide',step=step,sigma=s,scale=weight,schedule=stage,lock_mean=float(lock.mean()),correction_rms=float(correction.square().mean().sqrt()))
++ # The original trajectory is immutable. An inactive cell gets its own
++ # incoming state and velocity, even when attention in active cells changes.
++ path=Path((HOME/'ramdir').read_text().strip())/str(spec['seed'])/f'{step:02d}.npz'
++ coord=int(spec['name'].split('-')[-1])
++ assert str(spec['clip']) in ('neutral.mp4','tyre.mp4') and (t,h,w)==(32,24,42)
++ with np.load(path,allow_pickle=False) as src:
++  x0=torch.from_numpy(src['x']).view(target.dtype).reshape_as(target).to(target.device)
++  v0=torch.from_numpy(src['v']).view(velocity.dtype).reshape_as(velocity).to(velocity.device)
++ with np.load(HOME/'clips/fusion-zones.npz',allow_pickle=False) as z:
++  edit=torch.from_numpy(z[str(coord)]).to(target.device).reshape(-1,1)
++ assert not edit[:16*h*w].any()
++ support=(edit>0)
++ target.copy_(torch.where(support,target,x0))
++ # Move only the allowed local estimates toward the clean physical reference.
++ # The last denoising steps release contact detail smoothly.
++ blend=edit*0.350000*min(1.,1.600000*stage)
++ residual=ref-(target.float()+s*velocity.float())
++ velocity.add_((blend*residual/max(s,1e-6)).to(velocity.dtype))
++ velocity.copy_(torch.where(support,velocity,v0))
++ off=torch.where(support,0.,(velocity-v0).abs()+(target-x0).abs()).max()
++ emit(log,event='isolate',step=step,off_error=float(off),cells=int(support.sum()),digest=hashlib.sha256(path.read_bytes()).hexdigest())
+  if step==count-1:control=None
