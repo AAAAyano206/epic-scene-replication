@@ -1,9 +1,10 @@
 from plan import *
-from atlas import master
+from atlas import draw as pipeline
+from production import master
 pageshtml=[]
 for n,r in enumerate(pages,1):
- if n==2:
-  pageshtml.append(f'''<div class="wrap" id="page2"><section class="page atlas-page"><div class="atlas-frame" role="button" tabindex="0" aria-label="放大查看全链路技术架构图" title="点击放大，拖动平移">{master()}</div></section></div>''')
+ if n in (2,22):
+  pageshtml.append(f'''<div class="wrap" id="page{n}"><section class="page atlas-page"><div class="atlas-frame" role="button" tabindex="0" aria-label="放大查看全链路技术架构图" title="点击放大，拖动平移">{master() if n==2 else pipeline()}</div></section></div>''')
   continue
  blk=''.join(r['html'])
  if n!=1:blk=f'<h2>{r["title"]}</h2><p class="sub">{r["sub"]}</p>'+blk
@@ -20,14 +21,15 @@ function measure(){const n=Number(dx.value),d=n*4.5,f=n*.45;
 document.querySelector('#distance').textContent=n+' cm';document.querySelector('#meters').textContent=(n/100).toFixed(2);document.querySelector('#error').textContent=(d-f).toFixed(2);
 bars[0].setAttribute('d','M240 60H'+(240+d*6));bars[1].setAttribute('d','M240 155H'+(240+f*6));bars[2].setAttribute('d','M'+(240+f*6)+' 245H'+(240+d*6));bars[3].setAttribute('d','M240 40V269 M'+(240+f*6)+' 146V269 M'+(240+d*6)+' 40V269');[d,f,d-f].forEach((v,i)=>labels[i].textContent=v.toFixed(2)+' px')}
 dx.oninput=measure;measure();
-const by=id=>document.getElementById(id),view=by('viewer'),pan=by('pan'),original=by('original'),map=document.querySelector('.atlas-frame');
+const by=id=>document.getElementById(id),view=by('viewer'),pan=by('pan'),original=by('original');
 let level=1,drag=null;
 function zoom(n){const old=level,x=(pan.scrollLeft+pan.clientWidth/2)/old,y=(pan.scrollTop+pan.clientHeight/2)/old;level=Math.min(5,Math.max(1,n));original.style.width=(pan.clientWidth*level)+'px';pan.scrollTo(x*level-pan.clientWidth/2,y*level-pan.clientHeight/2)}
-function openMap(){
- if(!original.src){const xml=new XMLSerializer().serializeToString(by('master-map'));original.src=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}))}
+function openMap(map){
+ if(original.src){URL.revokeObjectURL(original.src);original.removeAttribute('src')}
+ if(!original.src){const xml=new XMLSerializer().serializeToString(map.querySelector('svg'));original.src=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}))}
  view.showModal();document.body.style.overflow='hidden';zoom(1.6);pan.scrollTo(0,0)
 }
-map.onclick=openMap;map.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMap()}};
+for(const map of document.querySelectorAll('.atlas-frame')){map.onclick=()=>openMap(map);map.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMap(map)}};}
 by('less').onclick=()=>zoom(level/1.3);by('more').onclick=()=>zoom(level*1.3);by('fit').onclick=()=>{zoom(1);pan.scrollTo(0,0)};
 by('closemap').onclick=()=>view.close();view.onclose=()=>{document.body.style.overflow='';drag=null};
 pan.onpointerdown=e=>{pan.setPointerCapture(e.pointerId);drag=[pan.scrollLeft+e.clientX,pan.scrollTop+e.clientY]};

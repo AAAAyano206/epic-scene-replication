@@ -16,11 +16,13 @@
 
 **逐镜决定能否交付**　原速看叙事，慢放看接触，换机位检查同一世界。
 
+[22 页完整 PDF](workflow.pdf) · [九层制作全景图](architecture.pdf) · [第 21 页的实验证据](../../research/2026-12-23-rebar/physical.md)
+
 本稿根据东方影都五号棚七个系统、提供的 MOREVFX 岗位图谱和《双索》研究记录整理。所有主画面来自项目研究片。工程方案未获真人终审。
 
-## 02　AI 虚拟制片全链路技术架构
+## 02　电影级视频生成 · 九层制作与研究全景图
 
-从左上方 01 开始，沿箭头经过三条可组合的制作路线，汇合到 05 受控生成与合成，再由右向左读到 09 交付。实心点表示做过相关试验，空心菱形表示拟接入或待验证。图中列出的是跨轮技术储备与接入规划，不能据此推断单条样片使用了所有工具。
+顺着 01 到 08 看镜头怎样制成。03 物理和 04 外观共用场景，在 05 交换部件状态。右侧 09 负责查明首错、比较补丁和回滚。实心点表示有实验记录，空心菱形表示拟接入或待验证。第 21 页用同一场碰撞核对六条研究路线，第 22 页保留原来的行业工具分工图。
 
 [单页矢量 PDF](architecture.pdf) · [高清 PNG](workflow.png) · [矢量 SVG](architecture.svg)
 
@@ -425,6 +427,29 @@ flowchart TD
 [G15 原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/outputs/revise.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/outputs/revise-slow.mp4) · [同种子放大](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/outputs/detail-slow.mp4) · [四代同屏](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/reels/four.mp4) · [四代慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/reels/four-slow.mp4) · [Light 与 G10 对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/outputs/comparison.mp4)
 
 > **证据边界**　图谱用于组织岗位和交付关系。厂商文档用于核对可编程入口。候选工具的许可、版本兼容和可达性须在接入时确认。所有画面均为本项目样片，未收录外部电影素材。
+
+## 21　一扇被撞凹的车门，怎样检验整条制作流程？
+
+《双索》Rebar F　/　金库挤门、右轮绊墩、车顶两次落地。用同一段四秒轨迹，把运动、外观和生成误差分开检查。
+
+| 研究方向 | 固定什么，改变什么 | 先查哪处画面，什么情况退回 |
+| --- | --- | --- |
+| 世界模型 | 固定街区尺度，换一台未参与重建的真实低机位。再横移路缘，重新求解。 | 楼角、路缘和金库的前后关系应能复核。若物理复算不再翻车，生成片也应随之改变。 |
+| 4DGS 动态表面 | 对比网格与分件绑定的动态高斯。跟踪左门折线和轮辋，再加入第二次侧撞。 | 遮挡后旧伤应回到原处。无受力却继续起皱，或新撞击也不能改变车门，都退回绑定检查。 |
+| 神经渲染 | 先固定几何换光，再固定光照换机位。比较显式材质和神经材质。 | 高光随视角移动，凹痕仍在门板原处。车轮重影、悬空火光或多出一组车尾就退回。 |
+| 可微物理 | 校准顶梁加载和卸载，再在硬接触求解器中重算。对照冲量和角速度。 | 首次顶柱受力在 1.650 秒，第二次约 1.975 秒。旧模拟时刻只供回查，不能当实车标定值。 |
+| 物理条件编码器 | 冻结视频骨干，依次加入部件轨迹、接触事件和损伤记忆，再逐路撤除。 | 首触发生在主镜两帧之间，条件要保留冲量峰值。若生成提前压溃，检查时间窗口和注入层。 |
+| RSI 递归改进 | 相同算力分别跑重复采样、参数搜索、算法改写，独立留出集检验。 | 先定位首错，再比较父版与补丁。车轮改善但旧伤退步必须否决，候选无权修改评分规则。 |
+
+> **验收结论**　左门凹陷在模拟中冻结于 198.6 毫米。主镜从 F30 起看不到左门漆面，无法证实后续画面里的旧伤稳定。车顶冲击感也未通过，继续留在四秒。
+
+复核入口　[Rebar F 实验](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-rebar/physical.md) · [主镜原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/support.mp4) · [受力慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/loads-slow.mp4) · [六项对照实验](https://github.com/AAAAyano206/epic-scene-replication/blob/main/docs/08-后续研究方向.md) · [九层技术路线](https://github.com/AAAAyano206/epic-scene-replication/blob/main/docs/02-技术路线.md)
+
+## 22　行业工具与三条制作路线
+
+保留前版的工具分工图。依次阅读上方调度、三条并行路线和下方返工。这里的 120 Hz 指物理状态记录频率，G15 与 Rebar F 是不同实验。
+
+[在完整 PDF 第 22 页查看原版行业工具图](workflow.pdf#page=22)
 
 ## 工程附录 A　让工具接在同一条时间线上
 
