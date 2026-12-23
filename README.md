@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Fulcrum 第二轮 · 左门旧伤与街景分层
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/panel.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/retake-slow.mp4) · [制作与验收](research/2026-12-23-fulcrum/retake.md)
+
+左门引导七次配准均可靠。H3 成片只剩两次，加强左门控制后降到一次。两个版本都保留倒扣滑行。整镜未过，不扩片。
+
 ## Fulcrum 第一轮 · 车顶受力与接地火星
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/load.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/comparison-slow.mp4) · [制作与验收](research/2026-12-23-fulcrum/README.md)
