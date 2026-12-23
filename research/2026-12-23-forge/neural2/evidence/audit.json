@@ -1,0 +1,106 @@
+{
+  "metric_limits": "same-frame image metrics do not prove photorealism or vehicle identity",
+  "A": {
+    "frames": 480,
+    "mean_abs_rgb_residual": 0.07054732255637645,
+    "max_frame_rgb_residual": 0.07116524130105972,
+    "mean_adjacent_residual_change": 0.002209328308444867,
+    "max_adjacent_residual_change": 0.004025439266115427,
+    "mean_symmetric_edge_distance_px": 0.384013552001367,
+    "mean_output_edges_over_2px_from_source": 0.028686613013066502,
+    "mean_luma_shift_8bit": 17.977574540892412,
+    "std_frame_luma_shift_8bit": 0.08382801288075059,
+    "region_rgb_delta": {
+      "sky": 0.07074229411470394,
+      "glass": 0.07057660692210856,
+      "paint": 0.0699007865662376,
+      "highlight": 0.06955611108181377
+    },
+    "region_mask_note": "tag/part visibility sampled at floor(tick/5); used for diagnosis, not independent truth"
+  },
+  "B": {
+    "frames": 480,
+    "mean_abs_rgb_residual": 0.10875143186810116,
+    "max_frame_rgb_residual": 0.10974664241075516,
+    "mean_adjacent_residual_change": 0.0021076902313573996,
+    "max_adjacent_residual_change": 0.004092524293810129,
+    "mean_symmetric_edge_distance_px": 0.3974419011734426,
+    "mean_output_edges_over_2px_from_source": 0.026737017144722573,
+    "mean_luma_shift_8bit": 27.547685537932118,
+    "std_frame_luma_shift_8bit": 0.2203040040196965,
+    "region_rgb_delta": {
+      "sky": 0.1072455993698289,
+      "glass": 0.10983925710978179,
+      "paint": 0.10970535231754183,
+      "highlight": 0.10848618828070661
+    },
+    "region_mask_note": "tag/part visibility sampled at floor(tick/5); used for diagnosis, not independent truth"
+  },
+  "files": {
+    "A-120.mp4": {
+      "sha256": "850da3025a23c48d3517ff88b0cd0c12798399e47b5501a1a8c4e081fe27e0a4",
+      "bytes": 4534196,
+      "fps": 120,
+      "frames": 480,
+      "duration_s": 4
+    },
+    "B-120.mp4": {
+      "sha256": "e71187436dc3a1a5d93331d7461554fae6fab48205efc68f0137d4b33734928f",
+      "bytes": 4512007,
+      "fps": 120,
+      "frames": 480,
+      "duration_s": 4
+    },
+    "A.mp4": {
+      "sha256": "9fefe9e1f15c11ae809173a1e5fea008b495b45a1c535c4fd3284fab9165797b",
+      "bytes": 2782769,
+      "fps": 24,
+      "frames": 96,
+      "duration_s": 4
+    },
+    "B.mp4": {
+      "sha256": "acb8a431781c050585b273e9b1bdf2a07621ea33c405a747a25e74190a35f144",
+      "bytes": 2769560,
+      "fps": 24,
+      "frames": 96,
+      "duration_s": 4
+    },
+    "A-slow.mp4": {
+      "sha256": "bc781b460bb76833a0707a34b21dc6d06de99714c6c5634af045f23debfef266",
+      "bytes": 6470430,
+      "fps": 30,
+      "frames": 480,
+      "duration_s": 16
+    },
+    "B-slow.mp4": {
+      "sha256": "131a091fdf74953bd5a445ce8bdaf07704be86e30a61d34f79dabdf81847dd1e",
+      "bytes": 6460135,
+      "fps": 30,
+      "frames": 480,
+      "duration_s": 16
+    },
+    "ab-120.mp4": {
+      "sha256": "5cb916a78abebcd8006a3f8898b8a5431a897493b31535fb3e0d7bb36c3e1ba3",
+      "bytes": 1701506,
+      "fps": 120,
+      "frames": 480,
+      "duration_s": 4
+    },
+    "compare.mp4": {
+      "sha256": "ff76158db078b0924d1642b4ae4af13f2fef0d8ae2371cd95f07446d713eef82",
+      "bytes": 1310427,
+      "fps": 24,
+      "frames": 96,
+      "duration_s": 4
+    },
+    "compare-slow.mp4": {
+      "sha256": "cfb1cf5c45edc82f0a4fd17e41755d567f8cdf44d05b7ec4852cc247c74ed6bb",
+      "bytes": 2751355,
+      "fps": 30,
+      "frames": 480,
+      "duration_s": 16
+    }
+  },
+  "selected": "A",
+  "reason": "lower structural edge distance and lower frame-to-frame luma-shift variance; B has slightly lower residual-change mean but much stronger exposure correction"
+}

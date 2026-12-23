@@ -1,0 +1,32 @@
+{
+  "variant": "B",
+  "seed": 10123,
+  "bound": 0.115,
+  "edge_weight": 5.0,
+  "steps": 900,
+  "holdout_frames_30hz": [
+    9,
+    19,
+    29,
+    39,
+    49,
+    59,
+    69,
+    79,
+    89,
+    99,
+    109,
+    119
+  ],
+  "holdout_l1_before": 0.23973212266961733,
+  "holdout_l1_after": 0.16509504119555155,
+  "edge_delta": 0.00031974775629350916,
+  "mean_confidence": 0.3799666340152423,
+  "elapsed_s": 7.565299034118652,
+  "inputs": {
+    "physical-30.mp4": "209c82dfb25d99f94d71f28ded9ab9221fdcf794b376de1e9454a4a51ce9750c",
+    "world2.mp4": "c27d19ffc22c8cc05661ce5f343f7fc244e30541d49ee053926397e6bd8fb1de",
+    "world3.mp4": "e8b805ea8b85cfbedaf78b9810c306cbee5611b0dec84b119b68f87a311319bb"
+  },
+  "teacher_use": "shared low-frequency response plus 0.12 agreed texture; invented edges down-weighted"
+}
