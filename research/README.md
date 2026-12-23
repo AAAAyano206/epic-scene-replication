@@ -1,5 +1,7 @@
 # 实验索引
 
+[Rebar 第一轮 · 从真实车门网格检查旧伤](2026-12-23-rebar/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/nested.mp4)　门板变形由三维状态驱动。两次内衬穿出后改为结构退让，396 个物理时刻的左门旧伤点冻结。主镜质感仍未通过。
+
 [Spindle 第五轮 · 左门、车顶与摩擦火星逐层返工](2026-12-23-spindle/finish.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/seam.mp4)　无辅助翻车解保留，末段持续滑行。S 在旧伤自动检查中只跟住前五对，最后两帧仍存疑。独立复审否决，不扩片。
 
 [Spindle 第四轮 · 单独降低左门材料约束](2026-12-23-spindle/unassisted.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/passive.mp4)　无翻转辅助的物理解进入生成。单独降低左门增益后，旧伤仍只有一对能稳定追踪。继续留在四秒。

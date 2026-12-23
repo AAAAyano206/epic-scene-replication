@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Rebar 第一轮 · 从真实车门网格检查旧伤
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/nested.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/geometry-slow.mp4) · [制作与验收](research/2026-12-23-rebar/README.md)
+
+门板变形由三维状态驱动。两次内衬穿出后改为结构退让，396 个物理时刻的左门旧伤点冻结。主镜质感仍未通过。
+
 ## Spindle 第五轮 · 左门、车顶与摩擦火星逐层返工
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/seam.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/final-slow.mp4) · [制作与验收](research/2026-12-23-spindle/finish.md)
