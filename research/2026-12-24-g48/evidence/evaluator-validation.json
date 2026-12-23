@@ -1,0 +1,164 @@
+{
+  "gate": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "orange_validation": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 5,
+    "fn": 0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "note": "real decoded clips; labels fixed before running; n=11; only orange gate validated, NOT structural fields"
+  },
+  "rows": [
+    {
+      "clip": "research/2026-12-23-identity/g007/outputs/g007-3-96.mp4",
+      "label_orange": false,
+      "pred_orange": false,
+      "max_px": 16,
+      "peak_frame": 71,
+      "verdict_without_review": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g005/outputs/g005-5-96.mp4",
+      "label_orange": true,
+      "pred_orange": true,
+      "max_px": 203,
+      "peak_frame": 74,
+      "verdict_without_review": "FAIL",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g004/outputs/g004-4-96.mp4",
+      "label_orange": false,
+      "pred_orange": false,
+      "max_px": 45,
+      "peak_frame": 70,
+      "verdict_without_review": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g004/outputs/g004-5-96.mp4",
+      "label_orange": false,
+      "pred_orange": false,
+      "max_px": 39,
+      "peak_frame": 77,
+      "verdict_without_review": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-24-g48/media/bare-s3-96.mp4",
+      "label_orange": true,
+      "pred_orange": true,
+      "max_px": 169,
+      "peak_frame": 76,
+      "verdict_without_review": "FAIL",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-24-g48/media/bare-s2-96.mp4",
+      "label_orange": true,
+      "pred_orange": true,
+      "max_px": 435,
+      "peak_frame": 85,
+      "verdict_without_review": "FAIL",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-24-g48/media/bare-s1-96.mp4",
+      "label_orange": false,
+      "pred_orange": false,
+      "max_px": 19,
+      "peak_frame": 71,
+      "verdict_without_review": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g007/outputs/g007-5-96.mp4",
+      "label_orange": true,
+      "pred_orange": true,
+      "max_px": 250,
+      "peak_frame": 74,
+      "verdict_without_review": "FAIL",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g003/outputs/g003-5-96.mp4",
+      "label_orange": true,
+      "pred_orange": true,
+      "max_px": 320,
+      "peak_frame": 75,
+      "verdict_without_review": "FAIL",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g006/outputs/g006-5-96.mp4",
+      "label_orange": true,
+      "pred_orange": true,
+      "max_px": 189,
+      "peak_frame": 77,
+      "verdict_without_review": "FAIL",
+      "correct": true
+    },
+    {
+      "clip": "research/2026-12-23-identity/g004/outputs/g004-3-96.mp4",
+      "label_orange": false,
+      "pred_orange": false,
+      "max_px": 14,
+      "peak_frame": 78,
+      "verdict_without_review": "ABSTAIN",
+      "correct": true
+    }
+  ],
+  "state_machine_unit": [
+    {
+      "case": "clean-with-review",
+      "verdict": "PASS",
+      "reasons": []
+    },
+    {
+      "case": "unknown-field",
+      "verdict": "ABSTAIN",
+      "reasons": [
+        "review_unknown:single_handwheel"
+      ]
+    },
+    {
+      "case": "failed-structural",
+      "verdict": "FAIL",
+      "reasons": [
+        "review_fail:single_handwheel"
+      ]
+    },
+    {
+      "case": "orange-cannot-be-overridden",
+      "verdict": "FAIL",
+      "reasons": [
+        "orange_candidate_px=250>=120"
+      ]
+    }
+  ],
+  "unit_ok": true,
+  "structural_detector_coverage": 0.0,
+  "structural_policy": "no automatic detector for single handwheel / roll direction / roof timing -> ABSTAIN/FAIL unless an independent blinded review record is supplied"
+}

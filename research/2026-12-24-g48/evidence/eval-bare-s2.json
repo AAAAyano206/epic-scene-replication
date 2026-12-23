@@ -1,0 +1,74 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "research/2026-12-24-g48/media/bare-s2-96.mp4",
+  "sha256": "c677f5a00415317edae871a04143aba98fb3d9621a2da75b45f8ee5ae4789815",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 435,
+    "late_orange_peak_frame": 85,
+    "late_orange_candidate": true,
+    "late_orange_rows": {
+      "70": 38,
+      "71": 46,
+      "72": 13,
+      "73": 29,
+      "74": 34,
+      "75": 31,
+      "76": 41,
+      "77": 46,
+      "78": 42,
+      "79": 44,
+      "80": 40,
+      "81": 35,
+      "82": 29,
+      "83": 21,
+      "84": 11,
+      "85": 435,
+      "86": 29,
+      "87": 45,
+      "88": 61,
+      "89": 8,
+      "90": 13,
+      "91": 0,
+      "92": 1,
+      "93": 3,
+      "94": 2,
+      "95": 2
+    }
+  },
+  "review": {
+    "provided": false
+  },
+  "verdict": "FAIL",
+  "reasons": [
+    "orange_candidate_px=435>=120",
+    "no_blinded_review_evidence"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}
