@@ -143,8 +143,9 @@ class Scene:
     pic+=cv.GaussianBlur(plane,(3,3),.62)+cv.GaussianBlur(plane,(13,13),2.6)*1.4
 def encoder(p,rate):
     return sp.Popen(['ffmpeg','-v','error','-nostdin','-y','-threads','2','-f','rawvideo','-pix_fmt','bgr24','-s','1344x624','-r',str(rate),'-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-threads','3','-pix_fmt','yuv420p','-movflags','+faststart',str(p)],stdin=sp.PIPE)
-def run(name,rate,stage):
+def run(name,rate,stage,output_name=None):
     start=time.monotonic();g=Scene(name,np.load(os.environ.get('REBAR_LIGHT',E/'light.npy')) if name in ('relit','support') else None)
+    name=output_name or name
     root=Path(stage);root.mkdir(exist_ok=True,parents=True)
     frames=[0,60,124,157,181,198,215,245,309,385,475] if rate==0 else range(0,480,120//rate)
     if rate:out=encoder(root/(name+'.mp4'),rate)

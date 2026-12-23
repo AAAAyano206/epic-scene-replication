@@ -38,11 +38,7 @@
 
 ## 重开与复跑
 
-在第一轮列明的素材和依赖下，按下列顺序运行，各个机位用单独进程。工作目录为实验目录，临时目录为 work。恢复真实街景与车模的本地路径后可复跑。只有步骤 1 读取第二轮生成片，之后只读小型参数表和场景资产。
-
-1. 根据第一轮 B3 在 work/nested 保存的可见性图，运行 `python programs/light.py work/nested evidence`。若直接用已发布的参数，跳过此步。
-2. 分别运行 `python programs/high.py work/natural`、`python programs/render.py natural 120 work/adjust`、`python programs/render.py relit 120 work/relit`、`python programs/render.py support 120 work/support` 和 `python programs/low.py work/low`。H 输出文件原名为 natural.mp4，另存为 high.mp4。每次只改变表中所列变量。低机位复算的 clearance.csv 应与 F 逐字节相同。
-3. 用 `python programs/expose.py support work/support` 导出 F。其余各组按表中版本和对应临时目录替换。各组 24 帧版调用 [review.slow](programs/review.py) 导出慢放并保存校验，复制 F 的 clearance.csv 到 evidence 后运行 `python programs/finalize.py work`、`python programs/telemetry.py` 和 `python programs/delivery.py`。[完整视频清单与摘要](evidence/videos.json)区分原始填充文件与四秒主镜。
+复现依赖、输入目录、重渲染和只读检查统一见[复现手册](reproduce.md)。几何核验见[可见性程序](programs/finalize.py)，交付摘要见[完整视频清单](evidence/videos.json)。H 的旧脚本需要手工改名，整理后直接输出 high.mp4。S、D、F 对照现在共用一处片源配置。
 
 贴地视角能看到顶边触地和卸载，也更明显地暴露了倒扣后车门字样变形、警灯与车顶的交界不自然。该视角只作诊断，未拿来替换 F 的落顶片段。H、N、E、F 的渲染耗时约 144、173、170、169 秒。并行执行的耗时不能相加当作墙钟时间。没有新增用户操作，实付未知，合格 0 秒，跨模板待验证。
 

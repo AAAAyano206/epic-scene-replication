@@ -1,6 +1,6 @@
 # 《第二轨》第六版 · 三处穿帮返修
 
-[完整放映版](outputs/pickup-screen.mp4)　·　[高清母版](outputs/pickup.mp4)　·　[31.5 秒同刻分屏](outputs/picture-ab.mp4)　·　[三处抽帧](three-cuts.jpg)
+[完整放映版](outputs/pickup-screen.mp4)　·　[31.5 秒同刻分屏](outputs/picture-ab.mp4)　·　[三处抽帧](three-cuts.jpg)
 
 **三处原有穿帮画面已从成片中移除。** 第五版场记复核漏检了这三处，上一轮关于黄车座舱、橙箱和上下匝道的判断以这次用户反馈与复核为准。只对相关段落作结论，其他镜头未经本轮重新验收。
 

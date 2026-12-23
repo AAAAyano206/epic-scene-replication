@@ -19,11 +19,8 @@ for i in range(96):
     pipe.stdin.write(pic.tobytes())
 pipe.stdin.close();assert pipe.wait()==0
 v.release()
-if name=='steel':
+if name=='nested':
     from controls import generate
-    # Read the exposed video, with G-buffers from the first physical tick.
-    controls=src/'visibility';controls.mkdir(exist_ok=True)
-    for f in src.glob('steel-*.png'):shutil.copy(f,controls/f.name)
-    shutil.copyfile(O/'steel.mp4',controls/'steel.mp4')
-    generate(controls)
+    # Keep the original guide evidence intact when rendering a new variant.
+    generate(src,src/'controls')
 (E/f'{name}-120-audit.json').write_text(json.dumps(slow(h),indent=1)+'\n')

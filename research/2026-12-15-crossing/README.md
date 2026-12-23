@@ -1,6 +1,6 @@
 # 《潮汐线》第二版动态试剪
 
-[五分钟正片](outputs/tideline-ii.mp4)　·　[轻量版](outputs/tideline-ii-screen.mp4)　·　[14 秒新旧对照](outputs/compare.mp4)　·　[36 秒分流](outputs/passage.mp4)　·　[无字静音分流](outputs/silent.mp4)　·　[31 秒桥面](outputs/bridge.mp4)　·　[全片镜头表](timeline.md)
+[五分钟放映版](outputs/tideline-ii-screen.mp4)　·　[14 秒新旧对照](outputs/compare.mp4)　·　[36 秒分流](outputs/passage.mp4)　·　[无字静音分流](outputs/silent.mp4)　·　[31 秒桥面](outputs/bridge.mp4)　·　[全片镜头表](timeline.md)
 
 ## 本轮问题与结论
 

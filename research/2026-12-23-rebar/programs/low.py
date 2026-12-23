@@ -21,5 +21,4 @@ if __name__=='__main__':
     eye,r,tr,k=mount()
     stage=Path(sys.argv[1]);stage.mkdir(exist_ok=True,parents=True)
     np.savez_compressed(stage/'low.npz',eye=eye,rotation=r,translation=tr,K=k)
-    render.run('support',120,stage)
-    (stage/'support.mp4').replace(stage/'low.mp4')
+    render.run('support',120,stage,output_name='low')

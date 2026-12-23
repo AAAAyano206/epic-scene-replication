@@ -2,7 +2,7 @@
 import sys, json,hashlib
 from pathlib import Path
 import numpy as np,cv2 as cv
-from review import O,E,slow,pair
+from review import E,compare
 from props import a,p,sparks
 import dolly
 def run(root):
@@ -15,7 +15,7 @@ def run(root):
         return x
     def count(b):return int(np.count_nonzero((b[:,:,0]==1)&(b[:,:,1]==64)))
     for i in range(96):
-        high=read('natural','natural',i);n=read('adjust','natural',i)
+        high=read('high','high',i);n=read('natural','natural',i)
         l=read('relit','relit',i);s=read('support','support',i)
         assert np.array_equal(n,l),i
         mask=s[:,:,0]
@@ -50,11 +50,15 @@ def run(root):
     print(stat,flush=True);print([(j,table[j]['high'],table[j]['support'])for j in range(12,17)],flush=True)
     (E/'visibility-final.json').write_text(json.dumps(dict(summary=stat,views=table),indent=1)+'\n')
 def daily():
-    for title,names,labels in [
-        ('material',['natural','relit','support'],['N　原始材质','E　分部件估计颜色和黑位','F　加入右侧受压、轮胎和警灯支架接地约束']),
-        ('physical',['seam','locked','support'],['S　上一轮镜头，摄影观感参考','D　强约束 H3，注意底盘火光','F　三维部件直接成像，火星按接触发射'])]:
-        pair(title,names,labels)
-        (E/(title+'-audit.json')).write_text(json.dumps(slow(title),indent=1)+'\n')
+    for title in ('material', 'physical'):
+        compare(title)
+
 if __name__=='__main__':
-    run(Path(sys.argv[1]))
+    import shutil
+    root = Path(sys.argv[1])
+    clearance = root/'support/clearance.csv'
+    if clearance.read_bytes() != (root/'low/clearance.csv').read_bytes():
+        raise ValueError('low and support cameras have different contact states')
+    shutil.copyfile(clearance,E/'clearance.csv')
+    run(root)
     daily()

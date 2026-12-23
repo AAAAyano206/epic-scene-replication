@@ -26,6 +26,7 @@ from functools import lru_cache
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import cv2 as cv
@@ -34,18 +35,21 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 STATES = ROOT / "research/2026-12-23-spindle/free/evidence/states.csv"
-DATASET = (
+DATASET = Path(os.environ.get(
+    "REBAR_MALAGA_DATASET",
     ROOT
     / ".runtime/rivet/city/malaga/malaga-urban-dataset-extract-04/"
-    "malaga-urban-dataset-extract-04_rectified_800x600_Images"
-)
+    "malaga-urban-dataset-extract-04_rectified_800x600_Images",
+)).expanduser()
 ASPHALT = (
     ROOT / "research/2026-12-17-twinspan/street/assets/asphalt_01_diff_2k.jpg"
 )
 CONCRETE = (
     ROOT / "research/2026-12-17-twinspan/street/assets/concrete_tile_facade_diff_2k.jpg"
 )
-RUNTIME = ROOT / ".runtime/rebar/lens"
+RUNTIME = Path(os.environ.get(
+    "REBAR_LENS_RUNTIME", ROOT / ".runtime/rebar/lens"
+)).expanduser()
 
 WIDTH, HEIGHT = 1344, 624
 PHYSICS_HZ = 120

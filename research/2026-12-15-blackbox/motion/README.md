@@ -6,7 +6,7 @@
 - [逐车详细状态](state.csv)：18006 行，含里程、场景内弧长、车道、纵向加速度、加加速度、轮速与轮胎半径。
 - [逐时刻机位](camera.csv)：剪辑节拍、机位类型、焦距、高度与前置距离。
 - [速度和车距检查](checks.json) · [独立验证](validation.json) · [目标节点](schedule.json)
-- [大桥动态三维预演](bridge-previs.mp4) · [Blender 工程](bridge-previs.blend) · [逐帧三维真值](previs-evidence.json)
+- [大桥动态三维预演](bridge-previs.mp4) · [Blender 工程生成脚本](previs.py) · [逐帧三维真值](previs-evidence.json)
 
 ## 本轮只回答的问题
 

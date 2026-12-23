@@ -1,6 +1,6 @@
 # 《潮汐线》第三版 · 驾驶位
 
-[五分钟放映版](outputs/tideline-iii-screen.mp4)　·　[高清母版](outputs/tideline-iii.mp4)　·　[新旧同刻对照](outputs/compare.mp4)　·　[带上下文的座舱段落](outputs/preview.mp4)　·　[隧道完整对白](outputs/tunnel.mp4)
+[五分钟放映版](outputs/tideline-iii-screen.mp4)　·　[新旧同刻对照](outputs/compare.mp4)　·　[带上下文的座舱段落](outputs/preview.mp4)　·　[隧道完整对白](outputs/tunnel.mp4)
 
 ## 观众反馈与判断
 

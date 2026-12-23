@@ -1,5 +1,7 @@
 # Rebar · 让车身网格决定碰撞画面
 
+**最终记录**　[第三轮主镜与判断](physical.md) · [实际重绘片](neural.md) · [复现手册](reproduce.md) · [阶段总结](../../docs/07-阶段总结与技术实现.md)。下文是第一轮的原始实验记录。
+
 [修正后主镜 B3](outputs/nested.mp4) · [120 Hz 前景慢放](outputs/nested-120-slow.mp4) · [三次门板修订同刻对照](outputs/doors-slow.mp4) · [旧伤检查机位](outputs/nested-side.mp4) · [开工约定](plan.md)
 
 **第一轮未通过。** 两辆牵引车、钢索、金库、路缘和警车在一个场景里运动。几何已主导车身、轮胎、车窗、底盘和遮挡，未使用上一轮的车辆图像。主镜仍像计算机渲染，街区透视、车损力度和真实感不足。保留四秒。
@@ -28,7 +30,7 @@ A 与 B 只改网格响应，均沿用同一已经受力的轨迹，A 用来判�
 
 ## 复现和来源
 
-运行环境为 Python 3.11、NumPy、OpenCV、ModernGL、Pillow、FFmpeg。按 [props.py](programs/props.py)、[boom.py](programs/boom.py)、[render.py](programs/render.py)、[expose.py](programs/expose.py) 的顺序执行。渲染接受版本、每秒采样数和临时目录，例如 `python render.py nested 120 work`。帧表、相机和文件摘要留在 evidence 下。未发布原始外部街景库。
+运行环境为 Python 3.11、NumPy、OpenCV、ModernGL、Pillow、FFmpeg。[程序依赖和复跑步骤](reproduce.md)中区分了只读核验与重新生成。渲染接受版本、每秒采样数和临时目录，例如 `python render.py nested 120 work`。帧表、相机和文件摘要留在 evidence 下。未发布原始外部街景库。
 
 - 车型来自 [Tevy Motors Family Sedan LOD0](../2026-12-17-switchyard/vehicles/SOURCES.md)，CC0。改为警用涂装、部件变形、底盘补充及牵引车配色。
 - 城市摄影来自 Blanco-Claraco、Moreno-Dueñas 和 González-Jiménez 的 [Málaga Urban Dataset](https://www.mrpt.org/MalagaUrbanDataset)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。Extract 04 左目 549–644，裁切、重定时、调色、更换地面，加入原创事故与生成式变体。全部衍生视频沿用本署名。

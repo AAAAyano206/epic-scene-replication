@@ -1,6 +1,6 @@
 # 《第二轨》第五版 · 七人对白与连续性复查
 
-[五分钟放映版](outputs/recast-screen.mp4)　·　[高清母版](outputs/recast.mp4)　·　[同段旧版和新版，95.5 秒](outputs/performance-ab.mp4)　·　[画面分屏，61.5 秒](outputs/picture-ab.mp4)　·　[碰撞原速接半速](outputs/impact-1x-05x.mp4)　·　[字幕](outputs/recast.srt)
+[五分钟放映版](outputs/recast-screen.mp4)　·　[同段旧版和新版，95.5 秒](outputs/performance-ab.mp4)　·　[画面分屏，61.5 秒](outputs/picture-ab.mp4)　·　[碰撞原速接半速](outputs/impact-1x-05x.mp4)　·　[字幕](outputs/recast.srt)
 
 [独立对白评测](voice-bench/README.md)　·　[自然度评分器检验](voice-bench/naturalness/README.md)　·　[独立画质评测](film-bench/README.md)　·　[场记复核](continuity/README.md)　·　[逐镜时间表](timeline.md)　·　[成片校验](logs/release.json)
 

@@ -1,4 +1,5 @@
-"""Single continuous boom. The near lane is reprojected per shutter sample."""
+"""Rejected high camera, kept as a reproducible negative control."""
+from pathlib import Path
 import numpy as np, lens, boom
 from props import a
 from functools import lru_cache
@@ -28,5 +29,6 @@ def setup():
 if __name__=='__main__':
     # Reproduce the rejected early camera with the neutral material model.
     import sys, render, dolly
+    stage=Path(sys.argv[1]);stage.mkdir(exist_ok=True,parents=True)
     dolly.setup=setup
-    render.run('natural',120,sys.argv[1])
+    render.run('natural',120,stage,output_name='high')

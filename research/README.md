@@ -1,226 +1,138 @@
 # 实验索引
 
-[Rebar 第三轮 · 部件接地与整段重渲染](2026-12-23-rebar/physical.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/support.mp4)　四秒主镜重算右侧受压、轮胎和灯架接地，保留 18.23 米倒扣滑行。增加受力曲线慢放和贴地检查机。车顶重量和摄影感未通过，不扩片。
-
-[Rebar 第二轮 · 双强度生成与结构偏移](2026-12-23-rebar/neural.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/locked.mp4)　加强约束后警车轮廓误差中位数从 7.17 降到 3.00 像素。两条在 F24 都有悬空火光，均未通过。
-
-[Rebar 第一轮 · 从真实车门网格检查旧伤](2026-12-23-rebar/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-rebar/outputs/nested.mp4)　门板变形由三维状态驱动。两次内衬穿出后改为结构退让，396 个物理时刻的左门旧伤点冻结。主镜质感仍未通过。
-
-[Spindle 第五轮 · 左门、车顶与摩擦火星逐层返工](2026-12-23-spindle/finish.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/seam.mp4)　无辅助翻车解保留，末段持续滑行。S 在旧伤自动检查中只跟住前五对，最后两帧仍存疑。独立复审否决，不扩片。
-
-[Spindle 第四轮 · 单独降低左门材料约束](2026-12-23-spindle/unassisted.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/passive.mp4)　无翻转辅助的物理解进入生成。单独降低左门增益后，旧伤仍只有一对能稳定追踪。继续留在四秒。
-
-[Spindle 第三轮 · 车顶压缩通过生成后还剩多少](2026-12-23-spindle/model.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/pillar.mp4)　生成后滑行保留，落顶第一瞬间的压缩不够明显，旧伤可跟踪帧对降至 2 和 1。保留两条失败样本。
-
-[Spindle 第二轮 · 翻车还需要辅助力矩吗？](2026-12-23-spindle/free.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/free/outputs/passive-guide.mp4)　同一组初始条件，移走路墩后仍有门伤，但没有翻车。两侧均无辅助力矩。摄影引导仍需返工，保持四秒。
-
-[Spindle 第一轮 · 双车牵引、翻滚与车损统一求解](2026-12-23-spindle/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/pillar-guide.mp4)　四秒，双机位技术片保存 480 个真实求解时刻。旧伤停止增长后四根顶柱才受力。完成翻滚需要额外特技力矩，摄影引导仍有合成痕迹。
-
-[Fulcrum 第四轮 · 四秒倒扣滑行与门皮旧伤](2026-12-23-fulcrum/finish.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fleck.mp4)　保留滑行。重绘后恢复门皮让可靠配准从三次升至七次，边缘变化仍超限。加尾迹后接地橙光更明显，也有两帧偏离。车顶新伤与金库分离未过盲审，不扩片。
-
-[Fulcrum 第三轮 · 摩擦光与车顶局部弯折](2026-12-23-fulcrum/ground.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/fold.mp4)　F 版滑行持续，40 帧有可测接地橙光。新增屈曲在触地早期最明显，左门可靠配准仍只有三次。未过联合验收。
-
-[Fulcrum 第二轮 · 左门旧伤与街景分层](2026-12-23-fulcrum/retake.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/panel.mp4)　左门引导七次配准均可靠。H3 成片只剩两次，加强左门控制后降到一次。两个版本都保留倒扣滑行。整镜未过，不扩片。
-
-[Fulcrum 第一轮 · 车顶受力与接地火星](2026-12-23-fulcrum/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-fulcrum/outputs/load.mp4)　保留四秒。两组 H3 共用旧伤控制与金库分层。加入受力压溃后，F49–56 窗框上、下区域出现约 12 像素的相对变化，尾段滑行仍清楚。左门 4/7，未过验收。
-
-[Coast · 翻车后继续向前滑行](2026-12-23-coast/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-coast/outputs/glide.mp4)　同一个四秒镜头重新生成。最后半秒车尾相对路面的位移中位数从每帧 1.57 增至 9.99 像素，尾帧仍有前滑。车顶压溃和旧伤保持未过验收，暂不扩片。
-
-[四秒碰撞返工 · 让旧伤和车顶分别进入去噪预测](2026-12-22-stanchion/retake/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/retake/outputs/coupled.mp4)　两轮八条 H3。换机复跑与首轮联合版完全一致，车顶控制出现同向的亚像素响应。联合返工的旧伤可靠配准为 4/7，未达到 5/7。支持划线逐帧对照，保留四秒。
-
-[四秒碰撞首轮 · 分开检验车门旧伤和车顶压溃](2026-12-22-stanchion/first/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/first/outputs/comparison.mp4)　同种子四路 H3，分开修改左门与车顶的模型内部特征。提供原速、四倍慢放、同帧切换及局部位移检查。旧伤和落顶未通过联合验收，继续仅验证四秒。
-
-[《双索》Prism · 四秒分层虚拟拍摄](2026-12-22-prism/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-prism/outputs/comparison.mp4)　四组 H3 同镜头对照。加入二维互动光、分层反射、三维受力和旧伤参照。保留对照与慢放，尚未扩片。
-
-[高端电影质感视频生成方案与流程图](../docs/virtual-production/README.md) · [PDF](../docs/virtual-production/workflow.pdf) · [全链路技术总图](../docs/virtual-production/architecture.pdf)　五号棚七个子系统的二维逼近、软件接入与车内拍窗外的对照提案。
-
-[《双索》G12–G15 · 四代碰撞对照与自我否决](2026-12-22-foundry/g15/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g15/reels/four.mp4)　两台服务器完成 8 条四秒样片。新程序能预测部分跟踪失效，后柱粘连、落顶压溃和旧伤仍未通过。保留 G10，不扩片。
-
-[《双索》G14 · 车体部件的注意力值向量控制](2026-12-22-foundry/g14/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g14/outputs/values.mp4)　模型内部执行 33 次局部干预，后围改善 2.40 分，但左门旧伤的边缘偏差持续上升，已否决。
-
-[《双索》G13 · 离载旧伤与接地压溃](2026-12-22-foundry/g13/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g13/outputs/yieldbody.mp4)　分开控制侧面永久伤和车顶受力，接地区有变化，仍看不清立柱屈曲。旧伤仅 2/7 次可靠，已否决。
-
-[《双索》G12 · 翻滚前的板件边界](2026-12-22-foundry/g12/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g12/outputs/comparison.mp4)　第 31–38 帧的局部边缘强度增加约 17%，顶梁与后柱仍显粘连。旧伤观测不足，机器和盲审都未通过。
-
-[《双索》G11 · 四代同屏比较与车顶局部控制](2026-12-22-foundry/g11/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g11/reels/four.mp4)　六次 H3 生成中，G10 的连续相位减少停顿。G11 新项落顶区差值与同种子复跑波动接近，未证实持续正向进化。四秒未通过，暂不扩片。
-
-[《双索》G10 · 四秒翻滚与滑行连续相位](2026-12-22-foundry/g10/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g10/outputs/motion.mp4)　生成片近静止间隔从 8 降至 0，接触与轮组进入视觉复核。第 31–38 帧顶梁与后围仍像揉在一起，未扩片。
-
-[《双索》G9 · 从历史误差学习车身部件权重](2026-12-22-foundry/g9/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g9/outputs/comparison.mp4)　局部失跟风险预测改善，影片后围恢复至 5/19 个有效区间，独立盲审无法分辨，两版都未通过。
-
-[《双索》G8 · H3 注意力层的部件跟踪](2026-12-22-foundry/g8/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g8/outputs/comparison.mp4)　33 次层内校正确实生效，后围可跟踪区间从 5 段降到 4 段。独立盲审未分出优胜，四秒未通过。
-
-[《双索》RSI G7 · 从实测失效检索论文并生成部件约束](2026-12-22-foundry/g7/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g7/outputs/comparison.mp4)　同一四秒的重新采样、旧版复现、同步局部慢放和程序变更均可复核。自动评估与匿名审片分别记录。
-
-[《双索》RSI G6 · 让去噪过程记住同一辆车](2026-12-22-foundry/g6/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g6/outputs/comparison.mp4)　四秒同种子对照。记录车轮、后围、车顶和车门的分区记忆如何进入 H3 采样，附碰撞慢放与独立复核。
-
-[《双索》RSI G5 · 从落顶失败到生成接口改写](2026-12-22-foundry/g5/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g5/outputs/comparison.mp4)　新增遮挡与观测可信度条件，交换显卡复跑。两代均未通过联合验收，保留四秒对照与碰撞慢放。
-
-[《双索》RSI G4 · 以三维目标改变视频生成条件](2026-12-22-foundry/g4/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-foundry/g4/outputs/comparison.mp4)　同一种子独立生成。四秒四路对照、落顶局部慢放和实际执行的位移表达式均可复核。
-
-[《双索》RSI G3 · 四秒碰撞递归改进复验](2026-12-22-rsi/g3/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g3/outputs/overview.mp4)　四秒同刻对照含 Light、G1、G2、G3。三组配对完整保留。两代都未提升联合通过数，维持原制作基线，停止扩片。
-
-[《双索》RSI G2 · 移除共同首选后的独立对照](2026-12-22-rsi/g2x/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2x/outputs/comparison.mp4)　从候选中移除共同失败的首选，验证后备分支。只作诊断，不计入主检验。
-
-[《双索》RSI G2 · 子策略改了代码，首选没有改变](2026-12-22-rsi/g2/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g2/outputs/comparison.mp4)　亮度扰动与新种子配对。四次独立 H3 输出形成两组逐字节相同的影片，父子均未通过。
-
-[《双索》RSI G1 · 三路控制与新种子复验](2026-12-22-rsi/g1/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g1/outputs/screen.mp4)　父版、后围、载荷、旧伤同刻对照。载荷版初筛的落顶残差降低，独立盲审未见可确认的压溃。未放行长片。
-
-[《双索》RSI G0 · 先检查审片能否发现已知穿帮](2026-12-22-rsi/g0/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-rsi/g0/outputs/semantic-calibration.mp4)　六条历史片和八条故障或对照副本，独立视觉复核找出三条重复车尾。没有新生成，没有放行长片。评分程序与模型复核分别记录。
-
-[《双索》Keelson · 身份、接地和车损历史分开控制](2026-12-22-keelson/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/final.mp4)　同一四秒镜头在两张 RTX 5090 上完成五轮生成与光流复核。第五轮保留 Light 的湿路和车漆质感，翻转时没有再多出一个车尾。首次落顶的压溃和车牌形状仍不可信，暂停扩片。[四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/slow.mp4) · [Light 与后三轮对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/compare.mp4) · [120 Hz 结构回放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-keelson/outputs/structure-5x.mp4)
-
-[《双索》Negative · 去掉整车渲染覆盖后，翻滚还在吗？](2026-12-22-negative/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/final.mp4)　**仅四秒，未通过联合验收。** 撤掉整车渲染覆盖，重新用 C3 首尾图和 Cosmos 动作引导生成。Light 的车漆和湿路恢复了层次，局部返工压低了蓝紫色反光。倒扣后的车损仍在变。Firm 的轮廓更接近目标，却出现了两个车尾。[四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/slow.mp4) · [引导强度对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/compare.mp4) · [上轮逐层排查](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-negative/outputs/layers.mp4)
-
-[《双索》Bearing · 压溃反馈、倒扣支撑与摄影动态](2026-12-22-bearing/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/final.mp4)　四秒连续镜头，未通过联合验收。车顶第 199 帧的离地间隙从 89.44 毫米降到 3.48 毫米。侧挤后逐帧检查了 399 帧，左门受检顶点没有再变形。第 218 帧的局部突变由 96.80 降至 19.69 毫米，尾段仍在滑行。[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/final.mp4) · [四倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/slow.mp4) · [原生结构五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-bearing/outputs/feedback.mp4)
-
-[《双索》Axle · 车轮、接触与摄影对照](2026-12-22-axle/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/compare.mp4)　六条 Cosmos 深度试验和三条 H3 生成片，共用同一段四秒动作。物理帧 181开始压顶。结构底片的左门在首次受损后保持固定，生成画面的四轮、车损和钢索还没通过联合验收。[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/trim.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/slow.mp4) · [部件对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-axle/outputs/parts.mp4)
-
-[《双索》Cosmos 3 四秒碰撞对照](2026-12-22-cosmos/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/compare.mp4)　[逐条播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/singles.mp4) · [碰撞局部五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-cosmos/outputs/detail-5x.mp4)　四张 RTX 5090 对同一镜头分别做深度、分割与边缘引导。深度最接近警车轮廓，边缘的街景层次更自然。路墩、轮胎与车身结构仍有穿帮，三条都未通过，未扩片。
-
-第一次读实验记录，建议先看[技术路线入门](../docs/02-技术路线.md)，再读[四秒碰撞整合试验](2026-12-21-silverprint/README.md)。可按[技术分工与实验取舍](../docs/02-技术路线.md#4-各项技术的实验与取舍)查阅实现、失败样例和复测条件。各实验的字母编号只在各自报告中有效。
-
-[《双索》四秒碰撞整合试验](2026-12-21-silverprint/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/anchor.mp4)　[物理慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/ground/slow.mp4) · [同刻四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [接地复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4)。侧挤、绊轮、翻滚和倒扣滑行使用同一个物理时钟。十条生成试验和独立审片均保留。未达实拍门槛，不扩片。
-
-[《双索》倒扣后的离地间隙](2026-12-21-silverprint/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/compare.mp4)　[首尾来源对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ends.mp4) · [120 帧复算](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/landing/settle-120.mp4)。2.35 秒时最低点离地从 70.4 降到 4.0 毫米，车顶支撑、阴影和火花仍需联合验收。
-
-[《双索》实拍参考与四秒碰撞对照](2026-12-21-silverprint/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/compare.mp4)　[外观对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/ab.mp4) · [轮胎与路墩](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/suspension/diagnostic.mp4)。同一段无切镜翻滚，固定物理时钟，比对实拍分区测光、稀疏摄影姿态与连续物理引导。四秒未过，不扩片。
-
-[《双索》四秒实拍姿态对照](2026-12-21-silverprint/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/contact.mp4)　[原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/dense.mp4) · [0.4 倍速物理回放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/slow.mp4)。移除中间姿态替换后，街景最大亮度跳变从 40.79 降至 4.73。外观未通过。
-
-[《双索》轮胎、路墩与快门实测](2026-12-21-silverprint/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/suspension/diagnostic.mp4)　[120 帧物理版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/suspension/coupled-120.mp4) · [曝光对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/optics/outputs/compare.mp4)。右轮推动分段路墩，反力同时回到车体与悬架。单加运动曝光没有解决三维感。四秒未过。
-
-[《双索》四秒侧撞与局部车损](2026-12-21-ratchet/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/ratchet.mp4)　[车损近看](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/damage.mp4) · [同步对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/outputs/compare.mp4) · [120 帧物理版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/rigid/locked-120.mp4) · [轨迹与接触](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-ratchet/track/track-overlay.mp4)。记录左侧塑性损伤、车顶接地与玻璃碎裂的不同时间。四秒未过，不扩片。
-
-[《双索》四秒碰撞实测](2026-12-21-fourway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/compare.mp4)　同一个动作比较 [A 着色引导](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/a.mp4)、[B 灰模加首帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/b.mp4)、[C 写实首帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/c.mp4)、[D 街景合成](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/d.mp4)，[推荐样片 C3](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/c3.mp4) · [补测对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-fourway/outputs/retakes.mp4)。四秒联合验收未过，未扩片。
-
-[《双索 · 河口》同车型车身版](2026-12-21-rivet/taurus/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus.mp4)　五分钟，警车外板、承力构件与轮组来自同一份 2001 Ford Taurus 数据。[原生 120 帧全片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus-120.mp4) · [五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus-slow.mp4) · [前后对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/taurus-compare.mp4)。实拍验收未通过。局部实测街景来自 The Málaga Urban Dataset，CC BY 4.0，署名和改动见报告。
-
-[《双索 · 河口》五分钟全片重拍](2026-12-21-rivet/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet.mp4)　全片 36,000 个原生时刻，04:28.042 起为连续翻滚长镜头。[120 帧完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/rivet-120.mp4) · [五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/slow.mp4) · [碰撞母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-rivet/outputs/impact-120.mp4)。实拍验收未通过。街区局部使用 The Málaga Urban Dataset，CC BY 4.0，署名与改动见报告。
-
-[《双索·东口》五分钟追逐研究版](2026-12-21-braid/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/braid.mp4)　正片 5 分钟，04:28.042 起为连续碰撞。主镜与俯视共用修正后的钢索。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/h3-slow.mp4) · [双机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/sync.mp4) · [120 帧母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-braid/outputs/h3-120.mp4)。实拍验收未通过。City of Helsinki Helsinki 3D+ 2017 CC BY 4.0。
-
-[《双索·放行》H3 碰撞全段重绘研究版](2026-12-21-parallax/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3.mp4)　完整故事 63.33 秒，碰撞 5.75 秒连续重绘，实拍验收未通过。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3-slow.mp4) · [120 帧母片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/h3-120.mp4) · [双机位同步](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/sync.mp4) · [高位核查](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/high.mp4) · [D 版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/parallax.mp4)。城市投影改编自 City of Helsinki，Helsinki 3D+ 2017（CC BY 4.0）。
-
-[《双索·放行》物理条件重绘实验](2026-12-21-parallax/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/parallax.mp4)　将 690 帧物理引导、深度和轮廓条件送入视频模型，公开模型原始输出与接触复核。城市投影改编自 City of Helsinki，Helsinki 3D+ 2017（CC BY 4.0）。[主镜五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/slow.mp4) · [侧机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/side.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-parallax/outputs/screen.mp4)。
-
-[《双索·放行》影像融合实验](2026-12-21-emulsion/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/emulsion.mp4)　在同一条 120 帧碰撞轨迹上复核车体材质、车窗破坏、车顶和街景。[主镜五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/slow.mp4) · [侧机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/side.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-emulsion/outputs/screen.mp4)。
-
-[《双索·放行》惯性版研究样片](2026-12-21-recoil/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/recoil.mp4)　金库侧撞、警车翻覆、压顶和滑停在一个连续镜头里完成。保留跨镜头观感差异的审片记录。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/slow.mp4) · [轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-recoil/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-recoil/timeline.md)。
-
-[《双索·放行》连续镜头版](2026-12-21-tandem/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/tandem.mp4)　重拍金库碰撞和桥上同步松索。两段分别使用一条连续素材，残余问题见审片记录。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-tandem/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-tandem/timeline.md)。
-
-[《双索·放行》](2026-12-21-deadline/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/passage.mp4)　警察要查一辆货车。两台皮卡拖着金库出现，他接到另一条命令。[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-deadline/outputs/screen.mp4) · [分镜与台词](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-deadline/timeline.md)。
-
-[《双索·中间那条路》Crosshaul 分镜重拍](2026-12-21-crosshaul-recut/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-crosshaul-recut/outputs/crosshaul-recut.mp4)　按照金库戏拆解稿重拍城市追逐。双车先过，后面的金库能否过去？[轻量版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-crosshaul-recut/outputs/screen.mp4) · [剪辑表](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-21-crosshaul-recut/edit/cut.tsv)。
-
-[《双索·留一条路》路沿翻滚版](2026-12-21-foundry/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/foundry.mp4)　重拍 04:26–04:46。第二次撞击从路沿跟到倒扣停稳。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/chase-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/chase-120.mp4) · [全程不切镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/impact-master.mp4) · [路沿慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/curbside-slow.mp4) · [固定远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-foundry/outputs/longview.mp4)。写实度未通过验收。
-
-[《双索·留一条路》锻造版](2026-12-18-forge/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/forge.mp4)　重拍正片 04:26–04:46，修正钢索穿车。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/impact-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/impact-120.mp4) · [同刻对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/comparison.mp4) · [固定远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/longview.mp4) · [路沿机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-forge/outputs/curbside.mp4)。写实度未通过验收。
-
-[《双索·留一条路》雨街修订版](2026-12-18-grit/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-grit/outputs/grit.mp4)　正片 04:26–04:46 重拍。[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-grit/outputs/impact-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-grit/outputs/impact-120.mp4) · [同刻对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-grit/outputs/comparison.mp4) · [固定远景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-grit/outputs/longview.mp4)。车辆写实度仍未通过验收。
-
-[《双索·留一条路》五分钟近机位修订版](2026-12-18-slipway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/slipway.mp4)　正片 04:26–04:46 重拍。[碰撞五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/impact-slow.mp4) · [原生 120 帧](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/impact-120.mp4) · [固定全景看两车落地](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/longview.mp4) · [机位对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4)。
-
-[《双索·留一条路》双撞机位对照](2026-12-18-slipway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/camera-test.mp4)　上方是上一版，下方是重拍。检查两个库角撞点、飞散的街亭和第二台车的机舱。
-
-[《双索·留一条路》近机位碰撞试片（退回）](2026-12-18-slipway/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-slipway/outputs/review.mp4)　新钢索接触解、贴地摄影机和实测高斯层。前窗露出梁架，已退回重拍。
-
-[《双索·留一条路》五分钟放映版](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-print.mp4)　正片 300 秒，04:26 至 04:39 为连续双撞。另看[碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-hit.mp4) · [完整 65 秒慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-slow.mp4) · [两次贴地机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/corners.mp4)。
-
-[《双索·留一条路》五分钟首剪](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-300.mp4)　五分钟放映检查版。逐帧查到五处交接的混合曝光，退回修订。13 秒双撞连续镜保持锁定。
-
-[《双索·留一条路》检修道与贴地慢放](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/market.mp4)　第四幕 50 秒，另有两次库角撞击的独立机位慢放和第一次被遮挡的失败机位。
-
-[《双索·留一条路》双撞与五处返工](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/impact-action.mp4)　双撞保留 13 秒单机位。另存 120 帧原速、65 秒五倍慢放和五处同刻对照，修正警车轮组与钢索的间距。
-
-[《双索·留一条路》关闸与擦伤](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/customs.mp4)　五分钟版第三幕。主门关闭，蓝车擦过护栏。附船坞路面与吊架前后对照、真实 DLSS 片尾航拍试片。
-
-[《双索·留一条路》桥下围堵](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-bridge.mp4)　五分钟版第二幕 60 秒。桥下拦截另做四车连撞，保留主车过关到追车堵死路口的连续七秒。
-
-[《双索·留一条路》双撞长镜与连续弯道](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-lock.mp4)　第一辆警车和第二辆警车从撞击到滑停都留在构图里。附完整 65 秒慢放、S 弯对照、重拍的长版首幕。
-
-[《双索·留一条路》复核落地与滑停](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64-final.mp4)　重拍第二车翻滚和出口俯拍，附 64 秒有声与静音、13 秒连续原速、65 秒逐曝光慢放和被楼角挡住的废片。第一车右侧出画继续返工。
-
-[《双索·留一条路》日夜街口与急弯重拍](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/bend.mp4)　日夜同轨对照和急弯原速、慢放。保留黑块失败对照、45 秒开场初剪和第二辆警车落地出画的重拍记录。
-
-[《双索·留一条路》翻滚受力回查](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/near-hit.mp4)　近机位失败样片与首幕生成素材归档。修正受损后空中制动，保留两撞时刻，重算至两车倒扣滑停。
-
-[《双索·留一条路》64 秒有声首剪](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-64.mp4)　三种声线与无线电补录，重拍市场高位、路口拦截与贴地掠过。长镜连续 13 秒，含原速与独立静音版。
-
-[《双索·留一条路》连续双撞与滑停](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/harbor-action.mp4)　路口对面一个连续机位。原速 13 秒，全段五倍慢放 65 秒，另附两次接触的 20 秒慢放。修复钢索穿入下车体代理和出口楼角遮挡。
-
-[《双索·留一条路》贴地掠过返工](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/west-review.mp4)　同一条运动记录，镜头西移 5.1 米避开飞来的隔离栏。附原速、上下对照、驾驶席、轮胎与失败的金库素材。
-
-[《双索·留一条路》皮卡双撞后跟预演](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/hero.mp4)　13 秒、312 帧、无剪切。保留第二次撞击受到遮挡的后跟机位，附实际碰撞时刻、重算资料与混音。
-
-[《双索·留一条路》旧机位五倍慢放](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/street-slow.mp4)　216 个原生时间点，9 秒静音对照。岗亭遮挡被判退回，保留这一版供复查。
-
-[《双索·留一条路》补镜 · 驾驶舱与轮毂](2026-12-18-harbor/casting/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/takes/h087.mp4)　用后排固定视角核对左舵与收手动作。附 124 帧车内镜头、107 帧轮胎原片及轮圈局部调色对照。正片仍需跨镜连续性复核。
-
-[《双索·留一条路》第一批返工 · 湿路双机位](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/revised.mp4)　已修正斑马线高度和阴影，加入橱窗遮檐。两机位各 96 个连续画格，次撞的接触点仍与摊架重叠，退回重排。附原皮卡的 Blender 4.5 适配版本。
-
-[《双索·留一条路》第一批 · 街道反射与双撞](2026-12-18-harbor/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/outputs/three.mp4)　三机位同一时钟，保留旧车型和接触时刻。新楼面参与湿地与车漆反射。店面重复与路标过亮退回。附双排皮卡装配检查、五分钟剪辑台本与先期声音。
-
-[《双索·留一条路》第一批 · 街角新机位](2026-12-18-harbor/atlas/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-harbor/atlas/coverage.mp4)　原双撞时间线，新增独立的四秒街角检查片。近地引导使建筑可投影面积从 57.03% 增至 98.81%，首层仍有缺口。检查片为自制几何，不含受限生成画面，未通过实拍验收。
-
-[《双索》制作方案与流程图](../docs/production-plan/README.md)汇总 12 月 18 日的实测取舍与下一轮计划。方案不计为生成轮次。
-
-每轮一个可以判定的问题。下表可打开报告，带有播放链接的版本可以在线查看，分卷母版需要先还原。规划中的实验见[完整设计](../docs/03-实验设计与验收标准.md)，只把有真实执行回执的轮次计入结果。
-
-[四条参考片与现有结果对照](2026-12-14-reference-review/README.md)收录分段审看时间码、画面证据和下一项原创镜头建议。审片未新增生成轮次。
-
-| 日期 | 轮次 | 要回答的问题 | 对照和证据 |
-| --- | --- | --- | --- |
-| 2026-12-18 | [Atlas 路口重建](2026-12-18-atlas/README.md) | 沿用双撞动作，能否让街景更像实拍并保持低机位一致？ | [同步基线](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-18-atlas/outputs/sync.mp4) · [逐帧测量](2026-12-18-atlas/motion.json)。玻璃细节有改善，低机位未通过。 |
-| 2026-12-18 | [金库追逐导演拆解](2026-12-18-vault-study/README.md) | 如何看懂分绕、断索和桥下调包？ | [分场剧本](2026-12-18-vault-study/script.md) · [逐镜表](2026-12-18-vault-study/timeline.md) · [剪辑表](2026-12-18-vault-study/shots.csv) |
-| 2026-12-17 | [双索·十字封锁](2026-12-17-switchyard/README.md) | 多个路口的一次横甩能否连续撞翻两辆警车？ | [64 秒完整成片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/switchyard.mp4)、[五倍慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-switchyard/outputs/crash.mp4)。两次直接接触间隔 0.8916 秒，实拍可信度未通过。 |
-| 2026-12-17 | [双索·破阵](2026-12-17-breakline/README.md) | 同一时间线能否呈现分绕、横甩、翻车和街边连锁损坏？ | [剪辑](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/breakline.mp4) · [长镜](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/master.mp4) · [慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-breakline/outputs/crash.mp4) · [双击退回记录](2026-12-17-breakline/evidence/double-strike-rejected.json) |
-| 2026-12-17 | [双索 · 统一三维长镜](2026-12-17-twinspan/README.md) | 从双车分流到横甩、撞击、脱围能否不切镜并看清因果？ | [完整影片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/twinspan.mp4) · [俯拍](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/sweep.mp4) · [近景](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-twinspan/outputs/corner.mp4) · [动力学](2026-12-17-twinspan/physics/README.md) |
-| 2026-12-17 | [双索 · 双车牵引](2026-12-17-crosshaul/README.md) | 两台车能否共同拖着一座金库完成城市追逐，并看清甩尾、追堵与撞车的后果？ | [《双索》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-crosshaul/outputs/crosshaul.mp4) · [逐镜出入点](2026-12-17-crosshaul/timeline.md) · [首帧与视频清单](2026-12-17-crosshaul/evidence/manifest.csv) |
-| 2026-12-17 | [越线之前 · 港区救险](2026-12-17-runaway/README.md) | 能否靠方向、视线和声画次序把一个路口险情讲清楚？ | [《越线之前》完整版](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-runaway/outputs/before-the-line.mp4) · [逐镜出入点](2026-12-17-runaway/timeline.md) · [首帧与视频清单](2026-12-17-runaway/evidence/manifest.csv) |
-| 2026-12-17 | [第二轨 16 版 · 翻滚中的驾驶舱与街景](2026-12-17-slipstream/README.md) | 保留原生 120 帧后，外板、肩颈、玻璃和街面能否同时接近实拍？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slipstream-screen.mp4) · [慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/slow.mp4) · [驾驶舱](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/response.mp4) · [贴地玻璃](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-17-slipstream/outputs/grains.mp4) · [复审](2026-12-17-slipstream/director/review.md)。连续性通过，实拍质感未通过。跨模板待验证 |
-| 2026-12-16 | [第二轨 15 版 · 车顶与座舱](2026-12-16-keel/README.md) | 合并白车身、乘员、碎玻璃和航测城市后，能否保住动作并接近实拍？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/keel-screen.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/slow.mp4) · [玻璃](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/window.mp4) · [剖视](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-keel/outputs/frame.mp4) · [导演台本](2026-12-16-keel/director/design.md)。连续动作保住，实拍质感未通过。 |
-| 2026-12-16 | [第二轨 14 版 · 港桥翻滚](2026-12-16-breakwater/README.md) | 加入可破坏车体、玻璃和港区三维重建后，能否保住连续动作并通过实拍质感复审？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/breakwater-screen.mp4) · [碰撞慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/slow.mp4) · [车窗](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/window.mp4) · [轮胎](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-breakwater/outputs/tyre.mp4) · [台本](2026-12-16-breakwater/timeline.md)。动作可读，实拍质感未通过。 |
-| 2026-12-16 | [第二轨 13 版 · 港桥分流](2026-12-16-runout/README.md) | 能否在一段每秒 120 次原生采样的连续镜头里看清侧挤、分流、爬墩、翻滚、滑停？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/runout-screen.mp4) · [原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/action.mp4) · [五分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/slow.mp4) · [第二机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-runout/outputs/detail.mp4) · [台本](2026-12-16-runout/timeline.md)。共用一条运动轨迹，尚未达到实拍验收。 |
-| 2026-12-16 | [第二轨 12 版 · 港桥侧挤](2026-12-16-apex/README.md) | 两个机位能否共享可慢放的车损和接触过程？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/apex-screen.mp4) · [原生慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/quarter.mp4) · [双机位](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-apex/outputs/pair.mp4) · [台本](2026-12-16-apex/timeline.md)。侧挤 632 个原生时刻，翻滚仍为 24 帧。 |
-| 2026-12-16 | [第二轨 11.1 版 · 赛车摄影](2026-12-16-velocity/README.md) | 能否从远景、轮胎、贴地掠过和尾流看出速度，同时保留碰撞过程？ | [完整正片](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/velocity-screen.mp4) · [一分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/reel.mp4) · [同步对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/outputs/compare.mp4) · [四分之一速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-velocity/slow/collision-quarter.mp4) · [放映台本](2026-12-16-velocity/timeline.md)。430 帧均保留，慢放为插值。 |
-| 2026-12-16 | [第二轨 10.2 版 · 港口擦碰](2026-12-16-contact/README.md) | 能否在接触镜内看清逼近、擦碰、脱离，追到翻滚后的同一处车损？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/guard-screen.mp4) · [碰撞原速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-action.mp4) · [半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-half.mp4) · [同刻对照](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-contact/outputs/final-compare.mp4) · [121 镜台本](2026-12-16-contact/guard-timeline.md)。首触可辨，碎件来源未证实。 |
-| 2026-12-16 | [第二轨 9.4 版 · 港口追击](2026-12-16-structure/README.md) | 能否从接近、挤压、翻滚到停车追到同一处车损？ | [五分钟](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/film-screen.mp4) · [光影](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/lighting.mp4) · [半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-structure/outputs/collision-half.mp4) · [台本](2026-12-16-structure/timeline.md)。接点改善，首触、碎片和镜壳仍待修正。跨模板待验证 |
-| 2026-12-16 | [第二轨 · 连续动作复剪](2026-12-16-impact/README.md) | 五处动作能否在同一机位看清原因和后果，受损车辆能否保持原伤？ | [完整播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/watch.mp4) · [半速](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-16-impact/outputs/half.mp4) · [逐段证据](2026-12-16-impact/logs/screen.json)。动作顺序更清楚，损伤形状与构件破坏仍不稳定。跨模板待验证 |
-| 2026-12-16 | [第二轨 · 第七版复剪](2026-12-16-rail/README.md) | 蓝车过轨、机车占道和双灯刹停能否在一个静音主镜中看懂？ | [五分钟](2026-12-16-rail/outputs/watch.mp4) · [一分钟](2026-12-16-rail/outputs/revision-minute.mp4) · [逐镜记录](2026-12-16-rail/timeline.md)。过轨顺序可读，急停未证实。跨模板待验证 |
-| 2026-12-16 | [第二轨 · 放映室与逐镜核查](2026-12-16-directors-cut/README.md) | 能否沿实际输入、提示词、剪辑与对白解释十一处成片反馈？ | [放映室](2026-12-16-directors-cut/index.html) · [同帧对照片](2026-12-16-directors-cut/outputs/eleven-cuts.mp4) · [分镜](2026-12-16-directors-cut/storyboard.md) · [技术复核](2026-12-16-directors-cut/technology.md)。时间线全覆盖，部分上游记录缺失，追逐动作未通过。跨模板待验证 |
-| 2026-12-16 | [第二轨 · 三处穿帮返修](2026-12-16-pickup/README.md) | 能否保留原声和片长，修掉头穿车顶、硬箱变包和红车穿墙？ | [成片](2026-12-16-pickup/outputs/pickup-screen.mp4) · [分屏](2026-12-16-pickup/outputs/picture-ab.mp4) · [逐帧范围核验](2026-12-16-pickup/logs/release.json)。跨模板待验证 |
-| 2026-12-15 | [第二轨 · 七人对白和连续性复查](2026-12-15-recast/README.md) | 公开数据校准的声纹和画质评分能否帮助修正同音色与穿帮？ | [五分钟成片](2026-12-15-recast/outputs/recast-screen.mp4) · [95.5 秒同段对照](2026-12-15-recast/outputs/performance-ab.mp4) · [声纹](2026-12-15-recast/voice-bench/README.md) · [画质](2026-12-15-recast/film-bench/README.md) · [场记复核](2026-12-15-recast/continuity/README.md)。异人区分上升，同人保持下降。跨模板待验证 |
-| 2026-12-15 | [第二轨 · 五分钟第四版](2026-12-15-blackbox/README.md) | 能否看懂父亲事故、隐瞒者、真假目标和交付结果，同时避开上版运动错误？ | [正片](2026-12-15-blackbox/outputs/second-track-screen.mp4) · [碰撞慢放](2026-12-15-blackbox/outputs/impact-1x-05x.mp4) · [逐镜表](2026-12-15-blackbox/timeline.md) · [论文取舍](2026-12-15-blackbox/research-notes.md) · [成片校验](2026-12-15-blackbox/logs/release.json) |
-| 2026-12-15 | [潮汐线第三版 · 驾驶位](2026-12-15-cockpit/README.md) | 用户只提一句修改意见，能否修掉驾驶员坐在两座之间的穿帮并保留其他内容？ | [五分钟修正版](2026-12-15-cockpit/outputs/tideline-iii-screen.mp4)、[新旧对照](2026-12-15-cockpit/outputs/compare.mp4)、[有声选段](2026-12-15-cockpit/outputs/preview.mp4)、[单镜入口](2026-12-15-cockpit/prompt-to-video.py)。跨模板待验证 |
-| 2026-12-15 | [潮汐线第二版 · 动态试剪](2026-12-15-crossing/README.md) | 黑车超过红车后，能否只靠画面看清两辆黑车的去向？ | [五分钟放映版](2026-12-15-crossing/outputs/tideline-ii-screen.mp4)、[14 秒新旧对照](2026-12-15-crossing/outputs/compare.mp4)、[无字分流](2026-12-15-crossing/outputs/silent.mp4)、[桥面换位](2026-12-15-crossing/outputs/bridge.mp4)、[102 镜剪辑表](2026-12-15-crossing/timeline.md)。净超和分层可见，货场转弯未拍全。跨模板待验证 |
-| 2026-12-15 | [潮汐线第二稿](2026-12-15-continuity/README.md) | 每次换机位后能否追溯六辆车、原卡和追兵的去向？ | [原片逐镜检查](2026-12-15-continuity/audit.md)、[分场剧本](2026-12-15-continuity/story.md)、[有声分镜](2026-12-15-continuity/board.html)、[导演指令](2026-12-15-continuity/director.md)。新画面尚未制作，跨模板待验证 |
-| 2026-12-15 | [潮汐线 · 五分钟追逐](2026-12-15-redline/README.md) | 同一组车手能否在多机位和交叉剪辑下，连贯讲完五分钟追逐故事？ | [正片](2026-12-15-redline/outputs/film.mp4)、[轻量版](2026-12-15-redline/outputs/film-screen.mp4)、[74 镜头时间线](2026-12-15-redline/shots/timeline.jpg)和[撞击抽帧](2026-12-15-redline/shots/impact.jpg)。跨模板待验证 |
-| 2026-12-15 | [破浪 · 雨港追逐](2026-12-15-breakwater/README.md) | 车漆、玻璃、胎面接地与偏置碰撞能否在一分钟追逐和独立慢放中同时成立？ | [60 秒正片](2026-12-15-breakwater/outputs/film.mp4) · [10 秒慢放](2026-12-15-breakwater/outputs/collision.mp4) · [同步解算](2026-12-15-breakwater/outputs/telemetry.mp4) · [逐镜复核](2026-12-15-breakwater/shots/film-review.jpg) |
-| 2026-12-15 | [回潮 · 夜弯追逐](2026-12-15-night-run/README.md) | 三车转向、急刹、打滑和两次碰撞能否经受夜弯原速与四分之一速复看？ | [正片](2026-12-15-night-run/outputs/film.mp4) · [原速](2026-12-15-night-run/outputs/turn.mp4) · [慢放](2026-12-15-night-run/outputs/quarter.mp4) · [轮心实测](2026-12-15-night-run/logs/hub.json) |
-| 2026-12-15 | [四秒低机位侧跟](2026-12-15-tracking/README.md) | 前轮转动、轮胎接地和车身响应能否同时经受原速与四分之一速复看？ | [原速](2026-12-15-tracking/outputs/tracking.mp4) · [慢放](2026-12-15-tracking/outputs/quarter.mp4) · [逐帧复核](2026-12-15-tracking/logs/verification.json) |
-| 2026-12-15 | [四条参考与车轮复核](2026-12-15-wheel-review/README.md) | 红车驶离时的左后轮是否有可信的滚动感？ | [三段原速和慢放](2026-12-15-wheel-review/outputs/wheel-check.mp4) · [连续原帧](2026-12-15-wheel-review/shots/departure-native.jpg) |
-| 2026-12-15 | [雨港追逐](2026-12-14-quayside/README.md) | 三次碰撞能否看懂，换角度后的车损和街区能否持续一致？ | [28 秒成片](2026-12-14-quayside/outputs/quayside.mp4) · [返工后画面](2026-12-14-quayside/shots/v2.jpg) · [论文](2026-12-14-quayside/papers.md) |
-| 2026-12-14 | [实车高斯与 DLSS](2026-12-14-splat-dlss/README.md) | 同滤波时，DLSS 超分辨率是否更接近超采样参考？ | [三路局部](2026-12-14-splat-dlss/outputs/comparison.mp4) · [8 帧参考与 360 帧统计](2026-12-14-splat-dlss/logs/summary.json) |
-| 2026-12-14 | [直接 3DGS · 海港和高架](2026-12-14-vehicle-splats/README.md) | 可否直接渲染车辆与街景，并让独立扫描车随姿态翻滚？ | [双场景 15 秒](2026-12-14-vehicle-splats/outputs/splat-reel.mp4) · [三车交互](2026-12-14-vehicle-splats/outputs/inspect.html) · [去车对照](2026-12-14-vehicle-splats/shots/removal.jpg) |
-| 2026-12-14 | [港城七 · 连锁](2026-12-14-harbor-cascade/README.md) | 六辆后车是否都能进入同一碰撞链，并达到近景写实要求？ | [20 秒成片](2026-12-14-harbor-cascade/outputs/cascade.mp4) · [去车复算](2026-12-14-harbor-cascade/outputs/control.mp4) · [镜头取舍](2026-12-14-harbor-cascade/shots/angles.jpg) |
-| 2026-12-14 | [港城六 · 余震](2026-12-14-harbor-aftershock/README.md) | 改进车损、独立反应和街区后，三种景别都达到参考片了吗？ | [16 秒成片](2026-12-14-harbor-aftershock/outputs/aftershock.mp4) · [同刻比较](2026-12-14-harbor-aftershock/shots/vehicles.jpg) · [返工](2026-12-14-harbor-aftershock/shots/revisions.jpg) |
-| 2026-12-14 | [港城五 · 连环碰撞](2026-12-14-harbor-impact/README.md) | 四车接触能否驱动翻覆，移开黄车还会翻吗？ | [16 秒成片](2026-12-14-harbor-impact/outputs/breakaway.mp4) · [车辆替换](2026-12-14-harbor-impact/shots/models.jpg) · [对照复算](2026-12-14-harbor-impact/logs/counterfactual.json) |
-| 2026-12-14 | [港城四 · 换路和规模](2026-12-14-harbor-transfer/README.md) | 换城市、车型、灯光和事件时间能否保住其他条件？ | [两路对比](2026-12-14-harbor-transfer/outputs/roads.mp4) · [动态规模](2026-12-14-harbor-transfer/outputs/scale-6s.mp4) |
-| 2026-12-14 | [港城三 · 动作](2026-12-14-harbor-motion/README.md) | 如何保住四车反应和切点？ | [审片台](2026-12-14-harbor-motion/screening.html) · [18 秒](2026-12-14-harbor-motion/outputs/harbor-18s.mp4) |
-| 2026-12-14 | [港城二 · 取景](2026-12-14-harbor-views/README.md) | 同一工程能否反复近拍远拍？ | [六图](2026-12-14-harbor-views/shots/six.jpg) |
-| 2026-12-14 | [港城一 · 三维](2026-12-14-harbor-city/README.md) | 换掉主车网格解决了什么？ | [工程](2026-12-14-harbor-city/outputs/port.blend) · [两组图](2026-12-14-harbor-city/shots/asset-vs-code.jpg) |
-| 2026-12-14 | [R06 · 规模](2026-12-14-curve-scale/README.md) | 高机位下多少辆车能数清并按时行动？ | [四档对照](2026-12-14-curve-scale/outputs/scale-panel.mp4) |
-| 2026-12-14 | [R05 · 整段参考](2026-12-14-curve-reference/README.md) | 动作时点与构图能否同时改善？ | [方法对照](2026-12-14-curve-reference/outputs/method-panel.mp4) |
-| 2026-12-14 | [R04 · 首尾帧](2026-12-14-curve-anchors/README.md) | 能从两帧推出中间时刻吗？ | [首尾帧结果](2026-12-14-curve-anchors/outputs/anchors-6s.mp4) |
-| 2026-12-14 | [R03 · 三维预演](2026-12-14-curve-previs/README.md) | 能否按帧指定反超且重现？ | [可编辑场景](2026-12-14-curve-previs/outputs/chase.blend) |
-| 2026-12-14 | [R02 · 跨模板](2026-12-14-vehicle-transfer/README.md) | 只改环境，三个场景有几个能保住三车和超车？ | [试验计划](2026-12-14-vehicle-transfer/plan.md) · [同刻图](2026-12-14-vehicle-transfer/shots/compare.jpg) |
-| 2026-12-14 | [R01b · 构图](2026-12-14-vehicle-framing/README.md) | 黑车追过红车时，能否全程留在画框内？ | [旧片、改词与远景](2026-12-14-vehicle-framing/shots/compare.jpg) · [选中片](2026-12-14-vehicle-framing/outputs/front-one.mp4) |
-| 2026-12-14 | [R01 · 落日公路](2026-12-14-h3-vehicle-baseline/README.md) | 黑色越野车追过红色跑车时，能否让三车持续可辨？ | [纯文本三种子与首帧、首尾帧对照](2026-12-14-h3-vehicle-baseline/shots/) · [复跑说明](2026-12-14-h3-vehicle-baseline/REPRODUCE.md) |
-
-## 证据如何保存
-
-每轮在 `YYYY-MM-DD-<slug>/` 写报告。原始输入快照放 `prompts/`，图像或三维场景标明来源和版本，`logs/` 存脱敏请求、任务标识、回执和量化检查，`shots/` 存可归档的同步抽帧。成功和失败的本地视频都放 `outputs/`，在[素材清单](../assets/manifest.md)登记校验值。
-
-新模板与开发模板分开。一个场景反复改词或换种子只能证明该场景的结果。只有工具冻结且实际跑过新模板，才报告跨模板表现。
+按研究问题收录 76 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
+
+**当前重点**　[Rebar 部件版](2026-12-23-rebar/physical.md) · [核验与复现](2026-12-23-rebar/reproduce.md) · [四秒主镜](2026-12-23-rebar/outputs/support.mp4) · [实际受力曲线](2026-12-23-rebar/outputs/loads-slow.mp4) · [下一轮](../docs/08-后续研究方向.md)
+
+**快速对照**　[Crosshaul](2026-12-17-crosshaul/README.md) · [Switchyard](2026-12-17-switchyard/README.md) · [C3](2026-12-21-fourway/outputs/c3.mp4) · [Light](2026-12-22-negative/outputs/light.mp4) · [G10](2026-12-22-foundry/g10/outputs/motion.mp4) · [G15 未升级的理由](2026-12-22-foundry/g15/README.md)
+
+[落顶、旧伤和倒扣滑行](#落顶旧伤和倒扣滑行) · [生成模型与自我改进](#生成模型与自我改进) · [双索的剧本、空间与长镜头](#双索的剧本空间与长镜头) · [五分钟叙事与跨镜连续性](#五分钟叙事与跨镜连续性) · [车轮、实景重建与图像质量](#车轮实景重建与图像质量) · [港城的可控场景与车流](#港城的可控场景与车流) · [文本、首尾帧和预演基线](#文本首尾帧和预演基线)
+
+## 落顶、旧伤和倒扣滑行
+
+先看 Rebar 的三轮结果，再回溯无辅助翻转的动力学来源。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-23 | rebar | [Rebar · 让车身网格决定碰撞画面](2026-12-23-rebar/README.md) |
+| 12-23 | spindle | [Spindle 第一轮 · 同一场景的车辆、钢索与分区车损](2026-12-23-spindle/README.md) |
+| 12-23 | fulcrum | [Fulcrum 第一轮 · 压溃和回弹能否传到最终画面](2026-12-23-fulcrum/README.md) |
+| 12-23 | coast | [Coast · 警车翻扣后能否看见连续滑行](2026-12-23-coast/README.md) |
+| 12-22 | stanchion | [《双索》Stanchion · 旧伤与车顶分离控制](2026-12-22-stanchion/README.md) |
+| 12-22 | bearing | [《双索》Bearing · 翻过去以后，什么在承重？](2026-12-22-bearing/README.md) |
+| 12-22 | keelson | [《双索》Keelson · 车损何时应该停止变化？](2026-12-22-keelson/README.md) |
+| 12-21 | ratchet | [《双索》四秒侧撞与左侧外板复核](2026-12-21-ratchet/README.md) |
+
+## 生成模型与自我改进
+
+比较外观、结构和运动能否同时保留。两个 Foundry 分别是长片与算法研究。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-22 | foundry | [《双索》四秒碰撞 · 从评分到修改生成算法](2026-12-22-foundry/README.md) |
+| 12-22 | rsi | [《双索》 · 四秒碰撞递归改进试验](2026-12-22-rsi/README.md) |
+| 12-22 | prism | [《双索》Prism · 四秒分层虚拟拍摄](2026-12-22-prism/README.md) |
+| 12-22 | negative | [《双索》Negative · 去掉整车覆盖，动作还跟得上吗？](2026-12-22-negative/README.md) |
+| 12-22 | axle | [《双索》Axle · 同一次翻滚，轮子和车顶能不能跟得住？](2026-12-22-axle/README.md) |
+| 12-22 | cosmos | [《双索》同一次侧撞，Cosmos 能保住什么？](2026-12-22-cosmos/README.md) |
+| 12-21 | silverprint | [《双索》四秒侧撞实验 Silverprint](2026-12-21-silverprint/README.md) |
+| 12-21 | fourway | [《双索》四秒碰撞的四组对照](2026-12-21-fourway/README.md) |
+| 12-21 | parallax | [《双索·放行》H3 碰撞全段重绘研究版](2026-12-21-parallax/README.md) |
+| 12-21 | emulsion | [《双索·放行》影像融合实验](2026-12-21-emulsion/README.md) |
+
+## 双索的剧本、空间与长镜头
+
+比较 Crosshaul 的摄影感、Switchyard 的动作和各次改片。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-18 | vault-study | [金库追逐｜导演拆解](2026-12-18-vault-study/README.md) |
+| 12-17 | crosshaul | [《双索》城市追逐](2026-12-17-crosshaul/README.md) |
+| 12-17 | switchyard | [《双索·十字封锁》连续路口追逐](2026-12-17-switchyard/README.md) |
+| 12-17 | breakline | [《双索·破阵》　谁被堵住了](2026-12-17-breakline/README.md) |
+| 12-17 | twinspan | [《双索》连续长镜](2026-12-17-twinspan/README.md) |
+| 12-17 | runaway | [越线之前](2026-12-17-runaway/README.md) |
+| 12-18 | atlas | [《双索》双撞路口 · Atlas 实拍感对照](2026-12-18-atlas/README.md) |
+| 12-18 | harbor | [《双索·留一条路》制作记录](2026-12-18-harbor/README.md) |
+| 12-18 | forge | [《双索·留一条路》锻造版](2026-12-18-forge/README.md) |
+| 12-18 | slipway | [《双索·留一条路》近场双撞修订版](2026-12-18-slipway/README.md) |
+| 12-18 | grit | [《双索·留一条路》雨街修订版](2026-12-18-grit/README.md) |
+| 12-21 | foundry | [《双索·留一条路》路沿翻滚版](2026-12-21-foundry/README.md) |
+| 12-21 | rivet | [《双索 · 河口》五分钟重拍](2026-12-21-rivet/README.md) |
+| 12-21 | braid | [《双索 · 东口》五分钟剪辑与碰撞返工](2026-12-21-braid/README.md) |
+| 12-21 | crosshaul-recut | [双索 · 中间那条路](2026-12-21-crosshaul-recut/README.md) |
+| 12-21 | deadline | [双索 · 放行](2026-12-21-deadline/README.md) |
+| 12-21 | tandem | [双索 · 放行　连续镜头版](2026-12-21-tandem/README.md) |
+| 12-21 | recoil | [《双索·放行》惯性版](2026-12-21-recoil/README.md) |
+
+## 五分钟叙事与跨镜连续性
+
+从驾驶位置、车序、声音到高速感，沿剪辑版本查回用户指出的问题。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-15 | redline | [潮汐线 · 五分钟原创港城追逐](2026-12-15-redline/README.md) |
+| 12-15 | continuity | [潮汐线 · 第二稿｜车序、证据和五分钟倒计时](2026-12-15-continuity/README.md) |
+| 12-15 | crossing | [《潮汐线》第二版动态试剪](2026-12-15-crossing/README.md) |
+| 12-15 | cockpit | [《潮汐线》第三版 · 驾驶位](2026-12-15-cockpit/README.md) |
+| 12-15 | blackbox | [《第二轨》｜五分钟追逐第四版](2026-12-15-blackbox/README.md) |
+| 12-15 | recast | [《第二轨》第五版 · 七人对白与连续性复查](2026-12-15-recast/README.md) |
+| 12-16 | pickup | [《第二轨》第六版 · 三处穿帮返修](2026-12-16-pickup/README.md) |
+| 12-16 | directors-cut | [《第二轨》｜第六版放映室与逐镜核查](2026-12-16-directors-cut/README.md) |
+| 12-16 | rail | [第二轨 · 第七版复剪](2026-12-16-rail/README.md) |
+| 12-16 | impact | [《第二轨》第八版 · 连续动作复剪](2026-12-16-impact/README.md) |
+| 12-16 | structure | [《第二轨》9.4 版 · 港口追击](2026-12-16-structure/README.md) |
+| 12-16 | contact | [《第二轨》10.2 版 · 先听到预警，再看到车身贴上](2026-12-16-contact/README.md) |
+| 12-16 | velocity | [《第二轨》11.1 版 · 让车从镜头前冲过去](2026-12-16-velocity/README.md) |
+| 12-16 | apex | [《第二轨》12 版 · 右侧没有路了](2026-12-16-apex/README.md) |
+| 12-16 | runout | [《第二轨》13 版 · 港桥分流](2026-12-16-runout/README.md) |
+| 12-16 | breakwater | [《第二轨》14 版 · 港桥翻滚](2026-12-16-breakwater/README.md) |
+| 12-16 | keel | [《第二轨》十五版 · 桥上的十七秒](2026-12-16-keel/README.md) |
+| 12-17 | slipstream | [《第二轨》第十六版 · 倒扣后的四秒](2026-12-17-slipstream/README.md) |
+
+## 车轮、实景重建与图像质量
+
+检查车轮转动、接地和换视角，区分几何错误与分辨率问题。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-15 | wheel-review | [重看四条参考片 · 《雨港追逐》车轮复核](2026-12-15-wheel-review/README.md) |
+| 12-15 | tracking | [四秒低机位侧跟 · 红车右前轮](2026-12-15-tracking/README.md) |
+| 12-15 | night-run | [回潮 · 夜间双弯追逐](2026-12-15-night-run/README.md) |
+| 12-15 | breakwater | [《破浪》 · 雨港追逐与偏置追撞](2026-12-15-breakwater/README.md) |
+| 12-14 | vehicle-splats | [直接用三维高斯拍车 · 海港与高架](2026-12-14-vehicle-splats/README.md) |
+| 12-14 | splat-dlss | [在实车高斯场景里实测 NVIDIA DLSS](2026-12-14-splat-dlss/README.md) |
+
+## 港城的可控场景与车流
+
+按同一街区、机位、动作、迁移和连环碰撞的顺序阅读。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-14 | harbor-city | [港城实验一　同一座街区能不能反复拍](2026-12-14-harbor-city/README.md) |
+| 12-14 | harbor-views | [港城实验二　六个取景能否回到同一工程](2026-12-14-harbor-views/README.md) |
+| 12-14 | harbor-motion | [港城实验三　谁来控制动作与切点](2026-12-14-harbor-motion/README.md) |
+| 12-14 | harbor-transfer | [港城实验四　换路与单项修改能保住多少](2026-12-14-harbor-transfer/README.md) |
+| 12-14 | harbor-impact | [《港城追逐》　四车连环碰撞](2026-12-14-harbor-impact/README.md) |
+| 12-14 | harbor-cascade | [港城追逐 · 连锁](2026-12-14-harbor-cascade/README.md) |
+| 12-14 | harbor-aftershock | [港城追逐 · 余震](2026-12-14-harbor-aftershock/README.md) |
+| 12-14 | quayside | [雨港追逐 · 从车身近景到连环碰撞](2026-12-14-quayside/README.md) |
+
+## 文本、首尾帧和预演基线
+
+查最早的 H3 输入模式、留画、换模板和车队规模验证。
+
+| 日期 | 代号 | 实验记录 |
+|---|---|---|
+| 12-14 | h3-vehicle-baseline | [R01 · 落日公路](2026-12-14-h3-vehicle-baseline/README.md) |
+| 12-14 | vehicle-framing | [R01b · 黑车能否全程留在画内](2026-12-14-vehicle-framing/README.md) |
+| 12-14 | vehicle-transfer | [R02 · 三车追逐换路以后还能不能复用](2026-12-14-vehicle-transfer/README.md) |
+| 12-14 | curve-previs | [R03 · 可复现的海岸 S 弯](2026-12-14-curve-previs/README.md) |
+| 12-14 | curve-anchors | [R04 · 用预演首尾帧约束 H3](2026-12-14-curve-anchors/README.md) |
+| 12-14 | curve-reference | [R05 · 完整预演能否保住中间轨迹](2026-12-14-curve-reference/README.md) |
+| 12-14 | curve-scale | [R06 · 一支车队能保持到多少辆](2026-12-14-curve-scale/README.md) |
+| 12-14 | reference-review | [四条目标参考片与海岸弯道样片对照](2026-12-14-reference-review/README.md) |
+
+## 新增记录
+
+每个新实验只在一个最相关的主题下登记一次。实验内区分实际输入、原始输出、慢放、同刻比较、失败证据和代码。换种子不能计为换模板，衍生慢放不计为新增成片秒数。[验收标准](../docs/03-实验设计与验收标准.md) · [历史逐轮索引](https://github.com/AAAAyano206/epic-scene-replication/blob/7e69625dd8aa13657c42c52622022bf5a3eeb752/research/README.md)

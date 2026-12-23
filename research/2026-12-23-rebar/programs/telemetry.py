@@ -1,13 +1,13 @@
 """Read-only review print. No marks or corrections in the picture area."""
 from props import a,p
-from review import E,O,check
-from PIL import Image, ImageFont, ImageDraw
+from review import E,O,check,font
+from PIL import Image, ImageDraw
 import cv2 as cv,numpy as np,subprocess as sp,json
 W=1344
 f=O/'loads-slow.mp4'
 src=cv.VideoCapture(str(O/'support-120.mp4'))
 pipe=sp.Popen(['ffmpeg','-loglevel','error','-nostdin','-y','-f','rawvideo','-s','1344x820','-pix_fmt','bgr24','-r','30','-i','-','-an','-c:v','libx264','-threads','3','-pix_fmt','yuv420p','-preset','veryfast','-crf','14','-movflags','+faststart',str(f)],stdin=sp.PIPE)
-fonts=[ImageFont.truetype('/System/Library/Fonts/STHeiti Medium.ttc',sz) for sz in (18,21)]
+fonts=[font(sz) for sz in (18,21)]
 seq=[a.door*1000,p.force.sum(1)/1000,np.stack([a.p0,a.p1,a.p2,a.p3]).max(0)*1000,a.vy]
 labels=['左门旧伤  /  mm','车顶法向载荷  /  kN','顶柱最大永久压缩  /  mm','纵向速度  /  m/s']
 pal=['#7adad0','#ffbc77','#e49396','#91beff']

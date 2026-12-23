@@ -1,6 +1,6 @@
 # 《第二轨》｜五分钟追逐第四版
 
-[**完整放映版**](outputs/second-track-screen.mp4)　·　[1920×900 母版](outputs/second-track.mp4)　·　[碰撞原速接半速](outputs/impact-1x-05x.mp4)　·　[字幕](outputs/second-track.srt)　·　[上一版](../2026-12-15-cockpit/outputs/tideline-iii-screen.mp4)
+[**完整放映版**](outputs/second-track-screen.mp4)　·　[碰撞原速接半速](outputs/impact-1x-05x.mp4)　·　[字幕](outputs/second-track.srt)　·　[上一版](../2026-12-15-cockpit/outputs/tideline-iii-screen.mp4)
 
 **主线在一次未读剧本的模型抽帧复核中被读懂。车辆身份、桥面方位与结构损伤仍未全部过关。** 这是本项目已有三版素材上的补拍和重剪。全长 300 秒，139 镜，7,200 帧。新拍的 15 条入选素材贡献 48.708 秒，其他时间来自已有动态素材、重剪、合成和图文插镜。观众一遍看懂的比例和电影级写实均未验收。跨模板待验证。
 
