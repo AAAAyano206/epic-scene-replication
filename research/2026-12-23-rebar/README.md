@@ -33,3 +33,5 @@ A 与 B 只改网格响应，均沿用同一已经受力的轨迹，A 用来判�
 - 车型来自 [Tevy Motors Family Sedan LOD0](../2026-12-17-switchyard/vehicles/SOURCES.md)，CC0。改为警用涂装、部件变形、底盘补充及牵引车配色。
 - 城市摄影来自 Blanco-Claraco、Moreno-Dueñas 和 González-Jiménez 的 [Málaga Urban Dataset](https://www.mrpt.org/MalagaUrbanDataset)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。Extract 04 左目 549–644，裁切、重定时、调色、更换地面，加入原创事故与生成式变体。全部衍生视频沿用本署名。
 - 地面使用 Poly Haven [Asphalt 01](https://polyhaven.com/a/asphalt_01) 和 [Concrete Tile Facade](https://polyhaven.com/a/concrete_tile_facade) 摄影纹理，CC0。未输入外部电影镜头。
+
+[第二轮 · H3 双样本重绘](neural.md)

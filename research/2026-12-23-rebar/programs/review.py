@@ -48,8 +48,8 @@ def pair(title,names,labels):
 if __name__=='__main__':
     title=sys.argv[1]
     names,labels={'geometry':(['rigid','steel'],['A   /   固定外壳，保留相同翻转轨迹','B   /   门皮与顶框按载荷改变形状']),
-    'neural':(['steel','loose','locked'],['B   /   三维几何引导','C   /   外观重绘，较弱几何约束','D   /   同一几何，加强轮廓约束']),
-    'physical':(['seam','steel','relit'],['S   /   上一轮镜头，仅作参考','B   /   本轮结构响应','E   /   受限材质推断，完整三维重渲染'])}[title]
+    'neural':(['nested','loose','locked'],['B3   /   三维几何引导','C   /   外观重绘，较弱几何约束','D   /   同一几何，加强轮廓约束']),
+    'physical':(['seam','nested','relit'],['S   /   上一轮镜头，仅作参考','B3   /   本轮结构响应','E   /   受限材质推断，完整三维重渲染'])}[title]
     pair(title,names,labels)
     report={n:slow(n)for n in [*(names if title=='geometry' else names[1:] if title=='neural' else names[-1:]),title]}
     (E/f'{title}-audit.json').write_text(json.dumps(report,indent=1)+'\n')
