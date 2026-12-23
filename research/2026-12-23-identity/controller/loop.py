@@ -225,9 +225,12 @@ def revise_policy(policy, record):
     if proxy_retire:
         rules = []
         for r in policy["rules"]:
+            if r.get("id") == f"visual-fidelity-v{v}":
+                continue
             if r.get("trigger") in geom_fail:
                 r = dict(r)
-                r["proposal"] = ("v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. " + r.get("proposal", ""))
+                if not str(r.get("proposal", "")).startswith("v5 retire-LSRA guidance"):
+                    r["proposal"] = ("v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. " + r.get("proposal", ""))
             rules.append(r)
         rules.append({"id": f"visual-fidelity-v{v}", "added_version": v, "trigger": geom_fail[0], "priority": 30,
                       "proposal": ("evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review.")})

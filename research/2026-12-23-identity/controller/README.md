@@ -19,7 +19,7 @@
 | `state.json` | 当前记录：g001、g002、bare（及随后 g003），绑定 sha/评审/门禁/探针 |
 | `reviews/agent-*.json` | 代理逐种子目检记录（`role: agent`，非人工验收）；绑定三片视频 sha |
 | `evidence/obs-*.json` | 给 `record` 的观察记录，只引用真实证据文件 |
-| `tests/test_controller.py` | 18 个反例/绑定测试（见下） |
+| `tests/test_controller.py` | 20 个反例/绑定测试（见下） |
 
 复跑测量（在仓库根目录，Python 用 `.runtime/splats/env/bin/python`）：
 
@@ -64,6 +64,12 @@ python3 -m unittest discover -s research/2026-12-23-identity/controller/tests -v
 ## policy v5：高增益重影的证据驱动退役（g004 之后）
 
 - 触发签名：`kind=mechanism`；三粒实测 `gain_vs_bare_px` 均 ≥ `PROXY_GAIN_RETIRE_PX=5.0`（g004=7.676/9.043/9.695）；同时至少 2 个审片几何/实例门失败。`revise_policy` 自动升到 **v5** 并追加 `visual-fidelity-v5`（priority 30），把高增益当“代理奖励被攻破”的证据而非进展：**退役 reference-latent pull（LSRA），不重复不微调**；回到 g003 LRAG 父本改其他控制机制；在把所有旧规则的建议前加 `v5 retire-LSRA guidance` 警示。
-- 反例：g003 的 gain 1.539/1.554/1.708 <5.0，不触发 v5；g004 即使 `beats_zero_update_ablation=true` 且 `no_unsourced_glow=true`（橙光峰值 14/45/39 <120），四道审片门全 false，verdict 仍 `REJECTED`。`test_proxy_gain_cannot_hide_review_veto`、`test_high_gain_ghosting_revises_policy_and_next_hypothesis`、`test_g004_proxy_gain_cannot_hide_review_veto` 等 18 项测试全 OK。
+- 反例：g003 的 gain 1.539/1.554/1.708 <5.0，不触发 v5；g004 即使 `beats_zero_update_ablation=true` 且 `no_unsourced_glow=true`（橙光峰值 14/45/39 <120），四道审片门全 false，verdict 仍 `REJECTED`。`test_proxy_gain_cannot_hide_review_veto`、`test_high_gain_ghosting_revises_policy_and_next_hypothesis`、`test_g004_proxy_gain_cannot_hide_review_veto` 等 20 项测试全 OK（含 `test_receipts_and_published_evidence_have_no_internal_absolute_paths`、`test_sanitize_redacts_receipt_but_keeps_short_summary`）。
 - `record` 之后 `state.json last_round=g004`；`next.actions` 首项 `visual-fidelity-v5`，其余 `vault_handwheel_unique` / `flip_direction_and_roof_chassis_visibility_correct` / `timing_within_tolerance` 都带退役警示。下一轮 g005 按此执行（g005 源码见 `../g005/`，结果见其 README）。
 - 评审门、帧数、对照基线、最小增益阈值（1.0 px）均**未放宽**；新增的 5.0 px 只是“研究策略何时退役被攻破机制”的触发阈值，不是验收标准。
+
+
+## 每轮自动脱敏（固化，不只手工一次）
+
+- `controller/sanitize.py`：从 `*/outputs/*.receipt.txt` 提取 job id/model/reported_status/progress/size/seconds，重写成 4 行短摘要，删除内部 `/mnt/...` 路径、URL 与主机信息；幂等，可重复运行；末尾扫描所有回执、probe JSON、review JSON 和 obs JSON，若残留 `/Users/`、`/mnt/`、`sfs_turbo` 则非零退出。
+- `.runtime/g47/fetch.sh` 在每轮下载完自动调用 `controller/sanitize.py`，所以 g004 之后的 g005 及以后每轮都自动脱敏；controller 测试也检查所有已发布回执/探针/评审/obs 不含这些内部前缀。探针 `reference.path` 为相对 `.runtime/g47/stage/clips/identity.mp4`；probe 文件本身哈希变化会由 obs 重新绑定后再 record。

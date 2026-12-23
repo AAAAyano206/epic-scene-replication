@@ -142,6 +142,22 @@ class T(unittest.TestCase):
             self.assertNotIn("/Users/", t, str(f)); self.assertNotIn("/mnt/", t, str(f))
             self.assertFalse(Path(json.loads(t)["reference"]["path"]).is_absolute())
 
+    def test_receipts_and_published_evidence_have_no_internal_absolute_paths(self):
+        roots = list(Path(L.ROOT).glob("research/2026-12-23-identity/*/outputs/*.receipt.txt"))
+        self.assertGreaterEqual(len(roots), 12)
+        files = roots + list((HERE / "evidence").glob("probe-*.json")) + list((HERE / "reviews").glob("*.json")) + list((HERE / "evidence").glob("obs-*.json"))
+        for f in files:
+            t = f.read_text(errors="replace")
+            for bad in ("/Users/", "/mnt/", "sfs_turbo"):
+                self.assertNotIn(bad, t, str(f))
+
+    def test_sanitize_redacts_receipt_but_keeps_short_summary(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("san", HERE / "sanitize.py"); san = importlib.util.module_from_spec(spec); spec.loader.exec_module(san)
+        out = san.redact('Video job: abc-123\nTraceback: File "/mnt/sfs_turbo/export/secret/client.py", RuntimeError: {"status": "failed", "model": "MiniMaxAI/MiniMax-H3", "progress": 99, "size": "1344x768", "seconds": "4.45", "url": "https://secret"}\n')
+        self.assertIn("Video job: abc-123", out); self.assertIn("reported_status=failed", out); self.assertIn("model=MiniMaxAI/MiniMax-H3", out)
+        self.assertNotIn("/mnt/", out); self.assertNotIn("https://", out); self.assertNotIn("secret", out)
+
     def test_g003_measured_gain_does_not_hide_review_veto(self):
         rec = L.adjudicate(load_obs("g003"), self.policy)
         self.assertEqual(rec["verdict"], "REJECTED")
@@ -163,6 +179,10 @@ class T(unittest.TestCase):
         obs = load_obs("g004")
         st = {"last_round": "g004", "rounds": {"g004": L.adjudicate(obs, self.policy)}}
         pol = json.loads(json.dumps(self.policy))
+        # isolate a pre-g004 (v4) policy: drop v5 log/rule so the test also runs after g004 was recorded
+        pol["version"] = 4
+        pol["rules"] = [r for r in pol["rules"] if r.get("id") != "visual-fidelity-v5"]
+        pol["revision_log"] = [r for r in pol["revision_log"] if r.get("version", 0) < 5]
         self.assertTrue(L.revise_policy(pol, st["rounds"]["g004"]))
         self.assertEqual(pol["version"], 5)
         na = L.next_action(st, pol)
@@ -172,7 +192,10 @@ class T(unittest.TestCase):
         # idempotent: same round/appended revision does not re-bump
         self.assertFalse(L.revise_policy(pol, st["rounds"]["g004"]))
         # counterexample: g003 small gain (1.5 px) must NOT trigger the high-gain retire rule
-        pol3 = json.loads(json.dumps(self.policy)); st3 = {"rounds": {"g003": L.adjudicate(load_obs("g003"), pol3)}}
+        pol3 = json.loads(json.dumps(self.policy)); pol3["version"] = 4
+        pol3["rules"] = [r for r in pol3["rules"] if r.get("id") != "visual-fidelity-v5"]
+        pol3["revision_log"] = [r for r in pol3["revision_log"] if r.get("version", 0) < 5]
+        st3 = {"rounds": {"g003": L.adjudicate(load_obs("g003"), pol3)}}
         self.assertFalse(L.revise_policy(pol3, st3["rounds"]["g003"]))
         self.assertFalse(any(r.get("id") == "visual-fidelity-v5" for r in pol3["rules"]))
 
