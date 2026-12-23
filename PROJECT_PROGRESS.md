@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G19 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [深度四格对照](research/2026-12-23-forge/outputs/world-grid.mp4)　修正 Cosmos 输入后锁盘恢复。增强深度提高轮廓分却给警车添了假线条，四秒未过。
+**Forge G20 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [学习控制对照](research/2026-12-23-forge/outputs/learned-screen.mp4)　三组 H3 的翻滚轮廓更接近物理底片。落顶未过复验，第 50 帧有离地火星，未扩片。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

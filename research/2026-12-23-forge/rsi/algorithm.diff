@@ -1,0 +1,39 @@
+--- original/constraint.py
++++ candidate/constraint.py
+@@ -45,11 +45,11 @@
+  h//=2;w//=2
+  assert len(rows)==t*h*w
+  # Only the full geometry render is used here.
+- route=3
++ route=4
+  bank=HOME/'clips'/spec['map']
+  guides=np.load(bank,allow_pickle=False)
+  maps=[]
+- for j,k in enumerate(('identity','contact','damage')):
++ for j,k in enumerate(('identity','contact','damage','impulse')):
+   raw=guides[k]
+   assert raw.shape==(107,256,448)
+   active=j<route
+@@ -75,7 +75,7 @@
+  # H3 predicts a residual velocity. Anchor the estimated clean video in separate bands.
+  raw=ref-(target.float()+s*velocity.float())
+  smooth=F.avg_pool2d(raw.view(t,h,w,-1).permute(0,3,1,2),3,1,1,count_include_pad=False).permute(0,2,3,1).reshape_as(raw)
+- ident,touch,history=[z.to(target.device) for z in maps]
++ ident,touch,history,impulse=[z.to(target.device) for z in maps]
+  # A broad early prior, then a spatially varying geometry constraint.
+  # The photographed road is held steady. The image model can relight body
+  # interiors while silhouette, contact cells and the damaged panel stay bound.
+@@ -86,6 +86,13 @@
+  baseline=raw*(1.-ident)*(.89*stage)
+  interior=(raw-.62*smooth)*ident*(.18+.53*weight)*stage
+  lock=(.28+.72*weight)*stage*geom
++ pulse=impulse.clamp(0.,1.).pow(0.75)
++ prior=torch.cat([torch.zeros_like(pulse[:h*w]),pulse[:-h*w]],0)
++ energy=raw.square().mean(1,keepdim=True).sqrt().clamp(max=1.)
++ event=(pulse+0.0*prior*(1.-pulse))*(1.-0.3+0.3*energy)
++ boost=(0.850000*event*stage).clamp(0.,1.)
++ lock=lock+(1.-lock)*boost
++ emit(log,event='pressure',step=step,mean=float(boost.mean()),peak=float(boost.max()))
+  correction=(baseline+interior)*(1.-lock)+(raw-.13*smooth)*lock
+  velocity.add_((correction/max(s,1e-6)).to(velocity.dtype))
+  emit(log,event='guide',step=step,sigma=s,scale=weight,schedule=stage,lock_mean=float(lock.mean()),correction_rms=float(correction.square().mean().sqrt()))
