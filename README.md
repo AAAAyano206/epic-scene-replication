@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G41 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [联合条件四屏](research/2026-12-23-forge/g41-bridge/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g41-bridge/outputs/paired-0-slow.mp4)　同种子六条均未通过。接触外亮点减少，新底盘未能清楚保留，翻滚误差增加。
+**Forge G39 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型与街景首帧](research/2026-12-23-forge/g39-causal/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g39-causal/outputs/compare-slow.mp4)　四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

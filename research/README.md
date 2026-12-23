@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G41 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [联合条件四屏](2026-12-23-forge/g41-bridge/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g41-bridge/outputs/paired-0-slow.mp4)　同种子六条均未通过。接触外亮点减少，新底盘未能清楚保留，翻滚误差增加。
+**Forge G39 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型与街景首帧](2026-12-23-forge/g39-causal/outputs/compare.mp4) · [慢放](2026-12-23-forge/g39-causal/outputs/compare-slow.mp4)　四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

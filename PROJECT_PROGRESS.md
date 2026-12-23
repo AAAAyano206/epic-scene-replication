@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G41 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [联合条件四屏](research/2026-12-23-forge/g41-bridge/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g41-bridge/outputs/paired-0-slow.mp4)　同种子六条均未通过。接触外亮点减少，新底盘未能清楚保留，翻滚误差增加。
+**Forge G39 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型与街景首帧](research/2026-12-23-forge/g39-causal/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g39-causal/outputs/compare-slow.mp4)　四组干预均在第 50 帧之前产生差异，首帧版另有街景冻结和身份漂移。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

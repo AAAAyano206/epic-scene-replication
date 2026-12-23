@@ -1,0 +1,19 @@
+{
+  "source": "../g30-local/inputs",
+  "base_sha256": "5d5f49a42271d78de933d3636686f9843911f63819dc07244a63eda4dd183044",
+  "collision_sha256": "c096b431d112dc27aec333ed35e31cea117d6d6ed4992fe0ba3eba0ef923ff45",
+  "width": 832,
+  "height": 480,
+  "fps": 30,
+  "frames": 129,
+  "seconds": 4.3,
+  "first_control_difference": 50,
+  "different_control_frames": 69,
+  "different_control_pixels": 36757,
+  "model": "nvidia/Cosmos3-Nano-Sim-Transfer",
+  "checkpoint": "causal_8b_sf_dmd_transfer_4modality_480p_ga_v2_midtrain_causal_control_with_rgb_history_text_dropout_0@iter_000001750",
+  "trained_latent_chunk": 4,
+  "temporal_compression": 4,
+  "experimental_blocks": [1, 2],
+  "seeds": [9653901, 9653902]
+}
