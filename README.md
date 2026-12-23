@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Coast · 翻车后继续向前滑行
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-coast/outputs/glide.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-coast/outputs/comparison-slow.mp4) · [制作与验收](research/2026-12-23-coast/README.md)
+
+同一个四秒镜头重新生成。最后半秒车尾相对路面的位移中位数从每帧 1.57 增至 9.99 像素，尾帧仍有前滑。车顶压溃和旧伤保持未过验收，暂不扩片。
+
 ## 四秒碰撞返工 · 让旧伤和车顶分别进入去噪预测
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/retake/outputs/coupled.mp4) · [碰撞放大](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-22-stanchion/retake/outputs/detail-slow.mp4) · [制作与验收](research/2026-12-22-stanchion/retake/README.md)
