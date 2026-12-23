@@ -1,0 +1,762 @@
+{
+  "schema": "g48-policy/1",
+  "version": 4,
+  "policy_id": "prs-tr-v4-zero-guidance-attribution-control-v4",
+  "decision": "switch_mechanism",
+  "mechanism": {
+    "family": "control_ablation",
+    "name": "PRS-TR-v4-zero-guidance-attribution-control",
+    "mode": "prs-tr-zero",
+    "algorithm": "H-PRS-TR-v4 zero-guidance attribution control: same encoder-v2 & PRS-TR constraint plumbing, gradient weight 0, 3 seeds 9653171/72/73; falsification/control only, NOT a fix candidate.",
+    "status": "pending_validation",
+    "description": "同族梯度引导清掉了离流形伪影却保留单手轮/落顶时序/橙光失败→停止盲调同族参数；由控制器生成并绑定p3-tr证据的零梯度对照轮，用同一弱留出encoder-v2与相同种子，检验残余失败是否仅是模型/encoder先验。若零引导同样失败，则不能把问题归给PRS-TR，下一步应转向显式几何/外观条件或更强holdout encoder，而非继续调PRS-TR。"
+  },
+  "hypothesis": {
+    "id": "H-PRS-TR-v4-zero-attribution",
+    "status": "pending_validation",
+    "claimed_success": false,
+    "mechanism_family": "control_ablation",
+    "mechanism_name": "PRS-TR-v4-zero-guidance-attribution-control",
+    "mode": "prs-tr-zero",
+    "claims": "待验证反事实对照(非修复候选、未声称改善)：PRS-TR三片仅有离流形伪影改善，单手轮/落顶时序仍FAIL；零引导对照若重现相同失败，则残余动作失败属H3+encoder-v2先验，PRS-TR族不再调参；若零引导显著更差，则PRS-TR对结构仍有可量化作用但不足过门。",
+    "preconditions": [
+      "prs-tr-zero 模式已在B worker/constraint.py中实现并通过CPU冒烟(applied? 梯度权重0；同encoder-v2、同约束管线)",
+      "same seeds 9653171/9653172/9653173, prompt/clips/camera/trim不变；不改变冻结工具tools/evaluate.py与四项字段阈值",
+      "zero臂结果与已完成的manual shuffle对照(s1=p3-tr-shuf; s2/s3=p3-tr-shuf-bc, role=manual policy=null)分开记录，不追认其为策略发起"
+    ],
+    "addresses_failure_keys": [
+      "single_handwheel",
+      "roof_contact_timing",
+      "late_orange_candidate"
+    ],
+    "ablation_required": [
+      {
+        "id": "zero",
+        "mode": "prs-tr-zero",
+        "same_seeds": true,
+        "must_be_recorded": true,
+        "description": "零梯度prs-tr-zero三片，本轮主对照；由policy-v4 next_round_spec生成。"
+      },
+      {
+        "id": "shuffle",
+        "mode": "prs-tr-shuffle",
+        "same_seeds": true,
+        "must_be_recorded": true,
+        "description": "时间打乱的TR梯度对照；P3已有s1(p3-tr-shuf)与s2/s3(p3-tr-shuf-bc)，均为手动规划的对照轮，不能改标签为policy自主发起。"
+      }
+    ],
+    "fixed_gates": [
+      "逐种子门禁：对每个预注册 seed 单独判定；任意一个 seed 的任一硬门失败即整轮 FAIL，不得用平均分/总分掩盖单个种子退步。",
+      "只有全部 seed 都 PASS 才允许 round_pass=true；round_pass 只能由 collect 依据实测证据计算，不接受命令行参数或外部布尔值/字符串直接晋级。",
+      "评审四字段(single_vehicle_single_vault, single_handwheel, roll_direction_matches_geometry, roof_contact_timing)只接受显式字符串 'pass'/'fail'/'unknown'；缺字段、'true'/'false'/'0'/'1' 等字符串布尔值或其它取值一律不算 pass。",
+      "任一评审字段 fail 或出现晚段饱和橙光候选(late_orange_candidate)或解码不完整/视频缺失 → 该 seed FAIL；评审缺失、字段 unknown、置信度低/未知或评审者类型未知 → ABSTAIN/NEEDS_AGENT_REVIEW，不得 PASS。",
+      "证据必须绑定视频 sha256、seed、评审文件 sha256 与单条评审记录 sha256、reviewer_type、round 规格 sha256、代码 sha256；review-check 重算任一不符即绑定失败。",
+      "评审者类型如实记录(human/agent/model/unknown)；控制器不生成、不补写评审内容，不把代理目检冒充人类评审；没有可核对的评审就停在 NEEDS_AGENT_REVIEW。",
+      "验收标准冻结为 tools/evaluate.py 的 FROZEN(g48-eval-1)；策略只能收紧、不得修改或绕过其阈值、字段与判定逻辑。",
+      "ABSTAIN/未知证据不触发机制切换，只记录 needs_more_evidence；规则表无命中时记录 unresolved 并建议代理人工决定，不假装自动化成功。",
+      "基于失败证据改写策略时，新假设必须引用本轮实际失败键(addresses_failure_keys)，附带同种子 zero/shuffle 消融对照与固定门禁列表；假设状态只能是待验证(pending_validation)，不得写成已成功。"
+    ],
+    "from_round": "p3-tr",
+    "evidence_sha256": "b36d08a76a08fa1211f993001c06a9cd3f310389881a375f4e316d9d8af7e7e0"
+  },
+  "lineage": {
+    "version": 4,
+    "parent_version": 3,
+    "parent_policy_sha256": "8eeafb00f04a33237e500b1d51523cb48ff962fa94573faa60d413df596dbc38",
+    "parent_policy_file": "controller/policy-v3.json",
+    "evidence_sha256": "b36d08a76a08fa1211f993001c06a9cd3f310389881a375f4e316d9d8af7e7e0",
+    "evidence_file": "evidence/round-p3-tr.json",
+    "round": "p3-tr",
+    "rule_id": "prs-tr-cleaned-offmanifold-not-kinematics",
+    "rule_source": "controller/rule_packs/p3-tr-handwheel-timing-persist.json"
+  },
+  "rule_trace": {
+    "rule_id": "prs-tr-cleaned-offmanifold-not-kinematics",
+    "rule_description": "真实 p3-tr：PRS-TR-v2 三片经独立目检与机器评估：黄绿块/点阵/重影显著减弱，single_vehicle_single_vault 与 roll_direction_matches_geometry 不再失败；但三片仍双手轮(单只手轮FAIL)、倒扣时点偏晚(参考G44 F12震/F24侧翻/F36倒扣；p3-tr约F60-80才倒扣)，s2/s3仍有晚段橙光候选；encoder留出仍弱。说明同族 latent 梯度已清掉离流形伪影却无法修正旧动作，不支持继续盲调PRS-TR步长/权重。策略切换为反事实归因对照 H-PRS-TR-v4：同encoder v2与管线、梯度权重0(prs-tr-zero)三种子；判断残余失败来自基础模型/弱encoder先验还是PRS梯度；非修复候选，不声称成功。",
+    "matched_conditions": [
+      {
+        "fact": "any_fail",
+        "op": "eq",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "fact": "mechanism.family",
+        "op": "eq",
+        "expected": "reverse_energy_gradient",
+        "actual": "reverse_energy_gradient",
+        "ok": true
+      },
+      {
+        "fact": "failure_keys",
+        "op": "contains_all",
+        "expected": [
+          "single_handwheel",
+          "roof_contact_timing"
+        ],
+        "actual": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "ok": true
+      },
+      {
+        "fact": "failure_keys",
+        "op": "not_contains_any",
+        "expected": [
+          "single_vehicle_single_vault",
+          "roll_direction_matches_geometry"
+        ],
+        "actual": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "ok": true
+      },
+      {
+        "fact": "failure_keys",
+        "op": "subset_of",
+        "expected": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "actual": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "ok": true
+      },
+      {
+        "fact": "diagnostics.encoder.holdout_weak",
+        "op": "eq",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "fact": "addresses_failure_keys(derived)",
+        "op": "intersection_with_match_keys",
+        "expected": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "actual": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "ok": true
+      }
+    ],
+    "facts_snapshot": {
+      "round": "p3-tr",
+      "mode": "prs-tr",
+      "mechanism": {
+        "family": "reverse_energy_gradient",
+        "name": "PRS-TR-on-manifold-gated",
+        "mode": "prs"
+      },
+      "any_fail": true,
+      "any_abstain": false,
+      "all_pass": false,
+      "round_verdict": "FAIL",
+      "failure_keys": [
+        "single_handwheel",
+        "roof_contact_timing",
+        "late_orange_candidate"
+      ],
+      "failure_keys_count": 3,
+      "unknown_keys": [],
+      "unknown_seed_count": 0,
+      "failed_seed_count": 3,
+      "pass_seed_count": 0,
+      "seed_count": 3,
+      "diagnostics": {
+        "temporal_mapping": {
+          "nonuniform": true,
+          "trailing_collapse": true,
+          "frame0_covers_cells_0_to_4": true,
+          "probe_count": 8,
+          "latent_cells": 32,
+          "source": "evidence/pulse-mapping.json",
+          "source_sha256": "76236bd316031e32757148f59d2049c40922551718ed0bd96fc5f8905bc42023"
+        },
+        "adapter": {
+          "holdout_v_cos_min": 0.4341,
+          "holdout_v_cos_max": 0.5818,
+          "holdout_x0_rmse_max": 1.28262,
+          "train_v_cos_max": 0.6235,
+          "holdout_weak": true,
+          "threshold_note": "holdout_weak = holdout v_cos_max < 0.70 或 holdout x0_rmse_max > 1.0（路由规则的诊断阈值，不是验收阈值）",
+          "source": "h3/adapter.json",
+          "source_sha256": "36b93b7d218d8e2a575823712dea16794ee6f7be6baf437b470fb303ea404d24"
+        },
+        "encoder": {
+          "holdout_fg_owner_acc": 0.4953,
+          "holdout_iou_vault": 0.337,
+          "holdout_energy": 3.13623,
+          "train_owner_acc": 0.996,
+          "holdout_weak": true,
+          "threshold_note": "holdout_weak = holdout fg_owner_acc < 0.70 或 holdout iou_vault < 0.50（路由规则的诊断阈值，不是验收阈值）",
+          "source": "h3/encoder.json",
+          "source_sha256": "569d73830c7281e583f956936e4e9259a086f7456fc22dcce3b0b32fa0ac3fd4"
+        }
+      }
+    },
+    "per_seed_gate": {
+      "p3-tr-s1": "FAIL",
+      "p3-tr-s2": "FAIL",
+      "p3-tr-s3": "FAIL"
+    },
+    "addresses_failure_keys": [
+      "single_handwheel",
+      "roof_contact_timing",
+      "late_orange_candidate"
+    ],
+    "unaddressed_failure_keys": [],
+    "target_failure_keys": [
+      "single_handwheel",
+      "roof_contact_timing",
+      "late_orange_candidate"
+    ],
+    "not_failed_target_keys": [],
+    "change": "mechanism_category",
+    "fixed_gates_unchanged": true,
+    "rule_source": "controller/rule_packs/p3-tr-handwheel-timing-persist.json"
+  },
+  "fixed_gates": [
+    "逐种子门禁：对每个预注册 seed 单独判定；任意一个 seed 的任一硬门失败即整轮 FAIL，不得用平均分/总分掩盖单个种子退步。",
+    "只有全部 seed 都 PASS 才允许 round_pass=true；round_pass 只能由 collect 依据实测证据计算，不接受命令行参数或外部布尔值/字符串直接晋级。",
+    "评审四字段(single_vehicle_single_vault, single_handwheel, roll_direction_matches_geometry, roof_contact_timing)只接受显式字符串 'pass'/'fail'/'unknown'；缺字段、'true'/'false'/'0'/'1' 等字符串布尔值或其它取值一律不算 pass。",
+    "任一评审字段 fail 或出现晚段饱和橙光候选(late_orange_candidate)或解码不完整/视频缺失 → 该 seed FAIL；评审缺失、字段 unknown、置信度低/未知或评审者类型未知 → ABSTAIN/NEEDS_AGENT_REVIEW，不得 PASS。",
+    "证据必须绑定视频 sha256、seed、评审文件 sha256 与单条评审记录 sha256、reviewer_type、round 规格 sha256、代码 sha256；review-check 重算任一不符即绑定失败。",
+    "评审者类型如实记录(human/agent/model/unknown)；控制器不生成、不补写评审内容，不把代理目检冒充人类评审；没有可核对的评审就停在 NEEDS_AGENT_REVIEW。",
+    "验收标准冻结为 tools/evaluate.py 的 FROZEN(g48-eval-1)；策略只能收紧、不得修改或绕过其阈值、字段与判定逻辑。",
+    "ABSTAIN/未知证据不触发机制切换，只记录 needs_more_evidence；规则表无命中时记录 unresolved 并建议代理人工决定，不假装自动化成功。",
+    "基于失败证据改写策略时，新假设必须引用本轮实际失败键(addresses_failure_keys)，附带同种子 zero/shuffle 消融对照与固定门禁列表；假设状态只能是待验证(pending_validation)，不得写成已成功。"
+  ],
+  "rules": [
+    {
+      "id": "prs-kinematics-weak-encoder",
+      "description": "PRS 失败且仅运动学字段(翻滚方向/落顶时序) fail、encoder 留出弱 → 不换族，假设改为几何约束/置信度门控的 PRS 变体；仅待验证假设，无可提交 next_round_spec。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_any",
+            "value": [
+              "roll_direction_matches_geometry",
+              "roof_contact_timing"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "roll_direction_matches_geometry",
+              "roof_contact_timing"
+            ]
+          },
+          {
+            "fact": "diagnostics.encoder.holdout_weak",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "then": {
+        "decision": "targeted_hypothesis",
+        "match_keys": [
+          "roll_direction_matches_geometry",
+          "roof_contact_timing"
+        ],
+        "next_mechanism": {
+          "family": "reverse_energy_gradient",
+          "name": "PRS-geometry-gated",
+          "mode": "prs",
+          "algorithm": "PRS-v1 + confidence-gated explicit geometry energy (H-PRS-gated-geometry; NOT IMPLEMENTED)",
+          "description": "仍属逆向能量梯度族，但只允许按实测源帧→latent 响应表限定的高置信单元更新，并用显式可微几何能量（翻滚角/接触时刻）替换或正则化这些字段的学到的读出能量。代码尚未实现。",
+          "hypothesis_id": "H-PRS-gated-geometry",
+          "claims": "待验证假设（非成功结论）：PRS 下若单车辆/单金库与单只手轮已过、而翻滚方向/落顶时序仍 fail，且 encoder 留出前景弱（真实 c1 记录：holdout fg_owner_acc=0.4953、iou_vault=0.337、energy=3.136），则学到的读出能量在运动学字段上的梯度方向不可信。下一步假设：用实测源帧→latent 响应表限定注入单元，并用显式可微几何能量替换/正则化这些字段的学到的读出能量；先在留出集达到预注册阈值，再跑同种子 zero/shuffle 对照。当前 h3/constraint.py 未实现该变体，本 policy 不给出可提交的 next_round_spec。",
+          "preconditions": [
+            "h3/constraint.py 目前没有几何能量/置信度门控变体：先实现并通过离线留出检查，再由代理显式 plan 新 round（本 policy 的 next_round_spec=null，plan --from-policy 会拒绝自动排期）",
+            "不得修改 tools/evaluate.py 的冻结阈值/字段/判定；结构字段仍由独立评审给出显式 pass/fail/unknown",
+            "对照必须同种子 zero/shuffle；任何单种子的任一结构字段 fail 仍整轮 FAIL"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子、同权重、同提示词的零条件/零引导对照：把条件图或引导幅度置零（PRS 下等价于无引导/零注入）。stock h3/run48.sh 目前没有 prs-zero 模式，需要 G48_SUBMIT_CMD 包装器实现，或以同种子 bare 承载并在证据中显式标注 zero 对照。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子条件时间 shuffle 对照：constraint.py mode=shuffle 把 PRS 物理目标 latent 时间轴 roll 7 格，用于检验增益是否真的来自正确的源帧→latent 对齐。"
+            }
+          ],
+          "next_round_spec": null,
+          "rules_key": null
+        }
+      }
+    },
+    {
+      "id": "prs-kinematics-strong-encoder",
+      "description": "PRS 失败且仅运动学字段 fail、encoder 留出已达阈值 → 假设转为注入日程/步长η 的单变量阶梯；仅待验证假设。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_any",
+            "value": [
+              "roll_direction_matches_geometry",
+              "roof_contact_timing"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "roll_direction_matches_geometry",
+              "roof_contact_timing"
+            ]
+          },
+          {
+            "fact": "diagnostics.encoder.holdout_weak",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "then": {
+        "decision": "targeted_hypothesis",
+        "match_keys": [
+          "roll_direction_matches_geometry",
+          "roof_contact_timing"
+        ],
+        "next_mechanism": {
+          "family": "reverse_energy_gradient",
+          "name": "PRS-schedule-ladder",
+          "mode": "prs",
+          "algorithm": "PRS-v1 + single-variable η/β & late-step gating ladder (H-PRS-schedule-ladder; NOT IMPLEMENTED)",
+          "description": "仍属逆向能量梯度族：encoder 留出被认为达标时，瓶颈改为梯度步长/注入日程。先离线核对留出集梯度方向与能量下降，再同种子做 η/β 与晚段注入步的单变量阶梯。代码尚未实现。",
+          "hypothesis_id": "H-PRS-schedule-ladder",
+          "claims": "待验证假设（非成功结论）：encoder 留出已达预注册阈值而翻滚方向/落顶时序仍失败时，瓶颈更可能在梯度步长/注入日程而非读出可靠性；下一步在同种子做 η（G48_ETA）/β 与晚段注入步的单变量阶梯，并先离线验证梯度方向余弦与 x0_rmse，再生成；不声称已成功。",
+          "preconditions": [
+            "先离线核对留出集梯度方向/能量下降与 x0_rmse 是否随 η 单调改善，阈值预注册",
+            "单变量阶梯：同种子、同权重、同提示词；zero/shuffle 对照同轮记录",
+            "当前 h3/constraint.py 没有该变体的专用开关，next_round_spec=null，需代理显式定义 round"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子、同权重、同提示词的零条件/零引导对照：把条件图或引导幅度置零（PRS 下等价于无引导/零注入）。stock h3/run48.sh 目前没有 prs-zero 模式，需要 G48_SUBMIT_CMD 包装器实现，或以同种子 bare 承载并在证据中显式标注 zero 对照。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子条件时间 shuffle 对照：constraint.py mode=shuffle 把 PRS 物理目标 latent 时间轴 roll 7 格，用于检验增益是否真的来自正确的源帧→latent 对齐。"
+            }
+          ],
+          "next_round_spec": null,
+          "rules_key": null
+        }
+      }
+    },
+    {
+      "id": "prs-identity-still-failing",
+      "description": "PRS 失败且仅单实例/单只手轮身份字段 fail → 假设转为按 encoder 留出 owner/part 混淆重加权部件能量；仅待验证假设。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_any",
+            "value": [
+              "single_vehicle_single_vault",
+              "single_handwheel"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "single_vehicle_single_vault",
+              "single_handwheel"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "decision": "targeted_hypothesis",
+        "match_keys": [
+          "single_vehicle_single_vault",
+          "single_handwheel"
+        ],
+        "next_mechanism": {
+          "family": "reverse_energy_gradient",
+          "name": "PRS-identity-reweight",
+          "mode": "prs",
+          "algorithm": "PRS-v1 + owner/part confusion reweighting & high-confidence-only injection (H-PRS-identity-reweight; NOT IMPLEMENTED)",
+          "description": "仍属逆向能量梯度族：针对 owner/part 身份字段，按 encoder 留出混淆矩阵重加权金库/手轮部件能量，并只对高置信部件/单元注入。代码尚未实现。",
+          "hypothesis_id": "H-PRS-identity-reweight",
+          "claims": "待验证假设（非成功结论）：PRS 下若单车辆/单金库或单只手轮身份字段仍 fail，说明 owner/part 能量权重或 encoder 留出前景混淆是瓶颈（真实 c1 记录：holdout fg_owner_acc=0.4953、iou_vault=0.337）。下一步假设：按 encoder 留出 owner/part 混淆矩阵重加权金库/手轮部件能量，并只对高置信部件/单元注入，先留出达标再同种子验证；不声称已成功。",
+          "preconditions": [
+            "先量化 encoder 留出 owner/part 混淆，并把部件重加权写成可离线验证的能量项",
+            "当前 h3/constraint.py 没有该变体，next_round_spec=null，需代理显式定义 round",
+            "不得用结构字段的通过去掩盖橙光候选或其它种子的失败"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子、同权重、同提示词的零条件/零引导对照：把条件图或引导幅度置零（PRS 下等价于无引导/零注入）。stock h3/run48.sh 目前没有 prs-zero 模式，需要 G48_SUBMIT_CMD 包装器实现，或以同种子 bare 承载并在证据中显式标注 zero 对照。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子条件时间 shuffle 对照：constraint.py mode=shuffle 把 PRS 物理目标 latent 时间轴 roll 7 格，用于检验增益是否真的来自正确的源帧→latent 对齐。"
+            }
+          ],
+          "next_round_spec": null,
+          "rules_key": null
+        }
+      }
+    },
+    {
+      "id": "prs-orange-remains",
+      "description": "PRS 下四个结构字段全过、仅晚段橙光候选 fail → 整轮仍 FAIL；假设转为晚段高响应格门控，阈值保持不变；仅待验证假设。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_any",
+            "value": [
+              "late_orange_candidate"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "late_orange_candidate"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "decision": "targeted_hypothesis",
+        "match_keys": [
+          "late_orange_candidate"
+        ],
+        "next_mechanism": {
+          "family": "reverse_energy_gradient",
+          "name": "PRS-late-orange-gate",
+          "mode": "prs",
+          "algorithm": "PRS-v1 + late-response-cell gated injection, frozen orange threshold (H-PRS-late-orange-gate; NOT IMPLEMENTED)",
+          "description": "仍属逆向能量梯度族：把注入/能量读出限制在实测晚段高响应格，橙色阈值仍为冻结的 120px；只做同种子单变量 η 阶梯。代码尚未实现。",
+          "hypothesis_id": "H-PRS-late-orange-gate",
+          "claims": "待验证假设（非成功结论）：若四个结构字段已全过而只剩晚段饱和橙光候选（late_orange_candidate），整轮仍 FAIL（不得用结构通过掩盖机器门失败）。下一步假设：在冻结橙光阈值 120px 不变的前提下，把注入/能量读出限制在实测晚段高响应格并做同种子单变量 η 阶梯，合格线仍由 tools/evaluate.py 判定；不声称已成功。",
+          "preconditions": [
+            "tools/evaluate.py 的 orange_threshold_px=120、orange_frames=[70,95]、ROI 一律不改",
+            "当前 h3/constraint.py 没有晚段门控变体，next_round_spec=null，需代理显式定义 round"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子、同权重、同提示词的零条件/零引导对照：把条件图或引导幅度置零（PRS 下等价于无引导/零注入）。stock h3/run48.sh 目前没有 prs-zero 模式，需要 G48_SUBMIT_CMD 包装器实现，或以同种子 bare 承载并在证据中显式标注 zero 对照。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子条件时间 shuffle 对照：constraint.py mode=shuffle 把 PRS 物理目标 latent 时间轴 roll 7 格，用于检验增益是否真的来自正确的源帧→latent 对齐。"
+            }
+          ],
+          "next_round_spec": null,
+          "rules_key": null
+        }
+      }
+    },
+    {
+      "id": "prs-mixed-residual-off-manifold",
+      "evidence_from_round": "p2b",
+      "author": "research agent — written from real p2b three-seed evidence (review/p2b-review.json, evidence/round-p2b.json), not generated from acceptance score",
+      "description": "真实 p2b：PRS 已把 CPFA 的噪点崩塌换成可辨的摄影结构，但同一轮出现单实例/单只手轮 FAIL + 落顶时序 FAIL + 晚段橙光候选(0.1%阈值命中)+ 绿黄偏色/点阵纹理（非冻结字段，记录在 review），encoder 留出仍弱 → 固定 P2b 族规则只覆盖单项或纯时序，未命中。策略改为：撤回‘原样 PRS 继续’的期待，下一假设 H-PRS-TR-v3：PRS 信赖域 + 高置信行门控 + 伪影回滚（待实现/离线验证，不声称成功）。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_all",
+            "value": [
+              "single_vehicle_single_vault",
+              "single_handwheel",
+              "roof_contact_timing",
+              "late_orange_candidate"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "single_vehicle_single_vault",
+              "single_handwheel",
+              "roof_contact_timing",
+              "late_orange_candidate",
+              "roll_direction_matches_geometry"
+            ]
+          },
+          {
+            "fact": "diagnostics.encoder.holdout_weak",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "then": {
+        "decision": "targeted_hypothesis",
+        "match_keys": [
+          "single_vehicle_single_vault",
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "next_mechanism": {
+          "family": "reverse_energy_gradient",
+          "name": "PRS-TR-on-manifold-gated",
+          "mode": "prs",
+          "algorithm": "PRS-v2 hypothesis: trust-region bounded energy-descent on x0_hat + confidence-only row gate + artifact rollback (H-PRS-TR-v3; NOT IMPLEMENTED)",
+          "description": "保留 PRS 逆向能量梯度族，但不再每步全量下降：按 p2b 实测，梯度把 latent 推离流形（绿黄偏色、点阵纹理、橙光候选）且残余双手轮/落顶时序。下一假设：①按 encoder 留出置信度与时间一致性只对高置信行/格注入；②每步信赖域截断速度残差并回溯，若颜色/纹理伪影代理（饱和度失衡、网格 Laplacian 能量）或四项结构任一项恶化则拒绝该步并上报不确定；③先在离线留出达到预注册阈值再同种子验证。代码尚未实现，next_round_spec=null。",
+          "hypothesis_id": "H-PRS-TR-v3",
+          "claims": "待验证假设（非成功结论，未实现）：p2b 三片在合并非零引导下显示 PRS 保留了摄影结构但产生 off-manifold 伪影（绿黄/点阵/橙光）并仍有双手轮/落顶时序；可能是全量无约束的能量梯度步长 + encoder 留出弱所致。下一步只在留出达标的 encoder 上，对高置信行做信赖域限幅/伪影回滚的能量梯度，预期降低伪影与结构失败；未经同种子三片实跑前不声称任何改善。",
+          "preconditions": [
+            "先在离线留出验证 encoder 前景 owner/handwheel IOU；当前 B 用 encoder 留出 fg_owner_acc=0.4953（弱），A 机重训虽然 train 0.999 但 holdout fg_owner_acc≈0.46，两者均未达标，不能直接全置信注入",
+            "h3/constraint.py 增加 PRS-TR 变体（信赖域限幅、置信行门控、颜色/纹理/橙光代理回滚），先 CPU 冒烟与反例测试，再上传 B；本 policy 无 next_round_spec，plan --from-policy 会拒绝自动排期",
+            "下一轮必须同种子 9653171/9653172/9653173 做候选 + zero + shuffle 对照，任意单 seed 四字段 fail 或橙光候选即整轮 FAIL；不得改 tools/evaluate.py 冻结阈值/字段"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子/权重/提示词零引导或零幅度对照；若 stock run48 不支持 prs-zero，需以同种子 bare 承载并明确标注。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子条件时间错误对齐对照（现有 shuffle/roll 或等价的错误对齐注入），检验增益是否来自正确行/时间对应。"
+            }
+          ],
+          "next_round_spec": null
+        }
+      }
+    },
+    {
+      "id": "prs-tr-cleaned-offmanifold-not-kinematics",
+      "priority": 1,
+      "description": "真实 p3-tr：PRS-TR-v2 三片经独立目检与机器评估：黄绿块/点阵/重影显著减弱，single_vehicle_single_vault 与 roll_direction_matches_geometry 不再失败；但三片仍双手轮(单只手轮FAIL)、倒扣时点偏晚(参考G44 F12震/F24侧翻/F36倒扣；p3-tr约F60-80才倒扣)，s2/s3仍有晚段橙光候选；encoder留出仍弱。说明同族 latent 梯度已清掉离流形伪影却无法修正旧动作，不支持继续盲调PRS-TR步长/权重。策略切换为反事实归因对照 H-PRS-TR-v4：同encoder v2与管线、梯度权重0(prs-tr-zero)三种子；判断残余失败来自基础模型/弱encoder先验还是PRS梯度；非修复候选，不声称成功。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_all",
+            "value": [
+              "single_handwheel",
+              "roof_contact_timing"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "not_contains_any",
+            "value": [
+              "single_vehicle_single_vault",
+              "roll_direction_matches_geometry"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "single_handwheel",
+              "roof_contact_timing",
+              "late_orange_candidate"
+            ]
+          },
+          {
+            "fact": "diagnostics.encoder.holdout_weak",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "then": {
+        "decision": "switch_mechanism",
+        "match_keys": [
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "next_mechanism": {
+          "family": "control_ablation",
+          "name": "PRS-TR-v4-zero-guidance-attribution-control",
+          "mode": "prs-tr-zero",
+          "algorithm": "H-PRS-TR-v4 zero-guidance attribution control: same encoder-v2 & PRS-TR constraint plumbing, gradient weight 0, 3 seeds 9653171/72/73; falsification/control only, NOT a fix candidate.",
+          "description": "同族梯度引导清掉了离流形伪影却保留单手轮/落顶时序/橙光失败→停止盲调同族参数；由控制器生成并绑定p3-tr证据的零梯度对照轮，用同一弱留出encoder-v2与相同种子，检验残余失败是否仅是模型/encoder先验。若零引导同样失败，则不能把问题归给PRS-TR，下一步应转向显式几何/外观条件或更强holdout encoder，而非继续调PRS-TR。",
+          "hypothesis_id": "H-PRS-TR-v4-zero-attribution",
+          "claims": "待验证反事实对照(非修复候选、未声称改善)：PRS-TR三片仅有离流形伪影改善，单手轮/落顶时序仍FAIL；零引导对照若重现相同失败，则残余动作失败属H3+encoder-v2先验，PRS-TR族不再调参；若零引导显著更差，则PRS-TR对结构仍有可量化作用但不足过门。",
+          "preconditions": [
+            "prs-tr-zero 模式已在B worker/constraint.py中实现并通过CPU冒烟(applied? 梯度权重0；同encoder-v2、同约束管线)",
+            "same seeds 9653171/9653172/9653173, prompt/clips/camera/trim不变；不改变冻结工具tools/evaluate.py与四项字段阈值",
+            "zero臂结果与已完成的manual shuffle对照(s1=p3-tr-shuf; s2/s3=p3-tr-shuf-bc, role=manual policy=null)分开记录，不追认其为策略发起"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-tr-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "零梯度prs-tr-zero三片，本轮主对照；由policy-v4 next_round_spec生成。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "prs-tr-shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "时间打乱的TR梯度对照；P3已有s1(p3-tr-shuf)与s2/s3(p3-tr-shuf-bc)，均为手动规划的对照轮，不能改标签为policy自主发起。"
+            }
+          ],
+          "next_round_spec": {
+            "mode": "prs-tr-zero",
+            "seeds": [
+              9653171,
+              9653172,
+              9653173
+            ],
+            "arms": [
+              {
+                "role": "zero",
+                "round_suffix": "",
+                "mode": "prs-tr-zero"
+              }
+            ],
+            "notes": "由 policy-v4 的 next_round_spec 生成：H-PRS-TR-v4 零引导归因对照，不是修复候选；同种子9653171/9653172/9653173；评估仍用冻结四项+橙光阈值。"
+          }
+        },
+        "next_policy": null
+      }
+    }
+  ],
+  "rule_library": {},
+  "next_round_spec": {
+    "mode": "prs-tr-zero",
+    "seeds": [
+      9653171,
+      9653172,
+      9653173
+    ],
+    "arms": [
+      {
+        "role": "zero",
+        "round_suffix": "",
+        "mode": "prs-tr-zero"
+      }
+    ],
+    "notes": "由 policy-v4 的 next_round_spec 生成：H-PRS-TR-v4 零引导归因对照，不是修复候选；同种子9653171/9653172/9653173；评估仍用冻结四项+橙光阈值。",
+    "same_seeds_as_round": "p3-tr",
+    "diagnostics": {
+      "pulse_mapping": "evidence/pulse-mapping.json",
+      "adapter_meta": "h3/adapter.json",
+      "encoder_meta": "h3/encoder.json"
+    },
+    "hypothesis_id": "H-PRS-TR-v4-zero-attribution",
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ]
+  }
+}

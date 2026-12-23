@@ -1,0 +1,114 @@
+{
+ "schema": "g48.rule-pack.v1",
+ "pack_id": "p3-tr-handwheel-timing-persist",
+ "source_round": "p3-tr",
+ "source_evidence_sha256": "b36d08a76a08fa1211f993001c06a9cd3f310389881a375f4e316d9d8af7e7e0",
+ "created": "2026-12-24T01:41+08:00",
+ "author": "research agent (lead), written from p3-tr real rounds & agent review; applied mechanically by controller/loop.py revise",
+ "rules": [
+  {
+   "id": "prs-tr-cleaned-offmanifold-not-kinematics",
+   "priority": 1,
+   "description": "真实 p3-tr：PRS-TR-v2 三片经独立目检与机器评估：黄绿块/点阵/重影显著减弱，single_vehicle_single_vault 与 roll_direction_matches_geometry 不再失败；但三片仍双手轮(单只手轮FAIL)、倒扣时点偏晚(参考G44 F12震/F24侧翻/F36倒扣；p3-tr约F60-80才倒扣)，s2/s3仍有晚段橙光候选；encoder留出仍弱。说明同族 latent 梯度已清掉离流形伪影却无法修正旧动作，不支持继续盲调PRS-TR步长/权重。策略切换为反事实归因对照 H-PRS-TR-v4：同encoder v2与管线、梯度权重0(prs-tr-zero)三种子；判断残余失败来自基础模型/弱encoder先验还是PRS梯度；非修复候选，不声称成功。",
+   "when": {
+    "all": [
+     {
+      "fact": "any_fail",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "fact": "mechanism.family",
+      "op": "eq",
+      "value": "reverse_energy_gradient"
+     },
+     {
+      "fact": "failure_keys",
+      "op": "contains_all",
+      "value": [
+       "single_handwheel",
+       "roof_contact_timing"
+      ]
+     },
+     {
+      "fact": "failure_keys",
+      "op": "not_contains_any",
+      "value": [
+       "single_vehicle_single_vault",
+       "roll_direction_matches_geometry"
+      ]
+     },
+     {
+      "fact": "failure_keys",
+      "op": "subset_of",
+      "value": [
+       "single_handwheel",
+       "roof_contact_timing",
+       "late_orange_candidate"
+      ]
+     },
+     {
+      "fact": "diagnostics.encoder.holdout_weak",
+      "op": "eq",
+      "value": true
+     }
+    ]
+   },
+   "then": {
+    "decision": "switch_mechanism",
+    "match_keys": [
+     "single_handwheel",
+     "roof_contact_timing",
+     "late_orange_candidate"
+    ],
+    "next_mechanism": {
+     "family": "control_ablation",
+     "name": "PRS-TR-v4-zero-guidance-attribution-control",
+     "mode": "prs-tr-zero",
+     "algorithm": "H-PRS-TR-v4 zero-guidance attribution control: same encoder-v2 & PRS-TR constraint plumbing, gradient weight 0, 3 seeds 9653171/72/73; falsification/control only, NOT a fix candidate.",
+     "description": "同族梯度引导清掉了离流形伪影却保留单手轮/落顶时序/橙光失败→停止盲调同族参数；由控制器生成并绑定p3-tr证据的零梯度对照轮，用同一弱留出encoder-v2与相同种子，检验残余失败是否仅是模型/encoder先验。若零引导同样失败，则不能把问题归给PRS-TR，下一步应转向显式几何/外观条件或更强holdout encoder，而非继续调PRS-TR。",
+     "hypothesis_id": "H-PRS-TR-v4-zero-attribution",
+     "claims": "待验证反事实对照(非修复候选、未声称改善)：PRS-TR三片仅有离流形伪影改善，单手轮/落顶时序仍FAIL；零引导对照若重现相同失败，则残余动作失败属H3+encoder-v2先验，PRS-TR族不再调参；若零引导显著更差，则PRS-TR对结构仍有可量化作用但不足过门。",
+     "preconditions": [
+      "prs-tr-zero 模式已在B worker/constraint.py中实现并通过CPU冒烟(applied? 梯度权重0；同encoder-v2、同约束管线)",
+      "same seeds 9653171/9653172/9653173, prompt/clips/camera/trim不变；不改变冻结工具tools/evaluate.py与四项字段阈值",
+      "zero臂结果与已完成的manual shuffle对照(s1=p3-tr-shuf; s2/s3=p3-tr-shuf-bc, role=manual policy=null)分开记录，不追认其为策略发起"
+     ],
+     "ablation_required": [
+      {
+       "id": "zero",
+       "mode": "prs-tr-zero",
+       "same_seeds": true,
+       "must_be_recorded": true,
+       "description": "零梯度prs-tr-zero三片，本轮主对照；由policy-v4 next_round_spec生成。"
+      },
+      {
+       "id": "shuffle",
+       "mode": "prs-tr-shuffle",
+       "same_seeds": true,
+       "must_be_recorded": true,
+       "description": "时间打乱的TR梯度对照；P3已有s1(p3-tr-shuf)与s2/s3(p3-tr-shuf-bc)，均为手动规划的对照轮，不能改标签为policy自主发起。"
+      }
+     ],
+     "next_round_spec": {
+      "mode": "prs-tr-zero",
+      "seeds": [
+       9653171,
+       9653172,
+       9653173
+      ],
+      "arms": [
+       {
+        "role": "zero",
+        "round_suffix": "",
+        "mode": "prs-tr-zero"
+       }
+      ],
+      "notes": "由 policy-v4 的 next_round_spec 生成：H-PRS-TR-v4 零引导归因对照，不是修复候选；同种子9653171/9653172/9653173；评估仍用冻结四项+橙光阈值。"
+     }
+    },
+    "next_policy": null
+   }
+  }
+ ]
+}

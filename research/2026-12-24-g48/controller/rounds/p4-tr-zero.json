@@ -1,0 +1,36 @@
+{
+  "schema": "g48-round/1",
+  "round": "p4-tr-zero",
+  "mode": "prs-tr-zero",
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "names": [
+    "p4-tr-zero-s1",
+    "p4-tr-zero-s2",
+    "p4-tr-zero-s3"
+  ],
+  "planned_spec": {
+    "policy": "controller/policy-v4.json",
+    "policy_sha256": "f6c967e95c7cba0d0dfe6b6f26d8edc11a3cf908f250982eb4de14734c23d90e",
+    "role": "zero",
+    "control_of": null,
+    "ablation_group": {
+      "candidate": null,
+      "arms": {
+        "zero": "p4-tr-zero"
+      }
+    },
+    "take_template": "takes/{name}.mp4",
+    "review_template": "review/{round}-review.json",
+    "diagnostics": {
+      "pulse_mapping": "evidence/pulse-mapping.json",
+      "adapter_meta": "h3/adapter.json",
+      "encoder_meta": "h3/encoder.json"
+    },
+    "planned_by": "controller/loop.py",
+    "notes": "由 controller/policy-v4.json 的 next_round_spec 生成；hypothesis_id=H-PRS-TR-v4-zero-attribution"
+  }
+}

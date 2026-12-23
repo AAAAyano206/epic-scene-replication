@@ -1,27 +1,28 @@
 {
-  "schema": "g48-round/1",
-  "round": "p3-tr-shuf",
-  "mode": "prs-tr-shuffle",
-  "seeds": [
-    9653171
-  ],
-  "names": [
-    "p3-tr-shuf-s1"
-  ],
-  "planned_spec": {
-    "policy": null,
-    "policy_sha256": null,
-    "role": "manual",
-    "control_of": null,
-    "ablation_group": null,
-    "take_template": "takes/{name}.mp4",
-    "review_template": "review/{round}-review.json",
-    "diagnostics": {
-      "pulse_mapping": "evidence/pulse-mapping.json",
-      "adapter_meta": "h3/adapter.json",
-      "encoder_meta": "h3/encoder.json"
-    },
-    "planned_by": "controller/loop.py",
-    "notes": ""
-  }
+ "schema": "g48-round/1",
+ "round": "p3-tr-shuf",
+ "mode": "prs-tr-shuffle",
+ "seeds": [
+  9653171
+ ],
+ "names": [
+  "p3-tr-shuf-s1"
+ ],
+ "planned_spec": {
+  "policy": null,
+  "policy_sha256": null,
+  "role": "manual",
+  "control_of": null,
+  "ablation_group": null,
+  "take_template": "takes/{name}.mp4",
+  "review_template": "review/{round}-review.json",
+  "diagnostics": {
+   "pulse_mapping": "evidence/pulse-mapping.json",
+   "adapter_meta": "h3/adapter.json",
+   "encoder_meta": "h3/encoder.json"
+  },
+  "planned_by": "controller/loop.py",
+  "notes": ""
+ },
+ "take_template": "media/{name}-96.mp4"
 }

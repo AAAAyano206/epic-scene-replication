@@ -1,0 +1,74 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "media/p3-tr-shuf-bc-s1-96.mp4",
+  "sha256": "ec5220e35b950d8c631bd3e43c26b4bcc76d87f82f1998490ca737479a4c3c3f",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 386,
+    "late_orange_peak_frame": 85,
+    "late_orange_candidate": true,
+    "late_orange_rows": {
+      "70": 84,
+      "71": 81,
+      "72": 23,
+      "73": 48,
+      "74": 53,
+      "75": 44,
+      "76": 45,
+      "77": 56,
+      "78": 47,
+      "79": 50,
+      "80": 39,
+      "81": 45,
+      "82": 40,
+      "83": 43,
+      "84": 18,
+      "85": 386,
+      "86": 32,
+      "87": 45,
+      "88": 72,
+      "89": 30,
+      "90": 75,
+      "91": 10,
+      "92": 1,
+      "93": 2,
+      "94": 1,
+      "95": 2
+    }
+  },
+  "review": {
+    "provided": false
+  },
+  "verdict": "FAIL",
+  "reasons": [
+    "orange_candidate_px=386>=120",
+    "no_blinded_review_evidence"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}

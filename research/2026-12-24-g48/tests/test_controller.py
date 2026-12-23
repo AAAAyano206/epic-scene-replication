@@ -1167,7 +1167,8 @@ class TestPlanStatusAndRealArtifacts(ControllerTestBase):
     def test_cli_status_and_dry_run(self):
         r = subprocess.run([sys.executable, str(LOOP_PY), "status"], capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("最新 policy: v3", r.stdout)
+        latest = max(int(p.stem.split("-v")[1]) for p in (ROOT / "controller").glob("policy-v*.json"))
+        self.assertIn(f"最新 policy: v{latest}", r.stdout)
         self.assertIn("round c1", r.stdout)
         self.assertIn("verdict=FAIL", r.stdout)
         # replay CLI 退出码 0 + 全部 OK

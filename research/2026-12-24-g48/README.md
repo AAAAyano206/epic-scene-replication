@@ -1,106 +1,88 @@
-# G48：离散实例与源帧物理条件的前向控制——第一轮负结果与实测时间轴
+# G48：离散实例/源帧条件与可执行研究闭环——两轮机制否定、PRS 族实测与停止线
 
-## 一句话结论（2026-12-24 01:10 +08）
+**截至 2026-12-24 01:45 +08，本轮没有得到达到验收的成片。** 全部通过判据仍是 `tools/evaluate.py` 的冻结机器门 + 人工可复核的结构四字段（`single_vehicle_single_vault`、`single_handwheel`、`roll_direction_matches_geometry`、`roof_contact_timing`）+ 晚段橙光候选；任一硬项失败即 FAIL，证据不足 ABSTAIN，不做平均分。**结构字段没有自动检测器，下列结构判断全部是研究代理目检（reviewer_type=agent），不是用户验收、不是真人盲审。** 用户已独立看过 p3-tr，确认黄绿块减弱但旧动作未改。
 
-**本轮没有得到可播出的通过片，停止继续沿着 LRAG / CPFA 做同样思路的微调。** 冻结配置下：裸基线 b1×3 仍有金库第二只手轮、晚段饱和橙光候选和翻滚偏慢；PRS 三次都在生成前因推理张量不能反向求导而技术失败；真正跑完 14 步的 CPFA c1×3 经独立门全部 **FAIL**（严重噪点/重影/结构破碎，s3 另有 271 px 橙光候选；API 任务回执 status=failed, progress=99，随后从恢复入口取回完整 107 帧成片，只能作失败证据）。同时，本轮的**独立脉冲实测**发现 107 个源帧到 32 个 latent 时间格是**非均匀、且尾部塌缩到 cell 31**，先前训练用的均匀 `t_map` 与时间 roll 假设都不成立（见下节）。
+## 1. 直接可看的结果（每轮原速 / 4×慢放 / 并排）
 
-## 本轮唯一问题
+并排视频：左列 = 同种子无适配器裸 H3（bare），右列 = 该轮成片；每行一个种子。图来自审片同款 96 帧 1344×624 裁切版（由原始 1344×768×107 帧 `takes/` 的下 72 px 生成，原始文件保留）。
 
-在冻结的 4 秒镜头生成里，**独立的显式实例掩码、部件、深度、可见性和源帧事件条件**，能否通过**实际训练的小型前向物理条件适配器**注入 H3 去噪过程，相对同种子无适配器基线降低金库重复手轮、橙光候选与翻滚时序偏差，同时不被生成画面当作像素锚点照抄？本轮同时先验证三件事：条件是否真的可学、前向注入是否非零且不破坏画面、源帧到内部时间格如何对应。
+| 轮 | 机制 / 规划来源 | 结果（独立门） | 原速成片（96 帧） | 4× 慢放 | 并排（原速 / 慢放） |
+| --- | --- | --- | --- | --- | --- |
+| bare b1 ×3 | 冻结 H3 无适配器 | s1 无橙光候选；s2 435 px@F85、s3 169 px@F76 FAIL；非通过样本 | [s1](media/bare-s1-96.mp4) [s2](media/bare-s2-96.mp4) [s3](media/bare-s3-96.mp4) | [s1](media/bare-s1-slow4x.mp4) [s2](media/bare-s2-slow4x.mp4) [s3](media/bare-s3-slow4x.mp4) | 作为左列 |
+| c1 | CPFA 前向速度适配器（agent 规划，manual） | 3/3 FAIL：全段噪点/重影/结构破碎，三片结构字段全 fail；s3 271 px@F79 | [s1](media/c1-s1-96.mp4) [s2](media/c1-s2-96.mp4) [s3](media/c1-s3-96.mp4) | [s1](media/c1-s1-slow4x.mp4) [s2](media/c1-s2-slow4x.mp4) [s3](media/c1-s3-slow4x.mp4) | [原速](review/compare-bare-vs-c1.mp4) 未生成本轮慢放并排；见 `review/compare-bare-c1-s*.jpg`、`media/c1-s*-slow4x.mp4` |
+| c2z ×3 | CPFA 零条件对照（manual） | 3/3 FAIL，时间轴/适配器无有效改善，崩溃重影持续 | [s1](media/c2z-s1-96.mp4) [s2](media/c2z-s2-96.mp4) [s3](media/c2z-s3-96.mp4) | [s1](media/c2z-s1-slow4x.mp4) [s2](media/c2z-s2-slow4x.mp4) [s3](media/c2z-s3-slow4x.mp4) | [原速](review/compare-bare-vs-c2z.mp4) / [慢放](review/compare-bare-vs-c2z-slow4x.mp4) |
+| c2s ×3 | CPFA 打乱条件对照（manual） | 3/3 FAIL，与 c2z/c1 同类噪点/重影/结构破碎 | [s1](media/c2s-s1-96.mp4) [s2](media/c2s-s2-96.mp4) [s3](media/c2s-s3-96.mp4) | [s1](media/c2s-s1-slow4x.mp4) [s2](media/c2s-s2-slow4x.mp4) [s3](media/c2s-s3-slow4x.mp4) | [原速](review/compare-bare-vs-c2s.mp4) / [慢放](review/compare-bare-vs-c2s-slow4x.mp4) |
+| p2b ×3 | H-PRS 满步逆向能量梯度（manual，policy-v3 之前的旧规则） | 3/3 FAIL：摄影结构可辨但出现绿黄偏色块、点阵/网格纹理、条纹重影；双手轮、落顶偏晚；s2/s3 晚段橙光候选 | [s1](media/p2b-s1-96.mp4) [s2](media/p2b-s2-96.mp4) [s3](media/p2b-s3-96.mp4) | [s1](media/p2b-s1-slow4x.mp4) [s2](media/p2b-s2-slow4x.mp4) [s3](media/p2b-s3-slow4x.mp4) | [原速](review/compare-bare-vs-p2b.mp4) / [慢放](review/compare-bare-vs-p2b-slow4x.mp4) |
+| p3-tr ×3 | **H-PRS-TR-v3：PRS 信赖域 + 目标正确性门控 + 伪影回滚**；agent 实现，人工 `plan --round p3-tr --mode prs-tr`，**planned_spec role=manual、policy=null，不是策略自主发起** | **3/3 FAIL**：黄绿块/点阵/重影显著减少；`single_vehicle_single_vault`、`roll_direction_matches_geometry` PASS；`single_handwheel`、`roof_contact_timing` 仍全 fail；s2 409 px@F85、s3 553 px@F79 橙光候选，s1 无 | [s1](media/p3-tr-s1-96.mp4) [s2](media/p3-tr-s2-96.mp4) [s3](media/p3-tr-s3-96.mp4) | [s1](media/p3-tr-s1-slow4x.mp4) [s2](media/p3-tr-s2-slow4x.mp4) [s3](media/p3-tr-s3-slow4x.mp4) | [原速](review/compare-bare-vs-p3-tr.mp4) / [慢放](review/compare-bare-vs-p3-tr-slow4x.mp4) |
+| p3-tr-shuf（种子9653171，s1）+ p3-tr-shuf-bc（种子9653172/9653173，本文件名 s1/s2） | P3 时间打乱 TR 梯度对照；**manual 规划（policy=null）**；不追认为 policy 发起 | **3/3 FAIL**：三片均单警车/单金库、翻滚向右；但均双手轮、落顶偏晚。橙光：种子9653171 无候选(29px@F71)；9653172 `386px@F85` 候选；9653173 `648px@F76` 候选。证据 `evidence/round-p3-tr-shuf.json`（sha `c2af4c9b…`）与 `evidence/round-p3-tr-shuf-bc.json`（sha `22b23e1e…`），均 reviewer_type=agent、policy=null | [9653171](media/p3-tr-shuf-s1-96.mp4) [9653172](media/p3-tr-shuf-bc-s1-96.mp4) [9653173](media/p3-tr-shuf-bc-s2-96.mp4) | [9653171](media/p3-tr-shuf-s1-slow4x.mp4) [9653172](media/p3-tr-shuf-bc-s1-slow4x.mp4) [9653173](media/p3-tr-shuf-bc-s2-slow4x.mp4) | 9653171 [原速](review/compare-bare-vs-p3-tr-shuf.mp4) / [慢放](review/compare-bare-vs-p3-tr-shuf-slow4x.mp4)；9653172/73 [原速](review/compare-bare-vs-p3-tr-shuf-bc.mp4) / [慢放](review/compare-bare-vs-p3-tr-shuf-bc-slow4x.mp4)（并排左列已按真实种子对齐 bare s2/s3） |
+| p4-tr-zero ×3 | **policy-v4 证据驱动生成的 H-PRS-TR-v4 零梯度归因对照**（`plan --from-policy controller/policy-v4.json`，role=zero，梯度权重 0；不是修复候选） | 见 `evidence/round-p4-tr-zero.json` 与 `controller/policy-v5.json`（跑完由控制器回收/修订） | 见 `takes/p4-tr-zero-s*-96.mp4` | 见 `media/p4-tr-zero-s*-slow4x.mp4` | [原速](review/compare-bare-vs-p4-tr-zero.mp4) / [慢放](review/compare-bare-vs-p4-tr-zero-slow4x.mp4) |
 
-## 输入与冻结配置
+所有原始 107 帧 1344×768 文件在 `takes/<name>.mp4`（Git LFS）；96 帧裁切与 4× 慢放在 `media/`。9 帧/首 44 帧图在 `review/<name>-sheet.jpg`、`first44.jpg`；失败证据帧如 `review/p3-tr-s1-f60.jpg`、`p3-tr-s2-f24.jpg`、`p3-tr-s2-f85.jpg`、`p3-tr-s3-f79.jpg`。
 
-- 同一 G47 4 秒镜头、同一批 seeds（9653171/9653172/9653173，下文 s1/s2/s3），同机同生成设置：H3 fl2va，14 步，time shift 3.8，seconds=4，首尾帧 hero/end，提示词 `prompts/timing.txt` 未改，anchor 0.62 early=true；生成 1344×768×107 帧 / 24fps。**审片**从生成结果裁到 96 帧 1344×624（保留每帧原分辨率）；原始 107 帧文件保留在 `takes/`。
-- 条件图 `h3/atlas_24x42.npz`：从 G47 显式几何 atlas 降采样得到 owner3（背景/警车/金库）、part5、depth1、events3（contact/damage/impulse）；owner 另保留软概率权重。**不含任何源帧 RGB 像素或生成画面像素**。
-- 生成器/版本/提示词/参考 hash 与各成片 SHA-256 见 `takes/*`、`artifacts/c1/hashes.json` 和各 `evidence/eval-*.json`。
+## 2. 实测结论：哪一步真的改善、哪一步没有
 
-## 裸基线、独立评价器（先行发布）
+1. **裸 H3 本身已有语义错误**：金库相邻两面出现第二只手轮、倒扣时点相对 G44 几何预演偏慢（参考 G44：F12 震/斜碰、F24 侧翻、F36 已倒扣滑行）、部分种子晚段橙光。
+2. **CPFA（c1/c2z/c2s）**：前向适配器 + 假定均匀 `t_map` 产生饱和噪点、重影、对象融合；三条件（完整/零/打乱）均崩溃，不支持继续当前 CPFA。独立单源帧脉冲（8 个源帧）实测 107→32 latent 映射非均匀且尾部塌缩到 cell 31；旧的 `+12 latent≈0.5s`、`t_map=[0,4,…]` 都不成立，已在 G47/G48 中作废。
+3. **PRS 满步 p2b**：能从崩塌中恢复可辨摄影结构，但无约束梯度把 latent 推出流形：绿黄偏色块、点阵/网格纹理、局部条纹重影、只手轮仍重复、落顶仍晚、s2/s3 橙光候选。**像素更接近参考或总能量下降 ≠ 通过。**
+4. **PRS-TR-v2 p3-tr**：信赖域 `TR_MAX_RMS=0.05`、`TR_MIN_DROP=0.005`、回溯 3 次 + 目标正确性 `elig=(1-own_p)*(1-0.5*part_p)` 门控，确实**消除了 p2b 的绿黄大块、点阵和对象复制**，三个候选全部保持单警车/单金库、翻滚方向正确；但三片仍双手轮、倒扣时点仍约 F60–80（比参考晚），s2/s3 仍出现橙光候选（s1 无）。用户独立复核确认 s1 F54 仍双手轮、s3 F84 底盘发光。→ **PRS 同族“调步长/权重/门控”不再继续；不盲调参。**
+5. **手工 shuffle 对照（P3，三种子齐）**：`prs-tr-shuffle` 打乱目标-时间对应后三片仍能生成近似完整翻滚，且三片都以相同的双手轮+落顶偏晚 FAIL；种子9653172/9653173 另有橙光候选（386px@F85 / 648px@F76），种子9653171 无。它与候选一样 FAIL、只有离流形伪影与结构稳定性上的部分改善，不能证明这些改善依赖正确的时间对齐；也再次说明 PRS-TR 族没有修好动作。对照与 p3-tr 一样为 manual 规划（policy=null），不追认为策略发起，不改写历史归属。
 
-- 三片 bare：`takes/b1-s1.mp4`、`takes/b1-s2.mp4`、`takes/b1-s3.mp4`；审片裁切 96 帧：`media/bare-s{1,2,3}-96.mp4`；严格 4× 慢放：`media/bare-s{1,2,3}-slow4x.mp4`；抽帧图：`review/b1-s*-sheet.jpg`、`review/b1-s*-first44.jpg`、`review/bare-s2-f85.jpg`、`review/bare-s3-f76.jpg`。独立探针（仅量测，不判定）：`evidence/eval-bare-s*.json`。
-- 代理目检（生成代理的目检，**不是**用户验收、也不是真人验收）：三片均只有一辆警车、一个金库全段未出现整对象复制；但 s1 的 F48/56、s2 的 F24 金库侧面出现**第二只手轮**；s2 的 F85（车底接触处）与 s3 的 F76（车顶附近）出现**饱和橙色高亮候选**；翻滚相对 G44 几何预演时序偏慢（G44 F24 已近翻正，s1–s3 的 F24 仍侧碰）。基线不是通过样本。
-- 独立评价器 `tools/evaluate.py`（冻结参数 `g48-eval-1`，只用解码视频）：检查解码完整性（96 帧），并在第 70–95 帧计算**饱和橙色高亮候选像素数**（ROI x∈[0.30,0.92]W、y∈[0.18,1.0]H；R>225,G>110,B<120,R−G>30；阈值 ≥120 px）。这是候选检出，不是语义裁判；阈值来自 G47 已使用的先验，**未在标签上调参**。
-- 评价器反例/验证 `tools/validate_evaluator.py` → `evidence/evaluator-validation.json`：11 条真实解码片段（按视觉标签预登记）6 正 5 负，检出 **TP=6, FP=0, TN=5, FN=0**（recall=precision=1.0，**只覆盖橙光候选，不代表整片验收**）。状态机单测全部通过：有完整独立复核才可 PASS；未知字段→ABSTAIN；任一结构失败→FAIL；橙光候选不能被复核分数覆盖（仍 FAIL）。
-- **结构检查没有自动检测器**（单只手轮、翻滚方向、车顶落地时序）：`structural_detector_coverage=0.0`，无审片记录时一律 **ABSTAIN/FAIL，绝不默认通过**。机器只报 Candidate/ABSTAIN，不冒充漏报为零。裸基线评估：s1 `late_orange_max_px=19`（无橙光候选，但结构未知→ABSTAIN）；s2 `435`@F85→FAIL；s3 `169`@F76→FAIL。代理复核与自动门分开记录，不把协调意见写成用户目检。
+## 3. 实际实现的机制与文件
 
-## 方法（实际实现的机制）
+- `h3/constraint.py`：在原有 G47 constraint 接口上新增 `prs-tr`/`prs-tr-shuffle`/`prs-tr-zero`。`prs-tr` 在 `torch.inference_mode(False)+enable_grad` 下对 `clean = video_target.float() + sigma * velocity.float()` 求物理能量 `loss, parts = E.physics_energy(out, targets)` 的梯度；按目标正确性 `elig=(1-own_p)*(1-0.5*part_p)` 门控并归一化，截断到 ≤0.05 RMS；回溯最多 3 次，仅当 `va <= before - max(0.005, 0.01*before)` 才写入 `velocity.add_(-delta/sigma)`，否则回滚不更新并记 `rejected`。guide 事件带 `algorithm="PRS-TR-v2"`、mode、constraint/encoder SHA、trust-region 参数；每步 step 事件带 `applied_rms`/`accepted`/`rollback`。`prs-tr-zero` 不改 velocity（零梯度对照）。实测 B 上 worker 与本地 sha256 `d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431`（p3 轮所用版本）一致；**p4-tr-zero 复用同一版 constraint**。
+- `h3/encoder.py` + `encoder.pt`：固定尺寸 `[B,12,32,24,42]`，owner/part/depth/events 条件从显式几何 atlas 降采样（无源 RGB）。G47 的 encoder 留出前景 `fg_owner_acc≈0.495`、held-out vault IoU≈0.337（train 0.999/holdout 0.46 的重训版仍弱，见 `evidence/round-p2b.json` diagnostics）；本报告所有 PRS 结论都受该弱读出限制。
+- `h3/run48.sh`、`tools/evaluate.py`（冻结 `g48-eval-1`：96 帧解码 + 晚段饱和橙光候选 ≥120px）、`tools/train_encoder.py`/`train_adapter.py`、`tools/pulse_mapping.py`、`tools/publish_gate.py`（发布门禁）、`tools/compare_rounds.sh`（生成每轮原速/慢放并排）。
+- **控制程序 `controller/loop.py`**：`plan`/`submit`/`collect`/`review-check`/`revise`/`replay`。证据记录不信任外部 summary：`collect` 只从真实成片/冻结评估器、审片 JSON、三份绑定哈希（round spec/review/code/evaluator）重算；字符串布尔真值在审片中拒收；未知结构/低置信→ABSTAIN；`planned_spec` 原样保留 `role`/`policy`/`policy_sha256`。`tests/` 由 16 增至 31+ 项，含外部 7 个 true 伪造、`"false"` 字符串、失败键不匹配、未知字段、证据不回写等反例。
+- **策略版本**：`controller/policy-v3.json`（源自 p2b 证据、`controller/rule_packs/p2b-mixed-residual.json`）→ H-PRS-TR-v3；我编写了 h3 算法与 p2b/p3 规则包条件/下一假设文本，**控制器机械匹配事实并生成 policy-v4**：`evidence/round-p3-tr.json`（sha256 `b36d08a76a08fa1211f993001c06a9cd3f310389881a375f4e316d9d8af7e7e0`）→ `controller/rule_packs/p3-tr-handwheel-timing-persist.json` → `controller/policy-v4.json`（H-PRS-TR-v4 零引导归因对照）。p4-tr-zero 是 **controller `plan --from-policy` 实际生成**的绑定轮（`planned_spec.policy=controller/policy-v4.json`），不是手工包一层标签；p3-tr/p3-tr-shuf/p3-tr-shuf-bc 仍是 manual/policy=null，**绝不改历史归属**。
 
-1. **前向条件编码器** `h3/encoder.py`（只服务 PRS 诊断）：5D 条件 `[B,12,T=32,24,42]` 经 3D 卷积（3 类 owner、5 类 part、深度、3 种 events）→ owner/part/depth/events 头与 64 维条件 token。时间嵌入用显式 `t_idx` gather（修复 variable-batch 与前缀错位）。训练种子 4801、240 轮；**留出块表现弱**：train owner_acc 0.996，holdout owner_acc 0.833、前景 owner_acc 0.495、金库 IoU 0.337、加噪前景 0.493；能量 train 0.051→holdout 3.136。它只作逆向读出诊断，不当作高保真物理真值。
-2. **适配器 CPFA** `h3/adapter.py`：条件图卷积（12→64→64），与 H3 latent（96→64）投影、去噪步 σ 与时间嵌入融合，轻量头输出 96 通道 **velocity 预测**；基础模型冻结不训练。训练脚本 `tools/train_adapter.py`，种子 4842、160 轮，只用单条参考序列的 24 个 latent 时间格（8 个留出）。
-3. **注入** `h3/constraint.py`：每步读当前采样状态 `x_t`（即 `video_target`）与速度 `v`；适配器前向 `rv = model(x_t, cond, σ)`，`v ← v + β(step)·(rv − v)`，其中 `β(step)=βmax·(0.35+0.65·sin(π(step+1)/14))`，βmax=0.35。纯前向无梯度，不读目标 latent rows、不读源 RGB。计划对照：`bare` / `cpfa` / `cpfa-shuffle`（条件时间 roll7）/ `cpfa-zero`（条件置零），同权重同种子；本轮仅实跑了 `bare` 与 `cpfa`（c1）。
-4. **训练目标核实与更正**：H3 源码 `denoise_loop.py` 为 `x0 = x + σ·v`，`x_next=(1−σ_next)x0+σ_next·noise`。因此适配器训练用 `x_t=(1−σ)x0+σ·ε`、目标 `v=(x0−x_t)/σ=x0−ε`。**更正上一版 README 的误写**：`h3/adapter.json` 中 holdout 的 `x0_rmse` 从 0.268（σ=0.226）到 1.283（σ=0.98）是**不同 σ 的误差，不是从 1.283 降到 0.268 的训练进展**；其 `v_cos` 在 train 仅 0.53–0.62、holdout 仅 0.43–0.58，`pred_rms` 0.60–0.77。它只是一个弱速度预测器，离线拟合≠生成有效。
-5. **PRS（逆向读出诊断）**：以冻结 encoder 将 `x0_hat` 反读出 owner/part/depth/events 的物理能量，对 `x0_hat` 梯度下降再换算回 velocity。修复了加载/推理张量问题后的代码版本没有在本轮取得有效生成：`p1-s1/s2/s3` 三次都在采样前报 `RuntimeError: Inference tensors cannot be saved for backward`（失败回执保留），所以 **PRS 只记技术失败，不宣称其物理效果成立或不成立**。
+## 4. 执行与成本台账（关键新增）
 
-## 实测时间轴（独立单源帧脉冲，非源码猜测）
-
-- 方法：灰底 107 帧作 baseline；对每个探针源帧 f，仅将该源帧置 255（其余与 baseline 逐字节相同），**独立完整 encode**，对每个 latent 时间格计算 `probe − baseline` 的响应幅值（此处只记正响应 diff_max/diff_mean）。脚本 `tools/pulse_mapping.py`，输入 `artifacts/pulse-7.npz`（3,395,525 B，sha256 `784b2b32…b3c7f9`），输出 `evidence/pulse-mapping.json`。cap2b 的 pulse 采集与 bare 无关，仅为探测时间轴；编码输出 `artifacts/encoded-7.npz`（sha256 `f1ec31ea…` 见日志）。
-- 8 个源帧探针 → 受影响的 latent 时间格（阈值 diff_max > 1e-3）：
-
-| 源帧 | 受影响的 latent cell（峰值 diff_max） |
-| --- | --- |
-| 0 | 0,1,2,3,4（4.61 / 4.20 / 4.00 / 2.78 / 2.01） |
-| 24 | 7,8,9（3.66 / 1.77 / 1.28） |
-| 34 | 10,11,12,13,14（4.23 / 4.65 / 4.02 / 2.77 / 2.01） |
-| 40 | 12,13,14（3.39 / 2.05 / 1.49） |
-| 49 | 14（3.57） |
-| 96 | 28,29（3.66 / 1.80） |
-| 103 | 31（3.11） |
-| 106 | 31（2.75） |
-
-- **结论与限制**：① 一个源帧会同时影响连续 1–5 个 latent 格，映射不是「1 格 = N 个源帧」的一一对应，也不是均匀 4 帧步进；② 尾部探针 F103、F106 都只落在 **cell 31**（与源码的尾部重复帧 padding 一致，但不能由 8 个点补齐全部 107 帧的精确响应表）；③ 旧 `t_map=[0,4,8,...,106]` 是未经验证的假定，和实测明显不符（例：cell 14 被假定对应 F51，但实测 F34/F40/F49 都影响 cell 14；cell 31 被假定对应 F106，但实测 F103 也影响它）；④ 该实测说明的是**源帧→latent 的时间条件对齐**，不能直接当作「某一源帧等于某一输出审美帧」或「翻正发生在第几帧」的语义判据。下一步若要重开，应改为源帧域条件对齐（按实测响应表/分块对齐），不要再用均匀 `t_map` 或固定 latent roll。
-- 为什么旧的 LRAG 时间对齐也不可信：G47 的 warp 用「+12 latent 格 ≈ 0.5 秒」的均匀假设，已证明没有源码或实测支持；本轮尾帧塌缩进一步否定均匀平移。G48 的训练端 `t_map` 也未修正，所以 CPFA 的失败同时包含**时间条件错位**与**适配器能力不足**两个混淆因素。
-
-## CPFA c1 结果与失败分析（唯一完成的引导生成）
-
-- 提交：节点 B GPU4–6，`run48.sh` 的 `cpfa` 模式，seeds 9653171/72/73 → c1-s1/c2/c3；00:59:28–40 提交，01:03:56–01:04:16 三片落盘。每片检查到 `guide` 事件（`CPFA-forward-v1`, βmax=0.35, adapter_sha256 `d481d968…`）和 **14 条 step 事件**（step 0..13 都有有限 `applied_rms`：s1 0.2566→…→0.1336，velocity rms 从 1.276→1.071、…、1.237→1.142），证明前向注入确实非零且跑完了全部步。
-- 技术回执：三片客户端均非零退出；回执 JSON `status: "failed", progress: 99`，但恢复后的 `takes/c1-s*.mp4` 为完整 1344×768×107 帧 / 4.458s（10.3–10.8 MB），96 帧审片裁切均可解码，故**只把成片作为失败证据**，不记为成功任务。
-- 成片与哈希：`takes/c1-s1.mp4` sha256 `bb35e242961807963f26fffb4923cc9c921e2a9f12e29af848a970706051c1d6`（10,339,039 B）；s2 `5bffda90a279f045aac0acc98440470d2ef90cec7b83128d1266bd8ad5563144`（10,570,216 B）；s3 `b483298456ef93f7fb326a7c241594757e60ebb7b6566215d4fe69cbd37a1ba6`（10,833,453 B）。审片版 `media/c1-s*-96.mp4`，慢放 `media/c1-s*-slow4x.mp4`（383 帧 / 15.958s，PTS×4；与 bare 慢放同方法，慢放帧数差 1 来自 ffmpeg 输出，不隐藏），对照图 `review/compare-bare-c1-s*.jpg`（左 bare、右 c1，F0/12/…/95）。
-- 代理目检失败证据（非真人盲审）：`review/c1-s*-first44.jpg`（F0–44 每 4 帧）、`review/c1-s*-sheet.jpg`（9 帧）。三片 F0 尚可辨认，F4 起即出现蓝白饱和椒盐噪点、双轮廓/重影和糊化纹理；F24–36 金库/警车轮廓融合，F48–84 出现多辆幽灵车/多重金库结构（s1 F84 尤为明显：路面撕裂、车体周围重复碎片）；s3 还出现 271 px 晚段橙光候选。四字段（单车辆/单金库、单只手轮、翻滚方向、落顶时序）在三片均判 **fail**，记录 `review/c1-review.json`（reviewer=autonomous research agent，非 human）。
-- 独立门输出：`evidence/eval-c1-s1.json`（FAIL，reasons=`review_fail:*`，orange_max=3@F76）、`eval-c1-s2.json`（FAIL，`review_fail:*`，29@F84）、`eval-c1-s3.json`（FAIL，`orange_candidate_px=271>=120` + `review_fail:*`，峰值 F79）。橙光检测只覆盖饱和橙色候选；结构字段目前无自动检测器，FAIL 的结构依据来自代理目检，不能冒充实机/真人盲审。
-- 失败原因（据实记录，不把猜测写成结论）：**① 适配器留出能力弱**：`v_cos` holdout 0.43–0.58、`x0_rmse` 0.268→1.283 随 σ 增大；仅单镜头 24 个时间格训练，泛化差（训练/留出 gap 大）；**② 时间条件错位**：训练/推理都用假定的 `t_map=[0,4,8,…]` 与静态 32 格条件，而实测脉冲显示映射非均匀、尾帧塌缩至 cell 31，条件和当前 latent 不同步；**③ 注入幅度过大且无可靠性门**：14 步每步把速度向弱预测拉 βmax 0.35，step0 的 `applied_rms≈0.26–0.28`（约原始速度 RMS 的 20%），s1 的 step0 后速度 RMS 由 1.276 降到 1.071，随即产生肉眼可见的噪声/重影；**④ 这是 CPFA 当前实现的失败，不是“所有前向适配器/ControlNet 不可行”的证明**。
-
-## 已排除假设、停止线与重开条件
-
-- **本轮停止线**：冻结 seeds 下不继续做 CPFA 同线微调，也不再改 LRAG 的权重/热度；不把「修掉一个橙光像素」当通过，不用平均分掩盖单项退步，不改评价阈值与结构字段。当前判定：裸基线 FAIL/ABSTAIN；CPFA c1 三片 FAIL；PRS 技术失败未产生有效成片。
-- **已排除/降级（针对当前实现与证据强度）**：
-  1. **LRAG（G47 g003–g007）**：在 G46 基础上确实把身份/对象复制问题改善为“单警车、单金库”且 vs-bare 像素差缩小，但**单个退步**仍在：金库侧脸出现第二只手轮、晚段橙光候选、翻滚时序偏慢；G47 独立复核全部 REJECTED。G47 g004 的像素差增益最大但出现系统性重影，证明“更靠近参考像素/更高增益”≠通过。
-  2. **PRS（learned decoder gradient）**：当前只到技术失败；加上 encoder 留出前景 IoU 低，不能靠训练集准确率说服人，故暂不投入生成。
-  3. **CPFA-forward-v1（本轮 c1）**：如上有明确成片失败证据与弱离线验证；不再用同 `t_map`/同单镜头适配器直接重试。
-- **重开条件（必须同时满足才值得再花生成）**：
-  - CPFA 重开：先用**实测源帧响应表/更密的单源帧探针**得到可信的 source→latent 时间条件；在留出数据上先达到可信的 velocity 预测（而非只降训练损失；阈值需预注册），并在离线检查中证明 `x0_rmse` 显著优于 0 残差基线；注入改为**小步、有置信度门控**的残差（如仅高置信单元/步注入），先在单种子做 β 阶梯校准并与同 seed bare 盲对照；只有独立门在 3 个预注册种子上结构四字段全过、无橙光候选且无新退步才进成片。否则只保留为排除记录。
-  - PRS 重开：先在 CPU/GPU 做最小梯度单元测试并验证无推理张量异常，再用留出 IoU 达标的 encoder（或直接可微渲染几何，不靠学到的 encoder）跑 3 种子；任何一步失败即停，不把技术失败当负结果，也不把训练集拟合当成功。
-  - LRAG 重开：需新的可验证失败证据（如自动检测重复手轮的独立门 + 遮挡感知实例掩码 + 能覆盖侧脸/翻转的时序），并满足“不新增退步”的硬门；禁止在 G44 同一模板上继续扫权重。
-- **仍需真人/独立代理**：结构字段（单只手轮、翻滚方向、落顶时序）没有自动检测器，本报告全部结构 FAIL/PASS 仅是研究代理目检；正式验收仍需独立盲审（非同一生成代理）。CPFA 的失败原因分解（时间错位 vs 适配器能力 vs β 过大）未做逐个单变量消融，只能作为下一步重开假设，不能宣称已精确归因。
-
-## 执行与成本台账（截至 01:10 +08）
-
-| 项 | 节点/卡 | 名称 | 状态 | 结果 |
+| 时间(+08) | 轮/任务 | 节点/卡 | 方式 | 结果 |
 | --- | --- | --- | --- | --- |
-| bare ×3 | B / GPU4–6 | b1-s1/s2/s3 | 完成 | `takes/b1-s*.mp4`、`media/bare-s*-96.mp4`、`media/bare-s*-slow4x.mp4` |
-| 采集 cap1 | B / GPU7 | cap1 | 失败：pulse 形状错误，encoded 已写 | `artifacts/encoded-7.npz`；失败回执保留 |
-| 采集 cap2 | B / GPU7 | cap2 | 空等：旧入口端口错，零请求；已终止留 aborted | 无回执；superseded |
-| 采集 cap2b | B / GPU7 | cap2b | 完成（client code=1，API 回执单独存在）：产出 pulse_independent + captured 成片 6,271,617 B | `artifacts/pulse-7.npz`、`artifacts/cap2b/`、`evidence/pulse-mapping.json` |
-| PRS ×3 | B / GPU4–6 | p1-s1/s2/s3 | 失败：Inference tensors cannot be saved for backward；修复后未再发有效生成 | 失败回执保留；不计入有效结果 |
-| CPFA ×3 | B / GPU4–6 | c1-s1/s2/s3 | 完成 14 步引导；API status=failed(progress 99)，恢复出完整成片但独立门 FAIL | `takes/c1-s*.mp4`、`media/c1-s*-96.mp4`、`media/c1-s*-slow4x.mp4`、`evidence/eval-c1-s*.json` |
+| 01:08–01:12 | c2z/c2s（CPFA 零/打乱）各 3 | B GPU4–7 分批 | manual | 全部 FAIL |
+| 01:14–01:19 | p2b（PRS 满步）×3 | B GPU4–6 | manual | 全部 FAIL |
+| 01:33–01:39 | p3-tr ×3 + p3-tr-shuf s1 | B GPU4–7 | manual plan（policy=null） | 4 片技术完成；全 FAIL；PRS-TR 实测有效降伪影但旧失败未除 |
+| 01:40–01:46 | p3-tr-shuf-bc s2/s3（种子9653172/73） | B GPU4–5 | manual plan（policy=null） | 均技术完成（.done/.code=1/.sha 与实际文件哈希一致，经 SSH cat 取回）；独立门 FAIL：双手轮/时序/橙光386px@F85与648px@F76 |
+| 01:42–  | policy-v4 → plan → p4-tr-zero ×3 | B GPU4–6（等 shuffle-bc 释放） | **controller from-policy** | 零梯度归因对照；运行结果见 `evidence/round-p4-tr-zero.json` |
 
-- 资源与归属：本地仅轻量 MPS 训练、ffmpeg 与文档；远端用授权空闲 GPU。节点 A 不承担生成；其自有加载进程与专属缓存已按资源要求结束/清理，未动他人进程、未清系统缓存。节点 B 自有 4 路生成/采集已结束，收尾时只回收本轮自有进程与临时缓冲。机器地址、端口、专属目录与用户名不进公开仓库。
-- 费用：授权空闲 GPU，无新增付费服务；生成为 0 增量账单；人工/代理时间未货币化；训练仅本地电费级别。
-- 复现入口：`tools/evaluate.py`（冻结评价器）、`tools/validate_evaluator.py`（反例/阈值验证）、`tools/pulse_mapping.py`（时间轴实测证据）、`h3/constraint.py`（前向注入实现）、`h3/adapter.py`、`h3/encoder.py`、`tools/train_*.py`；训练权重 `h3/adapter.pt`、`h3/encoder.pt` 均已提交。
+资源：仅用授权节点 B 的空闲 GPU 与本地 CPU；不启动常驻服务；本轮自有进程收尾时回收；机器地址/端口/凭据/内网路径未入公开仓。费用：授权空闲资源，无新增付费服务；生成成本为 GPU 占用与本地电费，未货币化。
 
-## 文献与原始来源
+## 5. 停止线、未解决与仍需人/独立方
 
-- ControlNet：Lvmin Zhang, Anyi Rao, Maneesh Agrawala. *Adding Conditional Control to Text-to-Image Diffusion Models*. ICCV 2023. arXiv:2302.05543（https://arxiv.org/abs/2302.05543）。可训练条件支路加在冻结生成主干上，是本轮「冻结 H3 + 外接条件适配器」的直接类比；本轮条件为自研离散实例/物理事件而非其空间控制原版。
-- T2I-Adapter：Chong Mou et al. *T2I-Adapter: Learning Adapters to Dig out More Controllable Ability for Text-to-Image Diffusion Models*. arXiv:2302.08453（https://arxiv.org/abs/2302.08453）。小而轻的适配器桥接外部结构条件，支持「条件编码器 + 主干冻结」的可行性。
-- SparseCtrl：Yuwei Guo et al. *SparseCtrl: Adding Sparse Controls to Text-to-Video Diffusion Models*. ECCV 2024, arXiv:2311.16933（https://arxiv.org/abs/2311.16933）。在预训练 T2V 上用稀疏时刻条件支路控制；提示条件稀疏、覆盖不均与分布外会带来失败，不能把「接了控制」当成必然改善本镜头。
-- 以上仅定位；本轮所有 H3 源码事实、训练、实测脉冲、成片与失败均在自有环境完成。按实拍结果，本轮**不进入** CPFA 的下一轮生成；原计划的「改一个计算机制再生成」改为先修正时间轴、提升离线留出与门控后再决定是否重开（见重开条件）。
+- **停止线**：不通过 PRS 同族继续扫 η/权重/门控/步数；不通过改冻结阈值、字段或平均分换“通过”；不把单个体素橙光消失当整体通过；不把 agent 目检写成真人盲审。p4-tr-zero 为归因对照（不是修复候选）；若零引导同样保留双手轮/落顶偏慢/橙光候选，则证明残余问题在 H3+弱 encoder 先验，下一步必须换机制而非继续 PRS 调参（例如：可微显式几何/遮挡感知实例约束、在像素/解码域施加外观与单只手轮不变量、或更强 holdout 的 encoder + 独立自动结构检测器）。若零引导反而更好，则 PRS-TR 族也正式停止。
+- **仍需代理/真人**：结构四字段无自动检测器，本次全部为研究代理目检；正式验收需独立盲审。橙光检测是候选检出（验证 TP=6/FP=0/TN=5/FN=0 仅覆盖已知橙光）；手轮重复、时序无已校准检测器。B 服务可回收；A 节点训练证据见 `artifacts/a-machine/`（脱敏副本；原训练日志含内网路径，不入库）。
+- **下一步若重开**：先把“单只手轮/手/方向/时序”做成可复核的自动或独立标注检测器（否则无法避免弱目检）；再做解码域或显式几何约束的独立机制，同种子三片 + 同种子零/打乱对照，预注册门槛后再生成；不得把本次 p3 的“视觉更干净”写成动作问题已解决。
 
-## 审片与责任边界
+## 6. 复现（脱敏可执行示例）
 
-- 分项分别记录：机器门（解码/橙光候选）、代理目检（结构四字段）、独立盲审（尚未进行）、用户验收（未进行）；**从不做平均分**。任一硬项失败即拒，缺证据 ABSTAIN。
-- 本轮只有代理目检 + 机器橙光门完成；未做真人评审，未完成外部独立盲审。本报告不把代理目检写成用户/真人验收。
+```bash
+cd research/2026-12-24-g48
+# 1) 只读校验：冻结评价器（单文件）与状态机/反例
+python3 tools/evaluate.py --video media/p3-tr-s1-96.mp4 --out /tmp/eval.json
+python3 -m pytest -q tests
+# 2) 控制器：核对 p3-tr 绑定并重算 gates（只读）
+python3 controller/loop.py review-check --round p3-tr
+# 3) 控制器：从真实证据重放策略修订（幂等，不改结果）
+python3 controller/loop.py revise --round p3-tr
+python3 controller/loop.py replay --fixtures tests/fixtures
+# 4) 生成计划（不提交）：由 policy-v4 的 next_round_spec 生成零引导对照轮规格
+python3 controller/loop.py plan --from-policy controller/policy-v4.json --round p4-tr-zero --dry-run
+# 5) 真正提交需设置节点 B 提交命令（凭据与地址不在仓库）
+#    G48_SUBMIT_CMD='<submission wrapper with {gpu} {name} {mode} {seed}>' \
+#      python3 controller/loop.py submit --round <round> --mode <mode> --gpu 0
+# 6) 回收后：审片 JSON 放 review/<round>-review.json（必填 reviewer_type=agent/human/model）
+python3 controller/loop.py collect --round <round>
+python3 controller/loop.py revise --round <round>
+# 7) 发布门禁（先 git fetch origin main；只读）
+python3 tools/publish_gate.py
+```
 
-## 文件索引
+审片 JSON 模板（reviewer_type 必须为 `agent`/`human`/`model`；字段只接受字符串 `pass`/`fail`；未知/缺证据不得 pass）：
 
-- 成片与材料：`takes/`（原始 107 帧，Git LFS）、`media/`（96 帧观看版与 slow4x）、`review/`（首44帧、9帧表、全分辨率证据帧、bare↔c1 对照图、`c1-review.json`）。
-- 机器证据：`evidence/eval-bare-s*.json`、`evidence/eval-c1-s*.json`、`evidence/evaluator-validation.json`、`evidence/pulse-mapping.json`。
-- 实测输入：`artifacts/pulse-7.npz`、`artifacts/encoded-7.npz`、`artifacts/cap2b/`（脱敏日志/回执）、`artifacts/c1/`（脱敏日志/回执与 `hashes.json`）。
-- 代码/权重：`h3/{constraint.py,adapter.py,encoder.py,adapter.pt,encoder.pt,adapter.json,encoder.json,run48.sh}`、`tools/`。
+```json
+{"<round>-s1":{"reviewer":"autonomous research agent","reviewer_type":"agent","confidence":"high",
+ "single_vehicle_single_vault":"pass","single_handwheel":"fail",
+ "roll_direction_matches_geometry":"pass","roof_contact_timing":"fail"}}
+```
+
+原始训练/审片/日志与内部节点信息不公开；公开仓库只含脱敏结果、脚本、哈希与可复核证据。文献参考：ControlNet（arXiv:2302.05543）、T2I-Adapter（arXiv:2302.08453）、SparseCtrl（arXiv:2311.16933），仅作方法定位。

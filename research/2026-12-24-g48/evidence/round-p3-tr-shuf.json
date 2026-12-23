@@ -1,0 +1,198 @@
+{
+  "schema": "g48-round-evidence/1",
+  "round": "p3-tr-shuf",
+  "mode": "prs-tr-shuffle",
+  "seeds": [
+    9653171
+  ],
+  "names": [
+    "p3-tr-shuf-s1"
+  ],
+  "seed_results": [
+    {
+      "seed": 9653171,
+      "name": "p3-tr-shuf-s1",
+      "video": {
+        "path": "takes/p3-tr-shuf-s1.mp4",
+        "exists": true,
+        "sha256": "e2121a19306b5807ef2709008d8a4d8caa8bd74c949cfa59d3dda5a9c9dbed52",
+        "bytes": 7262507
+      },
+      "probe": {
+        "width": 1344,
+        "height": 768,
+        "fps": "24/1",
+        "container_frames": "107"
+      },
+      "review_file": {
+        "path": "review/p3-tr-shuf-review.json",
+        "sha256": "6c552cdca47f85bb464846be6eecba8497e10d1e053062540d4407c3aeff9da9"
+      },
+      "review_record_sha256": "eadc166f9ab215fc7057df19f155105415580c9212414c242f6fc9ddee35da88",
+      "reviewer_type": "agent",
+      "evaluate": {
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        },
+        "video": "takes/p3-tr-shuf-s1.mp4",
+        "sha256": "e2121a19306b5807ef2709008d8a4d8caa8bd74c949cfa59d3dda5a9c9dbed52",
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 29,
+          "late_orange_peak_frame": 71,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 5,
+            "71": 29,
+            "72": 15,
+            "73": 8,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 1,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 0,
+            "89": 1,
+            "90": 0,
+            "91": 0,
+            "92": 0,
+            "93": 0,
+            "94": 0,
+            "95": 0
+          }
+        },
+        "review": {
+          "provided": true,
+          "reviewer": "autonomous research agent — visual review of cropped 96-frame media (1344x624), full-res frames & contact sheets; NOT a human user",
+          "blinded_id": null,
+          "fields": {
+            "single_vehicle_single_vault": "pass",
+            "single_handwheel": "fail",
+            "roll_direction_matches_geometry": "pass",
+            "roof_contact_timing": "fail"
+          },
+          "confidence": "high"
+        },
+        "verdict": "FAIL",
+        "reasons": [
+          "review_fail:single_handwheel,roof_contact_timing"
+        ],
+        "meta": {
+          "width": 1344,
+          "height": 768,
+          "fps": "24/1",
+          "container_frames": "107"
+        }
+      },
+      "review_validation_errors": [],
+      "verdict": "FAIL",
+      "gate_status": "FAIL",
+      "failure_keys": [
+        "single_handwheel",
+        "roof_contact_timing"
+      ],
+      "unknown_keys": [],
+      "needs_agent_review": false,
+      "needs_fix": false
+    }
+  ],
+  "per_seed_gate": {
+    "p3-tr-shuf-s1": "FAIL"
+  },
+  "failed_seed_count": 1,
+  "abstain_seed_count": 0,
+  "pass_seed_count": 0,
+  "failure_keys_union": [
+    "single_handwheel",
+    "roof_contact_timing"
+  ],
+  "unknown_keys_union": [],
+  "reviewer_types": [
+    "agent"
+  ],
+  "round_pass": false,
+  "round_verdict": "FAIL",
+  "diagnostics": {
+    "temporal_mapping": {
+      "nonuniform": true,
+      "trailing_collapse": true,
+      "frame0_covers_cells_0_to_4": true,
+      "probe_count": 8,
+      "latent_cells": 32,
+      "source": "evidence/pulse-mapping.json",
+      "source_sha256": "76236bd316031e32757148f59d2049c40922551718ed0bd96fc5f8905bc42023"
+    },
+    "adapter": {
+      "holdout_v_cos_min": 0.4341,
+      "holdout_v_cos_max": 0.5818,
+      "holdout_x0_rmse_max": 1.28262,
+      "train_v_cos_max": 0.6235,
+      "holdout_weak": true,
+      "threshold_note": "holdout_weak = holdout v_cos_max < 0.70 或 holdout x0_rmse_max > 1.0（路由规则的诊断阈值，不是验收阈值）",
+      "source": "h3/adapter.json",
+      "source_sha256": "36b93b7d218d8e2a575823712dea16794ee6f7be6baf437b470fb303ea404d24"
+    },
+    "encoder": {
+      "holdout_fg_owner_acc": 0.4953,
+      "holdout_iou_vault": 0.337,
+      "holdout_energy": 3.13623,
+      "train_owner_acc": 0.996,
+      "holdout_weak": true,
+      "threshold_note": "holdout_weak = holdout fg_owner_acc < 0.70 或 holdout iou_vault < 0.50（路由规则的诊断阈值，不是验收阈值）",
+      "source": "h3/encoder.json",
+      "source_sha256": "569d73830c7281e583f956936e4e9259a086f7456fc22dcce3b0b32fa0ac3fd4"
+    }
+  },
+  "registry": {
+    "take_template": "takes/{name}.mp4",
+    "review_template": "review/{round}-review.json",
+    "evaluator": "tools/evaluate.py::evaluate(video, review, review_id=name)",
+    "note": "evidence 的 evaluate 块是冻结评价器输出的副本，仅把 video 字段规范化为相对 round root 的路径"
+  },
+  "binding": {
+    "code": {
+      "path": "controller/loop.py",
+      "sha256": "2f8d9c64600054795a313f2ccbd298364cd3f7f0e391e58b7070c0172f39b193"
+    },
+    "evaluator": {
+      "path": "tools/evaluate.py",
+      "sha256": "6070f8665fbd6f5b84516dc3e2375e144d949f1867a25a6cbb267ad2a4a87c83"
+    },
+    "policy": null,
+    "round_spec": {
+      "path": "controller/rounds/p3-tr-shuf.json",
+      "sha256": "0748f47d678d8b09b16f11a463f77355d188bfa4a3918b4cc695dac5e7f8e994"
+    },
+    "review_files": {
+      "review/p3-tr-shuf-review.json": "6c552cdca47f85bb464846be6eecba8497e10d1e053062540d4407c3aeff9da9"
+    }
+  }
+}
