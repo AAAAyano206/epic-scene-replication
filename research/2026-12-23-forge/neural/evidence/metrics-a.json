@@ -1,0 +1,33 @@
+{
+  "variant": "A",
+  "gpu": 0,
+  "seed": 7123,
+  "steps": 800,
+  "bound": 0.065,
+  "edge_weight": 3.4,
+  "holdout_frames": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63,
+    71,
+    79,
+    87,
+    95
+  ],
+  "holdout_l1_before": 0.018503115667651098,
+  "holdout_l1_after": 0.014155371308637163,
+  "edge_delta": 0.00013507215802140612,
+  "mean_target_confidence": 0.8463291128476461,
+  "elapsed_s": 7.200950860977173,
+  "inputs": {
+    "nested.mp4": "b65aa4d16f9dd5329be8e3c9c5e7590847d88e5c3b08f1a587b5ae2e835a9b45",
+    "loose.mp4": "2f0354c4ebd9685e0e924e60f9d38002715aece125f30874e0600dfdbd29677b",
+    "locked.mp4": "24d1f2b69ca12d60577a9418ebfbd5c3b404062e78e6ac686c6cb5c4fb2b29e7"
+  },
+  "method": "bounded convolutional residual; H3 pixels only supervise agreement regions"
+}

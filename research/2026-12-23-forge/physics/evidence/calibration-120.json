@@ -1,0 +1,117 @@
+{
+  "question": "Can a differentiable four-pillar surrogate reconstruct the frozen roof response without changing the left-door history?",
+  "source": {
+    "path": "research/2026-12-23-spindle/free/evidence/states.csv",
+    "sha256": "3988c44d7eccb1dc6b848e764cf9a0d9de1c61e2e7622b531de32c42f3971340",
+    "ticks": 480
+  },
+  "force_source": "states.csv: 120 Hz average load",
+  "split": {
+    "train_active_even_ticks": 105,
+    "holdout_active_odd_ticks": 114
+  },
+  "gradient_check": {
+    "analytic": [
+      1105.0755917192055,
+      1604.6779764297762,
+      134.81615500582552,
+      -2324.107708980936
+    ],
+    "central_difference": [
+      1105.0755907945131,
+      1604.67797462843,
+      134.8161549140059,
+      -2324.1077079183015
+    ],
+    "relative_l2_error": 7.538687992847201e-10
+  },
+  "parameters": {
+    "stiffness_N_per_m": 606806.3997931569,
+    "yield_N": 14633.380852916656,
+    "hardening_N_per_m": 40177.91296281927,
+    "flow_rate": 0.3434266420829672
+  },
+  "baseline": {
+    "train": {
+      "total_rmse_mm": 72.3946706449982,
+      "plastic_rmse_mm": 73.20361401382429,
+      "max_abs_total_mm": 114.20114401646077
+    },
+    "holdout": {
+      "total_rmse_mm": 72.31610488428358,
+      "plastic_rmse_mm": 72.85745209631271,
+      "max_abs_total_mm": 113.79937123594586
+    }
+  },
+  "autograd": {
+    "train": {
+      "total_rmse_mm": 35.48880851823083,
+      "plastic_rmse_mm": 34.412767028725355,
+      "max_abs_total_mm": 98.94940889018663
+    },
+    "holdout": {
+      "total_rmse_mm": 35.67628020651373,
+      "plastic_rmse_mm": 34.41273803502137,
+      "max_abs_total_mm": 87.73679447181671
+    },
+    "loss_history": [
+      15958.526547167708,
+      12357.921766737443,
+      8103.91464012218,
+      5201.190308484442,
+      4521.365966664897,
+      4319.462950122332,
+      4106.893631534778,
+      3941.1872943717435,
+      3842.0513659688067,
+      3784.2824831921716,
+      3748.2503953311534,
+      3723.9962952217475,
+      3706.6484947689096,
+      3693.6578566515836,
+      3683.5822987031534,
+      3675.549354035008,
+      3669.0015213711094,
+      3663.5663775840812,
+      3658.9858731729055,
+      3655.0756664023247,
+      3651.7006237921387,
+      3648.7594673630874,
+      3646.1748234200845,
+      3643.8865811683236,
+      3641.8473456696197,
+      3640.0192538911597,
+      3638.3717002896574,
+      3636.8796828910326,
+      3635.5225811653527,
+      3634.2832398027203,
+      3633.1472727370538,
+      3632.1025280997337,
+      3631.138672353215,
+      3630.246863780013,
+      3629.4194937318957,
+      3628.649979804416,
+      3627.960358290953
+    ]
+  },
+  "coordinate_search": {
+    "train": {
+      "total_rmse_mm": 35.47223754167184,
+      "plastic_rmse_mm": 34.354323998646144,
+      "max_abs_total_mm": 99.56071843858258
+    },
+    "holdout": {
+      "total_rmse_mm": 35.658217265234775,
+      "plastic_rmse_mm": 34.35735098013958,
+      "max_abs_total_mm": 88.12259030379214
+    },
+    "objective": 3618.7187910207012
+  },
+  "invariants": {
+    "door_sha256": "6ad5c65518665d882f5662e997f3fca9e98046a017e04593a53c0bf924cc44b8",
+    "door_plateau_m": 0.19860763735726641,
+    "door_peak_to_peak_after_tick_120_m": 0.0,
+    "candidate_does_not_write_rigid_pose": true
+  },
+  "decision": "diagnostic-only: replay in the hard-contact solver before using as authoritative motion"
+}

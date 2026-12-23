@@ -22,3 +22,11 @@
 [训练与消融](evidence/fit.json) · [权重](evidence/weights.npz) · [基准条件](evidence/base.npz) · [候选条件](evidence/learned.npz) · [诊断片制作](encoder/view.py)
 
 复跑使用 [Rebar 复现手册](../2026-12-23-rebar/reproduce.md)导出的 nested 和 support 两组逐帧编号、可见性与深度图。用 Rebar 的 controls.generate 以 support 为名重投影生成基准，或直接使用这里的 base.npz。在本目录执行 `python encoder/learn.py <两组缓存的父目录>` 和 `python encoder/view.py`。依赖 NumPy、OpenCV、PyTorch、FFmpeg。首尾图由相同的 support.mp4 解码后上下各延展 72 像素，物理条件尾部重复 11 帧只用于适配 H3 编码窗口。权重图慢放仅放慢 96 帧，不插帧。
+
+## G17　更精细的受力输入和神经材质能否改善主镜
+
+[神经材质原速](neural/outputs/material.mp4) · [480 帧四倍慢放](neural/outputs/material-slow.mp4) · [与 F 同屏](neural/outputs/compare.mp4) · [车顶受力对照](physics/outputs/physics-sync.mp4) · [曲线慢放](physics/outputs/physics-sync-slow.mp4)
+
+- [可微物理](physics/README.md)重放了 5,760 个求解子步。120 Hz 平均载荷改为每窗口最大瞬时载荷后，留出总压溃均方根误差从 35.68 增至 47.97 毫米。峰值没有持续整个窗口，直接替代平均载荷会破坏加载时序。拒绝将这版曲线写进主镜。同步片下半部特意保留相同 F，供定位问题。
+- [神经材质](neural/README.md)在两张 5090 上分别训练两个有界残差网络，各 800 步。使用同一 480 帧输入重算外观。选中 A 的留出加权误差从 0.01850 降至 0.01416。监督只来自旧 H3 样本相互接近的区域。暗部和色调变化可见，玻璃、底盘和背景仍缺少实拍质感。它没有改变几何，也不能修复车顶撞击的重量感。
+- 两项都使用本镜头数据，评价针对模拟轨迹或伪标签。没有新增真人盲评、跨模板测试或材料试验。合格 0 秒，费用未知。

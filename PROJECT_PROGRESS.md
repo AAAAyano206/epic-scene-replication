@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G16 · 四秒实验**　[部件高斯与物理条件](research/2026-12-23-forge/README.md) · [绑定对照慢放](research/2026-12-23-forge/splats/outputs/comparison-slow.mp4)　局部绑定可核对，主镜遮挡后仍不可判。
+**Forge G17 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [神经材质慢放](research/2026-12-23-forge/neural/outputs/material-slow.mp4)　训练改善了颜色误差，车顶代理在子步峰值下退步，暂不扩片。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
