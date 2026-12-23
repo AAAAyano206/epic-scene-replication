@@ -12,15 +12,16 @@
 | g003 | [rounds/g003-seed3cols-orig.mp4](rounds/g003-seed3cols-orig.mp4) | [rounds/g003-seed3cols-slow4x.mp4](rounds/g003-seed3cols-slow4x.mp4) | LRAG 局部锚点 |
 | g004 | [rounds/g004-seed3cols-orig.mp4](rounds/g004-seed3cols-orig.mp4) | [rounds/g004-seed3cols-slow4x.mp4](rounds/g004-seed3cols-slow4x.mp4) | LSRA 高增益但重影/双车双金库 |
 | g005 | [rounds/g005-seed3cols-orig.mp4](rounds/g005-seed3cols-orig.mp4) | [rounds/g005-seed3cols-slow4x.mp4](rounds/g005-seed3cols-slow4x.mp4) | LSMA 与 g003 等价失败 |
-| g006 | [rounds/g006-seed3cols-orig.mp4](rounds/g006-seed3cols-orig.mp4) | [rounds/g006-seed3cols-slow4x.mp4](rounds/g006-seed3cols-slow4x.mp4) | TW-LRAG，经有界循环入口启动 |
+| g006 | [rounds/g006-seed3cols-orig.mp4](rounds/g006-seed3cols-orig.mp4) | [rounds/g006-seed3cols-slow4x.mp4](rounds/g006-seed3cols-slow4x.mp4) | 诊断：latent 时间索引 +12（非 12 放映帧/0.5 s；原算法保留） |
+| g007 | [rounds/g007-seed3cols-orig.mp4](rounds/g007-seed3cols-orig.mp4) | [rounds/g007-seed3cols-slow4x.mp4](rounds/g007-seed3cols-slow4x.mp4) | Chunk-17 LRAG 时间对齐对照（非新算法；末端回退影响未知） |
 
 每轮原始 1344×768 107 帧原片在 `../<round>/outputs/<round>-<suffix>.mp4`（1356-like 审片用 1344×624 96 帧裁切 `<round>-<suffix>-96.mp4` 在 same outputs），逐轮 contact sheet 同目录。三列视频从 96 帧裁切生成（4 s 审片窗）；G44 基线原片另有 [g44-surface-sheet.jpg](../g001/evidence/g44-surface-sheet.jpg) 与 [g44-surface-f00-12.jpg](../g001/evidence/g44-surface-f00-12.jpg)。
 
 ## 全轮次同种子多列
 
-- [all-rounds-seed3cols-orig.mp4](all-rounds-seed3cols-orig.mp4) 与 [all-rounds-seed3cols-slow4x.mp4](all-rounds-seed3cols-slow4x.mp4)：**行=轮次（上到下 bare,g001,g002,g003,g004,g005,g006），列=同三粒种子（左→右 9653171/9653172/9653173）**。全轮同刻直接上下对比，原速 4 s、4× 慢放 ~15.96 s。
-- 同刻静帧：[F0](all-rounds-seed3cols-f00.jpg) · [F48](all-rounds-seed3cols-f48.jpg) · [F84](all-rounds-seed3cols-f84.jpg)（JPG 为 7 行×3 列，行序同上）。
-- 复现：`python3 ../controller/media_build.py --rounds bare g001 g002 g003 g004 g005 g006`；单轮 g005 阴性结论（F24/F56 双手轮、F84 亮斑）见 [../g005/README.md](../g005/README.md)。
+- [all-rounds-seed3cols-orig.mp4](all-rounds-seed3cols-orig.mp4) 与 [all-rounds-seed3cols-slow4x.mp4](all-rounds-seed3cols-slow4x.mp4)：**行=轮次（上到下 bare,g001,g002,g003,g004,g005,g006,g007），列=同三粒种子（左→右 9653171/9653172/9653173）**。全轮同刻直接上下对比，原速 4 s、4× 慢放 ~15.96 s。
+- 同刻静帧：[F0](all-rounds-seed3cols-f00.jpg) · [F48](all-rounds-seed3cols-f48.jpg) · [F84](all-rounds-seed3cols-f84.jpg)（JPG 为 8 行×3 列，行序同上）。
+- 复现：`python3 ../controller/media_build.py --rounds bare g001 g002 g003 g004 g005 g006 g007`；单轮 g005 阴性结论（F24/F56 双手轮、F84 亮斑）见 [../g005/README.md](../g005/README.md)。
 
 ## 旧版对照（保留）
 

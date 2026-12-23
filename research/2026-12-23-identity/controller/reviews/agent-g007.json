@@ -1,0 +1,37 @@
+{
+  "reviewer": "lead-agent (visual sheets + full-res witnesses)",
+  "role": "agent",
+  "reviewed_at": "2026-12-23T23:18:05+08:00",
+  "videos_sha256": [
+    "a7389621982599ca09eb6ef7cdae17facaf5d6390341c79d4f36bf1b603294a3",
+    "40addde6e925e2739a954c2c40a10809f16820e28d7f40960e6d14d656bb8b88",
+    "d5554b8ae4a5d281c13af7bb70394ce97f6582af0c6e077768dce052bedf63cc"
+  ],
+  "per_seed": {
+    "3": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "4": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "5": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    }
+  },
+  "witnesses": [
+    "g007-3 F56: two handwheels on adjacent vault faces late in the roll; same delayed schedule as g006/g003",
+    "g007-4 F24: two handwheels on adjacent faces with door open; collision/roll delayed vs G44 surface F12-24",
+    "g007-5 F60: side face shows a second handwheel next to the front-face handwheel; F76/F84 bright orange blob on inverted chassis (auto 389 px seed4 / 250 px seed5; seed3 16 px is NOT a pass for its other failed gates)",
+    "all three first44/sheets visually near-identical to g006/g003/g001 family; no roll timing/shape gate improved; probe gain 1.340/1.473/1.738 px"
+  ],
+  "note": "g007 is a temporal-alignment control of latent reference rows using the observed 17-source-frame -> 5-token encoder chunk layout, NOT a new algorithm discovery. AST diff is only the added selection function. Known tail non-monotonicity: index[29]=31 -> index[30]=30 backstep (t=30 reads 30), isolated impact unknown/no per-token ablation. No g005 MSE; parent g006. Agent visual proxy only, not human acceptance; no cross-template test. Instruction/review originates from coordinator agent, not user footage/code review."
+}

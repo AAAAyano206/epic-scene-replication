@@ -1,0 +1,37 @@
+{
+  "reviewer": "lead-agent (visual sheets + full-res witnesses)",
+  "role": "agent",
+  "reviewed_at": "2026-12-23T23:11:48+0800",
+  "videos_sha256": [
+    "0a97156b1c5ea24f6f2fa9c318f8be004db3a260e1de0355fb488c575a03f30f",
+    "9d5f3f6f4d9596ac8ec3b37fdec3fb309dcf943f43b815c5dba5cccf2c915472",
+    "e6dbda4448dcb65c9f4d95a5a5cbabe569177a9f4bb8fb34266f50b6ab6c4d49"
+  ],
+  "per_seed": {
+    "3": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "4": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "5": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    }
+  },
+  "witnesses": [
+    "g006-3 F56: two handwheels on adjacent vault faces late in the roll; schedule no earlier than g003",
+    "g006-4 F24: two handwheels on adjacent faces with door open; delayed timeline vs G44 surface F12-24",
+    "g006-5 F84: bright orange blob on inverted chassis; auto orange 350 px seed4 / 189 px seed5; seed3 16 px is NOT a pass for its other failed gates",
+    "all three sheets visually near-identical to g003/g001 family; no roll timing/shape gate improved"
+  ],
+  "note": "CONCEPTUAL CORRECTION: this run changed latent-time index t->min(t+12,31) on a 32-cell grid, NOT 12 display frames/0.5 s. It also has no g005 MSE, so causal parent is g003 (gate-g003-to-g006.json), not g005. Original algorithm and sha 45da9b... preserved. Agent visual proxy only, not human acceptance."
+}
