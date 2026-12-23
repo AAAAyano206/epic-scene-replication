@@ -1,0 +1,77 @@
+{
+  "schema": "g48-a-cpu-encoder-train-summary/1",
+  "purpose": "Sanitized CPU retrain configuration/result of the A-node PhysicsEncoder. Raw config/log/checkpoint include internal paths and stay in local private .runtime/g48-audit/a-machine-train; only this summary and raw-file hashes are published.",
+  "device": "cpu",
+  "used_for_h3_video_generation": false,
+  "dataset": {
+    "rows": "encoded-7.npz (32256x96 float16 encoded latents; same data as A GPU recheck)",
+    "atlas": "atlas_24x42.npz",
+    "atlas_sha256": "61d9a430cfe50154eaf02390bad0d76696e10dc66b40fe5566fb8fba9a855e78"
+  },
+  "model": {
+    "class": "PhysicsEncoder(g48-explicit-readout-v1)",
+    "channels": 64,
+    "hidden": 96,
+    "grid_t": 32,
+    "grid_h": 24,
+    "grid_w": 42
+  },
+  "training": {
+    "seed": 4801,
+    "epochs": 350,
+    "train_examples": 24,
+    "holdout_count": 8,
+    "holdout_indices": [
+      8,
+      9,
+      10,
+      11,
+      22,
+      23,
+      24,
+      25
+    ],
+    "class_weights": [
+      0.38842058181762695,
+      3.0,
+      3.0
+    ],
+    "init": "random seed 4801",
+    "final_elapsed_s_from_log": 27.3,
+    "checkpoint_bytes": 1676237
+  },
+  "eval": {
+    "train": {
+      "energy": 0.0371,
+      "owner_acc": 0.9988,
+      "fg_owner_acc": 1.0,
+      "iou_car": 0.99,
+      "iou_vault": 0.9936,
+      "part_acc_fg": 0.9671,
+      "depth_mae": 0.4111,
+      "noise0.1_fg_acc": 1.0,
+      "noise0.1_iou_vault": 0.9917,
+      "noise0.25_fg_acc": 0.9997,
+      "noise0.25_iou_vault": 0.9872
+    },
+    "holdout": {
+      "energy": 3.87457,
+      "owner_acc": 0.8568,
+      "fg_owner_acc": 0.46,
+      "iou_car": 0.3536,
+      "iou_vault": 0.3304,
+      "part_acc_fg": 0.5631,
+      "depth_mae": 0.4218,
+      "noise0.1_fg_acc": 0.4613,
+      "noise0.1_iou_vault": 0.3359,
+      "noise0.25_fg_acc": 0.4613,
+      "noise0.25_iou_vault": 0.3338
+    }
+  },
+  "hashes": {
+    "checkpoint_sha256": "6087545d5548db61f69022b1a9d2a4cfe1774e96ca2cdb5d01eb74828aa2c0f0",
+    "config_json_sha256": "cf1d85ae918844b160ab246a6814fd32da891b0d1460c1816f9ac04a05b1123c",
+    "train_log_sha256": "39ed6e9f0387718df749dfa5a48f45614cc108ef79c85cd68e8d939e1a25ec36"
+  },
+  "note": "train/holdout gap is large (train fg_owner_acc=1.0, holdout=0.46): encoder overfits; CPU result is comparable to A GPU350ep (holdout fg_owner_acc 0.4715). Not used to generate any H3 video."
+}

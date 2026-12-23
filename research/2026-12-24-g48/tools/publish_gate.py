@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]                   # research/2026-12-24-g48
 REPO = ROOT.parents[1]
 REL = ROOT.relative_to(REPO).as_posix()
-LFS_RE = re.compile(r"^oid sha256:([0-9a-f]{64})$")
+LFS_RE = re.compile(r"^oid sha256:([0-9a-f]{64})$", re.M)
 
 
 def git(*args, binary=False):

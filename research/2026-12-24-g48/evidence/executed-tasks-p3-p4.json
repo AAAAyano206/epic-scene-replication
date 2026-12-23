@@ -1,0 +1,2343 @@
+{
+  "schema": "g48-executed-tasks-summary/1",
+  "purpose": "Sanitized summary of executed P3/P4 tasks, per-step parameters, submission/retry counters and raw take hashes. Raw logs and original submitted metadata (which contain loopback endpoint/internal paths) stay private in local .runtime/g48-audit/logs; only their hashes are published.",
+  "private_log_root": ".runtime/g48-audit/logs (local only, not in public repo)",
+  "counts": {
+    "p3_p4_tasks": 12,
+    "failed_submit_attempts": 3,
+    "successful_submit_retries_after_failure": 3,
+    "inprocess_step_retry_or_error_events": 0,
+    "p3_steps_total": 126,
+    "p3_accepted_steps": 126,
+    "p4_zero_steps_total": 42,
+    "p4_zero_control_steps": 42
+  },
+  "rounds": {
+    "p3-tr": {
+      "runs": [
+        {
+          "name": "p3-tr-s1",
+          "seed": 9653171,
+          "mode": "prs-tr",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:33:37+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 2,
+          "failed_submit_attempts": 1,
+          "submit_retry_successes": 1,
+          "failed_submit_reason": "SSH connection closed on first submit attempt (archived log); resubmission succeeded",
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 5.787785,
+              "energy_after": 3.756584,
+              "grad_rms": 8.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146298
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 5.068058,
+              "energy_after": 2.876044,
+              "grad_rms": 8.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.141741
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.508768,
+              "energy_after": 3.024376,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.131479
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.472704,
+              "energy_after": 2.992345,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.13275
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.372292,
+              "energy_after": 2.918444,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.13182
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.255379,
+              "energy_after": 2.852544,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.134239
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 5.163902,
+              "energy_after": 2.799148,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.13582
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.01625,
+              "energy_after": 2.697669,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135293
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.832914,
+              "energy_after": 2.580507,
+              "grad_rms": 9.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137463
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 4.614838,
+              "energy_after": 2.447254,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137804
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 4.32443,
+              "energy_after": 2.271012,
+              "grad_rms": 8.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.139447
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 3.851428,
+              "energy_after": 2.001327,
+              "grad_rms": 8.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.139354
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 3.188499,
+              "energy_after": 1.583719,
+              "grad_rms": 7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.142578
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 2.298441,
+              "energy_after": 1.108939,
+              "grad_rms": 5.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.145213
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-s1.mp4",
+          "raw_take_sha256": "fcf139401e2f5b9a4c9787f415e9832c9f8db19c72ddebc91ac4ccbc21253796",
+          "raw_take_bytes": 7070380,
+          "step_jsonl_sha256": "714f327bf89608ce39688d615ae98bc1790b6556be82cad069f66fd9ef45e5f3"
+        },
+        {
+          "name": "p3-tr-s2",
+          "seed": 9653172,
+          "mode": "prs-tr",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:33:39+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 2,
+          "failed_submit_attempts": 1,
+          "submit_retry_successes": 1,
+          "failed_submit_reason": "SSH connection closed on first submit attempt (archived log); resubmission succeeded",
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 5.172409,
+              "energy_after": 3.478948,
+              "grad_rms": 6.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.158606
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 5.259972,
+              "energy_after": 3.109175,
+              "grad_rms": 8.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.141586
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.211683,
+              "energy_after": 2.933749,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137153
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.058144,
+              "energy_after": 2.855653,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135913
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.967758,
+              "energy_after": 2.77878,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138517
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 4.88242,
+              "energy_after": 2.719492,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.141121
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 4.772313,
+              "energy_after": 2.650722,
+              "grad_rms": 9.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.140501
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 4.666431,
+              "energy_after": 2.586709,
+              "grad_rms": 9.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.140687
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.509,
+              "energy_after": 2.49701,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.1414
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 4.311645,
+              "energy_after": 2.390715,
+              "grad_rms": 8.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143818
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 4.054108,
+              "energy_after": 2.235598,
+              "grad_rms": 8.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146887
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 3.644202,
+              "energy_after": 1.9771,
+              "grad_rms": 7.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.15098
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 3.116458,
+              "energy_after": 1.616117,
+              "grad_rms": 6.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.148624
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 2.322327,
+              "energy_after": 1.179364,
+              "grad_rms": 4.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.157397
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-s2.mp4",
+          "raw_take_sha256": "6640862fd7ee74797e9935b6115898307d342d9b896a013cc796d85529763d77",
+          "raw_take_bytes": 7997074,
+          "step_jsonl_sha256": "e900c04028b6339c1cf86171a92bae1a61c3bbf6e97a1afeef84f176bdd4ea26"
+        },
+        {
+          "name": "p3-tr-s3",
+          "seed": 9653173,
+          "mode": "prs-tr",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:33:40+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 2,
+          "failed_submit_attempts": 1,
+          "submit_retry_successes": 1,
+          "failed_submit_reason": "SSH connection closed on first submit attempt (archived log); resubmission succeeded",
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 6.716689,
+              "energy_after": 4.954376,
+              "grad_rms": 7.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.144841
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 6.61126,
+              "energy_after": 3.893883,
+              "grad_rms": 9.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.119606
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 6.174274,
+              "energy_after": 3.73184,
+              "grad_rms": 0.000104,
+              "accepted": true,
+              "eligible_fraction": 0.120257
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 6.040254,
+              "energy_after": 3.730975,
+              "grad_rms": 0.0001,
+              "accepted": true,
+              "eligible_fraction": 0.123729
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 6.004375,
+              "energy_after": 3.745414,
+              "grad_rms": 0.000102,
+              "accepted": true,
+              "eligible_fraction": 0.125837
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.912173,
+              "energy_after": 3.71389,
+              "grad_rms": 0.000102,
+              "accepted": true,
+              "eligible_fraction": 0.126891
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 5.736348,
+              "energy_after": 3.651168,
+              "grad_rms": 9.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.129185
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.559599,
+              "energy_after": 3.574065,
+              "grad_rms": 9.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.130983
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.328252,
+              "energy_after": 3.446358,
+              "grad_rms": 9.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.133619
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.107769,
+              "energy_after": 3.296808,
+              "grad_rms": 8.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.134022
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 4.829229,
+              "energy_after": 3.104527,
+              "grad_rms": 7.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.13489
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 4.483678,
+              "energy_after": 2.846015,
+              "grad_rms": 6.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.134177
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 3.980906,
+              "energy_after": 2.489648,
+              "grad_rms": 6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.136502
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 3.176427,
+              "energy_after": 2.011819,
+              "grad_rms": 4.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146143
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-s3.mp4",
+          "raw_take_sha256": "ac16b4e0c76987e683932b2d9677b664622414c2cacc0a6b84c6e2f489f17926",
+          "raw_take_bytes": 7850860,
+          "step_jsonl_sha256": "71d1f3f0a2d5a18e4202290672edbc15b25d0de9e4f88db5fc9b126af1ae87a3"
+        },
+        {
+          "name": "p3-tr-shuf-bc-s1",
+          "seed": 9653172,
+          "mode": "prs-tr-shuffle",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:40:07+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 5.522977,
+              "energy_after": 3.740947,
+              "grad_rms": 5.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.159071
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 5.567166,
+              "energy_after": 3.030667,
+              "grad_rms": 8.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.14419
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.444525,
+              "energy_after": 2.782799,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143477
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.264733,
+              "energy_after": 2.693421,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.141152
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.190529,
+              "energy_after": 2.63932,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.145306
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.081299,
+              "energy_after": 2.561956,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.147135
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 4.928838,
+              "energy_after": 2.489723,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146453
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 4.763232,
+              "energy_after": 2.406923,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.147817
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.528786,
+              "energy_after": 2.293227,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.149585
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 4.234362,
+              "energy_after": 2.133266,
+              "grad_rms": 8.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.151786
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 3.896409,
+              "energy_after": 1.951367,
+              "grad_rms": 8.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.154049
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 3.429616,
+              "energy_after": 1.69465,
+              "grad_rms": 7.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.15687
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 2.832781,
+              "energy_after": 1.383172,
+              "grad_rms": 6.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.156994
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 2.029959,
+              "energy_after": 0.941339,
+              "grad_rms": 4.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.161861
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-shuf-bc-s1.mp4",
+          "raw_take_sha256": "c2c8a40438e8e8969676d81e7f4ce36f1df4e27eff6f0da5301a232cca2656a8",
+          "raw_take_bytes": 8100161,
+          "step_jsonl_sha256": "e1c5d44f69e22ec720fa52aee6afca41c193b7d47214d851da6662ea1469d518"
+        },
+        {
+          "name": "p3-tr-shuf-bc-s2",
+          "seed": 9653173,
+          "mode": "prs-tr-shuffle",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:40:09+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 7.259199,
+              "energy_after": 5.348932,
+              "grad_rms": 7.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.149337
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 6.846789,
+              "energy_after": 3.966859,
+              "grad_rms": 9.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.127046
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 6.805804,
+              "energy_after": 4.120066,
+              "grad_rms": 0.000102,
+              "accepted": true,
+              "eligible_fraction": 0.128565
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 6.525867,
+              "energy_after": 3.997525,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.132409
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 6.487585,
+              "energy_after": 3.998362,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.133495
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 6.346084,
+              "energy_after": 3.918344,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.133743
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 6.132867,
+              "energy_after": 3.832502,
+              "grad_rms": 9.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135944
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.907067,
+              "energy_after": 3.685885,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137649
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.653632,
+              "energy_after": 3.515866,
+              "grad_rms": 8.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137928
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.431926,
+              "energy_after": 3.378679,
+              "grad_rms": 8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138207
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.143895,
+              "energy_after": 3.211212,
+              "grad_rms": 7.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.139106
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 4.765652,
+              "energy_after": 2.978393,
+              "grad_rms": 7.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138176
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 4.201504,
+              "energy_after": 2.587302,
+              "grad_rms": 6.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138145
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 3.343579,
+              "energy_after": 1.943048,
+              "grad_rms": 5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146081
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-shuf-bc-s2.mp4",
+          "raw_take_sha256": "ae9fdd529f08dc81b83de085808b3c4cfe924d9ca0c54ee47190a7bab884f63b",
+          "raw_take_bytes": 8020445,
+          "step_jsonl_sha256": "6a5251a4ceaadc1735434226a8e9a220bfa4c8e27a3c03d1b2c80872ece9825e"
+        },
+        {
+          "name": "p3-tr-shuf-s1",
+          "seed": 9653171,
+          "mode": "prs-tr-shuffle",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:33:44+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 6.424314,
+              "energy_after": 4.324542,
+              "grad_rms": 7.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.151631
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 5.376285,
+              "energy_after": 2.891759,
+              "grad_rms": 8.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143725
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.840309,
+              "energy_after": 3.173626,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135851
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.77851,
+              "energy_after": 3.098027,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.136409
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.685091,
+              "energy_after": 3.031074,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135386
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.549881,
+              "energy_after": 2.939238,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138889
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 5.405937,
+              "energy_after": 2.843843,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.140346
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.217614,
+              "energy_after": 2.720694,
+              "grad_rms": 9.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.140532
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.998238,
+              "energy_after": 2.583567,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.142454
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 4.735112,
+              "energy_after": 2.413526,
+              "grad_rms": 8.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143167
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 4.389854,
+              "energy_after": 2.207377,
+              "grad_rms": 8.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.144221
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 3.890801,
+              "energy_after": 1.938811,
+              "grad_rms": 7.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146422
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 3.232632,
+              "energy_after": 1.582013,
+              "grad_rms": 6.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146825
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 2.297162,
+              "energy_after": 1.071398,
+              "grad_rms": 4.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.147321
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-shuf-s1.mp4",
+          "raw_take_sha256": "e2121a19306b5807ef2709008d8a4d8caa8bd74c949cfa59d3dda5a9c9dbed52",
+          "raw_take_bytes": 7262507,
+          "step_jsonl_sha256": "4c0c9265d7d122b95362be6bb8cd7d78a76473edb3033d68c903e5d376cbba92",
+          "extra_non_step_events": [
+            "encoded",
+            "pulse_independent"
+          ]
+        }
+      ],
+      "task_count": 6,
+      "round_verdict": "FAIL",
+      "round_evidence_sha256": "b36d08a76a08fa1211f993001c06a9cd3f310389881a375f4e316d9d8af7e7e0"
+    },
+    "p3-tr-shuf": {
+      "runs": [
+        {
+          "name": "p3-tr-shuf-s1",
+          "seed": 9653171,
+          "mode": "prs-tr-shuffle",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:33:44+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 6.424314,
+              "energy_after": 4.324542,
+              "grad_rms": 7.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.151631
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 5.376285,
+              "energy_after": 2.891759,
+              "grad_rms": 8.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143725
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.840309,
+              "energy_after": 3.173626,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135851
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.77851,
+              "energy_after": 3.098027,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.136409
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.685091,
+              "energy_after": 3.031074,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135386
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.549881,
+              "energy_after": 2.939238,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138889
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 5.405937,
+              "energy_after": 2.843843,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.140346
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.217614,
+              "energy_after": 2.720694,
+              "grad_rms": 9.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.140532
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.998238,
+              "energy_after": 2.583567,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.142454
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 4.735112,
+              "energy_after": 2.413526,
+              "grad_rms": 8.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143167
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 4.389854,
+              "energy_after": 2.207377,
+              "grad_rms": 8.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.144221
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 3.890801,
+              "energy_after": 1.938811,
+              "grad_rms": 7.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146422
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 3.232632,
+              "energy_after": 1.582013,
+              "grad_rms": 6.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146825
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 2.297162,
+              "energy_after": 1.071398,
+              "grad_rms": 4.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.147321
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-shuf-s1.mp4",
+          "raw_take_sha256": "e2121a19306b5807ef2709008d8a4d8caa8bd74c949cfa59d3dda5a9c9dbed52",
+          "raw_take_bytes": 7262507,
+          "step_jsonl_sha256": "4c0c9265d7d122b95362be6bb8cd7d78a76473edb3033d68c903e5d376cbba92",
+          "extra_non_step_events": [
+            "encoded",
+            "pulse_independent"
+          ]
+        }
+      ],
+      "task_count": 1,
+      "round_verdict": "FAIL",
+      "round_evidence_sha256": "c2af4c9ba3630de504d73f779cf320e6346073b20c3c74a4488ebeefd0666848"
+    },
+    "p3-tr-shuf-bc": {
+      "runs": [
+        {
+          "name": "p3-tr-shuf-bc-s1",
+          "seed": 9653172,
+          "mode": "prs-tr-shuffle",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:40:07+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 5.522977,
+              "energy_after": 3.740947,
+              "grad_rms": 5.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.159071
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 5.567166,
+              "energy_after": 3.030667,
+              "grad_rms": 8.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.14419
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.444525,
+              "energy_after": 2.782799,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.143477
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.264733,
+              "energy_after": 2.693421,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.141152
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.190529,
+              "energy_after": 2.63932,
+              "grad_rms": 9.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.145306
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.081299,
+              "energy_after": 2.561956,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.147135
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 4.928838,
+              "energy_after": 2.489723,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146453
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 4.763232,
+              "energy_after": 2.406923,
+              "grad_rms": 9.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.147817
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 4.528786,
+              "energy_after": 2.293227,
+              "grad_rms": 9.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.149585
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 4.234362,
+              "energy_after": 2.133266,
+              "grad_rms": 8.9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.151786
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 3.896409,
+              "energy_after": 1.951367,
+              "grad_rms": 8.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.154049
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 3.429616,
+              "energy_after": 1.69465,
+              "grad_rms": 7.4e-05,
+              "accepted": true,
+              "eligible_fraction": 0.15687
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 2.832781,
+              "energy_after": 1.383172,
+              "grad_rms": 6.1e-05,
+              "accepted": true,
+              "eligible_fraction": 0.156994
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 2.029959,
+              "energy_after": 0.941339,
+              "grad_rms": 4.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.161861
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-shuf-bc-s1.mp4",
+          "raw_take_sha256": "c2c8a40438e8e8969676d81e7f4ce36f1df4e27eff6f0da5301a232cca2656a8",
+          "raw_take_bytes": 8100161,
+          "step_jsonl_sha256": "e1c5d44f69e22ec720fa52aee6afca41c193b7d47214d851da6662ea1469d518"
+        },
+        {
+          "name": "p3-tr-shuf-bc-s2",
+          "seed": 9653173,
+          "mode": "prs-tr-shuffle",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:40:09+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 7.259199,
+              "energy_after": 5.348932,
+              "grad_rms": 7.8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.149337
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 6.846789,
+              "energy_after": 3.966859,
+              "grad_rms": 9.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.127046
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 6.805804,
+              "energy_after": 4.120066,
+              "grad_rms": 0.000102,
+              "accepted": true,
+              "eligible_fraction": 0.128565
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 6.525867,
+              "energy_after": 3.997525,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.132409
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 6.487585,
+              "energy_after": 3.998362,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.133495
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 6.346084,
+              "energy_after": 3.918344,
+              "grad_rms": 9.6e-05,
+              "accepted": true,
+              "eligible_fraction": 0.133743
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "eta": 0.2,
+              "applied_rms": 0.05,
+              "energy_before": 6.132867,
+              "energy_after": 3.832502,
+              "grad_rms": 9.5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.135944
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "eta": 0.196741,
+              "applied_rms": 0.05,
+              "energy_before": 5.907067,
+              "energy_after": 3.685885,
+              "grad_rms": 9e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137649
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "eta": 0.187126,
+              "applied_rms": 0.05,
+              "energy_before": 5.653632,
+              "energy_after": 3.515866,
+              "grad_rms": 8.3e-05,
+              "accepted": true,
+              "eligible_fraction": 0.137928
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "eta": 0.171638,
+              "applied_rms": 0.05,
+              "energy_before": 5.431926,
+              "energy_after": 3.378679,
+              "grad_rms": 8e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138207
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "eta": 0.151054,
+              "applied_rms": 0.05,
+              "energy_before": 5.143895,
+              "energy_after": 3.211212,
+              "grad_rms": 7.7e-05,
+              "accepted": true,
+              "eligible_fraction": 0.139106
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "eta": 0.126405,
+              "applied_rms": 0.05,
+              "energy_before": 4.765652,
+              "energy_after": 2.978393,
+              "grad_rms": 7.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138176
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "eta": 0.098928,
+              "applied_rms": 0.05,
+              "energy_before": 4.201504,
+              "energy_after": 2.587302,
+              "grad_rms": 6.2e-05,
+              "accepted": true,
+              "eligible_fraction": 0.138145
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "eta": 0.07,
+              "applied_rms": 0.05,
+              "energy_before": 3.343579,
+              "energy_after": 1.943048,
+              "grad_rms": 5e-05,
+              "accepted": true,
+              "eligible_fraction": 0.146081
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 14,
+          "zero_control_step_count": 0,
+          "raw_take": "takes/p3-tr-shuf-bc-s2.mp4",
+          "raw_take_sha256": "ae9fdd529f08dc81b83de085808b3c4cfe924d9ca0c54ee47190a7bab884f63b",
+          "raw_take_bytes": 8020445,
+          "step_jsonl_sha256": "6a5251a4ceaadc1735434226a8e9a220bfa4c8e27a3c03d1b2c80872ece9825e"
+        }
+      ],
+      "task_count": 2,
+      "round_verdict": "FAIL",
+      "round_evidence_sha256": "22b23e1e72bdc1f9e48f301f235a37a89f15c115b84279d51c16606495cf6b8c"
+    },
+    "p4-tr-zero": {
+      "runs": [
+        {
+          "name": "p4-tr-zero-s1",
+          "seed": 9653171,
+          "mode": "prs-tr-zero",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:46:09+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 0,
+          "zero_control_step_count": 14,
+          "raw_take": "takes/p4-tr-zero-s1.mp4",
+          "raw_take_sha256": "2ee4e957bd3c4abd4dd6880db393d7571ecbad7ca1e8ec70f232c36435b3ef4f",
+          "raw_take_bytes": 6271617,
+          "step_jsonl_sha256": "4a0469f0cd6eb07fcacf8631bf019870f01d94baa7f9086ea7482623ddbeeccf"
+        },
+        {
+          "name": "p4-tr-zero-s2",
+          "seed": 9653172,
+          "mode": "prs-tr-zero",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:46:10+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 0,
+          "zero_control_step_count": 14,
+          "raw_take": "takes/p4-tr-zero-s2.mp4",
+          "raw_take_sha256": "77116d8af6557df7a0b73191c9ad22ce57e7e36f6be1e559d3dd4df37bb7f85b",
+          "raw_take_bytes": 7262068,
+          "step_jsonl_sha256": "4a0469f0cd6eb07fcacf8631bf019870f01d94baa7f9086ea7482623ddbeeccf"
+        },
+        {
+          "name": "p4-tr-zero-s3",
+          "seed": 9653173,
+          "mode": "prs-tr-zero",
+          "algorithm": "PRS-TR-v2",
+          "eta": 0.2,
+          "tr_max_rms": 0.05,
+          "tr_min_drop": 0.005,
+          "constraint_sha256": "d74a8544f9431cba1e91d0179c28d3fd29d94e5ce70abdc2c18070c11f2c2431",
+          "encoder_sha256": "6479b1cf1ac52aae9aa91617078ce265f113e72bf220eb069a875ef82809706a",
+          "adapter_sha256": null,
+          "launched_at_utc": "2026-12-23T17:46:12+00:00",
+          "submit_state": "exited_ok",
+          "submit_attempts": 1,
+          "failed_submit_attempts": 0,
+          "submit_retry_successes": 0,
+          "failed_submit_reason": null,
+          "inprocess_retry_or_error_events": 0,
+          "steps": [
+            {
+              "step": 0,
+              "sigma": 1.0,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 1,
+              "sigma": 0.980159,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 2,
+              "sigma": 0.957983,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 3,
+              "sigma": 0.933036,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 4,
+              "sigma": 0.904762,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 5,
+              "sigma": 0.872449,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 6,
+              "sigma": 0.835165,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 7,
+              "sigma": 0.791667,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 8,
+              "sigma": 0.74026,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 9,
+              "sigma": 0.678571,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 10,
+              "sigma": 0.603175,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 11,
+              "sigma": 0.508929,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 12,
+              "sigma": 0.387755,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            },
+            {
+              "step": 13,
+              "sigma": 0.22619,
+              "applied_rms": 0.0,
+              "accepted": false,
+              "zero_control": true
+            }
+          ],
+          "step_count": 14,
+          "accepted_step_count": 0,
+          "zero_control_step_count": 14,
+          "raw_take": "takes/p4-tr-zero-s3.mp4",
+          "raw_take_sha256": "ec451bbe95fa48742787fffc4681669072b543eb08ac9d8ee3302e607a88dd25",
+          "raw_take_bytes": 7046547,
+          "step_jsonl_sha256": "4a0469f0cd6eb07fcacf8631bf019870f01d94baa7f9086ea7482623ddbeeccf"
+        }
+      ],
+      "task_count": 3,
+      "round_verdict": "FAIL",
+      "round_evidence_sha256": "b75e2e90462b6b8b41623c4d414ead1d838d1df0db16fd5a78055c9e919521a7"
+    }
+  },
+  "private_audit_file_hashes": {
+    ".runtime/g48-audit/logs/c2/c2s-s1.jsonl": {
+      "bytes": 7501,
+      "sha256": "7c5e271e49ec41ad990ce0da5ed1a854ed399c018044d5fb560fae3eec8e0940"
+    },
+    ".runtime/g48-audit/logs/c2/c2s-s1.receipt.txt": {
+      "bytes": 878,
+      "sha256": "9b02b70f1a4d0bb0f0fc9bb80a1eded81529a80263020c33b96dc3db0ef80cee"
+    },
+    ".runtime/g48-audit/logs/c2/c2s-s1.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "621486997549189a23686fe1a67d832690d612a4aff680bffc241d06fb4dfa90"
+    },
+    ".runtime/g48-audit/logs/c2/c2s-s3.jsonl": {
+      "bytes": 7499,
+      "sha256": "210df0010d808e503eb70a99350fc110035f23e377c0fb0d7b08e091bf603e15"
+    },
+    ".runtime/g48-audit/logs/c2/c2s-s3.receipt.txt": {
+      "bytes": 878,
+      "sha256": "b6eede1f6cb960ba8c4e8c449b02f357febd0a16e87dca668ecc0cfea8d71489"
+    },
+    ".runtime/g48-audit/logs/c2/c2s-s3.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "a81ee5e59097486709af3fa0647ed6956aa6733d1dbc5c8d08245e0844fa32ef"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s1.jsonl": {
+      "bytes": 3133,
+      "sha256": "6e8634d85eb0e7282b36019c4a4ad6a1801c1055561021870387e60d0501466d"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s1.receipt.txt": {
+      "bytes": 878,
+      "sha256": "2be3af6cc36022f2c6a9c611b3ae0771a4f92b1f5d392d1c62ec4cfdd0673785"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s1.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "07e89537480e7c85436ab0964a9be333ae13894810c06622ff27fff63672c111"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s2.jsonl": {
+      "bytes": 3137,
+      "sha256": "730eb748478eb29d21dcc5e58c3dcb9d8f5576ba298a425a6771435abef2e9e7"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s2.receipt.txt": {
+      "bytes": 878,
+      "sha256": "bb958f6cd619d626c2d306b1be230912fa58a796752e9b8873e9460508869ffb"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s2.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "f0b859000cac6be9958001ab40d81dc4e114bde8a74d7a567651551afd672f36"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s3.jsonl": {
+      "bytes": 3133,
+      "sha256": "13b040d5027ba97e4dccf2a62f17e69f5412ce0d66e445b9ecc64b11457fbc06"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s3.receipt.txt": {
+      "bytes": 878,
+      "sha256": "93e20570871f9385a0019d6295537e83710863dc5e8f06616e2fabfc1cbd1b73"
+    },
+    ".runtime/g48-audit/logs/c2/c2z-s3.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "132cf401313ddcbc18648f469ab9ba22b9dc086be459fbbb78a9e3708cd77485"
+    },
+    ".runtime/g48-audit/logs/failed-submits-0133/p3-tr-s1.submit.log": {
+      "bytes": 43,
+      "sha256": "c9f3a6c064e23eaf8f30a739d740d673d25bb414c5721b2d605aaf447fe86ab7"
+    },
+    ".runtime/g48-audit/logs/failed-submits-0133/p3-tr-s1.submitted.json": {
+      "bytes": 917,
+      "sha256": "0be0579f995d0dd20c77717915b6ae495c132dccfc8202e2c5bdec78f03b8712"
+    },
+    ".runtime/g48-audit/logs/failed-submits-0133/p3-tr-s2.submit.log": {
+      "bytes": 43,
+      "sha256": "c9f3a6c064e23eaf8f30a739d740d673d25bb414c5721b2d605aaf447fe86ab7"
+    },
+    ".runtime/g48-audit/logs/failed-submits-0133/p3-tr-s2.submitted.json": {
+      "bytes": 914,
+      "sha256": "bb994f76a156f35b0d1d22d4bdb1784888c4ce8fc099c0367bc3581015f3f916"
+    },
+    ".runtime/g48-audit/logs/failed-submits-0133/p3-tr-s3.submit.log": {
+      "bytes": 43,
+      "sha256": "c9f3a6c064e23eaf8f30a739d740d673d25bb414c5721b2d605aaf447fe86ab7"
+    },
+    ".runtime/g48-audit/logs/failed-submits-0133/p3-tr-s3.submitted.json": {
+      "bytes": 914,
+      "sha256": "7f811cdb0b1c963a9c0020b1be3191ed9db49765ccd55ec1bc464b780fdbcb94"
+    },
+    ".runtime/g48-audit/logs/p2/c2s-s2.jsonl": {
+      "bytes": 7492,
+      "sha256": "e75bc72fbb0423bfcbee5b440c52ba83a0f7f76378ff959cc0aa470216c75310"
+    },
+    ".runtime/g48-audit/logs/p2/c2s-s2.receipt.txt": {
+      "bytes": 878,
+      "sha256": "c89e9ba0e14aac3679cd8a847fb85b4c5ea1a33dcb876afee6216bcc7b56376a"
+    },
+    ".runtime/g48-audit/logs/p2/c2s-s2.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "1d15819c052f4504cb2158e22b5601b8d8b559d11f186cb768909a3f3bb6dc47"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s1.jsonl": {
+      "bytes": 5607,
+      "sha256": "fbda6f5a0a1f65527627fdc951a60224750c0b8d70763781940391fc2691d7a5"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s1.receipt.txt": {
+      "bytes": 878,
+      "sha256": "6e69f0ff883c8001c88dba44a8588b8b282f875d48a692cd72b370870d3bd547"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s1.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "fceca16b1d63921d9c6057ac4359dae9c6d012b470db57d89fd50a2299f7693e"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s2.jsonl": {
+      "bytes": 5613,
+      "sha256": "c513982eaf034b058c6022873e3db1be4a127a2260ff1b1d35f684c4ca35a40c"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s2.receipt.txt": {
+      "bytes": 878,
+      "sha256": "3434d9574a60812eabd2b0e9b1f8eb9ef380b1fecf773b85d31c2b54d9195652"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s2.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "66011d5d88272503a31ca14df86587148b9cc85b6c60b03defab494335cc1c83"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s3.jsonl": {
+      "bytes": 5606,
+      "sha256": "c07b6a52aedead08f0bceefc459edf5f2e87601fe73db9a331628e6f7144d613"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s3.receipt.txt": {
+      "bytes": 878,
+      "sha256": "838e7147638384b4bdc7e05caf30d4cc568547af5a9fce6519cd73ccad5890ca"
+    },
+    ".runtime/g48-audit/logs/p2/p2b-s3.remote.sha_code": {
+      "bytes": 85,
+      "sha256": "80a0df62d22f8d6b1c4e79f91c537e7bc26a8e7fe5b592f47604a854aa310c4d"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-s1.jsonl": {
+      "bytes": 7518,
+      "sha256": "714f327bf89608ce39688d615ae98bc1790b6556be82cad069f66fd9ef45e5f3"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-s1.remote.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-s2.jsonl": {
+      "bytes": 7516,
+      "sha256": "e900c04028b6339c1cf86171a92bae1a61c3bbf6e97a1afeef84f176bdd4ea26"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-s2.remote.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-s3.jsonl": {
+      "bytes": 7528,
+      "sha256": "71d1f3f0a2d5a18e4202290672edbc15b25d0de9e4f88db5fc9b126af1ae87a3"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-s3.remote.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-shuf-bc-s1.jsonl": {
+      "bytes": 7646,
+      "sha256": "e1c5d44f69e22ec720fa52aee6afca41c193b7d47214d851da6662ea1469d518"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-shuf-bc-s2.jsonl": {
+      "bytes": 7647,
+      "sha256": "6a5251a4ceaadc1735434226a8e9a220bfa4c8e27a3c03d1b2c80872ece9825e"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-shuf-s1.jsonl": {
+      "bytes": 11962,
+      "sha256": "4c0c9265d7d122b95362be6bb8cd7d78a76473edb3033d68c903e5d376cbba92"
+    },
+    ".runtime/g48-audit/logs/p3/p3-tr-shuf-s1.remote.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".runtime/g48-audit/logs/p3-tr-s1.submit.log": {
+      "bytes": 44,
+      "sha256": "c128dfaccde9ec6e35f16b173f82b4c38988808eed589062f3df69935c002153"
+    },
+    ".runtime/g48-audit/logs/p3-tr-s1.submitted.json": {
+      "bytes": 919,
+      "sha256": "b58598fd0e8a676666f0efe64e6d82ed6c34510995b4e0ab82c5b9db97676420"
+    },
+    ".runtime/g48-audit/logs/p3-tr-s2.submit.log": {
+      "bytes": 44,
+      "sha256": "b30672044360348c9d6c5250f195c80cc35eef3db86c9b7f83c1b5a9494ae0e3"
+    },
+    ".runtime/g48-audit/logs/p3-tr-s2.submitted.json": {
+      "bytes": 919,
+      "sha256": "5c41ef66152e1181bd7e39e0276351c36f77b25472724e1f5920712ae6da5fcd"
+    },
+    ".runtime/g48-audit/logs/p3-tr-s3.submit.log": {
+      "bytes": 44,
+      "sha256": "1c33f2822ec9f504f7118818cafcaa709329409fcc1b8bb74353bd7ac3fd897f"
+    },
+    ".runtime/g48-audit/logs/p3-tr-s3.submitted.json": {
+      "bytes": 919,
+      "sha256": "5f0029bae996a0bb3753c3b9d3bbfb12380aadf2ba215870d3c4944842b5edff"
+    },
+    ".runtime/g48-audit/logs/p3-tr-shuf-bc-s1.submit.log": {
+      "bytes": 52,
+      "sha256": "4d13ba907266592c042067112a40ce5f35d91ba9efd23a92356542538739c8ee"
+    },
+    ".runtime/g48-audit/logs/p3-tr-shuf-bc-s1.submitted.json": {
+      "bytes": 951,
+      "sha256": "99ce9f095610dd41219736523d8e17c8b21204b9032b77abfb0415a1c2e1d24e"
+    },
+    ".runtime/g48-audit/logs/p3-tr-shuf-bc-s2.submit.log": {
+      "bytes": 52,
+      "sha256": "c2f73a1ceae65792ad3a88d62edadb81c5847d6e242f22ea8b6c4847a6e70b48"
+    },
+    ".runtime/g48-audit/logs/p3-tr-shuf-bc-s2.submitted.json": {
+      "bytes": 951,
+      "sha256": "4a179aa039a2d47cebdbf88c93762e04ef5e6ff91e099319aae9f7bddf332f22"
+    },
+    ".runtime/g48-audit/logs/p3-tr-shuf-s1.submit.log": {
+      "bytes": 49,
+      "sha256": "9545265a7a5bfdb8a03f32ae3a78f8fb8f3f9bdcc308077e17ca941679a43690"
+    },
+    ".runtime/g48-audit/logs/p3-tr-shuf-s1.submitted.json": {
+      "bytes": 942,
+      "sha256": "ad809e0ae4a6f4a9b0b8f829c11818a04484a0f2bf77856f93ec7e2bc9e88fc2"
+    },
+    ".runtime/g48-audit/logs/p4/p4-tr-zero-s1.jsonl": {
+      "bytes": 2560,
+      "sha256": "4a0469f0cd6eb07fcacf8631bf019870f01d94baa7f9086ea7482623ddbeeccf"
+    },
+    ".runtime/g48-audit/logs/p4/p4-tr-zero-s2.jsonl": {
+      "bytes": 2560,
+      "sha256": "4a0469f0cd6eb07fcacf8631bf019870f01d94baa7f9086ea7482623ddbeeccf"
+    },
+    ".runtime/g48-audit/logs/p4/p4-tr-zero-s3.jsonl": {
+      "bytes": 2560,
+      "sha256": "4a0469f0cd6eb07fcacf8631bf019870f01d94baa7f9086ea7482623ddbeeccf"
+    },
+    ".runtime/g48-audit/logs/p4-tr-zero-s1.submit.log": {
+      "bytes": 49,
+      "sha256": "47c8d45743e11ae8baf539ac85e3aaaa6096be7e2ef2a1981eba4b2cc2f550f9"
+    },
+    ".runtime/g48-audit/logs/p4-tr-zero-s1.submitted.json": {
+      "bytes": 939,
+      "sha256": "974de1cb91b74e290f7873ad331d14838e75e795ee780f1d96f614d22cf9d380"
+    },
+    ".runtime/g48-audit/logs/p4-tr-zero-s2.submit.log": {
+      "bytes": 49,
+      "sha256": "073dc6e26f7b69eaa847c402c30e7988b1ce0f693599558ed4fb9499af5fd058"
+    },
+    ".runtime/g48-audit/logs/p4-tr-zero-s2.submitted.json": {
+      "bytes": 939,
+      "sha256": "fc783530e5e8542d23071d2368bc3fc066cb23ddc859c85ed0f167f457edad3e"
+    },
+    ".runtime/g48-audit/logs/p4-tr-zero-s3.submit.log": {
+      "bytes": 49,
+      "sha256": "8674b733b0bd80efabc5d2f0d3e2ad0dea6ed1b611035b0a8b1195b123683216"
+    },
+    ".runtime/g48-audit/logs/p4-tr-zero-s3.submitted.json": {
+      "bytes": 939,
+      "sha256": "26919987c5dcbf03b99a3e58b046f096004c09adaa8dfe8a3d27a3ca3c58a384"
+    },
+    ".runtime/g48-audit/a-machine-train/a-encoder-retrain.json": {
+      "bytes": 1930,
+      "sha256": "cf1d85ae918844b160ab246a6814fd32da891b0d1460c1816f9ac04a05b1123c"
+    },
+    ".runtime/g48-audit/a-machine-train/a-encoder-retrain.pt": {
+      "bytes": 1676237,
+      "sha256": "6087545d5548db61f69022b1a9d2a4cfe1774e96ca2cdb5d01eb74828aa2c0f0"
+    },
+    ".runtime/g48-audit/a-machine-train/a-train.log": {
+      "bytes": 1119,
+      "sha256": "39ed6e9f0387718df749dfa5a48f45614cc108ef79c85cd68e8d939e1a25ec36"
+    },
+    ".runtime/g48-audit/a-machine-train/a.hash.txt": {
+      "bytes": 401,
+      "sha256": "ed51eed5a3a621e95044451707330d695fa0cf511123f5a27aa004486bddae89"
+    }
+  }
+}
