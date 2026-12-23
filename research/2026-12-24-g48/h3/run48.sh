@@ -8,7 +8,7 @@ cd "$here/.."
 export H3_BASE="$(realpath minimax-h3)" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=1
 source "$H3_BASE/env.sh"
 g=$1; name=$2; mode=$3; seed=$4; prompt=${5:-timing}
-[[ "$mode" =~ ^(bare|prs|shuffle|cpfa|cpfa-shuffle|cpfa-zero)$ && "$name" =~ ^[a-z0-9-]+$ && "$seed" =~ ^[0-9]+$ ]]
+[[ "$mode" =~ ^(bare|prs|shuffle|cpfa|cpfa-shuffle|cpfa-zero|prs-tr|prs-tr-shuffle|prs-tr-zero)$ && "$name" =~ ^[a-z0-9-]+$ && "$seed" =~ ^[0-9]+$ ]]
 test ! -e "logs/$name.receipt"
 p="${H3_URL:?set H3_URL to the already loaded per-GPU server URL}"
 base="${H3_URL:?set H3_URL to the already loaded per-GPU server URL}"

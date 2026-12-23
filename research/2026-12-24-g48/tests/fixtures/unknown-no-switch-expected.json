@@ -1,0 +1,31 @@
+{
+  "case": "unknown-no-switch",
+  "description": "s3 的 single_handwheel 为 unknown → 整轮 ABSTAIN/NEEDS_AGENT_REVIEW，不触发 CPFA→PRS 切换",
+  "start_policy": {
+    "source": "controller/policy-v1.json",
+    "target": "controller/policy-v1.json"
+  },
+  "expected": {
+    "decision": "needs_more_evidence",
+    "rule_id": null,
+    "parent_version": 1,
+    "new_version": null,
+    "new_policy_file": null,
+    "mechanism_family": "forward_velocity_adapter",
+    "mechanism_name": "CPFA",
+    "next_mode": "cpfa",
+    "hypothesis_id": "H-CPFA-forward-v1",
+    "hypothesis_status": "unchanged",
+    "claimed_success": false,
+    "addresses_failure_keys": [],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [],
+    "ablation_required_modes": [],
+    "has_next_round_spec": false,
+    "suggestion": "collect_missing_review_or_fix_video_then_rerun_collect",
+    "fixed_gates_sha256": "5d1c67ea3f9ce10f5fc2cba665e0a2b31591929806ec453213e42244c56f7216",
+    "idempotent": false,
+    "no_new_policy": true,
+    "evidence_sha256": "a628eb301b39f1daaac59d5c17f27e8e34c8f4a2677220b57875796da06818c0"
+  }
+}

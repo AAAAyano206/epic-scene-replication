@@ -1,0 +1,29 @@
+{
+  "schema": "g48-round/1",
+  "round": "p2b",
+  "mode": "prs",
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "names": [
+    "p2b-s1",
+    "p2b-s2",
+    "p2b-s3"
+  ],
+  "planned_spec": {
+    "policy": "controller/policy-v2.json",
+    "role": "ablation_or_validation",
+    "control_of": null,
+    "ablation_group": null,
+    "take_template": "media/{name}-96.mp4",
+    "review_template": "review/{round}-review.json",
+    "diagnostics": {
+      "pulse_mapping": "evidence/pulse-mapping.json",
+      "encoder_meta": "h3/encoder.json"
+    },
+    "planned_by": "research agent (actual B GPU submissions already launched; round spec for controller collect/review-check)",
+    "notes": "G48 real round p2b; mode=prs; same seeds 9653171/72/73. Video takes are 107-frame raw takes; evaluator decodes first 96 frames."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "case": "prs-orange-only",
+  "description": "PRS 结构全过但 s3 晚段橙光候选 → 仍 FAIL；出晚段门控待验证假设",
+  "start_policy": {
+    "source": "controller/policy-v2.json",
+    "target": "controller/policy-v2.json"
+  },
+  "expected": {
+    "decision": "targeted_hypothesis",
+    "rule_id": "prs-orange-remains",
+    "parent_version": 2,
+    "new_version": 3,
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS-late-orange-gate",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-late-orange-gate",
+    "hypothesis_status": "pending_validation",
+    "claimed_success": false,
+    "addresses_failure_keys": [
+      "late_orange_candidate"
+    ],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ],
+    "ablation_required_modes": [
+      "prs-zero",
+      "shuffle"
+    ],
+    "has_next_round_spec": false,
+    "suggestion": null,
+    "idempotent": false,
+    "no_new_policy": false,
+    "evidence_sha256": "77e3b4feee346121444cd36f729e962986db6b7a032ebae144907417217ad7c8"
+  },
+  "golden_policy_file": "prs-orange-only-policy-golden.json",
+  "full_policy_equality": true
+}

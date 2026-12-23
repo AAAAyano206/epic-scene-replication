@@ -1,0 +1,31 @@
+{
+  "schema": "g48-round/1",
+  "round": "c1",
+  "mode": "cpfa",
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "names": [
+    "c1-s1",
+    "c1-s2",
+    "c1-s3"
+  ],
+  "planned_spec": {
+    "policy": "controller/policy-v1.json",
+    "policy_sha256": "f3c30d444f8d71d2f58dfa216d2843e2f13b096904ec2069d82f6b1fba30723c",
+    "role": "historical_round",
+    "control_of": null,
+    "ablation_group": null,
+    "take_template": "media/{name}-96.mp4",
+    "review_template": "review/{round}-review.json",
+    "diagnostics": {
+      "pulse_mapping": "evidence/pulse-mapping.json",
+      "adapter_meta": "h3/adapter.json",
+      "encoder_meta": "h3/encoder.json"
+    },
+    "planned_by": "controller/loop.py",
+    "notes": "G48 实际已完成的 c1 轮（CPFA，seeds 9653171/72/73 → c1-s1/s2/s3）。takes/c1-s*.mp4 为 107 帧原始 take，media/c1-s*-96.mp4 为冻结评价器实际评过的 96 帧裁切产物（哈希与 evidence/eval-c1-s*.json 一致）；review/c1-review.json 为代理目检（reviewer_type=agent，非人类评审）。本 round 仅用于让 collect 回收已有产物并生成 evidence/round-c1.json，再由 revise 生成 v2。"
+  }
+}

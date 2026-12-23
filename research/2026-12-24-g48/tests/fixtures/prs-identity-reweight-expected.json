@@ -1,0 +1,39 @@
+{
+  "case": "prs-identity-reweight",
+  "description": "PRS 下仅单只手轮 fail → 身份重加权假设；与运动学失败分流",
+  "start_policy": {
+    "source": "controller/policy-v2.json",
+    "target": "controller/policy-v2.json"
+  },
+  "expected": {
+    "decision": "targeted_hypothesis",
+    "rule_id": "prs-identity-still-failing",
+    "parent_version": 2,
+    "new_version": 3,
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS-identity-reweight",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-identity-reweight",
+    "hypothesis_status": "pending_validation",
+    "claimed_success": false,
+    "addresses_failure_keys": [
+      "single_handwheel"
+    ],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ],
+    "ablation_required_modes": [
+      "prs-zero",
+      "shuffle"
+    ],
+    "has_next_round_spec": false,
+    "suggestion": null,
+    "idempotent": false,
+    "no_new_policy": false,
+    "evidence_sha256": "a0945f9b2c298beaae845d784eb548ac5affffc1d9d1427bf9cb8ccc7f46d73f"
+  },
+  "golden_policy_file": "prs-identity-reweight-policy-golden.json",
+  "full_policy_equality": true
+}

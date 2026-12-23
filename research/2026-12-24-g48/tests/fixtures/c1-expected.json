@@ -1,0 +1,45 @@
+{
+  "case": "c1-cpfa-to-prs",
+  "description": "真实 c1 证据（三片 CPFA 四结构字段 fail + s3 late_orange_candidate + 实测脉冲时间映射非均匀）→ 规则 cpfa-nonuniform-timemap-to-prs → PRS 待验证假设",
+  "start_policy": {
+    "source": "controller/policy-v1.json",
+    "target": "controller/policy-v1.json"
+  },
+  "expected": {
+    "decision": "switch_mechanism",
+    "rule_id": "cpfa-nonuniform-timemap-to-prs",
+    "parent_version": 1,
+    "new_version": 2,
+    "new_policy_file": "controller/policy-v2.json",
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-v2",
+    "hypothesis_status": "pending_validation",
+    "claimed_success": false,
+    "addresses_failure_keys": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing",
+      "late_orange_candidate"
+    ],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ],
+    "ablation_required_modes": [
+      "prs-zero",
+      "shuffle"
+    ],
+    "has_next_round_spec": true,
+    "suggestion": null,
+    "fixed_gates_sha256": "5d1c67ea3f9ce10f5fc2cba665e0a2b31591929806ec453213e42244c56f7216",
+    "idempotent": false,
+    "no_new_policy": false,
+    "evidence_sha256": "6364d4fd2cfdc51b4b6b0872983f51fa0f010e2a7fce676441c6a1a398575eba"
+  },
+  "golden_policy_file": "c1-cpfa-to-prs-policy-golden.json",
+  "full_policy_equality": true
+}

@@ -1,0 +1,39 @@
+{
+  "case": "confirm-all-pass",
+  "description": "三片全部 PASS（经重算）才 confirm；任一 seed 退步都不会走到这里",
+  "start_policy": {
+    "source": "controller/policy-v2.json",
+    "target": "controller/policy-v2.json"
+  },
+  "expected": {
+    "decision": "confirm",
+    "rule_id": "confirm-pass",
+    "parent_version": 2,
+    "new_version": 3,
+    "new_policy_file": "controller/policy-v3.json",
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-v2",
+    "hypothesis_status": "confirmed_on_round",
+    "claimed_success": true,
+    "addresses_failure_keys": [],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ],
+    "ablation_required_modes": [
+      "prs-zero",
+      "shuffle"
+    ],
+    "has_next_round_spec": false,
+    "suggestion": null,
+    "fixed_gates_sha256": "5d1c67ea3f9ce10f5fc2cba665e0a2b31591929806ec453213e42244c56f7216",
+    "idempotent": false,
+    "no_new_policy": false,
+    "evidence_sha256": "6172b81cbeb54690bb31430e37b4bcaf35d1718f5dc7c231fc85e86a3f21ab76"
+  },
+  "golden_policy_file": "confirm-all-pass-policy-golden.json",
+  "full_policy_equality": true
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "g48-rule-pack/1",
+  "pack_id": "p2b-mixed-residual-v1",
+  "source_round": "p2b",
+  "source_evidence_sha256": "26d4f400215a980fbbab26cbc3a1a5216ef3b0af9c3f9e7a53a4ff8c03093eb7",
+  "created": "2026-12-24",
+  "rules": [
+    {
+      "id": "prs-mixed-residual-off-manifold",
+      "evidence_from_round": "p2b",
+      "author": "research agent — written from real p2b three-seed evidence (review/p2b-review.json, evidence/round-p2b.json), not generated from acceptance score",
+      "description": "真实 p2b：PRS 已把 CPFA 的噪点崩塌换成可辨的摄影结构，但同一轮出现单实例/单只手轮 FAIL + 落顶时序 FAIL + 晚段橙光候选(0.1%阈值命中)+ 绿黄偏色/点阵纹理（非冻结字段，记录在 review），encoder 留出仍弱 → 固定 P2b 族规则只覆盖单项或纯时序，未命中。策略改为：撤回‘原样 PRS 继续’的期待，下一假设 H-PRS-TR-v3：PRS 信赖域 + 高置信行门控 + 伪影回滚（待实现/离线验证，不声称成功）。",
+      "when": {
+        "all": [
+          {
+            "fact": "any_fail",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "mechanism.family",
+            "op": "eq",
+            "value": "reverse_energy_gradient"
+          },
+          {
+            "fact": "failure_keys",
+            "op": "contains_all",
+            "value": [
+              "single_vehicle_single_vault",
+              "single_handwheel",
+              "roof_contact_timing",
+              "late_orange_candidate"
+            ]
+          },
+          {
+            "fact": "failure_keys",
+            "op": "subset_of",
+            "value": [
+              "single_vehicle_single_vault",
+              "single_handwheel",
+              "roof_contact_timing",
+              "late_orange_candidate",
+              "roll_direction_matches_geometry"
+            ]
+          },
+          {
+            "fact": "diagnostics.encoder.holdout_weak",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "then": {
+        "decision": "targeted_hypothesis",
+        "match_keys": [
+          "single_vehicle_single_vault",
+          "single_handwheel",
+          "roof_contact_timing",
+          "late_orange_candidate"
+        ],
+        "next_mechanism": {
+          "family": "reverse_energy_gradient",
+          "name": "PRS-TR-on-manifold-gated",
+          "mode": "prs",
+          "algorithm": "PRS-v2 hypothesis: trust-region bounded energy-descent on x0_hat + confidence-only row gate + artifact rollback (H-PRS-TR-v3; NOT IMPLEMENTED)",
+          "description": "保留 PRS 逆向能量梯度族，但不再每步全量下降：按 p2b 实测，梯度把 latent 推离流形（绿黄偏色、点阵纹理、橙光候选）且残余双手轮/落顶时序。下一假设：①按 encoder 留出置信度与时间一致性只对高置信行/格注入；②每步信赖域截断速度残差并回溯，若颜色/纹理伪影代理（饱和度失衡、网格 Laplacian 能量）或四项结构任一项恶化则拒绝该步并上报不确定；③先在离线留出达到预注册阈值再同种子验证。代码尚未实现，next_round_spec=null。",
+          "hypothesis_id": "H-PRS-TR-v3",
+          "claims": "待验证假设（非成功结论，未实现）：p2b 三片在合并非零引导下显示 PRS 保留了摄影结构但产生 off-manifold 伪影（绿黄/点阵/橙光）并仍有双手轮/落顶时序；可能是全量无约束的能量梯度步长 + encoder 留出弱所致。下一步只在留出达标的 encoder 上，对高置信行做信赖域限幅/伪影回滚的能量梯度，预期降低伪影与结构失败；未经同种子三片实跑前不声称任何改善。",
+          "preconditions": [
+            "先在离线留出验证 encoder 前景 owner/handwheel IOU；当前 B 用 encoder 留出 fg_owner_acc=0.4953（弱），A 机重训虽然 train 0.999 但 holdout fg_owner_acc≈0.46，两者均未达标，不能直接全置信注入",
+            "h3/constraint.py 增加 PRS-TR 变体（信赖域限幅、置信行门控、颜色/纹理/橙光代理回滚），先 CPU 冒烟与反例测试，再上传 B；本 policy 无 next_round_spec，plan --from-policy 会拒绝自动排期",
+            "下一轮必须同种子 9653171/9653172/9653173 做候选 + zero + shuffle 对照，任意单 seed 四字段 fail 或橙光候选即整轮 FAIL；不得改 tools/evaluate.py 冻结阈值/字段"
+          ],
+          "ablation_required": [
+            {
+              "id": "zero",
+              "mode": "prs-zero",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子/权重/提示词零引导或零幅度对照；若 stock run48 不支持 prs-zero，需以同种子 bare 承载并明确标注。"
+            },
+            {
+              "id": "shuffle",
+              "mode": "shuffle",
+              "same_seeds": true,
+              "must_be_recorded": true,
+              "description": "同种子条件时间错误对齐对照（现有 shuffle/roll 或等价的错误对齐注入），检验增益是否来自正确行/时间对应。"
+            }
+          ],
+          "next_round_spec": null
+        }
+      }
+    }
+  ]
+}

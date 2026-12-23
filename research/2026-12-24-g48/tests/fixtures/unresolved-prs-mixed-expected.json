@@ -1,0 +1,31 @@
+{
+  "case": "unresolved-prs-mixed",
+  "description": "身份字段 fail + 晚段橙光候选同时出现，当前 PRS 规则表无命中 → unresolved，交代理人工决定",
+  "start_policy": {
+    "source": "controller/policy-v2.json",
+    "target": "controller/policy-v2.json"
+  },
+  "expected": {
+    "decision": "unresolved",
+    "rule_id": null,
+    "parent_version": 2,
+    "new_version": null,
+    "new_policy_file": null,
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-v2",
+    "hypothesis_status": "unchanged",
+    "claimed_success": false,
+    "addresses_failure_keys": [],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [],
+    "ablation_required_modes": [],
+    "has_next_round_spec": false,
+    "suggestion": "agent_manual_decision_required",
+    "fixed_gates_sha256": "5d1c67ea3f9ce10f5fc2cba665e0a2b31591929806ec453213e42244c56f7216",
+    "idempotent": false,
+    "no_new_policy": true,
+    "evidence_sha256": "f8855ec1669e8fb626620f0ad44dcd3a1e85ed8ddf7f7541dc79920b02d40f6b"
+  }
+}

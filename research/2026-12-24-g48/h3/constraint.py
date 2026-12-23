@@ -21,6 +21,12 @@ LATENT_CHANNELS = 96
 STEPS = 14
 ETA_MAX = float(os.environ.get("G48_ETA", "0.20"))
 BACKTRACK = 2
+# PRS-TR-v2 (new mechanism family member, mode=prs-tr*): trust-region cap on the
+# clean-latent displacement + target-correctness eligibility-weighted gradient +
+# minimum-improvement acceptance (rollback/no-op when energy does not drop enough).
+TR_MAX_RMS = float(os.environ.get("G48_TR_RMS", "0.05"))
+TR_MIN_DROP = float(os.environ.get("G48_TR_MIN_DROP", "0.005"))
+TR_BACKTRACK = 3
 STATE = None
 MET = None
 LOGGED = set()
@@ -173,10 +179,15 @@ def _load():
     state["helper"] = E
     state["model"] = model
     state["config"] = ckpt["config"]
-    targets = {k: ckpt["targets"][k].clone() for k in ("owner", "part", "depth", "events") if k in ckpt["targets"]}
-    if "owner_weight" in ckpt["targets"]:
-        targets["owner_weight"] = ckpt["targets"]["owner_weight"].clone()
-    if mode == "shuffle":
+    # Must be normal tensors for autograd: constrain() runs inside the sampler's
+    # torch.inference_mode(), and a bare .clone() there would create inference
+    # targets and make cross_entropy fail with "Inference tensors cannot be saved
+    # for backward" (reproduced in /tmp/prs_test CPU smoke test).
+    with torch.inference_mode(False):
+        targets = {k: ckpt["targets"][k].clone() for k in ("owner", "part", "depth", "events") if k in ckpt["targets"]}
+        if "owner_weight" in ckpt["targets"]:
+            targets["owner_weight"] = ckpt["targets"]["owner_weight"].clone()
+    if mode in ("shuffle", "prs-tr-shuffle"):
         # Counterfactual: temporally roll the source physics schedule by 7 latent cells.
         for k in ("owner", "part", "depth", "events"):
             targets[k] = torch.roll(targets[k], shifts=7, dims=0)
@@ -198,7 +209,7 @@ def constrain(video_target, velocity, sigma, step, num_steps):
         dev = video_target.device
         s = float(sigma)
         if state["steps"] == 0:
-            _emit({"event": "guide", "algorithm": "CPFA-forward-v1" if mode.startswith("cpfa") else "PRS-v1", "mode": mode, "eta": ETA_MAX, "beta": float(os.environ.get("G48_BETA", "0.35")) if mode.startswith("cpfa") else None, "adapter_sha256": state.get("adapter_sha"), "encoder_sha256": _sha_file(HOME / "clips" / "encoder.pt") if mode not in ("bare",) and not mode.startswith("cpfa") else None, "videos": None})
+            _emit({"event": "guide", "algorithm": ("CPFA-forward-v1" if mode.startswith("cpfa") else ("PRS-TR-v2" if mode.startswith("prs-tr") else "PRS-v1")), "mode": mode, "eta": ETA_MAX, "tr_max_rms": (TR_MAX_RMS if mode.startswith("prs-tr") else None), "tr_min_drop": (TR_MIN_DROP if mode.startswith("prs-tr") else None), "beta": float(os.environ.get("G48_BETA", "0.35")) if mode.startswith("cpfa") else None, "adapter_sha256": state.get("adapter_sha"), "constraint_sha256": _sha_file(Path(__file__).resolve()), "encoder_sha256": _sha_file(HOME / "clips" / "encoder.pt") if mode not in ("bare",) and not mode.startswith("cpfa") else None, "videos": None})
             # One event per step is required by the G47-derived receiver only.
         # distinguish per-step with step index in the event
         E = state.get("helper") if mode != "bare" else None
@@ -221,9 +232,15 @@ def constrain(video_target, velocity, sigma, step, num_steps):
                 upd = beta * (rv - v)
                 velocity.add_(upd.to(velocity.dtype))
                 _emit({"event": "step", "algorithm": "CPFA-forward-v1", "mode": mode, "step": int(step), "sigma": round(s, 6), "beta": round(beta, 6), "applied_rms": round(float(upd.square().mean().sqrt().item()), 6), "velocity_before_rms": round(float(v.square().mean().sqrt().item()), 6), "velocity_after_rms": round(float((v + upd).square().mean().sqrt().item()), 6)})
+        elif mode == "prs-tr-zero":
+            _emit({"event": "step", "algorithm": "PRS-TR-v2", "mode": mode, "step": int(step), "sigma": round(s, 6), "applied_rms": 0.0, "accepted": False, "zero_control": True})
         elif mode != "bare":
-            model = state["model"].to(dev)
-            targets = {k: v.to(dev) for k, v in state["targets"].items()}
+            # Device moves must ALSO happen outside inference_mode: on CUDA,
+            # .to(dev) inside the sampler's inference_mode() returns inference
+            # tensors (CPU smoke test missed this because .to("cpu") is a no-op).
+            with torch.inference_mode(False):
+                model = state["model"].to(dev)
+                targets = {k: v.to(dev) for k, v in state["targets"].items()}
             t = state["config"].get("grid_t", 32); h = 24; w = 42
             assert tuple(video_target.shape) == (t * h * w, LATENT_CHANNELS)
             with torch.inference_mode(False), torch.enable_grad():
@@ -237,35 +254,63 @@ def constrain(video_target, velocity, sigma, step, num_steps):
                 if not bool(torch.isfinite(grad).all()):
                     raise RuntimeError("G48: non-finite physics gradient")
                 g = grad.detach().float()
+                is_tr = mode.startswith("prs-tr")
+                eligible_fraction = None
+                if is_tr:
+                    # Target-correctness eligibility: only rows where the frozen readout is
+                    # NOT already confidently correct carry gradient (error-selective update).
+                    with torch.no_grad():
+                        own_logp = torch.log_softmax(out["owner"].float(), dim=-1)
+                        part_logp = torch.log_softmax(out["part"].float(), dim=-1)
+                        own_t = targets["owner"].clamp(0, own_logp.shape[-1] - 1)
+                        part_t = targets["part"].clamp(0, part_logp.shape[-1] - 1)
+                        own_p = own_logp.gather(-1, own_t.unsqueeze(-1)).squeeze(-1).exp()
+                        part_p = part_logp.gather(-1, part_t.unsqueeze(-1)).squeeze(-1).exp()
+                        elig = (1.0 - own_p.clamp(0.0, 1.0)) * (1.0 - 0.5 * part_p.clamp(0.0, 1.0))
+                        # NOTE: checkpoint "owner_weight" is the 3-class CE weight vector, NOT
+                        # a pixel mask; do not multiply the [T,H,W] eligibility map by it.
+                        # channels share a latent row; normalise mean weight to ~1 over valid rows
+                        denom = elig.mean().clamp(min=1e-6)
+                        elig = (elig / denom).clamp(0.0, 4.0)
+                        eligible_fraction = float(((elig > 0.02) & (elig < 3.9)).float().mean().item())
+                    g = g.reshape(t, h, w, LATENT_CHANNELS) * elig.unsqueeze(-1)
+                    g = g.reshape(video_target.shape)
                 g_rms = math.sqrt(float(g.square().mean().item()))
                 if not math.isfinite(g_rms) or g_rms <= 1e-12:
                     raise RuntimeError(f"G48: degenerate gradient rms={g_rms}")
-                # Decaying schedule: earlier noisy steps move less, middle/late more.
                 axis = float((step + 1) / max(1, int(num_steps)))
                 eta = ETA_MAX * (0.35 + 0.65 * math.sin(math.pi * axis))
                 before = float(loss.detach().item())
                 chosen = 0.0
                 after = before
                 parts_after = parts
-                best = None
-                for attempt in range(BACKTRACK + 1):
-                    sc = eta * (0.5 ** attempt) / max(g_rms, 1e-20)
+                best = None  # (va, sc, pa)
+                n_bt = TR_BACKTRACK if is_tr else BACKTRACK
+                for attempt in range(n_bt + 1):
+                    nom = min(eta, TR_MAX_RMS) if is_tr else eta
+                    sc = nom * (0.5 ** attempt) / max(g_rms, 1e-20)
                     cand = clean.detach() - sc * g
                     with torch.inference_mode(False), torch.enable_grad():
                         outa = model(cand.reshape(t, h, w, LATENT_CHANNELS).unsqueeze(0))
                         outa = {k: v[0] for k, v in outa.items()}
                         la, pa = E.physics_energy(outa, targets)
                         va = float(la.detach().item())
-                    if math.isfinite(va) and va <= before + 1e-7:
+                    if not math.isfinite(va):
+                        continue
+                    if best is None or va < best[0]:
+                        best = (va, sc, pa)
+                    ok = (va <= before - max(TR_MIN_DROP, 0.01 * before)) if is_tr else (va <= before + 1e-7)
+                    if ok:
                         chosen, after, parts_after = sc, va, pa
                         break
+                # PRS-TR rollback: if no attempt yields the required improvement, do NOT move.
                 delta = chosen * g
                 if chosen > 0.0:
                     # x0_hat = target + s*velocity; descend x0_hat by delta.
                     upd = (-delta.reshape(video_target.shape) / max(s, 1e-6)).to(velocity.dtype)
                     with torch.inference_mode():
                         velocity.add_(upd)
-                _emit({"event": "step", "algorithm": "PRS-v1", "mode": mode, "step": int(step), "sigma": round(s, 6), "eta": round(eta, 6), "applied_rms": round(chosen * g_rms, 6), "energy_before": round(before, 6), "energy_after": round(after, 6), "parts_before": {k: round(v, 6) for k, v in parts.items()}, "parts_after": {k: round(v, 6) for k, v in parts_after.items()}, "grad_rms": round(g_rms, 6)})
+                _emit({"event": "step", "algorithm": ("PRS-TR-v2" if is_tr else "PRS-v1"), "mode": mode, "step": int(step), "sigma": round(s, 6), "eta": round(eta, 6), "applied_rms": round(chosen * g_rms, 6), "energy_before": round(before, 6), "energy_after": round(after, 6), "parts_before": {k: round(v, 6) for k, v in parts.items()}, "parts_after": {k: round(v, 6) for k, v in parts_after.items()}, "grad_rms": round(g_rms, 6), "accepted": bool(chosen > 0.0), "eligible_fraction": None if eligible_fraction is None else round(eligible_fraction, 6), "tr_max_rms": (TR_MAX_RMS if is_tr else None), "tr_min_drop": (TR_MIN_DROP if is_tr else None), "best_attempt_energy": (None if best is None else round(best[0], 6))})
         else:
             _emit({"event": "step", "algorithm": "PRS-v1", "mode": "bare", "step": int(step), "sigma": round(s, 6), "applied_rms": 0.0})
         state["steps"] += 1

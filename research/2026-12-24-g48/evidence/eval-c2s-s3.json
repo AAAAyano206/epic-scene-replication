@@ -1,0 +1,83 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "media/c2s-s3-96.mp4",
+  "sha256": "f33243780736e45c3ba3dbccec029464bcc753cec4e947ddae79eb8cac9552e6",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 318,
+    "late_orange_peak_frame": 79,
+    "late_orange_candidate": true,
+    "late_orange_rows": {
+      "70": 0,
+      "71": 0,
+      "72": 0,
+      "73": 23,
+      "74": 158,
+      "75": 156,
+      "76": 107,
+      "77": 266,
+      "78": 293,
+      "79": 318,
+      "80": 173,
+      "81": 156,
+      "82": 66,
+      "83": 81,
+      "84": 76,
+      "85": 79,
+      "86": 13,
+      "87": 8,
+      "88": 14,
+      "89": 5,
+      "90": 0,
+      "91": 0,
+      "92": 0,
+      "93": 0,
+      "94": 0,
+      "95": 0
+    }
+  },
+  "review": {
+    "provided": true,
+    "reviewer": "autonomous research agent — visual review of contact sheets & first44; NOT a human user",
+    "blinded_id": "c2s-s3",
+    "fields": {
+      "single_vehicle_single_vault": "fail",
+      "single_handwheel": "fail",
+      "roll_direction_matches_geometry": "fail",
+      "roof_contact_timing": "fail"
+    },
+    "confidence": "high"
+  },
+  "verdict": "FAIL",
+  "reasons": [
+    "orange_candidate_px=318>=120",
+    "review_fail:single_vehicle_single_vault,single_handwheel,roll_direction_matches_geometry,roof_contact_timing"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}

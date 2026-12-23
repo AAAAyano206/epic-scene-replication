@@ -1,0 +1,40 @@
+{
+  "case": "c1-evidence-csv",
+  "expected": {
+    "decision": "switch_mechanism",
+    "rule_id": "cpfa-nonuniform-timemap-to-prs",
+    "parent_version": 1,
+    "new_version": 2,
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-v2",
+    "hypothesis_status": "pending_validation",
+    "claimed_success": false,
+    "addresses_failure_keys": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing",
+      "late_orange_candidate"
+    ],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ],
+    "ablation_required_modes": [
+      "prs-zero",
+      "shuffle"
+    ],
+    "has_next_round_spec": true,
+    "failure_keys": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing",
+      "late_orange_candidate"
+    ],
+    "fixed_gates_sha256": "5d1c67ea3f9ce10f5fc2cba665e0a2b31591929806ec453213e42244c56f7216"
+  }
+}

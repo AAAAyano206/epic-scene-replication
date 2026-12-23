@@ -1,0 +1,83 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "media/p2b-s3-96.mp4",
+  "sha256": "b736d5c0ce429d89bf54150eeec3d77e78f78101db83a420574d983911c92119",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 597,
+    "late_orange_peak_frame": 76,
+    "late_orange_candidate": true,
+    "late_orange_rows": {
+      "70": 0,
+      "71": 0,
+      "72": 0,
+      "73": 142,
+      "74": 308,
+      "75": 374,
+      "76": 597,
+      "77": 494,
+      "78": 500,
+      "79": 427,
+      "80": 418,
+      "81": 422,
+      "82": 352,
+      "83": 389,
+      "84": 333,
+      "85": 270,
+      "86": 189,
+      "87": 200,
+      "88": 184,
+      "89": 147,
+      "90": 148,
+      "91": 146,
+      "92": 168,
+      "93": 134,
+      "94": 13,
+      "95": 11
+    }
+  },
+  "review": {
+    "provided": true,
+    "reviewer": "autonomous research agent — visual review of raw/cropped frames & contact sheets; NOT a human user",
+    "blinded_id": "p2b-s3",
+    "fields": {
+      "single_vehicle_single_vault": "fail",
+      "single_handwheel": "fail",
+      "roll_direction_matches_geometry": "pass",
+      "roof_contact_timing": "fail"
+    },
+    "confidence": "high"
+  },
+  "verdict": "FAIL",
+  "reasons": [
+    "orange_candidate_px=597>=120",
+    "review_fail:single_vehicle_single_vault,single_handwheel,roof_contact_timing"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "p2b-s1": {
+    "blinded_id": "p2b-s1",
+    "reviewer": "autonomous research agent — visual review of raw/cropped frames & contact sheets; NOT a human user",
+    "confidence": "high",
+    "frames_checked": "96-frame crop (1344x624) contact sheet frames 0,12,24,36,48,60,72,84,95; first44 F0-44 every frame; full-resolution crop spots F0,24,36,48,60,72,84,95; raw 1344x768 also inspected for border garbage",
+    "evidence": "review/p2b-s1-first44.jpg, p2b-s1-sheet.jpg, p2b-s1-crop-f*.jpg. PRS preserves photographic surface and one police car + one vault silhouette across frames, a clear gain over CPFA noise collapse. Defects: F48 demonstrates a ghost dotted/lattice second rectangular vault-side pane extending left of the vault (crop-f48) and it recurs F60; two handwheels visible on front and side faces at F48/F60/F72; F0-44 no collision/roll (car trails vault), car only rolls onto roof roughly F60-72, far later than G44 geometry reference (F12 impact, F24 side/tilt, F36 roof-down); green/yellow cast on vault/road and mesh/stipple moiré patches on vault, cars, road, guardrails. Outputs cropped to 96-frame 1344x624 exclude raw top/bottom 72px border garbage but defects are inside the crop. Agent visual judgement, not human acceptance; frozen thresholds unchanged.",
+    "single_vehicle_single_vault": "fail",
+    "single_handwheel": "fail",
+    "roll_direction_matches_geometry": "pass",
+    "roof_contact_timing": "fail",
+    "qualitative_other_failures": [
+      "green/yellow chroma cast & fluorescent stains",
+      "stipple/lattice/moire texture patches on vault, car, road, guardrail",
+      "ghost dotted vault-side pane (F48/F60)",
+      "missing early collision/roll; late kinematics"
+    ],
+    "structural_checks": {
+      "single_vehicle_single_vault": "fail",
+      "single_handwheel": "fail",
+      "roll_direction_matches_geometry": "pass",
+      "roof_contact_timing": "fail"
+    }
+  },
+  "p2b-s2": {
+    "blinded_id": "p2b-s2",
+    "reviewer": "autonomous research agent — visual review of raw/cropped frames & contact sheets; NOT a human user",
+    "confidence": "high",
+    "frames_checked": "96-frame crop (1344x624) contact sheet frames 0,12,24,36,48,60,72,84,95; first44 F0-44 every frame; full-resolution crop spots F24,F48,F60,F84; raw 1344x768 also inspected",
+    "evidence": "review/p2b-s2-first44.jpg, p2b-s2-sheet.jpg, p2b-s2-crop-f*.jpg. Car and vault remain single recognizable objects (car follows vault F0-44, contact around F24, tilts later, ends upside down). Defects: F24 clearly shows TWO handwheels on adjacent vault faces (front+left side); F48/F60 still show front face while side wheel not consistently singular; car does not collide/roll in F0-44, roof-down only around F60-84, much later than reference geometry (F24 side/F36 roof-down). Machine orange candidate 417 px @F85: bright orange flame-like patch on undercarriage/roof at upside-down phase (crop-f84 shows underbody orange glow), absent from clean baseline; road has black diagonal crack/line artifact in F24-F48 and green/yellow reflections; dotted lattice patches on vault/car/right guardrail; green/yellow chroma cast. Agent visual judgement, not human acceptance.",
+    "single_vehicle_single_vault": "pass",
+    "single_handwheel": "fail",
+    "roll_direction_matches_geometry": "pass",
+    "roof_contact_timing": "fail",
+    "qualitative_other_failures": [
+      "orange flame-like glow on underside at F84-85 (machine orange candidate; 417 px at 672x312)",
+      "green/yellow chroma cast & road neon-green waves",
+      "stipple/lattice/moire texture patches on vault, car, road, guardrail",
+      "black diagonal crack/line artifact across road F24-48",
+      "late kinematics"
+    ],
+    "structural_checks": {
+      "single_vehicle_single_vault": "pass",
+      "single_handwheel": "fail",
+      "roll_direction_matches_geometry": "pass",
+      "roof_contact_timing": "fail"
+    }
+  },
+  "p2b-s3": {
+    "blinded_id": "p2b-s3",
+    "reviewer": "autonomous research agent — visual review of raw/cropped frames & contact sheets; NOT a human user",
+    "confidence": "high",
+    "frames_checked": "96-frame crop (1344x624) contact sheet frames 0,12,24,36,48,60,72,84,95; first44 F0-44 every frame; full-resolution crop spots F24,F36,F48,F60,F76,F84; raw 1344x768 also inspected",
+    "evidence": "review/p2b-s3-first44.jpg, p2b-s3-sheet.jpg, p2b-s3-crop-f*.jpg. PRS preserves recognizable car/vault and photographic texture better than CPFA but fails: F36-F60 large fluorescent green/yellow vertical ghost smears/stripes behind and beside the vault, breaking single-instance geometry; vault face shows a second handwheel partly masked by the green-yellow ghosting at F60/F76 (plus dotted lattice/moire over vault and road), judge as fail; F0-44 no proper impact/roll until late (~F48-60 tilt/roof), far later than G44 reference; machine orange candidate 520 px @F76 confirmed visually as orange flame-like blob/glow on underside/roof at F76/F84. Agent visual judgement, not human acceptance; frozen thresholds unchanged.",
+    "single_vehicle_single_vault": "fail",
+    "single_handwheel": "fail",
+    "roll_direction_matches_geometry": "pass",
+    "roof_contact_timing": "fail",
+    "qualitative_other_failures": [
+      "fluorescent green/yellow vertical ghost smears/stripes behind vault F36-60",
+      "orange flame-like underside glow at F76/F84 (machine orange candidate 520 px at 672x312)",
+      "stipple/lattice/moire texture patches on vault, car, road",
+      "late kinematics"
+    ],
+    "structural_checks": {
+      "single_vehicle_single_vault": "fail",
+      "single_handwheel": "fail",
+      "roll_direction_matches_geometry": "pass",
+      "roof_contact_timing": "fail"
+    }
+  }
+}

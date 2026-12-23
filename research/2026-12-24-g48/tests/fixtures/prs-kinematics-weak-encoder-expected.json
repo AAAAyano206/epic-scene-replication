@@ -1,0 +1,41 @@
+{
+  "case": "prs-kinematics-weak-encoder",
+  "description": "PRS 下仅翻滚方向 fail 且 encoder 留出弱 → 针对性待验证假设（不声称成功，next_round_spec=null）",
+  "start_policy": {
+    "source": "controller/policy-v2.json",
+    "target": "controller/policy-v2.json"
+  },
+  "expected": {
+    "decision": "targeted_hypothesis",
+    "rule_id": "prs-kinematics-weak-encoder",
+    "parent_version": 2,
+    "new_version": 3,
+    "new_policy_file": "controller/policy-v3.json",
+    "mechanism_family": "reverse_energy_gradient",
+    "mechanism_name": "PRS-geometry-gated",
+    "next_mode": "prs",
+    "hypothesis_id": "H-PRS-gated-geometry",
+    "hypothesis_status": "pending_validation",
+    "claimed_success": false,
+    "addresses_failure_keys": [
+      "roll_direction_matches_geometry"
+    ],
+    "unaddressed_failure_keys": [],
+    "ablation_required_ids": [
+      "zero",
+      "shuffle"
+    ],
+    "ablation_required_modes": [
+      "prs-zero",
+      "shuffle"
+    ],
+    "has_next_round_spec": false,
+    "suggestion": null,
+    "fixed_gates_sha256": "5d1c67ea3f9ce10f5fc2cba665e0a2b31591929806ec453213e42244c56f7216",
+    "idempotent": false,
+    "no_new_policy": false,
+    "evidence_sha256": "a1969082e54dfdef2217f542b54f15bbb557a85c8a9e5bb662276ce9667325a4"
+  },
+  "golden_policy_file": "prs-kinematics-weak-encoder-policy-golden.json",
+  "full_policy_equality": true
+}

@@ -1,0 +1,292 @@
+{
+  "schema": "g48-round-evidence/1",
+  "round": "p2c",
+  "mode": "prs",
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "names": [
+    "p2c-s1",
+    "p2c-s2",
+    "p2c-s3"
+  ],
+  "seed_results": [
+    {
+      "seed": 9653171,
+      "name": "p2c-s1",
+      "video": {
+        "path": "media/p2c-s1-96.mp4",
+        "exists": true,
+        "sha256": "718c85313aaae1d8eab30edfe531218a2fa1db7b7b83e03520b6ebbfe27d2b49",
+        "bytes": 1171
+      },
+      "probe": {
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "container_frames": "96"
+      },
+      "review_file": {
+        "path": "review/p2c-review.json",
+        "sha256": "48e298941245b221b55f76d7f7ef8d2669ebe3f64454871bea6cad4bb3c39f3c"
+      },
+      "review_record_sha256": "f9403700e639ebd930faeeca2822b90d08349c289a0a542279d2c6d1ba6be3de",
+      "reviewer_type": "agent",
+      "evaluate": {
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        },
+        "video": "media/p2c-s1-96.mp4",
+        "sha256": "718c85313aaae1d8eab30edfe531218a2fa1db7b7b83e03520b6ebbfe27d2b49",
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 0,
+          "late_orange_peak_frame": -1,
+          "late_orange_candidate": false
+        },
+        "review": {
+          "provided": true,
+          "reviewer": "synthetic fixture reviewer (agent, not a human)",
+          "blinded_id": "p2c-s1",
+          "fields": {
+            "single_vehicle_single_vault": "pass",
+            "single_handwheel": "pass",
+            "roll_direction_matches_geometry": "pass",
+            "roof_contact_timing": "pass"
+          },
+          "confidence": "high"
+        },
+        "verdict": "PASS",
+        "reasons": []
+      },
+      "review_validation_errors": [],
+      "verdict": "PASS",
+      "gate_status": "PASS",
+      "failure_keys": [],
+      "unknown_keys": [],
+      "needs_agent_review": false,
+      "needs_fix": false
+    },
+    {
+      "seed": 9653172,
+      "name": "p2c-s2",
+      "video": {
+        "path": "media/p2c-s2-96.mp4",
+        "exists": true,
+        "sha256": "6ea8354ab3454dc79c7da75b4c85b1b6383801d788187fbf3993d71a806bff13",
+        "bytes": 1172
+      },
+      "probe": {
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "container_frames": "96"
+      },
+      "review_file": {
+        "path": "review/p2c-review.json",
+        "sha256": "48e298941245b221b55f76d7f7ef8d2669ebe3f64454871bea6cad4bb3c39f3c"
+      },
+      "review_record_sha256": "f9403700e639ebd930faeeca2822b90d08349c289a0a542279d2c6d1ba6be3de",
+      "reviewer_type": "agent",
+      "evaluate": {
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        },
+        "video": "media/p2c-s2-96.mp4",
+        "sha256": "6ea8354ab3454dc79c7da75b4c85b1b6383801d788187fbf3993d71a806bff13",
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 0,
+          "late_orange_peak_frame": -1,
+          "late_orange_candidate": false
+        },
+        "review": {
+          "provided": true,
+          "reviewer": "synthetic fixture reviewer (agent, not a human)",
+          "blinded_id": "p2c-s2",
+          "fields": {
+            "single_vehicle_single_vault": "pass",
+            "single_handwheel": "pass",
+            "roll_direction_matches_geometry": "pass",
+            "roof_contact_timing": "pass"
+          },
+          "confidence": "high"
+        },
+        "verdict": "PASS",
+        "reasons": []
+      },
+      "review_validation_errors": [],
+      "verdict": "PASS",
+      "gate_status": "PASS",
+      "failure_keys": [],
+      "unknown_keys": [],
+      "needs_agent_review": false,
+      "needs_fix": false
+    },
+    {
+      "seed": 9653173,
+      "name": "p2c-s3",
+      "video": {
+        "path": "media/p2c-s3-96.mp4",
+        "exists": true,
+        "sha256": "6521c6bd90404f1efcc2fcbb0b3eab98e485f22f2d5c6e0f4c28cbc179576b30",
+        "bytes": 1173
+      },
+      "probe": {
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "container_frames": "96"
+      },
+      "review_file": {
+        "path": "review/p2c-review.json",
+        "sha256": "48e298941245b221b55f76d7f7ef8d2669ebe3f64454871bea6cad4bb3c39f3c"
+      },
+      "review_record_sha256": "f9403700e639ebd930faeeca2822b90d08349c289a0a542279d2c6d1ba6be3de",
+      "reviewer_type": "agent",
+      "evaluate": {
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        },
+        "video": "media/p2c-s3-96.mp4",
+        "sha256": "6521c6bd90404f1efcc2fcbb0b3eab98e485f22f2d5c6e0f4c28cbc179576b30",
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 0,
+          "late_orange_peak_frame": -1,
+          "late_orange_candidate": false
+        },
+        "review": {
+          "provided": true,
+          "reviewer": "synthetic fixture reviewer (agent, not a human)",
+          "blinded_id": "p2c-s3",
+          "fields": {
+            "single_vehicle_single_vault": "pass",
+            "single_handwheel": "pass",
+            "roll_direction_matches_geometry": "pass",
+            "roof_contact_timing": "pass"
+          },
+          "confidence": "high"
+        },
+        "verdict": "PASS",
+        "reasons": []
+      },
+      "review_validation_errors": [],
+      "verdict": "PASS",
+      "gate_status": "PASS",
+      "failure_keys": [],
+      "unknown_keys": [],
+      "needs_agent_review": false,
+      "needs_fix": false
+    }
+  ],
+  "per_seed_gate": {
+    "p2c-s1": "PASS",
+    "p2c-s2": "PASS",
+    "p2c-s3": "PASS"
+  },
+  "failed_seed_count": 0,
+  "abstain_seed_count": 0,
+  "pass_seed_count": 3,
+  "failure_keys_union": [],
+  "unknown_keys_union": [],
+  "reviewer_types": [
+    "agent"
+  ],
+  "round_pass": true,
+  "round_verdict": "PASS",
+  "diagnostics": {
+    "temporal_mapping": {
+      "nonuniform": true,
+      "trailing_collapse": true,
+      "frame0_covers_cells_0_to_4": true,
+      "probe_count": 8,
+      "latent_cells": 32,
+      "source": "evidence/pulse-mapping.json",
+      "source_sha256": "76236bd316031e32757148f59d2049c40922551718ed0bd96fc5f8905bc42023"
+    },
+    "adapter": {
+      "holdout_v_cos_min": 0.4341,
+      "holdout_v_cos_max": 0.5818,
+      "holdout_x0_rmse_max": 1.28262,
+      "train_v_cos_max": 0.6235,
+      "holdout_weak": true,
+      "threshold_note": "holdout_weak = holdout v_cos_max < 0.70 或 holdout x0_rmse_max > 1.0（路由规则的诊断阈值，不是验收阈值）",
+      "source": "h3/adapter.json",
+      "source_sha256": "36b93b7d218d8e2a575823712dea16794ee6f7be6baf437b470fb303ea404d24"
+    },
+    "encoder": {
+      "holdout_fg_owner_acc": 0.4953,
+      "holdout_iou_vault": 0.337,
+      "holdout_energy": 3.13623,
+      "train_owner_acc": 0.996,
+      "holdout_weak": true,
+      "threshold_note": "holdout_weak = holdout fg_owner_acc < 0.70 或 holdout iou_vault < 0.50（路由规则的诊断阈值，不是验收阈值）",
+      "source": "h3/encoder.json",
+      "source_sha256": "569d73830c7281e583f956936e4e9259a086f7456fc22dcce3b0b32fa0ac3fd4"
+    }
+  },
+  "provenance": {
+    "kind": "synthetic_fixture",
+    "note": "合成的小证据，仅用于验证 revise 的规则路由/失败键匹配/门禁；不是实测成片结果，视频与评审哈希为占位摘要。"
+  }
+}

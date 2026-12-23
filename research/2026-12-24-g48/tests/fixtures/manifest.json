@@ -1,0 +1,63 @@
+{
+  "schema": "g48-replay-fixtures/1",
+  "note": "固定证据 JSON + golden 期望；由 controller/build_fixtures.py 生成。c1 为真实回收证据，其余为合成小证据（不是实测成片）。",
+  "cases": [
+    {
+      "id": "c1-cpfa-to-prs",
+      "round": "c1",
+      "evidence": "c1-evidence.json",
+      "expected": "c1-expected.json",
+      "description": "真实 c1 证据（三片 CPFA 四结构字段 fail + s3 late_orange_candidate + 实测脉冲时间映射非均匀）→ 规则 cpfa-nonuniform-timemap-to-prs → PRS 待验证假设"
+    },
+    {
+      "id": "prs-kinematics-weak-encoder",
+      "round": "p2",
+      "evidence": "prs-kinematics-weak-encoder-evidence.json",
+      "expected": "prs-kinematics-weak-encoder-expected.json",
+      "description": "PRS 下仅翻滚方向 fail 且 encoder 留出弱 → 针对性待验证假设（不声称成功，next_round_spec=null）"
+    },
+    {
+      "id": "prs-identity-reweight",
+      "round": "p2",
+      "evidence": "prs-identity-reweight-evidence.json",
+      "expected": "prs-identity-reweight-expected.json",
+      "description": "PRS 下仅单只手轮 fail → 身份重加权假设；与运动学失败分流"
+    },
+    {
+      "id": "prs-orange-only",
+      "round": "p2",
+      "evidence": "prs-orange-only-evidence.json",
+      "expected": "prs-orange-only-expected.json",
+      "description": "PRS 结构全过但 s3 晚段橙光候选 → 仍 FAIL；出晚段门控待验证假设"
+    },
+    {
+      "id": "unknown-no-switch",
+      "round": "c1u",
+      "evidence": "unknown-no-switch-evidence.json",
+      "expected": "unknown-no-switch-expected.json",
+      "description": "s3 的 single_handwheel 为 unknown → 整轮 ABSTAIN/NEEDS_AGENT_REVIEW，不触发 CPFA→PRS 切换"
+    },
+    {
+      "id": "unresolved-prs-mixed",
+      "round": "p2m",
+      "evidence": "unresolved-prs-mixed-evidence.json",
+      "expected": "unresolved-prs-mixed-expected.json",
+      "description": "身份字段 fail + 晚段橙光候选同时出现，当前 PRS 规则表无命中 → unresolved，交代理人工决定"
+    },
+    {
+      "id": "confirm-all-pass",
+      "round": "p2c",
+      "evidence": "confirm-all-pass-evidence.json",
+      "expected": "confirm-all-pass-expected.json",
+      "description": "三片全部 PASS（经重算）才 confirm；任一 seed 退步都不会走到这里"
+    }
+  ],
+  "csv_cases": [
+    {
+      "id": "c1-evidence-csv",
+      "csv": "c1-evidence.csv",
+      "expected": "c1-csv-expected.json",
+      "start_policy": "controller/policy-v1.json"
+    }
+  ]
+}
