@@ -2,6 +2,17 @@
 
 **四秒联合验收未通过，不扩片。** [父版原速](../2026-12-23-rebar/outputs/support.mp4) · [父版受力慢放](../2026-12-23-rebar/outputs/loads-slow.mp4) · [验证方案](../../docs/08-后续研究方向.md)
 
+## G25 起 · 同一个四秒镜头的复验与返工
+
+四秒主镜保持不变。各行按实验编号记录，单击原速或慢放查看动作，进入对应报告可查全部样本、代码与失败证据。重复生成用来测同一输入的波动，不增加模板数。
+
+| 轮次 | 原速与慢放 | 检查结果 |
+|---|---|---|
+| [G25](g25-world/README.md) | [世界模型重复对照](g25-world/outputs/sampling-vs-force.mp4) · [慢放](g25-world/outputs/sampling-vs-force-slow.mp4) | 无损输入将首差从第 19 帧推迟到第 50 帧，原始返回第 29 帧已分叉，未过。 |
+<!-- retakes -->
+
+## G16 至 G24 · 初始六项技术验证
+
 ### 先看画面，再看指标
 
 [本地同步审片页](comparison/review.html) · [六项联合生成](outputs/fused-0.mp4) · [四倍慢放](outputs/fused-0-slow.mp4) · [两轮改写同刻对照](outputs/review-0.mp4) · [复验失败样例](outputs/review-1-slow.mp4) · [摄影外观对照](world4/outputs/w2-native100-090.mp4) · [原生物理慢放](replay/outputs/replay-090-120-slow.mp4)

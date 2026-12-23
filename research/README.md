@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G24 · 四秒实验**　[实验记录](2026-12-23-forge/README.md) · [六项联合对照](2026-12-23-forge/outputs/review-0.mp4)　18 条 H3 和 5 条 Cosmos 已出片。离地火星减少，翻滚和受力传递未过复验。[四倍慢放](2026-12-23-forge/outputs/review-0-slow.mp4)
+**Forge G25 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型重复对照](2026-12-23-forge/g25-world/outputs/sampling-vs-force.mp4) · [慢放](2026-12-23-forge/g25-world/outputs/sampling-vs-force-slow.mp4)　无损输入将首差从第 19 帧推迟到第 50 帧，原始返回第 29 帧已分叉，未过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G24 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [六项联合对照](research/2026-12-23-forge/outputs/review-0.mp4)　18 条 H3 和 5 条 Cosmos 已出片。离地火星减少，翻滚和受力传递未过复验。[四倍慢放](research/2026-12-23-forge/outputs/review-0-slow.mp4)
+**Forge G25 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型重复对照](research/2026-12-23-forge/g25-world/outputs/sampling-vs-force.mp4) · [慢放](research/2026-12-23-forge/g25-world/outputs/sampling-vs-force-slow.mp4)　无损输入将首差从第 19 帧推迟到第 50 帧，原始返回第 29 帧已分叉，未过。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 
