@@ -22,6 +22,7 @@ def output(path,size):
 def compare(title,names):
     tags={'fleck':'H   /   上轮底片','inertia-guide':'I   /   同步接触，保留原顶梁','pillar-guide':'J   /   按柱压缩，保留旧伤',
           'inertia':'I   /   H3 保留原顶梁','pillar':'J   /   H3 局部压短',
+          'passive-guide':'P   /   无辅助翻滚引导','passive':'P   /   H3 原门皮约束','bound':'Q   /   H3 左门强度 35%',
           'bond':'K   /   局部恢复旧伤','track':'L   /   恢复旧伤与接触火光'}
     paths=[F/'outputs/fleck.mp4' if n=='fleck' else O/(n+'.mp4') for n in names]
     caps=[cv.VideoCapture(str(p)) for p in paths]
@@ -70,11 +71,11 @@ def verify(n):
     return dict(seconds=b-a,steps=14,edits=len(edits),material_steps=len(mat),old_damage=json.loads(path('-surface.json').read_text())['decision'])
 if __name__=='__main__':
     title=sys.argv[1]
-    names={'solve':['fleck','inertia-guide','pillar-guide'],'model':['pillar-guide','inertia','pillar'],'finish':['pillar','bond','track']}[title]
+    names={'solve':['fleck','inertia-guide','pillar-guide'],'model':['pillar-guide','inertia','pillar'],'unassisted':['passive-guide','passive','bound'],'finish':['passive','bond','track']}[title]
     compare(title,names)
     target=[*names[1:],title,title+'-detail']
     for n in target:prev.slow(n)
-    records={n:verify(n) for n in names[1:]} if title=='model' else {'phase':title}
+    records={n:verify(n) for n in names[1:]} if title in ('model','unassisted') else {'phase':title}
     media={str(p.relative_to(D)):prev.inspect(p) for p in sorted(D.rglob('*.mp4')) if 'free' not in p.parts and not p.name.startswith('witness')}
     for n in target:assert media['outputs/'+n+'.mp4']['decoded']==media['outputs/'+n+'-slow.mp4']['decoded']
     audit=dict(permit_expansion=False,jobs=records,media=media,hashes={str(p.relative_to(D.parent)):prev.sha(p) for p in [F/'outputs/fold.mp4',F/'outputs/fleck.mp4',C/'evidence/camera.csv',E/'states.csv',E/'contacts.csv',E/'model.xml',*sorted((D/'programs').glob('*.py'))]})
