@@ -36,7 +36,17 @@ def main(geo):
     for p in streams:p.stdin.close();assert p.wait()==0
     for v in caps:v.release()
     videos={}
-    for f in sorted(O.glob('*.mp4')):
+    variants = ['exposure', 'material', 'angular', 'monotone']
+    panels = ['compare']
+    if repeat or final:
+        variants += ['centered', 'selective']
+        panels.append('repeat-compare')
+    if final:
+        variants += ['neutral', 'tyre']
+        panels.append('final-compare')
+    requested = [O/(name + suffix + '.mp4') for name in variants for suffix in ('', '-120', '-slow')]
+    requested += [O/(name + suffix + '.mp4') for name in panels for suffix in ('', '-slow')]
+    for f in sorted(requested):
         sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-threads','2','-i',str(f),'-f','null','-'],check=True)
         stream=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','stream=r_frame_rate,nb_frames,width,height,duration','-of','json',str(f)]))['streams'][0]
         fps,count,seconds=(30,480,16)if f.stem.endswith('slow')else(120,480,4)if f.stem.endswith('120')else(24,96,4)

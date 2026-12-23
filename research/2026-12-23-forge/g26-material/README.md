@@ -59,10 +59,13 @@ for mode in exposure material angular monotone; do python train.py evidence/obse
 python apply.py /tmp/forge-g26-geo angular material exposure
 python apply.py /tmp/forge-g26-geo monotone
 python audit.py /tmp/forge-g26-geo
+python compare.py /tmp/forge-g26-geo
 python train-centered.py evidence/observations.json evidence
 python centered.py /tmp/forge-g26-geo
 python audit.py /tmp/forge-g26-geo --extended
 python selective.py /tmp/forge-g26-geo
+python audit.py /tmp/forge-g26-geo --extended --selective
+python compare.py /tmp/forge-g26-geo --repeat
 python selective.py /tmp/forge-g26-geo neutral
 python selective.py /tmp/forge-g26-geo tyre
 python audit.py /tmp/forge-g26-geo --extended --final
