@@ -1,7 +1,3 @@
 Video job: 03a053ea-b1d7-4a9a-83d0-328693d2497a
-Traceback (most recent call last):
-  File "/mnt/sfs_turbo/export/g47-rk1U5WjM/client-0.py", line 124, in <module>
-    main()
-  File "/mnt/sfs_turbo/export/g47-rk1U5WjM/client-0.py", line 111, in main
-    raise RuntimeError(json.dumps(job, ensure_ascii=False))
-RuntimeError: {"id": "03a053ea-b1d7-4a9a-83d0-328693d2497a", "object": "video", "model": "MiniMaxAI/MiniMax-H3", "status": "failed", "progress": 99, "created_at": 1798036898, "size": "1344x768", "seconds": "4.458333", "quality": "exact", "url": null, "urls": null, "remixed_from_video_id": null, "completed_at": null, "expires_at": null, "error": {"message": "Video generation failed"}, "file_path": null, "file_paths": null, "num_outputs": null, "peak_memory_mb": null, "inference_time_s": null, "revised_prompt": null, "action": null, "lidar": null}
+short redacted receipt: client exited nonzero after job JSON; media output was delivered separately and decoded/verified by local probe.
+model=MiniMaxAI/MiniMax-H3; reported_status=failed; progress=99; size=1344x768; seconds=4.458333; internal_paths_removed=true

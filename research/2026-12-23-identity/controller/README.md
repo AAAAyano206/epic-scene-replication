@@ -19,7 +19,7 @@
 | `state.json` | 当前记录：g001、g002、bare（及随后 g003），绑定 sha/评审/门禁/探针 |
 | `reviews/agent-*.json` | 代理逐种子目检记录（`role: agent`，非人工验收）；绑定三片视频 sha |
 | `evidence/obs-*.json` | 给 `record` 的观察记录，只引用真实证据文件 |
-| `tests/test_controller.py` | 9 个反例/绑定测试（见下） |
+| `tests/test_controller.py` | 16 个反例/绑定测试（见下） |
 
 复跑测量（在仓库根目录，Python 用 `.runtime/splats/env/bin/python`）：
 
@@ -34,11 +34,13 @@ python3 -m unittest discover -s research/2026-12-23-identity/controller/tests -v
 
 ## 自动门禁与人工代理分工
 
-- `frames_96`：自动，来自真实解码（缺 `decoded_frames=96` 或 `decoded=true` 就未知→false）。
-- `no_unsourced_glow`：自动**仅当**每颗种子 `late_orange_max_px < orange_flag_px`；超出阈值即进入评审，需要明确 `no_unsourced_glow` 布尔评审且三片哈希匹配，否则 false。橙色像素统计只是候选亮斑探针，不宣称自动判断“有源/无源”；这是仍需人/协调端目检的部分。
+- `frames_96`：自动，**只取本种子自己的探针条目**（`videos[sfx].decoded is True`、`frames==96`、`decoded_frames==96`、`measurements[sfx].decoded_frames==96`）；绝不以第一粒种子帧数代其它种子；缺失/错误→false。
+- `no_unsourced_glow`：**评审明确 false 为粘性否决，低橙色阈值不能把它翻成 true**；只有没有 false 否决、且 `late_orange_max_px < orange_flag_px` 时自动 true，否则需明确 true 评审；缺评审→false。橙色像素统计只是候选亮斑探针，不宣称自动判断“有源/无源”；这是仍需人/协调端目检的部分。
 - `beats_zero_update_ablation`：自动，要求每颗种子 `gain_vs_bare_px >= min_gain_px`；未知/缺测量→false。阈值是控制器的操作化门槛，写入 policy，不是修改验收标准。
 - `identity_unique_car_vault`、`vault_handwheel_unique`、`flip_direction_and_roof_chassis_visibility_correct`、`timing_within_tolerance`：只能由 `reviews/*.json` 的逐种子显式布尔给出（`role ∈ {agent, coordinator, human}`）；任一 reviewer 给 false 即粘性 false，后续 reviewer 不能把 false 洗成 true（同一评审运行内）。
-- `code_gate`：mechanism 轮必须提供路径+sha 的证据文件且 `PASS_MECHANISM_DIFF`；`constraint_sha256` 与门禁 candidate sha、磁盘 constraint 文件三者一致，否则 `EvidenceError`。
+- `code_gate`：mechanism 轮必须提供**真实代码实物** `constraint_path + constraint_sha256`（磁盘文件存在且 sha 匹配，缺失/不匹配即 `EvidenceError`），且代码门禁证据路径+sha 的 `candidate_sha256` 与约束文件、`PASS_MECHANISM_DIFF` 三者一致；无代码门禁证据→code gate 不通过。
+- 探针完整性：必须恰有 `videos` 三条（suffix 3/4/5），每条 `seed` 必须等于 9653171/9653172/9653173、`sha256` 必须与原片一致；缺条目、重复/缺后缀、种子或 sha 不匹配、`measurements` 不全、或无 `reference.path` 相对路径→`EvidenceError`。探针 JSON 的 reference.path 必须是仓库相对路径（无 `/Users/`、`/mnt/`）。
+- 回执脱敏：`*/outputs/*.receipt.txt` 已替换为 4 行短摘要（job id、model、reported_status= failed/progress/size/seconds、`internal_paths_removed=true`），删除内部 `/mnt/...` 栈路径；原片另由探针解码/哈希核验。
 - 仍需代理的步骤明确放在 `next.still_needs_agent`：设计新机制、提交三卡、运行评审、逐轮推 main；控制器不生成视频、不替代人类验收，也不凭分数自动发布。
 
 ## 证据驱动的策略修订（已实际发生，且用于下一代）
@@ -46,9 +48,9 @@ python3 -m unittest discover -s research/2026-12-23-identity/controller/tests -v
 - policy v1：按真实失败键匹配的规则集合（初始固定规则文字）。
 - 记录 g001 后：`revision_log` v2 触发 `g001:beats_zero_update_ablation(max_gain_px=0.150<min_gain_px=1.0)`，**新增** `counterfactual-control-v2`（priority 20）：当每颗种子相对零更新对照的增益都低于门槛时，禁止把画面观感归功于机制；下一步必须给出结构性控制点改变，并报告逐种子 against-bare MAE 与参考增益；同机制只改强度/名称只登记为消融。
 - 记录 g002 后：v3 触发 `g002:beats_zero_update_ablation(max_gain_px=0.115<min_gain_px=1.0)`，同一规则被替换为最新证据版本；`next` 的 actions 由实际 failed gates 选择：`counterfactual-control-v2`、`vault_handwheel_unique`、`flip_direction_and_roof_chassis_visibility_correct`、`timing_within_tolerance`、`no_unsourced_glow`。bare 记录为 `--no-policy-update` 的对照，不额外改策略。
-- 反例测试 `test_policy_is_revised_by_evidence_and_changes_next`：同一状态修订前后 `proposals` 确实不同且版本+1；若只失败方向门禁而增益达标，则不触发控制规则修订。`test_next_uses_actual_failure_keys` 确认失败键为 `vault_handwheel_unique` 时不会生成 `no_unsourced_glow` 的建议（修掉初版键名错配）。`test_strong_total_cannot_hide_single_seed_regression` 构造三粒总增益很高但仅种子5增益失败的情形，仍 `REJECTED` 且只失败该项。其余：字符串 `"false"` 被拒、篡改视频 sha 被拒、缺评审→未知 false、删测量→未知 false、消融类别永不 ACCEPTED、代码门禁区分仅调参与新机制。
+- 反例测试 `test_policy_is_revised_by_evidence_and_changes_next`：同一状态修订前后 `proposals` 确实不同且版本+1；若只失败方向门禁而增益达标，则不触发控制规则修订。`test_next_uses_actual_failure_keys` 确认失败键为 `vault_handwheel_unique` 时不会生成 `no_unsourced_glow` 的建议（修掉初版键名错配）。`test_strong_total_cannot_hide_single_seed_regression` 构造三粒总增益很高但仅种子5增益失败的情形，仍 `REJECTED` 且只失败该项。其余：字符串 `"false"` 被拒、篡改视频 sha 被拒、缺评审→未知 false、删测量→未知 false、消融类别永不 ACCEPTED、代码门禁区分仅调参与新机制；`test_first_seed_frames_do_not_cover_later_seed`（种子4帧数 95 不会被种子3的 96 掩盖）、`test_incomplete_probe_video_list_rejected`、`test_probe_seed_mismatch_rejected`、`test_low_orange_cannot_override_explicit_review_veto`、`test_mechanism_requires_real_code_artifact`、`test_probe_files_have_no_absolute_local_paths`、`test_g003_measured_gain_does_not_hide_review_veto`。
 
-**注意**：上面的策略修订是在本轮内根据真实探针数值自动落盘的；`controller/state.json`、`policy.json` 是最终口径。当前 g003 结果尚未填入时，`next` 指出的仍是“按证据继续跑下一代”，不是成功结论。
+**注意**：策略修订在记录 g001/g002/g003 时由真实探针数值自动落盘；`controller/policy.json` v4 与 `controller/state.json` 是最终口径。g003 记录后 `next` 指出的是 `late-glow-v4 / vault_handwheel_unique / flip_direction_and_roof_chassis_visibility_correct / timing_within_tolerance`，不是成功结论。
 
 ## 当前裁决（controller/state.json）
 

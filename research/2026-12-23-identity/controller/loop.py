@@ -106,10 +106,21 @@ def adjudicate(obs, policy, base=None):
     if not isinstance(probe_ref, dict) or not probe_ref.get("path") or not probe_ref.get("sha256"): raise EvidenceError("probe output path+sha256 required")
     pf = _file_matches(probe_ref["path"], probe_ref["sha256"]); pr = json.loads(pf.read_text())
     if pr.get("round") != rnd: raise EvidenceError("probe round mismatch")
-    for v in pr.get("videos", []):
+    pv = pr.get("videos")
+    if not isinstance(pv, list) or len(pv) != 3: raise EvidenceError("incomplete probe video list: exactly three decoded entries required")
+    pmap = {}
+    for v in pv:
+        if not isinstance(v, dict): raise EvidenceError("probe video entry malformed")
         sfx = str(v.get("suffix"))
-        if sfx not in bys or v.get("sha256") != bys[sfx]["sha256"]: raise EvidenceError("probe is not bound to the same videos as observation")
+        if sfx in pmap: raise EvidenceError("duplicate suffix in probe video list")
+        pmap[sfx] = v
+    if set(pmap) != {"3", "4", "5"}: raise EvidenceError("probe video list must cover suffixes 3,4,5 for every seed")
+    for sfx in ("3", "4", "5"):
+        v = pmap[sfx]
+        if v.get("seed") != SEEDS[int(sfx)]: raise EvidenceError(f"probe seed mismatch for suffix {sfx}: {v.get('seed')} != {SEEDS[int(sfx)]}")
+        if v.get("sha256") != bys[sfx]["sha256"]: raise EvidenceError("probe is not bound to the same videos as observation")
     if set(pr.get("measurements", {})) != {"3", "4", "5"}: raise EvidenceError("probe measurements incomplete")
+    if not isinstance(pr.get("reference", {}).get("path"), str) or Path(pr["reference"]["path"]).is_absolute(): raise EvidenceError("probe reference path must be repository-relative")
     # code gate
     code = {"required_for_mechanism": True, "passed": False, "verdict": None, "evidence": None}
     if gate_ref is not None:
@@ -119,22 +130,30 @@ def adjudicate(obs, policy, base=None):
                      "parent_sha256": gj.get("parent_sha256"), "candidate_sha256": gj.get("candidate_sha256")})
         if obs.get("constraint_sha256") != gj.get("candidate_sha256"): raise EvidenceError("observation constraint sha does not match gate candidate")
         if obs.get("constraint_path"): _file_matches(obs["constraint_path"], obs["constraint_sha256"])
+    if kind == "mechanism":
+        if not obs.get("constraint_path") or not obs.get("constraint_sha256"):
+            raise EvidenceError("mechanism observation requires the real code artifact (constraint_path + constraint_sha256)")
+        cf = _file_matches(obs["constraint_path"], obs["constraint_sha256"])
+        if not isinstance(cf, Path): raise EvidenceError("code artifact not a file")
+        if gate_ref is None: code["passed"] = False
+        elif code["candidate_sha256"] != obs["constraint_sha256"]: raise EvidenceError("code artifact sha does not match gate candidate")
+    elif obs.get("constraint_path"):
+        _file_matches(obs["constraint_path"], obs["constraint_sha256"])
     merged, refs = _validate_reviews(obs, video_shas)
     per_seed = {}
     for sfx in ("3", "4", "5"):
         m = pr["measurements"][sfx]
         vals = {}
-        vals["frames_96"] = bool(isinstance(m.get("decoded_frames"), int) and m["decoded_frames"] == 96) if "decoded_frames" in m else None
-        vals["frames_96"] = True if vals["frames_96"] is None and pr.get("videos", [{}])[0].get("decoded_frames") == 96 else vals["frames_96"]
-        # old probe format lacks decoded_frames in measurements: fall back to actual decode evidence only if every video has frames==96 & raw recorded
-        if vals["frames_96"] is None:
-            rec = next(x for x in pr["videos"] if str(x["suffix"]) == sfx)
-            vals["frames_96"] = True if rec.get("frames") == 96 and rec.get("decoded") is True else None
-        # no_unsourced_glow: auto true when orange blob below flag threshold; otherwise only explicit review can resolve
+        # frames gate: strictly this seed's own probe record; never another seed's frame count
+        rec = pmap[sfx]
+        vals["frames_96"] = bool(m.get("decoded_frames") == 96 and rec.get("decoded") is True and rec.get("frames") == 96 and rec.get("decoded_frames") == 96)
+        # no_unsourced_glow: an explicit review veto is sticky and cannot be overridden by a low orange count
         orange = m.get("late_orange_max_px")
         auto_ok = isinstance(orange, (int, float)) and orange < policy["orange_flag_px"]
         rv = merged[sfx].get("no_unsourced_glow")
-        vals["no_unsourced_glow"] = True if auto_ok else (rv if rv is True else False)
+        if rv is False: vals["no_unsourced_glow"] = False
+        elif auto_ok: vals["no_unsourced_glow"] = True
+        else: vals["no_unsourced_glow"] = (rv is True)
         # control gate auto from measured gain, per seed, min margin
         gain = m.get("gain_vs_bare_px")
         vals["beats_zero_update_ablation"] = bool(isinstance(gain, (int, float)) and gain >= policy["min_gain_px"])

@@ -94,6 +94,61 @@ class T(unittest.TestCase):
                "per_seed": {s: {"measurements": {"gain_vs_bare_px": 2.0}} for s in ("3", "4", "5")}}
         self.assertFalse(L.revise_policy(pol2, rec)); self.assertEqual(pol2["version"], self.policy["version"])
 
+    def test_first_seed_frames_do_not_cover_later_seed(self):
+        obs = load_obs("g001")
+        pr = json.loads((Path(L.ROOT) / obs["probe"]["path"]).read_text())
+        pr["videos"][1]["frames"] = 95; pr["videos"][1]["decoded_frames"] = 95
+        pp = temp_write(pr); obs["probe"] = {"path": str(pp), "sha256": L.sha(pp)}
+        rec = L.adjudicate(obs, self.policy)
+        self.assertTrue(rec["per_seed"]["3"]["gates"]["frames_96"])
+        self.assertFalse(rec["per_seed"]["4"]["gates"]["frames_96"])
+
+    def test_incomplete_probe_video_list_rejected(self):
+        obs = load_obs("g001")
+        pr = json.loads((Path(L.ROOT) / obs["probe"]["path"]).read_text())
+        pr["videos"] = pr["videos"][:2]
+        pp = temp_write(pr); obs["probe"] = {"path": str(pp), "sha256": L.sha(pp)}
+        with self.assertRaises(L.EvidenceError): L.adjudicate(obs, self.policy)
+
+    def test_probe_seed_mismatch_rejected(self):
+        obs = load_obs("g001")
+        pr = json.loads((Path(L.ROOT) / obs["probe"]["path"]).read_text())
+        pr["videos"][2]["seed"] = 9653171
+        pp = temp_write(pr); obs["probe"] = {"path": str(pp), "sha256": L.sha(pp)}
+        with self.assertRaises(L.EvidenceError): L.adjudicate(obs, self.policy)
+
+    def test_low_orange_cannot_override_explicit_review_veto(self):
+        obs = load_obs("g001")
+        pr = json.loads((Path(L.ROOT) / obs["probe"]["path"]).read_text())
+        for s in ("3", "4", "5"):
+            pr["measurements"][s]["late_orange_max_px"] = 0
+        pp = temp_write(pr); obs["probe"] = {"path": str(pp), "sha256": L.sha(pp)}
+        rv = load_rev_file(obs)
+        rv["per_seed"]["5"]["no_unsourced_glow"] = False
+        rvp = temp_write(rv); obs["reviews"][0] = {"path": str(rvp), "sha256": L.sha(rvp)}
+        rec = L.adjudicate(obs, self.policy)
+        self.assertFalse(rec["per_seed"]["5"]["gates"]["no_unsourced_glow"])
+
+    def test_mechanism_requires_real_code_artifact(self):
+        obs = load_obs("g003")
+        obs.pop("constraint_path", None); obs.pop("constraint_sha256", None)
+        with self.assertRaises(L.EvidenceError): L.adjudicate(obs, self.policy)
+        obs2 = load_obs("g003"); obs2["constraint_sha256"] = "0" * 64
+        with self.assertRaises(L.EvidenceError): L.adjudicate(obs2, self.policy)
+
+    def test_probe_files_have_no_absolute_local_paths(self):
+        for f in (HERE / "evidence").glob("probe-*.json"):
+            t = f.read_text()
+            self.assertNotIn("/Users/", t, str(f)); self.assertNotIn("/mnt/", t, str(f))
+            self.assertFalse(Path(json.loads(t)["reference"]["path"]).is_absolute())
+
+    def test_g003_measured_gain_does_not_hide_review_veto(self):
+        rec = L.adjudicate(load_obs("g003"), self.policy)
+        self.assertEqual(rec["verdict"], "REJECTED")
+        self.assertTrue(rec["per_seed"]["4"]["gates"]["beats_zero_update_ablation"])
+        self.assertFalse(rec["per_seed"]["4"]["gates"]["vault_handwheel_unique"])
+        self.assertFalse(rec["per_seed"]["5"]["gates"]["no_unsourced_glow"])
+
     def test_next_uses_actual_failure_keys(self):
         st = {"rounds": {"gx": {"verdict": "REJECTED", "failed_gates": ["vault_handwheel_unique"]}}, "last_round": "gx"}
         rules = [x["rule"] for x in L.proposals(st, self.policy)]

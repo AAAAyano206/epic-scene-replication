@@ -56,7 +56,7 @@ def main():
     a = ap.parse_args()
     refp = decode(REF, "crop=1344:624:0:72,scale=336:156", 96)
     ref_mae = None
-    result = {"round": a.round, "seeds": SEEDS, "reference": {"path": str(REF), "sha256": sha(REF)}, "videos": [], "measurements": {}}
+    result = {"round": a.round, "seeds": SEEDS, "reference": {"path": str(REF.relative_to(ROOT)), "sha256": sha(REF)}, "videos": [], "measurements": {}}
     for n in ("3", "4", "5"):
         p = IDENT / a.round / "outputs" / f"{a.round}-{n}.mp4"
         c = IDENT / a.round / "outputs" / f"{a.round}-{n}-96.mp4"
