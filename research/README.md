@@ -1,5 +1,7 @@
 # 实验索引
 
+[Spindle 第三轮 · 车顶压缩通过生成后还剩多少](2026-12-23-spindle/model.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/pillar.mp4)　生成后滑行保留，落顶第一瞬间的压缩不够明显，旧伤可跟踪帧对降至 2 和 1。保留两条失败样本。
+
 [Spindle 第二轮 · 翻车还需要辅助力矩吗？](2026-12-23-spindle/free.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/free/outputs/passive-guide.mp4)　同一组初始条件，移走路墩后仍有门伤，但没有翻车。两侧均无辅助力矩。摄影引导仍需返工，保持四秒。
 
 [Spindle 第一轮 · 双车牵引、翻滚与车损统一求解](2026-12-23-spindle/README.md) · [播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/pillar-guide.mp4)　四秒，双机位技术片保存 480 个真实求解时刻。旧伤停止增长后四根顶柱才受力。完成翻滚需要额外特技力矩，摄影引导仍有合成痕迹。

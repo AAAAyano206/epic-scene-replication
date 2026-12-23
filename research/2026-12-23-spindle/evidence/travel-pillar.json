@@ -1,0 +1,2848 @@
+{
+ "schema": "coast-image-travel-v1",
+ "role": "image-space diagnostic; not a world-speed, friction, or stopping-distance estimate",
+ "label": "pillar",
+ "media": {
+  "file": "pillar.mp4",
+  "sha256": "683b139a431d30387d71ca4e7fa88aa4afe82fa377ae4b0a4faa9e3fc98f5589",
+  "frames": 96,
+  "fps": 24.0,
+  "width": 1344,
+  "height": 624
+ },
+ "method": {
+  "flow": "Shi-Tomasi corners and pyramidal Lucas-Kanade, forward/backward error below 0.8 px",
+  "vehicle": "propagated partial-affine patch over the rear body; initialized at F48",
+  "road": "fixed lower-right screen region",
+  "facade": "fixed upper-left screen region",
+  "reliable_interval": "at least 12 retained corners and at least 38% of detected corners",
+  "units": "decoded image pixels per source frame",
+  "source_frames_per_second": 24,
+  "excluded_claims": [
+   "world speed",
+   "stopping distance",
+   "friction",
+   "mass",
+   "physical contact force"
+  ]
+ },
+ "regions": {
+  "vehicle_start_box_xywh": [
+   201.60000610351562,
+   255.83999633789062,
+   470.3999938964844,
+   187.1999969482422
+  ],
+  "vehicle_end_box_xywh": [
+   501.9360046386719,
+   232.86300659179688,
+   386.44000244140625,
+   193.12899780273438
+  ],
+  "road_box_xywh": [
+   940.8,
+   374.4,
+   389.76,
+   224.64
+  ],
+  "facade_box_xywh": [
+   13.44,
+   74.88,
+   322.56,
+   212.16
+  ]
+ },
+ "windows": {
+  "F48-59": {
+   "vehicle": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 5.2361,
+    "median_dy_px_per_frame": -1.5221,
+    "median_speed_px_per_frame": 5.7722,
+    "p90_speed_px_per_frame": 6.346,
+    "vector_sum_px": [
+     54.175,
+     -5.997
+    ],
+    "path_length_px": 62.584
+   },
+   "road": {
+    "reliable_intervals": 5,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -11.2953,
+    "median_dy_px_per_frame": 10.7018,
+    "median_speed_px_per_frame": 15.4209,
+    "p90_speed_px_per_frame": 16.6507,
+    "vector_sum_px": [
+     -54.154,
+     55.217
+    ],
+    "path_length_px": 77.387
+   },
+   "facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -12.0328,
+    "median_dy_px_per_frame": -0.4195,
+    "median_speed_px_per_frame": 12.0442,
+    "p90_speed_px_per_frame": 15.9711,
+    "vector_sum_px": [
+     -143.575,
+     -4.009
+    ],
+    "path_length_px": 143.686
+   },
+   "vehicle_minus_road": {
+    "reliable_intervals": 5,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 15.997,
+    "median_dy_px_per_frame": -12.8764,
+    "median_speed_px_per_frame": 19.9213,
+    "p90_speed_px_per_frame": 21.7373,
+    "vector_sum_px": [
+     77.908,
+     -64.79
+    ],
+    "path_length_px": 101.387
+   },
+   "vehicle_minus_facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 17.3962,
+    "median_dy_px_per_frame": -0.9584,
+    "median_speed_px_per_frame": 17.7741,
+    "p90_speed_px_per_frame": 20.5327,
+    "vector_sum_px": [
+     197.75,
+     -1.989
+    ],
+    "path_length_px": 200.142
+   }
+  },
+  "F60-71": {
+   "vehicle": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 4.8743,
+    "median_dy_px_per_frame": -0.4733,
+    "median_speed_px_per_frame": 4.8973,
+    "p90_speed_px_per_frame": 5.7089,
+    "vector_sum_px": [
+     55.382,
+     -3.144
+    ],
+    "path_length_px": 55.76
+   },
+   "road": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -9.5835,
+    "median_dy_px_per_frame": 10.5391,
+    "median_speed_px_per_frame": 14.3608,
+    "p90_speed_px_per_frame": 16.1111,
+    "vector_sum_px": [
+     -106.823,
+     120.187
+    ],
+    "path_length_px": 161.0
+   },
+   "facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -13.7271,
+    "median_dy_px_per_frame": -0.2523,
+    "median_speed_px_per_frame": 13.7315,
+    "p90_speed_px_per_frame": 15.9875,
+    "vector_sum_px": [
+     -155.261,
+     -3.742
+    ],
+    "path_length_px": 155.338
+   },
+   "vehicle_minus_road": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 14.7443,
+    "median_dy_px_per_frame": -11.0933,
+    "median_speed_px_per_frame": 18.1592,
+    "p90_speed_px_per_frame": 19.9558,
+    "vector_sum_px": [
+     162.205,
+     -123.331
+    ],
+    "path_length_px": 204.319
+   },
+   "vehicle_minus_facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 19.2509,
+    "median_dy_px_per_frame": 0.0493,
+    "median_speed_px_per_frame": 19.2534,
+    "p90_speed_px_per_frame": 20.6664,
+    "vector_sum_px": [
+     210.643,
+     0.599
+    ],
+    "path_length_px": 210.671
+   }
+  },
+  "F72-83": {
+   "vehicle": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 5.9903,
+    "median_dy_px_per_frame": 0.6046,
+    "median_speed_px_per_frame": 6.11,
+    "p90_speed_px_per_frame": 6.4873,
+    "vector_sum_px": [
+     66.154,
+     5.177
+    ],
+    "path_length_px": 67.142
+   },
+   "road": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -6.5685,
+    "median_dy_px_per_frame": 8.1877,
+    "median_speed_px_per_frame": 10.7443,
+    "p90_speed_px_per_frame": 11.2173,
+    "vector_sum_px": [
+     -74.155,
+     88.093
+    ],
+    "path_length_px": 115.305
+   },
+   "facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -7.9643,
+    "median_dy_px_per_frame": -0.0454,
+    "median_speed_px_per_frame": 7.9645,
+    "p90_speed_px_per_frame": 9.4414,
+    "vector_sum_px": [
+     -90.425,
+     -0.514
+    ],
+    "path_length_px": 90.428
+   },
+   "vehicle_minus_road": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 12.3913,
+    "median_dy_px_per_frame": -7.5499,
+    "median_speed_px_per_frame": 14.5761,
+    "p90_speed_px_per_frame": 15.519,
+    "vector_sum_px": [
+     140.308,
+     -82.916
+    ],
+    "path_length_px": 163.269
+   },
+   "vehicle_minus_facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 14.2546,
+    "median_dy_px_per_frame": 0.5898,
+    "median_speed_px_per_frame": 14.2668,
+    "p90_speed_px_per_frame": 15.5394,
+    "vector_sum_px": [
+     156.578,
+     5.692
+    ],
+    "path_length_px": 156.994
+   }
+  },
+  "F84-95": {
+   "vehicle": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 4.5048,
+    "median_dy_px_per_frame": -1.0127,
+    "median_speed_px_per_frame": 4.6172,
+    "p90_speed_px_per_frame": 5.4846,
+    "vector_sum_px": [
+     49.657,
+     -10.003
+    ],
+    "path_length_px": 50.682
+   },
+   "road": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -4.1962,
+    "median_dy_px_per_frame": 4.4172,
+    "median_speed_px_per_frame": 6.0926,
+    "p90_speed_px_per_frame": 8.2339,
+    "vector_sum_px": [
+     -45.671,
+     48.651
+    ],
+    "path_length_px": 66.768
+   },
+   "facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": -4.8626,
+    "median_dy_px_per_frame": -0.1214,
+    "median_speed_px_per_frame": 4.8662,
+    "p90_speed_px_per_frame": 6.6913,
+    "vector_sum_px": [
+     -53.397,
+     -1.254
+    ],
+    "path_length_px": 53.42
+   },
+   "vehicle_minus_road": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 8.6834,
+    "median_dy_px_per_frame": -5.2087,
+    "median_speed_px_per_frame": 10.1258,
+    "p90_speed_px_per_frame": 13.2017,
+    "vector_sum_px": [
+     95.329,
+     -58.653
+    ],
+    "path_length_px": 112.096
+   },
+   "vehicle_minus_facade": {
+    "reliable_intervals": 11,
+    "total_intervals": 11,
+    "median_dx_px_per_frame": 9.4719,
+    "median_dy_px_per_frame": -0.8565,
+    "median_speed_px_per_frame": 9.4831,
+    "p90_speed_px_per_frame": 12.096,
+    "vector_sum_px": [
+     103.054,
+     -8.749
+    ],
+    "path_length_px": 103.439
+   }
+  }
+ },
+ "whole_F48-F95": {
+  "vehicle": {
+   "reliable_intervals": 47,
+   "total_intervals": 47,
+   "median_dx_px_per_frame": 5.2361,
+   "median_dy_px_per_frame": -0.6131,
+   "median_speed_px_per_frame": 5.3788,
+   "p90_speed_px_per_frame": 6.173,
+   "vector_sum_px": [
+    239.809,
+    -14.778
+   ],
+   "path_length_px": 250.919
+  },
+  "road": {
+   "reliable_intervals": 41,
+   "total_intervals": 47,
+   "median_dx_px_per_frame": -7.202,
+   "median_dy_px_per_frame": 8.3334,
+   "median_speed_px_per_frame": 10.9968,
+   "p90_speed_px_per_frame": 16.1111,
+   "vector_sum_px": [
+    -307.029,
+    340.545
+   ],
+   "path_length_px": 459.123
+  },
+  "facade": {
+   "reliable_intervals": 47,
+   "total_intervals": 47,
+   "median_dx_px_per_frame": -10.0717,
+   "median_dy_px_per_frame": -0.1214,
+   "median_speed_px_per_frame": 10.072,
+   "p90_speed_px_per_frame": 15.6651,
+   "vector_sum_px": [
+    -477.923,
+    -10.682
+   ],
+   "path_length_px": 478.161
+  },
+  "vehicle_minus_road": {
+   "reliable_intervals": 41,
+   "total_intervals": 47,
+   "median_dx_px_per_frame": 13.4163,
+   "median_dy_px_per_frame": -8.2668,
+   "median_speed_px_per_frame": 15.411,
+   "p90_speed_px_per_frame": 19.9558,
+   "vector_sum_px": [
+    516.417,
+    -358.9
+   ],
+   "path_length_px": 631.282
+  },
+  "vehicle_minus_facade": {
+   "reliable_intervals": 47,
+   "total_intervals": 47,
+   "median_dx_px_per_frame": 15.4606,
+   "median_dy_px_per_frame": -0.2877,
+   "median_speed_px_per_frame": 15.5394,
+   "p90_speed_px_per_frame": 20.5197,
+   "vector_sum_px": [
+    717.732,
+    -4.097
+   ],
+   "path_length_px": 721.007
+  }
+ },
+ "slide_readability": {
+  "late_road_speed_px_per_frame": 6.0926,
+  "late_facade_speed_px_per_frame": 4.8662,
+  "late_to_early_speed_ratio": {
+   "road": 0.3951,
+   "facade": 0.404
+  },
+  "background_motion_collapses": false,
+  "interpretation": "If true, the fixed road and facade lose most screen motion by F84-F95; this is a visual stopping cue, not a physical stopping-distance estimate."
+ },
+ "per_transition": [
+  {
+   "from_frame": 48,
+   "to_frame": 49,
+   "vehicle_box_xywh": [
+    201.6,
+    255.84,
+    470.4,
+    187.2
+   ],
+   "vehicle": {
+    "dx_px": 4.34299,
+    "dy_px": 7.44632,
+    "speed_px_per_frame": 8.62028,
+    "detected": 280,
+    "retained": 196,
+    "retained_fraction": 0.7,
+    "forward_backward_median_px": 0.01587,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -0.94141,
+    "dy_px": 1.91226,
+    "speed_px_per_frame": 2.13143,
+    "detected": 280,
+    "retained": 93,
+    "retained_fraction": 0.33214,
+    "forward_backward_median_px": 0.20943,
+    "reliable": false
+   },
+   "facade": {
+    "dx_px": -11.95097,
+    "dy_px": 0.24561,
+    "speed_px_per_frame": 11.95349,
+    "detected": 106,
+    "retained": 64,
+    "retained_fraction": 0.60377,
+    "forward_backward_median_px": 0.00644,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 5.28439,
+    "dy_px": 5.53406,
+    "speed_px_per_frame": 7.65184,
+    "reliable": false
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 16.29395,
+    "dy_px": 7.20071,
+    "speed_px_per_frame": 17.81413,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 49,
+   "to_frame": 50,
+   "vehicle_box_xywh": [
+    205.428,
+    262.07,
+    471.387,
+    189.197
+   ],
+   "vehicle": {
+    "dx_px": 5.45807,
+    "dy_px": 2.84317,
+    "speed_px_per_frame": 6.1542,
+    "detected": 280,
+    "retained": 185,
+    "retained_fraction": 0.66071,
+    "forward_backward_median_px": 0.0072,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": 0.45044,
+    "dy_px": 0.35092,
+    "speed_px_per_frame": 0.571,
+    "detected": 280,
+    "retained": 89,
+    "retained_fraction": 0.31786,
+    "forward_backward_median_px": 0.23655,
+    "reliable": false
+   },
+   "facade": {
+    "dx_px": -11.52263,
+    "dy_px": 0.05386,
+    "speed_px_per_frame": 11.52275,
+    "detected": 98,
+    "retained": 63,
+    "retained_fraction": 0.64286,
+    "forward_backward_median_px": 0.00645,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 5.00763,
+    "dy_px": 2.49225,
+    "speed_px_per_frame": 5.59354,
+    "reliable": false
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 16.9807,
+    "dy_px": 2.78931,
+    "speed_px_per_frame": 17.20826,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 50,
+   "to_frame": 51,
+   "vehicle_box_xywh": [
+    210.733,
+    263.95,
+    471.854,
+    190.531
+   ],
+   "vehicle": {
+    "dx_px": 4.29358,
+    "dy_px": -0.11047,
+    "speed_px_per_frame": 4.295,
+    "detected": 280,
+    "retained": 188,
+    "retained_fraction": 0.67143,
+    "forward_backward_median_px": 0.00739,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -0.35339,
+    "dy_px": -0.00031,
+    "speed_px_per_frame": 0.35339,
+    "detected": 280,
+    "retained": 15,
+    "retained_fraction": 0.05357,
+    "forward_backward_median_px": 0.32156,
+    "reliable": false
+   },
+   "facade": {
+    "dx_px": -11.47664,
+    "dy_px": 0.04909,
+    "speed_px_per_frame": 11.47674,
+    "detected": 98,
+    "retained": 60,
+    "retained_fraction": 0.61224,
+    "forward_backward_median_px": 0.00719,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 4.64697,
+    "dy_px": -0.11017,
+    "speed_px_per_frame": 4.64828,
+    "reliable": false
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 15.77022,
+    "dy_px": -0.15956,
+    "speed_px_per_frame": 15.77103,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 51,
+   "to_frame": 52,
+   "vehicle_box_xywh": [
+    215.345,
+    262.914,
+    471.714,
+    191.816
+   ],
+   "vehicle": {
+    "dx_px": 5.328,
+    "dy_px": -3.44733,
+    "speed_px_per_frame": 6.346,
+    "detected": 280,
+    "retained": 225,
+    "retained_fraction": 0.80357,
+    "forward_backward_median_px": 0.00633,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -10.17993,
+    "dy_px": 12.10126,
+    "speed_px_per_frame": 15.81365,
+    "detected": 280,
+    "retained": 61,
+    "retained_fraction": 0.21786,
+    "forward_backward_median_px": 0.28324,
+    "reliable": false
+   },
+   "facade": {
+    "dx_px": -12.17736,
+    "dy_px": -0.36839,
+    "speed_px_per_frame": 12.18293,
+    "detected": 80,
+    "retained": 55,
+    "retained_fraction": 0.6875,
+    "forward_backward_median_px": 0.00864,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 15.50793,
+    "dy_px": -15.54858,
+    "speed_px_per_frame": 21.96029,
+    "reliable": false
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 17.50536,
+    "dy_px": -3.07893,
+    "speed_px_per_frame": 17.77407,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 52,
+   "to_frame": 53,
+   "vehicle_box_xywh": [
+    221.519,
+    259.484,
+    470.414,
+    192.341
+   ],
+   "vehicle": {
+    "dx_px": 5.23611,
+    "dy_px": -1.7774,
+    "speed_px_per_frame": 5.52956,
+    "detected": 280,
+    "retained": 245,
+    "retained_fraction": 0.875,
+    "forward_backward_median_px": 0.00452,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -11.83667,
+    "dy_px": 13.66953,
+    "speed_px_per_frame": 18.08211,
+    "detected": 280,
+    "retained": 66,
+    "retained_fraction": 0.23571,
+    "forward_backward_median_px": 0.19662,
+    "reliable": false
+   },
+   "facade": {
+    "dx_px": -10.07169,
+    "dy_px": 0.07262,
+    "speed_px_per_frame": 10.07195,
+    "detected": 74,
+    "retained": 51,
+    "retained_fraction": 0.68919,
+    "forward_backward_median_px": 0.0066,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 17.07278,
+    "dy_px": -15.44693,
+    "speed_px_per_frame": 23.02363,
+    "reliable": false
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 15.3078,
+    "dy_px": -1.85002,
+    "speed_px_per_frame": 15.41919,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 53,
+   "to_frame": 54,
+   "vehicle_box_xywh": [
+    227.86,
+    257.889,
+    468.748,
+    192.176
+   ],
+   "vehicle": {
+    "dx_px": 5.76227,
+    "dy_px": -1.37798,
+    "speed_px_per_frame": 5.92474,
+    "detected": 280,
+    "retained": 226,
+    "retained_fraction": 0.80714,
+    "forward_backward_median_px": 0.00449,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -8.02661,
+    "dy_px": 8.93015,
+    "speed_px_per_frame": 12.00725,
+    "detected": 280,
+    "retained": 103,
+    "retained_fraction": 0.36786,
+    "forward_backward_median_px": 0.25614,
+    "reliable": false
+   },
+   "facade": {
+    "dx_px": -11.6339,
+    "dy_px": -0.41953,
+    "speed_px_per_frame": 11.64146,
+    "detected": 78,
+    "retained": 55,
+    "retained_fraction": 0.70513,
+    "forward_backward_median_px": 0.00839,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 13.78888,
+    "dy_px": -10.30812,
+    "speed_px_per_frame": 17.216,
+    "reliable": false
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 17.39616,
+    "dy_px": -0.95844,
+    "speed_px_per_frame": 17.42255,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 54,
+   "to_frame": 55,
+   "vehicle_box_xywh": [
+    235.238,
+    257.051,
+    466.108,
+    191.153
+   ],
+   "vehicle": {
+    "dx_px": 5.34695,
+    "dy_px": -2.17455,
+    "speed_px_per_frame": 5.77222,
+    "detected": 280,
+    "retained": 244,
+    "retained_fraction": 0.87143,
+    "forward_backward_median_px": 0.00383,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.48853,
+    "dy_px": 10.70184,
+    "speed_px_per_frame": 14.3025,
+    "detected": 280,
+    "retained": 121,
+    "retained_fraction": 0.43214,
+    "forward_backward_median_px": 0.24096,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -12.03284,
+    "dy_px": -0.522,
+    "speed_px_per_frame": 12.04416,
+    "detected": 77,
+    "retained": 52,
+    "retained_fraction": 0.67532,
+    "forward_backward_median_px": 0.00611,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.83548,
+    "dy_px": -12.87639,
+    "speed_px_per_frame": 19.64416,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 17.3798,
+    "dy_px": -1.65254,
+    "speed_px_per_frame": 17.45819,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 55,
+   "to_frame": 56,
+   "vehicle_box_xywh": [
+    242.142,
+    255.255,
+    463.894,
+    190.421
+   ],
+   "vehicle": {
+    "dx_px": 5.25919,
+    "dy_px": -2.86508,
+    "speed_px_per_frame": 5.98897,
+    "detected": 280,
+    "retained": 199,
+    "retained_fraction": 0.71071,
+    "forward_backward_median_px": 0.00556,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -11.29529,
+    "dy_px": 11.55905,
+    "speed_px_per_frame": 16.16153,
+    "detected": 280,
+    "retained": 153,
+    "retained_fraction": 0.54643,
+    "forward_backward_median_px": 0.10659,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -15.17117,
+    "dy_px": -1.04816,
+    "speed_px_per_frame": 15.20733,
+    "detected": 93,
+    "retained": 62,
+    "retained_fraction": 0.66667,
+    "forward_backward_median_px": 0.00984,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 16.55447,
+    "dy_px": -14.42413,
+    "speed_px_per_frame": 21.95692,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 20.43035,
+    "dy_px": -1.81692,
+    "speed_px_per_frame": 20.51098,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 56,
+   "to_frame": 57,
+   "vehicle_box_xywh": [
+    249.171,
+    252.612,
+    461.355,
+    189.934
+   ],
+   "vehicle": {
+    "dx_px": 4.24857,
+    "dy_px": -1.96881,
+    "speed_px_per_frame": 4.68258,
+    "detected": 280,
+    "retained": 252,
+    "retained_fraction": 0.9,
+    "forward_backward_median_px": 0.00354,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -11.76501,
+    "dy_px": 12.23917,
+    "speed_px_per_frame": 16.97683,
+    "detected": 280,
+    "retained": 141,
+    "retained_fraction": 0.50357,
+    "forward_backward_median_px": 0.14329,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -14.70302,
+    "dy_px": -0.4277,
+    "speed_px_per_frame": 14.70924,
+    "detected": 95,
+    "retained": 65,
+    "retained_fraction": 0.68421,
+    "forward_backward_median_px": 0.01021,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 16.01358,
+    "dy_px": -14.20798,
+    "speed_px_per_frame": 21.40797,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 18.95158,
+    "dy_px": -1.54111,
+    "speed_px_per_frame": 19.01414,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 57,
+   "to_frame": 58,
+   "vehicle_box_xywh": [
+    255.022,
+    250.864,
+    459.042,
+    189.361
+   ],
+   "vehicle": {
+    "dx_px": 4.56567,
+    "dy_px": -1.52214,
+    "speed_px_per_frame": 4.81272,
+    "detected": 280,
+    "retained": 214,
+    "retained_fraction": 0.76429,
+    "forward_backward_median_px": 0.00348,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -11.43134,
+    "dy_px": 10.35025,
+    "speed_px_per_frame": 15.42087,
+    "detected": 280,
+    "retained": 132,
+    "retained_fraction": 0.47143,
+    "forward_backward_median_px": 0.13016,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -15.95293,
+    "dy_px": -0.76154,
+    "speed_px_per_frame": 15.97109,
+    "detected": 95,
+    "retained": 63,
+    "retained_fraction": 0.66316,
+    "forward_backward_median_px": 0.01441,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 15.99701,
+    "dy_px": -11.87239,
+    "speed_px_per_frame": 19.92129,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 20.5186,
+    "dy_px": -0.7606,
+    "speed_px_per_frame": 20.53269,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 58,
+   "to_frame": 59,
+   "vehicle_box_xywh": [
+    261.177,
+    249.71,
+    456.397,
+    188.465
+   ],
+   "vehicle": {
+    "dx_px": 4.33368,
+    "dy_px": -1.04305,
+    "speed_px_per_frame": 4.45743,
+    "detected": 280,
+    "retained": 204,
+    "retained_fraction": 0.72857,
+    "forward_backward_median_px": 0.00299,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -10.17395,
+    "dy_px": 10.36642,
+    "speed_px_per_frame": 14.52488,
+    "detected": 280,
+    "retained": 133,
+    "retained_fraction": 0.475,
+    "forward_backward_median_px": 0.10498,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -16.88205,
+    "dy_px": -0.88264,
+    "speed_px_per_frame": 16.90511,
+    "detected": 91,
+    "retained": 54,
+    "retained_fraction": 0.59341,
+    "forward_backward_median_px": 0.01515,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.50763,
+    "dy_px": -11.40947,
+    "speed_px_per_frame": 18.45663,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 21.21573,
+    "dy_px": -0.16041,
+    "speed_px_per_frame": 21.21634,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 59,
+   "to_frame": 60,
+   "vehicle_box_xywh": [
+    267.081,
+    248.984,
+    454.013,
+    187.687
+   ],
+   "vehicle": {
+    "dx_px": 4.20569,
+    "dy_px": -1.0847,
+    "speed_px_per_frame": 4.34332,
+    "detected": 280,
+    "retained": 200,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00539,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -12.2002,
+    "dy_px": 12.66525,
+    "speed_px_per_frame": 17.5856,
+    "detected": 280,
+    "retained": 126,
+    "retained_fraction": 0.45,
+    "forward_backward_median_px": 0.13177,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -18.07839,
+    "dy_px": -0.84053,
+    "speed_px_per_frame": 18.09792,
+    "detected": 79,
+    "retained": 56,
+    "retained_fraction": 0.70886,
+    "forward_backward_median_px": 0.01757,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 16.40588,
+    "dy_px": -13.74995,
+    "speed_px_per_frame": 21.40594,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 22.28408,
+    "dy_px": -0.24417,
+    "speed_px_per_frame": 22.28542,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 60,
+   "to_frame": 61,
+   "vehicle_box_xywh": [
+    272.896,
+    248.057,
+    451.896,
+    187.302
+   ],
+   "vehicle": {
+    "dx_px": 4.64655,
+    "dy_px": -0.61311,
+    "speed_px_per_frame": 4.68682,
+    "detected": 280,
+    "retained": 220,
+    "retained_fraction": 0.78571,
+    "forward_backward_median_px": 0.00288,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.49792,
+    "dy_px": 11.79846,
+    "speed_px_per_frame": 15.14643,
+    "detected": 245,
+    "retained": 119,
+    "retained_fraction": 0.48571,
+    "forward_backward_median_px": 0.12306,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -16.99338,
+    "dy_px": -0.66242,
+    "speed_px_per_frame": 17.00629,
+    "detected": 92,
+    "retained": 64,
+    "retained_fraction": 0.69565,
+    "forward_backward_median_px": 0.01222,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.14447,
+    "dy_px": -12.41158,
+    "speed_px_per_frame": 18.8179,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 21.63993,
+    "dy_px": 0.04931,
+    "speed_px_per_frame": 21.63998,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 61,
+   "to_frame": 62,
+   "vehicle_box_xywh": [
+    279.088,
+    247.629,
+    449.459,
+    186.683
+   ],
+   "vehicle": {
+    "dx_px": 4.6911,
+    "dy_px": -0.91031,
+    "speed_px_per_frame": 4.77861,
+    "detected": 280,
+    "retained": 209,
+    "retained_fraction": 0.74643,
+    "forward_backward_median_px": 0.00305,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -8.71704,
+    "dy_px": 11.54166,
+    "speed_px_per_frame": 14.46363,
+    "detected": 280,
+    "retained": 126,
+    "retained_fraction": 0.45,
+    "forward_backward_median_px": 0.16836,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -15.97379,
+    "dy_px": -0.6619,
+    "speed_px_per_frame": 15.98749,
+    "detected": 100,
+    "retained": 70,
+    "retained_fraction": 0.7,
+    "forward_backward_median_px": 0.01982,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 13.40814,
+    "dy_px": -12.45197,
+    "speed_px_per_frame": 18.29835,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 20.66489,
+    "dy_px": -0.24841,
+    "speed_px_per_frame": 20.66638,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 62,
+   "to_frame": 63,
+   "vehicle_box_xywh": [
+    285.69,
+    246.922,
+    446.907,
+    186.242
+   ],
+   "vehicle": {
+    "dx_px": 4.33984,
+    "dy_px": -0.49509,
+    "speed_px_per_frame": 4.36799,
+    "detected": 280,
+    "retained": 196,
+    "retained_fraction": 0.7,
+    "forward_backward_median_px": 0.00309,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.41504,
+    "dy_px": 11.90591,
+    "speed_px_per_frame": 15.17873,
+    "detected": 280,
+    "retained": 137,
+    "retained_fraction": 0.48929,
+    "forward_backward_median_px": 0.09823,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -15.44608,
+    "dy_px": -0.68002,
+    "speed_px_per_frame": 15.46104,
+    "detected": 109,
+    "retained": 77,
+    "retained_fraction": 0.70642,
+    "forward_backward_median_px": 0.00979,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 13.75488,
+    "dy_px": -12.401,
+    "speed_px_per_frame": 18.51976,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 19.78592,
+    "dy_px": 0.18494,
+    "speed_px_per_frame": 19.78678,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 63,
+   "to_frame": 64,
+   "vehicle_box_xywh": [
+    291.996,
+    246.62,
+    444.277,
+    185.718
+   ],
+   "vehicle": {
+    "dx_px": 4.64627,
+    "dy_px": -0.7697,
+    "speed_px_per_frame": 4.70959,
+    "detected": 280,
+    "retained": 196,
+    "retained_fraction": 0.7,
+    "forward_backward_median_px": 0.00418,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -10.51343,
+    "dy_px": 12.20795,
+    "speed_px_per_frame": 16.11106,
+    "detected": 280,
+    "retained": 130,
+    "retained_fraction": 0.46429,
+    "forward_backward_median_px": 0.09784,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -14.73557,
+    "dy_px": -0.83229,
+    "speed_px_per_frame": 14.75905,
+    "detected": 106,
+    "retained": 71,
+    "retained_fraction": 0.66981,
+    "forward_backward_median_px": 0.00648,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 15.1597,
+    "dy_px": -12.97765,
+    "speed_px_per_frame": 19.95585,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 19.38184,
+    "dy_px": 0.06259,
+    "speed_px_per_frame": 19.38194,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 64,
+   "to_frame": 65,
+   "vehicle_box_xywh": [
+    298.782,
+    245.937,
+    441.463,
+    185.495
+   ],
+   "vehicle": {
+    "dx_px": 4.48242,
+    "dy_px": -0.55423,
+    "speed_px_per_frame": 4.51656,
+    "detected": 280,
+    "retained": 201,
+    "retained_fraction": 0.71786,
+    "forward_backward_median_px": 0.00256,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.75494,
+    "dy_px": 10.53911,
+    "speed_px_per_frame": 14.36077,
+    "detected": 280,
+    "retained": 124,
+    "retained_fraction": 0.44286,
+    "forward_backward_median_px": 0.11505,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -13.69753,
+    "dy_px": -0.25147,
+    "speed_px_per_frame": 13.69983,
+    "detected": 102,
+    "retained": 70,
+    "retained_fraction": 0.68627,
+    "forward_backward_median_px": 0.01194,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.23737,
+    "dy_px": -11.09334,
+    "speed_px_per_frame": 18.04895,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 18.17995,
+    "dy_px": -0.30276,
+    "speed_px_per_frame": 18.18247,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 65,
+   "to_frame": 66,
+   "vehicle_box_xywh": [
+    305.336,
+    245.625,
+    438.978,
+    185.037
+   ],
+   "vehicle": {
+    "dx_px": 4.87433,
+    "dy_px": -0.47333,
+    "speed_px_per_frame": 4.89726,
+    "detected": 280,
+    "retained": 199,
+    "retained_fraction": 0.71071,
+    "forward_backward_median_px": 0.00325,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.98572,
+    "dy_px": 9.90704,
+    "speed_px_per_frame": 14.06642,
+    "detected": 280,
+    "retained": 127,
+    "retained_fraction": 0.45357,
+    "forward_backward_median_px": 0.1271,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -14.18926,
+    "dy_px": -0.25233,
+    "speed_px_per_frame": 14.19151,
+    "detected": 105,
+    "retained": 74,
+    "retained_fraction": 0.70476,
+    "forward_backward_median_px": 0.01046,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.86005,
+    "dy_px": -10.38037,
+    "speed_px_per_frame": 18.12658,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 19.06359,
+    "dy_px": -0.221,
+    "speed_px_per_frame": 19.06487,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 66,
+   "to_frame": 67,
+   "vehicle_box_xywh": [
+    312.182,
+    245.342,
+    436.464,
+    184.477
+   ],
+   "vehicle": {
+    "dx_px": 5.30493,
+    "dy_px": -0.46701,
+    "speed_px_per_frame": 5.32545,
+    "detected": 280,
+    "retained": 186,
+    "retained_fraction": 0.66429,
+    "forward_backward_median_px": 0.00338,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.27197,
+    "dy_px": 10.36209,
+    "speed_px_per_frame": 13.90476,
+    "detected": 280,
+    "retained": 139,
+    "retained_fraction": 0.49643,
+    "forward_backward_median_px": 0.09791,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -13.67036,
+    "dy_px": -0.17931,
+    "speed_px_per_frame": 13.67154,
+    "detected": 119,
+    "retained": 85,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00733,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.5769,
+    "dy_px": -10.8291,
+    "speed_px_per_frame": 18.15917,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 18.9753,
+    "dy_px": -0.2877,
+    "speed_px_per_frame": 18.97748,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 67,
+   "to_frame": 68,
+   "vehicle_box_xywh": [
+    319.028,
+    244.965,
+    434.094,
+    184.178
+   ],
+   "vehicle": {
+    "dx_px": 5.94775,
+    "dy_px": -0.3316,
+    "speed_px_per_frame": 5.95699,
+    "detected": 280,
+    "retained": 181,
+    "retained_fraction": 0.64643,
+    "forward_backward_median_px": 0.0064,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -11.03845,
+    "dy_px": 13.0506,
+    "speed_px_per_frame": 17.09285,
+    "detected": 280,
+    "retained": 139,
+    "retained_fraction": 0.49643,
+    "forward_backward_median_px": 0.10601,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -13.72714,
+    "dy_px": -0.34439,
+    "speed_px_per_frame": 13.73146,
+    "detected": 113,
+    "retained": 81,
+    "retained_fraction": 0.71681,
+    "forward_backward_median_px": 0.00833,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 16.98621,
+    "dy_px": -13.3822,
+    "speed_px_per_frame": 21.6244,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 19.6749,
+    "dy_px": 0.01279,
+    "speed_px_per_frame": 19.6749,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 68,
+   "to_frame": 69,
+   "vehicle_box_xywh": [
+    326.322,
+    244.834,
+    431.512,
+    183.689
+   ],
+   "vehicle": {
+    "dx_px": 5.57315,
+    "dy_px": 0.27443,
+    "speed_px_per_frame": 5.5799,
+    "detected": 280,
+    "retained": 188,
+    "retained_fraction": 0.67143,
+    "forward_backward_median_px": 0.00578,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.9718,
+    "dy_px": 9.37198,
+    "speed_px_per_frame": 13.68469,
+    "detected": 280,
+    "retained": 133,
+    "retained_fraction": 0.475,
+    "forward_backward_median_px": 0.16092,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -13.67772,
+    "dy_px": -0.03614,
+    "speed_px_per_frame": 13.67777,
+    "detected": 122,
+    "retained": 78,
+    "retained_fraction": 0.63934,
+    "forward_backward_median_px": 0.00582,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 15.54495,
+    "dy_px": -9.09755,
+    "speed_px_per_frame": 18.01141,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 19.25087,
+    "dy_px": 0.31057,
+    "speed_px_per_frame": 19.25337,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 69,
+   "to_frame": 70,
+   "vehicle_box_xywh": [
+    333.714,
+    245.155,
+    428.779,
+    183.386
+   ],
+   "vehicle": {
+    "dx_px": 5.20416,
+    "dy_px": 0.54239,
+    "speed_px_per_frame": 5.23235,
+    "detected": 280,
+    "retained": 201,
+    "retained_fraction": 0.71786,
+    "forward_backward_median_px": 0.00434,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.5835,
+    "dy_px": 10.2236,
+    "speed_px_per_frame": 14.01305,
+    "detected": 280,
+    "retained": 146,
+    "retained_fraction": 0.52143,
+    "forward_backward_median_px": 0.11142,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -11.93481,
+    "dy_px": 0.15889,
+    "speed_px_per_frame": 11.93587,
+    "detected": 103,
+    "retained": 73,
+    "retained_fraction": 0.70874,
+    "forward_backward_median_px": 0.00619,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.78766,
+    "dy_px": -9.68121,
+    "speed_px_per_frame": 17.67486,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 17.13898,
+    "dy_px": 0.3835,
+    "speed_px_per_frame": 17.14327,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 70,
+   "to_frame": 71,
+   "vehicle_box_xywh": [
+    340.707,
+    245.716,
+    426.399,
+    183.155
+   ],
+   "vehicle": {
+    "dx_px": 5.67136,
+    "dy_px": 0.65402,
+    "speed_px_per_frame": 5.70894,
+    "detected": 280,
+    "retained": 196,
+    "retained_fraction": 0.7,
+    "forward_backward_median_px": 0.00442,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -9.07294,
+    "dy_px": 9.27882,
+    "speed_px_per_frame": 12.97747,
+    "detected": 280,
+    "retained": 142,
+    "retained_fraction": 0.50714,
+    "forward_backward_median_px": 0.14074,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -11.21585,
+    "dy_px": -0.00096,
+    "speed_px_per_frame": 11.21585,
+    "detected": 116,
+    "retained": 83,
+    "retained_fraction": 0.71552,
+    "forward_backward_median_px": 0.0049,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.74429,
+    "dy_px": -8.6248,
+    "speed_px_per_frame": 17.08161,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 16.88721,
+    "dy_px": 0.65498,
+    "speed_px_per_frame": 16.8999,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 71,
+   "to_frame": 72,
+   "vehicle_box_xywh": [
+    347.96,
+    246.573,
+    424.041,
+    182.77
+   ],
+   "vehicle": {
+    "dx_px": 4.91492,
+    "dy_px": 1.06046,
+    "speed_px_per_frame": 5.02802,
+    "detected": 280,
+    "retained": 211,
+    "retained_fraction": 0.75357,
+    "forward_backward_median_px": 0.00618,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -7.20203,
+    "dy_px": 7.92058,
+    "speed_px_per_frame": 10.70536,
+    "detected": 280,
+    "retained": 136,
+    "retained_fraction": 0.48571,
+    "forward_backward_median_px": 0.10605,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -10.47113,
+    "dy_px": -0.08154,
+    "speed_px_per_frame": 10.47145,
+    "detected": 129,
+    "retained": 93,
+    "retained_fraction": 0.72093,
+    "forward_backward_median_px": 0.00544,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 12.11694,
+    "dy_px": -6.86012,
+    "speed_px_per_frame": 13.92414,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 15.38605,
+    "dy_px": 1.142,
+    "speed_px_per_frame": 15.42837,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 72,
+   "to_frame": 73,
+   "vehicle_box_xywh": [
+    355.064,
+    248.152,
+    421.319,
+    181.638
+   ],
+   "vehicle": {
+    "dx_px": 5.99323,
+    "dy_px": 1.24472,
+    "speed_px_per_frame": 6.12112,
+    "detected": 280,
+    "retained": 173,
+    "retained_fraction": 0.61786,
+    "forward_backward_median_px": 0.00976,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -8.11493,
+    "dy_px": 7.71002,
+    "speed_px_per_frame": 11.19359,
+    "detected": 278,
+    "retained": 132,
+    "retained_fraction": 0.47482,
+    "forward_backward_median_px": 0.08819,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -9.89609,
+    "dy_px": -0.07498,
+    "speed_px_per_frame": 9.89637,
+    "detected": 139,
+    "retained": 99,
+    "retained_fraction": 0.71223,
+    "forward_backward_median_px": 0.00324,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.10815,
+    "dy_px": -6.4653,
+    "speed_px_per_frame": 15.51903,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 15.88931,
+    "dy_px": 1.3197,
+    "speed_px_per_frame": 15.94402,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 73,
+   "to_frame": 74,
+   "vehicle_box_xywh": [
+    362.976,
+    250.016,
+    418.275,
+    180.488
+   ],
+   "vehicle": {
+    "dx_px": 6.01944,
+    "dy_px": 1.49028,
+    "speed_px_per_frame": 6.20118,
+    "detected": 280,
+    "retained": 198,
+    "retained_fraction": 0.70714,
+    "forward_backward_median_px": 0.00535,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -8.09155,
+    "dy_px": 9.02357,
+    "speed_px_per_frame": 12.12015,
+    "detected": 280,
+    "retained": 138,
+    "retained_fraction": 0.49286,
+    "forward_backward_median_px": 0.08541,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -9.44112,
+    "dy_px": -0.07291,
+    "speed_px_per_frame": 9.4414,
+    "detected": 127,
+    "retained": 90,
+    "retained_fraction": 0.70866,
+    "forward_backward_median_px": 0.00415,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 14.11099,
+    "dy_px": -7.53329,
+    "speed_px_per_frame": 15.99596,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 15.46056,
+    "dy_px": 1.56319,
+    "speed_px_per_frame": 15.53939,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 74,
+   "to_frame": 75,
+   "vehicle_box_xywh": [
+    370.542,
+    251.855,
+    415.868,
+    179.549
+   ],
+   "vehicle": {
+    "dx_px": 5.93439,
+    "dy_px": 1.45453,
+    "speed_px_per_frame": 6.11004,
+    "detected": 280,
+    "retained": 201,
+    "retained_fraction": 0.71786,
+    "forward_backward_median_px": 0.0062,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -7.50879,
+    "dy_px": 8.33342,
+    "speed_px_per_frame": 11.2173,
+    "detected": 280,
+    "retained": 122,
+    "retained_fraction": 0.43571,
+    "forward_backward_median_px": 0.12317,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -8.85481,
+    "dy_px": -0.07976,
+    "speed_px_per_frame": 8.85517,
+    "detected": 129,
+    "retained": 93,
+    "retained_fraction": 0.72093,
+    "forward_backward_median_px": 0.00359,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 13.44318,
+    "dy_px": -6.87889,
+    "speed_px_per_frame": 15.10093,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 14.7892,
+    "dy_px": 1.53429,
+    "speed_px_per_frame": 14.86857,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 75,
+   "to_frame": 76,
+   "vehicle_box_xywh": [
+    378.373,
+    253.648,
+    413.399,
+    178.713
+   ],
+   "vehicle": {
+    "dx_px": 5.82278,
+    "dy_px": 1.44179,
+    "speed_px_per_frame": 5.99863,
+    "detected": 280,
+    "retained": 214,
+    "retained_fraction": 0.76429,
+    "forward_backward_median_px": 0.00652,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -6.56848,
+    "dy_px": 8.59836,
+    "speed_px_per_frame": 10.8202,
+    "detected": 280,
+    "retained": 145,
+    "retained_fraction": 0.51786,
+    "forward_backward_median_px": 0.09255,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -8.63419,
+    "dy_px": 0.00946,
+    "speed_px_per_frame": 8.6342,
+    "detected": 141,
+    "retained": 101,
+    "retained_fraction": 0.71631,
+    "forward_backward_median_px": 0.00391,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 12.39127,
+    "dy_px": -7.15657,
+    "speed_px_per_frame": 14.30944,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 14.45698,
+    "dy_px": 1.43233,
+    "speed_px_per_frame": 14.52776,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 76,
+   "to_frame": 77,
+   "vehicle_box_xywh": [
+    385.727,
+    255.144,
+    411.429,
+    178.382
+   ],
+   "vehicle": {
+    "dx_px": 6.40924,
+    "dy_px": 1.15051,
+    "speed_px_per_frame": 6.51169,
+    "detected": 280,
+    "retained": 201,
+    "retained_fraction": 0.71786,
+    "forward_backward_median_px": 0.00741,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -7.1416,
+    "dy_px": 8.27502,
+    "speed_px_per_frame": 10.93062,
+    "detected": 280,
+    "retained": 132,
+    "retained_fraction": 0.47143,
+    "forward_backward_median_px": 0.13698,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -8.45239,
+    "dy_px": -0.00073,
+    "speed_px_per_frame": 8.45239,
+    "detected": 135,
+    "retained": 93,
+    "retained_fraction": 0.68889,
+    "forward_backward_median_px": 0.00477,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 13.55084,
+    "dy_px": -7.12451,
+    "speed_px_per_frame": 15.3096,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 14.86163,
+    "dy_px": 1.15125,
+    "speed_px_per_frame": 14.90616,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 77,
+   "to_frame": 78,
+   "vehicle_box_xywh": [
+    393.31,
+    255.941,
+    409.797,
+    178.992
+   ],
+   "vehicle": {
+    "dx_px": 6.45911,
+    "dy_px": 0.60458,
+    "speed_px_per_frame": 6.48734,
+    "detected": 280,
+    "retained": 201,
+    "retained_fraction": 0.71786,
+    "forward_backward_median_px": 0.00562,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -6.95715,
+    "dy_px": 8.18771,
+    "speed_px_per_frame": 10.74433,
+    "detected": 280,
+    "retained": 141,
+    "retained_fraction": 0.50357,
+    "forward_backward_median_px": 0.11289,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -7.79551,
+    "dy_px": 0.01479,
+    "speed_px_per_frame": 7.79552,
+    "detected": 125,
+    "retained": 90,
+    "retained_fraction": 0.72,
+    "forward_backward_median_px": 0.00244,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 13.41626,
+    "dy_px": -7.58313,
+    "speed_px_per_frame": 15.41103,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 14.25462,
+    "dy_px": 0.5898,
+    "speed_px_per_frame": 14.26681,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 78,
+   "to_frame": 79,
+   "vehicle_box_xywh": [
+    400.362,
+    255.346,
+    408.974,
+    181.396
+   ],
+   "vehicle": {
+    "dx_px": 6.13306,
+    "dy_px": 0.29845,
+    "speed_px_per_frame": 6.14031,
+    "detected": 280,
+    "retained": 200,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00745,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -6.08856,
+    "dy_px": 8.2119,
+    "speed_px_per_frame": 10.22281,
+    "detected": 280,
+    "retained": 134,
+    "retained_fraction": 0.47857,
+    "forward_backward_median_px": 0.10703,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -7.96432,
+    "dy_px": -0.04684,
+    "speed_px_per_frame": 7.96446,
+    "detected": 135,
+    "retained": 97,
+    "retained_fraction": 0.71852,
+    "forward_backward_median_px": 0.00306,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 12.22162,
+    "dy_px": -7.91345,
+    "speed_px_per_frame": 14.5599,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 14.09738,
+    "dy_px": 0.34529,
+    "speed_px_per_frame": 14.10161,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 79,
+   "to_frame": 80,
+   "vehicle_box_xywh": [
+    406.755,
+    254.224,
+    408.72,
+    183.776
+   ],
+   "vehicle": {
+    "dx_px": 5.99033,
+    "dy_px": -0.05009,
+    "speed_px_per_frame": 5.99054,
+    "detected": 280,
+    "retained": 200,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00811,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -5.34619,
+    "dy_px": 7.49982,
+    "speed_px_per_frame": 9.21027,
+    "detected": 280,
+    "retained": 163,
+    "retained_fraction": 0.58214,
+    "forward_backward_median_px": 0.0753,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -7.39074,
+    "dy_px": -0.03541,
+    "speed_px_per_frame": 7.39082,
+    "detected": 132,
+    "retained": 94,
+    "retained_fraction": 0.71212,
+    "forward_backward_median_px": 0.00244,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 11.33652,
+    "dy_px": -7.54991,
+    "speed_px_per_frame": 13.62049,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 13.38106,
+    "dy_px": -0.01469,
+    "speed_px_per_frame": 13.38107,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 80,
+   "to_frame": 81,
+   "vehicle_box_xywh": [
+    412.893,
+    252.433,
+    408.781,
+    186.807
+   ],
+   "vehicle": {
+    "dx_px": 5.82977,
+    "dy_px": -0.46982,
+    "speed_px_per_frame": 5.84867,
+    "detected": 280,
+    "retained": 199,
+    "retained_fraction": 0.71071,
+    "forward_backward_median_px": 0.01052,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -5.94421,
+    "dy_px": 7.79694,
+    "speed_px_per_frame": 9.80438,
+    "detected": 225,
+    "retained": 119,
+    "retained_fraction": 0.52889,
+    "forward_backward_median_px": 0.10629,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -7.84553,
+    "dy_px": -0.03755,
+    "speed_px_per_frame": 7.84562,
+    "detected": 125,
+    "retained": 90,
+    "retained_fraction": 0.72,
+    "forward_backward_median_px": 0.00263,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 11.77399,
+    "dy_px": -8.26675,
+    "speed_px_per_frame": 14.38631,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 13.6753,
+    "dy_px": -0.43227,
+    "speed_px_per_frame": 13.68213,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 81,
+   "to_frame": 82,
+   "vehicle_box_xywh": [
+    418.932,
+    249.857,
+    408.895,
+    190.151
+   ],
+   "vehicle": {
+    "dx_px": 5.88092,
+    "dy_px": -1.08044,
+    "speed_px_per_frame": 5.97935,
+    "detected": 280,
+    "retained": 201,
+    "retained_fraction": 0.71786,
+    "forward_backward_median_px": 0.00694,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -6.07043,
+    "dy_px": 7.09488,
+    "speed_px_per_frame": 9.33742,
+    "detected": 153,
+    "retained": 85,
+    "retained_fraction": 0.55556,
+    "forward_backward_median_px": 0.07027,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -7.0316,
+    "dy_px": -0.04536,
+    "speed_px_per_frame": 7.03175,
+    "detected": 126,
+    "retained": 82,
+    "retained_fraction": 0.65079,
+    "forward_backward_median_px": 0.00273,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 11.95135,
+    "dy_px": -8.17532,
+    "speed_px_per_frame": 14.48001,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 12.91252,
+    "dy_px": -1.03508,
+    "speed_px_per_frame": 12.95394,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 82,
+   "to_frame": 83,
+   "vehicle_box_xywh": [
+    424.758,
+    246.705,
+    409.315,
+    193.208
+   ],
+   "vehicle": {
+    "dx_px": 5.68124,
+    "dy_px": -0.90704,
+    "speed_px_per_frame": 5.7532,
+    "detected": 280,
+    "retained": 200,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00628,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -6.32263,
+    "dy_px": 7.36157,
+    "speed_px_per_frame": 9.70404,
+    "detected": 141,
+    "retained": 75,
+    "retained_fraction": 0.53191,
+    "forward_backward_median_px": 0.06733,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -7.11859,
+    "dy_px": -0.14512,
+    "speed_px_per_frame": 7.12007,
+    "detected": 122,
+    "retained": 88,
+    "retained_fraction": 0.72131,
+    "forward_backward_median_px": 0.00262,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 12.00388,
+    "dy_px": -8.26862,
+    "speed_px_per_frame": 14.57611,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 12.79984,
+    "dy_px": -0.76192,
+    "speed_px_per_frame": 12.82249,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 83,
+   "to_frame": 84,
+   "vehicle_box_xywh": [
+    430.639,
+    243.571,
+    409.488,
+    196.438
+   ],
+   "vehicle": {
+    "dx_px": 5.32074,
+    "dy_px": -0.78812,
+    "speed_px_per_frame": 5.37879,
+    "detected": 280,
+    "retained": 200,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00668,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -6.82394,
+    "dy_px": 7.8118,
+    "speed_px_per_frame": 10.37258,
+    "detected": 106,
+    "retained": 62,
+    "retained_fraction": 0.58491,
+    "forward_backward_median_px": 0.08912,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -6.71505,
+    "dy_px": -0.24019,
+    "speed_px_per_frame": 6.71934,
+    "detected": 123,
+    "retained": 88,
+    "retained_fraction": 0.71545,
+    "forward_backward_median_px": 0.00351,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 12.14468,
+    "dy_px": -8.59991,
+    "speed_px_per_frame": 14.88126,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 12.03579,
+    "dy_px": -0.54793,
+    "speed_px_per_frame": 12.04825,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 84,
+   "to_frame": 85,
+   "vehicle_box_xywh": [
+    436.349,
+    241.362,
+    409.26,
+    198.26
+   ],
+   "vehicle": {
+    "dx_px": 5.35907,
+    "dy_px": -1.16673,
+    "speed_px_per_frame": 5.48461,
+    "detected": 280,
+    "retained": 204,
+    "retained_fraction": 0.72857,
+    "forward_backward_median_px": 0.00869,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -7.11499,
+    "dy_px": 8.38484,
+    "speed_px_per_frame": 10.99676,
+    "detected": 138,
+    "retained": 86,
+    "retained_fraction": 0.62319,
+    "forward_backward_median_px": 0.0666,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -6.69046,
+    "dy_px": -0.10793,
+    "speed_px_per_frame": 6.69133,
+    "detected": 114,
+    "retained": 80,
+    "retained_fraction": 0.70175,
+    "forward_backward_median_px": 0.00329,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 12.47406,
+    "dy_px": -9.55157,
+    "speed_px_per_frame": 15.71098,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 12.04953,
+    "dy_px": -1.0588,
+    "speed_px_per_frame": 12.09596,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 85,
+   "to_frame": 86,
+   "vehicle_box_xywh": [
+    442.7,
+    239.429,
+    408.125,
+    199.257
+   ],
+   "vehicle": {
+    "dx_px": 5.59094,
+    "dy_px": -1.0397,
+    "speed_px_per_frame": 5.68679,
+    "detected": 280,
+    "retained": 227,
+    "retained_fraction": 0.81071,
+    "forward_backward_median_px": 0.00687,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -5.48999,
+    "dy_px": 6.13651,
+    "speed_px_per_frame": 8.23387,
+    "detected": 195,
+    "retained": 123,
+    "retained_fraction": 0.63077,
+    "forward_backward_median_px": 0.03909,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -6.6978,
+    "dy_px": -0.0435,
+    "speed_px_per_frame": 6.69794,
+    "detected": 114,
+    "retained": 82,
+    "retained_fraction": 0.7193,
+    "forward_backward_median_px": 0.00283,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 11.08093,
+    "dy_px": -7.17621,
+    "speed_px_per_frame": 13.20171,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 12.28875,
+    "dy_px": -0.9962,
+    "speed_px_per_frame": 12.32906,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 86,
+   "to_frame": 87,
+   "vehicle_box_xywh": [
+    449.655,
+    238.292,
+    406.274,
+    199.106
+   ],
+   "vehicle": {
+    "dx_px": 5.11359,
+    "dy_px": -1.04852,
+    "speed_px_per_frame": 5.21998,
+    "detected": 280,
+    "retained": 236,
+    "retained_fraction": 0.84286,
+    "forward_backward_median_px": 0.00379,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -4.83606,
+    "dy_px": 5.47272,
+    "speed_px_per_frame": 7.30329,
+    "detected": 212,
+    "retained": 137,
+    "retained_fraction": 0.64623,
+    "forward_backward_median_px": 0.0282,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -6.05161,
+    "dy_px": -0.01222,
+    "speed_px_per_frame": 6.05163,
+    "detected": 115,
+    "retained": 83,
+    "retained_fraction": 0.72174,
+    "forward_backward_median_px": 0.00213,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 9.94965,
+    "dy_px": -6.52124,
+    "speed_px_per_frame": 11.8963,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 11.1652,
+    "dy_px": -1.0363,
+    "speed_px_per_frame": 11.21319,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 87,
+   "to_frame": 88,
+   "vehicle_box_xywh": [
+    456.236,
+    237.212,
+    404.22,
+    198.774
+   ],
+   "vehicle": {
+    "dx_px": 5.0564,
+    "dy_px": -1.09323,
+    "speed_px_per_frame": 5.17323,
+    "detected": 280,
+    "retained": 235,
+    "retained_fraction": 0.83929,
+    "forward_backward_median_px": 0.00442,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -4.89905,
+    "dy_px": 5.11667,
+    "speed_px_per_frame": 7.08385,
+    "detected": 220,
+    "retained": 142,
+    "retained_fraction": 0.64545,
+    "forward_backward_median_px": 0.04214,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -5.85928,
+    "dy_px": -0.17377,
+    "speed_px_per_frame": 5.86185,
+    "detected": 105,
+    "retained": 75,
+    "retained_fraction": 0.71429,
+    "forward_backward_median_px": 0.00223,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 9.95544,
+    "dy_px": -6.2099,
+    "speed_px_per_frame": 11.73344,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 10.91567,
+    "dy_px": -0.91946,
+    "speed_px_per_frame": 10.95433,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 88,
+   "to_frame": 89,
+   "vehicle_box_xywh": [
+    463.072,
+    236.276,
+    401.779,
+    198.168
+   ],
+   "vehicle": {
+    "dx_px": 4.48718,
+    "dy_px": -0.79147,
+    "speed_px_per_frame": 4.55645,
+    "detected": 280,
+    "retained": 240,
+    "retained_fraction": 0.85714,
+    "forward_backward_median_px": 0.00457,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -4.19617,
+    "dy_px": 4.41721,
+    "speed_px_per_frame": 6.09258,
+    "detected": 251,
+    "retained": 169,
+    "retained_fraction": 0.67331,
+    "forward_backward_median_px": 0.02669,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -5.26585,
+    "dy_px": -0.13276,
+    "speed_px_per_frame": 5.26753,
+    "detected": 106,
+    "retained": 76,
+    "retained_fraction": 0.71698,
+    "forward_backward_median_px": 0.00222,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 8.68335,
+    "dy_px": -5.20868,
+    "speed_px_per_frame": 10.12575,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 9.75304,
+    "dy_px": -0.65872,
+    "speed_px_per_frame": 9.77526,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 89,
+   "to_frame": 90,
+   "vehicle_box_xywh": [
+    469.295,
+    235.854,
+    399.227,
+    197.19
+   ],
+   "vehicle": {
+    "dx_px": 4.60931,
+    "dy_px": -0.64691,
+    "speed_px_per_frame": 4.65449,
+    "detected": 280,
+    "retained": 221,
+    "retained_fraction": 0.78929,
+    "forward_backward_median_px": 0.00605,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -4.83997,
+    "dy_px": 4.93246,
+    "speed_px_per_frame": 6.91046,
+    "detected": 274,
+    "retained": 183,
+    "retained_fraction": 0.66788,
+    "forward_backward_median_px": 0.04306,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -4.86264,
+    "dy_px": -0.18658,
+    "speed_px_per_frame": 4.86622,
+    "detected": 107,
+    "retained": 77,
+    "retained_fraction": 0.71963,
+    "forward_backward_median_px": 0.00233,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 9.44928,
+    "dy_px": -5.57938,
+    "speed_px_per_frame": 10.97353,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 9.47195,
+    "dy_px": -0.46033,
+    "speed_px_per_frame": 9.48313,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 90,
+   "to_frame": 91,
+   "vehicle_box_xywh": [
+    475.848,
+    235.371,
+    396.752,
+    196.469
+   ],
+   "vehicle": {
+    "dx_px": 4.50476,
+    "dy_px": -1.01271,
+    "speed_px_per_frame": 4.61719,
+    "detected": 280,
+    "retained": 268,
+    "retained_fraction": 0.95714,
+    "forward_backward_median_px": 0.00387,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -3.82178,
+    "dy_px": 3.86435,
+    "speed_px_per_frame": 5.435,
+    "detected": 280,
+    "retained": 186,
+    "retained_fraction": 0.66429,
+    "forward_backward_median_px": 0.02174,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -4.24179,
+    "dy_px": -0.25769,
+    "speed_px_per_frame": 4.24961,
+    "detected": 106,
+    "retained": 76,
+    "retained_fraction": 0.71698,
+    "forward_backward_median_px": 0.00159,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 8.32654,
+    "dy_px": -4.87706,
+    "speed_px_per_frame": 9.64971,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 8.74655,
+    "dy_px": -0.75502,
+    "speed_px_per_frame": 8.77907,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 91,
+   "to_frame": 92,
+   "vehicle_box_xywh": [
+    481.666,
+    234.464,
+    394.815,
+    196.103
+   ],
+   "vehicle": {
+    "dx_px": 4.39523,
+    "dy_px": -1.10196,
+    "speed_px_per_frame": 4.53127,
+    "detected": 280,
+    "retained": 272,
+    "retained_fraction": 0.97143,
+    "forward_backward_median_px": 0.0043,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -3.83301,
+    "dy_px": 3.72241,
+    "speed_px_per_frame": 5.34306,
+    "detected": 74,
+    "retained": 51,
+    "retained_fraction": 0.68919,
+    "forward_backward_median_px": 0.0158,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -4.1702,
+    "dy_px": -0.2007,
+    "speed_px_per_frame": 4.17502,
+    "detected": 117,
+    "retained": 84,
+    "retained_fraction": 0.71795,
+    "forward_backward_median_px": 0.00303,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 8.22824,
+    "dy_px": -4.82437,
+    "speed_px_per_frame": 9.53827,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 8.56543,
+    "dy_px": -0.90126,
+    "speed_px_per_frame": 8.61271,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 92,
+   "to_frame": 93,
+   "vehicle_box_xywh": [
+    487.306,
+    233.527,
+    392.907,
+    195.714
+   ],
+   "vehicle": {
+    "dx_px": 3.79135,
+    "dy_px": -0.97787,
+    "speed_px_per_frame": 3.91543,
+    "detected": 280,
+    "retained": 272,
+    "retained_fraction": 0.97143,
+    "forward_backward_median_px": 0.0038,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -2.11786,
+    "dy_px": 2.22163,
+    "speed_px_per_frame": 3.06936,
+    "detected": 59,
+    "retained": 42,
+    "retained_fraction": 0.71186,
+    "forward_backward_median_px": 0.00901,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -3.48554,
+    "dy_px": -0.12141,
+    "speed_px_per_frame": 3.48766,
+    "detected": 126,
+    "retained": 104,
+    "retained_fraction": 0.8254,
+    "forward_backward_median_px": 0.00171,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 5.90921,
+    "dy_px": -3.19951,
+    "speed_px_per_frame": 6.71979,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 7.27689,
+    "dy_px": -0.85647,
+    "speed_px_per_frame": 7.32712,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 93,
+   "to_frame": 94,
+   "vehicle_box_xywh": [
+    492.407,
+    232.888,
+    390.969,
+    195.085
+   ],
+   "vehicle": {
+    "dx_px": 3.28424,
+    "dy_px": -0.58627,
+    "speed_px_per_frame": 3.33616,
+    "detected": 280,
+    "retained": 267,
+    "retained_fraction": 0.95357,
+    "forward_backward_median_px": 0.00631,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -2.65686,
+    "dy_px": 2.45566,
+    "speed_px_per_frame": 3.61789,
+    "detected": 79,
+    "retained": 55,
+    "retained_fraction": 0.6962,
+    "forward_backward_median_px": 0.01647,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -3.51237,
+    "dy_px": -0.01273,
+    "speed_px_per_frame": 3.5124,
+    "detected": 130,
+    "retained": 115,
+    "retained_fraction": 0.88462,
+    "forward_backward_median_px": 0.00197,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 5.9411,
+    "dy_px": -3.04193,
+    "speed_px_per_frame": 6.67458,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 6.79662,
+    "dy_px": -0.57355,
+    "speed_px_per_frame": 6.82077,
+    "reliable": true
+   }
+  },
+  {
+   "from_frame": 94,
+   "to_frame": 95,
+   "vehicle_box_xywh": [
+    497.071,
+    232.847,
+    388.704,
+    194.06
+   ],
+   "vehicle": {
+    "dx_px": 3.46524,
+    "dy_px": -0.53717,
+    "speed_px_per_frame": 3.50663,
+    "detected": 280,
+    "retained": 270,
+    "retained_fraction": 0.96429,
+    "forward_backward_median_px": 0.00393,
+    "reliable": true
+   },
+   "road": {
+    "dx_px": -1.86548,
+    "dy_px": 1.92609,
+    "speed_px_per_frame": 2.68138,
+    "detected": 71,
+    "retained": 50,
+    "retained_fraction": 0.70423,
+    "forward_backward_median_px": 0.00822,
+    "reliable": true
+   },
+   "facade": {
+    "dx_px": -2.55914,
+    "dy_px": -0.00443,
+    "speed_px_per_frame": 2.55915,
+    "detected": 135,
+    "retained": 128,
+    "retained_fraction": 0.94815,
+    "forward_backward_median_px": 0.00177,
+    "reliable": true
+   },
+   "vehicle_minus_road": {
+    "dx_px": 5.33072,
+    "dy_px": -2.46326,
+    "speed_px_per_frame": 5.87232,
+    "reliable": true
+   },
+   "vehicle_minus_facade": {
+    "dx_px": 6.02438,
+    "dy_px": -0.53275,
+    "speed_px_per_frame": 6.04789,
+    "reliable": true
+   }
+  }
+ ]
+}

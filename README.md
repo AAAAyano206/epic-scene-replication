@@ -2,6 +2,12 @@
 
 **第一次来？** [从四秒碰撞看懂技术路线](docs/02-技术路线.md) · [技术架构图](docs/02-技术路线.md#技术架构图) · [各项技术的实验与取舍](docs/02-技术路线.md#4-各项技术的实验与取舍) · [直接看四宫格](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-21-silverprint/outputs/final.mp4) · [验收标准](docs/03-实验设计与验收标准.md)
 
+## Spindle 第三轮 · 车顶压缩通过生成后还剩多少
+
+[直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/pillar.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/outputs/model-slow.mp4) · [制作与验收](research/2026-12-23-spindle/model.md)
+
+生成后滑行保留，落顶第一瞬间的压缩不够明显，旧伤可跟踪帧对降至 2 和 1。保留两条失败样本。
+
 ## Spindle 第二轮 · 翻车还需要辅助力矩吗？
 
 [直接播放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/free/outputs/passive-guide.mp4) · [原版与返工慢放](https://media.githubusercontent.com/media/AAAAyano206/epic-scene-replication/main/research/2026-12-23-spindle/free/outputs/kerb-slow.mp4) · [制作与验收](research/2026-12-23-spindle/free.md)
