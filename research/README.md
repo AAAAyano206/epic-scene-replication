@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G29 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [同种子四屏审片](2026-12-23-forge/g29-fusion/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g29-fusion/outputs/paired-0-slow.mp4)　三组轮胎误差平均降低 7.7%，翻滚轮廓保持，落顶未改善且亮团复发，维持四秒。
+**Forge G32 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型因果校准](2026-12-23-forge/g32-causal/outputs/compare.mp4) · [慢放](2026-12-23-forge/g32-causal/outputs/compare-slow.mp4)　首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

@@ -1,0 +1,4950 @@
+{
+  "model": "nvidia/Cosmos3-Nano-Sim-Transfer",
+  "seed": 9652242,
+  "base_sha256": "4e9c3ba4968695c306078be6559e0d06d25d829e024ee801436fa6de803d6514",
+  "causal": {
+    "target_frame": 50,
+    "selected_prefix": 76,
+    "first_changed": 51,
+    "precontact_clean": true,
+    "landing_contact_response_ratio_vs_g30": 0.37437974858409806,
+    "retains_half_landing_response": false,
+    "background_to_contact_landing_ratio": 0.337617878700478,
+    "joint_pass": false
+  },
+  "samples": [
+    {
+      "name": "g30-local",
+      "first_changed": 33,
+      "windows": {
+        "pre": {
+          "full_mae": 0.5739967159891058,
+          "contact_mae": 4.256357623446231,
+          "other_car_mae": 1.0353290439847964,
+          "background_mae": 0.3213742672630223,
+          "car_edge_ratio": 1.0001012785496228,
+          "car_texture_ratio": 1.0015238988399506
+        },
+        "landing": {
+          "full_mae": 2.648489569494265,
+          "contact_mae": 6.943609148814536,
+          "other_car_mae": 6.950287411043825,
+          "background_mae": 1.6262357542698718,
+          "car_edge_ratio": 1.0111290482795798,
+          "car_texture_ratio": 1.0246523916721344
+        },
+        "slide": {
+          "full_mae": 5.47719024811959,
+          "contact_mae": 7.154856688705776,
+          "other_car_mae": 10.445812374960319,
+          "background_mae": 4.630955380716144,
+          "car_edge_ratio": 0.948053802667489,
+          "car_texture_ratio": 0.9933415674246274
+        }
+      },
+      "rows": [
+        {
+          "frame": 0,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 1,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 2,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 3,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 4,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 5,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 6,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 7,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 8,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 9,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 10,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 11,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 12,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 13,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 14,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 15,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 16,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 17,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 18,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 19,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 20,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 21,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 22,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 23,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 24,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 25,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 26,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 27,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 28,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 29,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 30,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 31,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 32,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 33,
+          "changed_pixels": 124002,
+          "full_mae": 0.855467193104823,
+          "contact_mae": null,
+          "other_car_mae": 1.4339878732526576,
+          "background_mae": 0.3749119455386679,
+          "car_edge_ratio": 0.9975903614457833,
+          "car_texture_ratio": 1.0106717348098755
+        },
+        {
+          "frame": 34,
+          "changed_pixels": 163497,
+          "full_mae": 1.1900823701341838,
+          "contact_mae": null,
+          "other_car_mae": 2.1770376267441787,
+          "background_mae": 0.4626899642832132,
+          "car_edge_ratio": 1.0123456790123457,
+          "car_texture_ratio": 1.0055960416793823
+        },
+        {
+          "frame": 35,
+          "changed_pixels": 112570,
+          "full_mae": 0.8966366912448518,
+          "contact_mae": null,
+          "other_car_mae": 1.9724204377803871,
+          "background_mae": 0.32195077813970324,
+          "car_edge_ratio": 0.9982352199672256,
+          "car_texture_ratio": 0.9980325698852539
+        },
+        {
+          "frame": 36,
+          "changed_pixels": 181262,
+          "full_mae": 1.405089594127806,
+          "contact_mae": null,
+          "other_car_mae": 2.500005879102144,
+          "background_mae": 0.5976003547627524,
+          "car_edge_ratio": 1.0114293221229638,
+          "car_texture_ratio": 1.0037705898284912
+        },
+        {
+          "frame": 37,
+          "changed_pixels": 200404,
+          "full_mae": 1.533889456290687,
+          "contact_mae": null,
+          "other_car_mae": 2.568089518956922,
+          "background_mae": 0.6704847591325495,
+          "car_edge_ratio": 0.9881360400738202,
+          "car_texture_ratio": 1.0012774467468262
+        },
+        {
+          "frame": 38,
+          "changed_pixels": 189156,
+          "full_mae": 1.5431384515743325,
+          "contact_mae": null,
+          "other_car_mae": 2.8481494785697583,
+          "background_mae": 0.7591224453808595,
+          "car_edge_ratio": 1.0117022560019302,
+          "car_texture_ratio": 1.0097994804382324
+        },
+        {
+          "frame": 39,
+          "changed_pixels": 219664,
+          "full_mae": 1.7524474392188123,
+          "contact_mae": null,
+          "other_car_mae": 2.735910533371799,
+          "background_mae": 0.8759384289106609,
+          "car_edge_ratio": 0.9810680245462856,
+          "car_texture_ratio": 0.9964131116867065
+        },
+        {
+          "frame": 40,
+          "changed_pixels": 218092,
+          "full_mae": 1.7628090955892124,
+          "contact_mae": null,
+          "other_car_mae": 2.9566841304715226,
+          "background_mae": 1.0745062071799807,
+          "car_edge_ratio": 1.0098743267504489,
+          "car_texture_ratio": 0.9929894208908081
+        },
+        {
+          "frame": 41,
+          "changed_pixels": 225876,
+          "full_mae": 1.7604208183871395,
+          "contact_mae": null,
+          "other_car_mae": 2.860546407354702,
+          "background_mae": 1.0736302500400856,
+          "car_edge_ratio": 0.9972059944119889,
+          "car_texture_ratio": 0.9986110925674438
+        },
+        {
+          "frame": 42,
+          "changed_pixels": 215773,
+          "full_mae": 1.7801259216819447,
+          "contact_mae": null,
+          "other_car_mae": 3.1752680299444354,
+          "background_mae": 1.1411497710395206,
+          "car_edge_ratio": 1.0020068468893872,
+          "car_texture_ratio": 1.0038342475891113
+        },
+        {
+          "frame": 43,
+          "changed_pixels": 229833,
+          "full_mae": 1.8703500730702807,
+          "contact_mae": null,
+          "other_car_mae": 2.9989539688834475,
+          "background_mae": 1.16867908342973,
+          "car_edge_ratio": 0.9815989058808903,
+          "car_texture_ratio": 0.9907674789428711
+        },
+        {
+          "frame": 44,
+          "changed_pixels": 227405,
+          "full_mae": 1.95278871064169,
+          "contact_mae": null,
+          "other_car_mae": 3.295628157393326,
+          "background_mae": 1.2231380580347735,
+          "car_edge_ratio": 0.9944954128440365,
+          "car_texture_ratio": 1.0192856788635254
+        },
+        {
+          "frame": 45,
+          "changed_pixels": 230569,
+          "full_mae": 1.973179885744652,
+          "contact_mae": null,
+          "other_car_mae": 3.525558161602779,
+          "background_mae": 1.1962338989815076,
+          "car_edge_ratio": 1.0028645833333334,
+          "car_texture_ratio": 0.9929625391960144
+        },
+        {
+          "frame": 46,
+          "changed_pixels": 229919,
+          "full_mae": 2.025957594327089,
+          "contact_mae": null,
+          "other_car_mae": 3.6966704739447085,
+          "background_mae": 1.2704681171253382,
+          "car_edge_ratio": 1.0153198008425892,
+          "car_texture_ratio": 1.0142021179199219
+        },
+        {
+          "frame": 47,
+          "changed_pixels": 237877,
+          "full_mae": 2.0929912730835656,
+          "contact_mae": null,
+          "other_car_mae": 4.158143379430933,
+          "background_mae": 1.2505215706001864,
+          "car_edge_ratio": 0.9986510184810468,
+          "car_texture_ratio": 1.0162650346755981
+        },
+        {
+          "frame": 48,
+          "changed_pixels": 240714,
+          "full_mae": 2.149297944068022,
+          "contact_mae": null,
+          "other_car_mae": 4.286479515921039,
+          "background_mae": 1.313653428623123,
+          "car_edge_ratio": 0.9954978813559322,
+          "car_texture_ratio": 1.0231417417526245
+        },
+        {
+          "frame": 49,
+          "changed_pixels": 241255,
+          "full_mae": 2.155163287166202,
+          "contact_mae": 4.256357623446231,
+          "other_car_mae": 4.576918626515086,
+          "background_mae": 1.294034301948464,
+          "car_edge_ratio": 1.0070422535211268,
+          "car_texture_ratio": 0.9985746145248413
+        },
+        {
+          "frame": 50,
+          "changed_pixels": 244011,
+          "full_mae": 2.275970049488508,
+          "contact_mae": 3.55410549211528,
+          "other_car_mae": 4.923601150498221,
+          "background_mae": 1.4554445116735173,
+          "car_edge_ratio": 1.020790020790021,
+          "car_texture_ratio": 1.0056812763214111
+        },
+        {
+          "frame": 51,
+          "changed_pixels": 243713,
+          "full_mae": 2.2991594841902487,
+          "contact_mae": 3.8583063839980842,
+          "other_car_mae": 5.45016886657991,
+          "background_mae": 1.3025236772340847,
+          "car_edge_ratio": 1.0046702519105577,
+          "car_texture_ratio": 1.0072717666625977
+        },
+        {
+          "frame": 52,
+          "changed_pixels": 247487,
+          "full_mae": 2.3796395476285372,
+          "contact_mae": null,
+          "other_car_mae": 5.6398929674312965,
+          "background_mae": 1.3722980632594084,
+          "car_edge_ratio": 1.0228323294579071,
+          "car_texture_ratio": 1.0112042427062988
+        },
+        {
+          "frame": 53,
+          "changed_pixels": 246792,
+          "full_mae": 2.330304653248305,
+          "contact_mae": null,
+          "other_car_mae": 5.601797481568474,
+          "background_mae": 1.3784600345201548,
+          "car_edge_ratio": 1.0273951869229605,
+          "car_texture_ratio": 1.0262662172317505
+        },
+        {
+          "frame": 54,
+          "changed_pixels": 249697,
+          "full_mae": 2.4624020193968383,
+          "contact_mae": null,
+          "other_car_mae": 5.854417076330442,
+          "background_mae": 1.4777117319996156,
+          "car_edge_ratio": 1.0046075627581823,
+          "car_texture_ratio": 1.0091304779052734
+        },
+        {
+          "frame": 55,
+          "changed_pixels": 248170,
+          "full_mae": 2.4152862196094063,
+          "contact_mae": null,
+          "other_car_mae": 6.188567987127975,
+          "background_mae": 1.3611101806569752,
+          "car_edge_ratio": 1.0028510334996437,
+          "car_texture_ratio": 0.9905886054039001
+        },
+        {
+          "frame": 56,
+          "changed_pixels": 249147,
+          "full_mae": 2.5335656220937954,
+          "contact_mae": null,
+          "other_car_mae": 6.415963501246413,
+          "background_mae": 1.4578224935960433,
+          "car_edge_ratio": 0.9950064730904384,
+          "car_texture_ratio": 1.0388489961624146
+        },
+        {
+          "frame": 57,
+          "changed_pixels": 248263,
+          "full_mae": 2.472712817191444,
+          "contact_mae": null,
+          "other_car_mae": 6.561927530671075,
+          "background_mae": 1.4179386990442604,
+          "car_edge_ratio": 1.0105875025949762,
+          "car_texture_ratio": 1.0066925287246704
+        },
+        {
+          "frame": 58,
+          "changed_pixels": 247365,
+          "full_mae": 2.653391540454364,
+          "contact_mae": 2.8049155145929343,
+          "other_car_mae": 7.257735779136557,
+          "background_mae": 1.5663456474305923,
+          "car_edge_ratio": 1.027442371020856,
+          "car_texture_ratio": 1.0253710746765137
+        },
+        {
+          "frame": 59,
+          "changed_pixels": 250204,
+          "full_mae": 2.582986664673841,
+          "contact_mae": 7.105454959571803,
+          "other_car_mae": 6.985143689297584,
+          "background_mae": 1.5303064860662512,
+          "car_edge_ratio": 1.0080910240202277,
+          "car_texture_ratio": 1.0296649932861328
+        },
+        {
+          "frame": 60,
+          "changed_pixels": 253853,
+          "full_mae": 2.807457735485585,
+          "contact_mae": 8.824516453152475,
+          "other_car_mae": 7.630954558201349,
+          "background_mae": 1.677902920314644,
+          "car_edge_ratio": 0.9908972691807542,
+          "car_texture_ratio": 1.0036602020263672
+        },
+        {
+          "frame": 61,
+          "changed_pixels": 250302,
+          "full_mae": 2.712533836521854,
+          "contact_mae": 12.58255715495343,
+          "other_car_mae": 7.159148049709072,
+          "background_mae": 1.6651092249027497,
+          "car_edge_ratio": 1.0033112582781456,
+          "car_texture_ratio": 1.0455048084259033
+        },
+        {
+          "frame": 62,
+          "changed_pixels": 253267,
+          "full_mae": 2.919313388468182,
+          "contact_mae": 12.515646258503402,
+          "other_car_mae": 8.004763627592862,
+          "background_mae": 1.8529102417666092,
+          "car_edge_ratio": 1.0232030264817151,
+          "car_texture_ratio": 1.0478826761245728
+        },
+        {
+          "frame": 63,
+          "changed_pixels": 252141,
+          "full_mae": 2.7757344393516674,
+          "contact_mae": 6.570164075993092,
+          "other_car_mae": 8.296303815743467,
+          "background_mae": 1.727360036819439,
+          "car_edge_ratio": 1.0291952894995093,
+          "car_texture_ratio": 1.0310063362121582
+        },
+        {
+          "frame": 64,
+          "changed_pixels": 253392,
+          "full_mae": 2.9521825594526367,
+          "contact_mae": null,
+          "other_car_mae": 8.514818525580944,
+          "background_mae": 1.839242028154838,
+          "car_edge_ratio": 1.0396161417322836,
+          "car_texture_ratio": 1.00518000125885
+        },
+        {
+          "frame": 65,
+          "changed_pixels": 252959,
+          "full_mae": 2.8684070678889326,
+          "contact_mae": null,
+          "other_car_mae": 7.798084415584416,
+          "background_mae": 1.8909322094303918,
+          "car_edge_ratio": 1.006480558325025,
+          "car_texture_ratio": 1.0433623790740967
+        },
+        {
+          "frame": 66,
+          "changed_pixels": 255821,
+          "full_mae": 3.1943316560382624,
+          "contact_mae": 5.688671556642216,
+          "other_car_mae": 8.525321318804137,
+          "background_mae": 2.1920288365335856,
+          "car_edge_ratio": 0.9935992122107337,
+          "car_texture_ratio": 1.0441312789916992
+        },
+        {
+          "frame": 67,
+          "changed_pixels": 255051,
+          "full_mae": 3.0374329497143617,
+          "contact_mae": 5.931753638622648,
+          "other_car_mae": 8.296563057684654,
+          "background_mae": 2.1067965534545343,
+          "car_edge_ratio": 0.9897463572584998,
+          "car_texture_ratio": 1.0722951889038086
+        },
+        {
+          "frame": 68,
+          "changed_pixels": 258709,
+          "full_mae": 3.263315605486915,
+          "contact_mae": 5.27970389306066,
+          "other_car_mae": 8.832528302843597,
+          "background_mae": 2.3419397195666884,
+          "car_edge_ratio": 0.9776902887139107,
+          "car_texture_ratio": 1.0517960786819458
+        },
+        {
+          "frame": 69,
+          "changed_pixels": 259322,
+          "full_mae": 3.288514472897568,
+          "contact_mae": 5.1387460725507,
+          "other_car_mae": 8.826374863829423,
+          "background_mae": 2.397064925325115,
+          "car_edge_ratio": 1.010923276983095,
+          "car_texture_ratio": 1.0003979206085205
+        },
+        {
+          "frame": 70,
+          "changed_pixels": 261109,
+          "full_mae": 3.6009978660156756,
+          "contact_mae": 3.3474150070408366,
+          "other_car_mae": 9.67539152211797,
+          "background_mae": 2.595820278574805,
+          "car_edge_ratio": 1.0210378681626928,
+          "car_texture_ratio": 1.019448161125183
+        },
+        {
+          "frame": 71,
+          "changed_pixels": 259627,
+          "full_mae": 3.35710919855188,
+          "contact_mae": null,
+          "other_car_mae": 8.945384396791045,
+          "background_mae": 2.4012177295152575,
+          "car_edge_ratio": 1.026488513830286,
+          "car_texture_ratio": 1.0181317329406738
+        },
+        {
+          "frame": 72,
+          "changed_pixels": 262301,
+          "full_mae": 3.476426531154511,
+          "contact_mae": 5.257118111941107,
+          "other_car_mae": 9.430516265912306,
+          "background_mae": 2.532422951587368,
+          "car_edge_ratio": 1.0911138923654566,
+          "car_texture_ratio": 1.0104387998580933
+        },
+        {
+          "frame": 73,
+          "changed_pixels": 260626,
+          "full_mae": 3.39713904942208,
+          "contact_mae": 6.624280119788066,
+          "other_car_mae": 9.336098897597655,
+          "background_mae": 2.4565478856119247,
+          "car_edge_ratio": 1.0558403021311034,
+          "car_texture_ratio": 1.0097746849060059
+        },
+        {
+          "frame": 74,
+          "changed_pixels": 265250,
+          "full_mae": 3.682967359173641,
+          "contact_mae": 7.648271343614556,
+          "other_car_mae": 9.913300531703833,
+          "background_mae": 2.787447783232581,
+          "car_edge_ratio": 1.0307076101468626,
+          "car_texture_ratio": 1.0125513076782227
+        },
+        {
+          "frame": 75,
+          "changed_pixels": 262794,
+          "full_mae": 3.411883884681812,
+          "contact_mae": 7.493810108450993,
+          "other_car_mae": 9.16037873657092,
+          "background_mae": 2.581895609713454,
+          "car_edge_ratio": 1.0175438596491229,
+          "car_texture_ratio": 0.9865674376487732
+        },
+        {
+          "frame": 76,
+          "changed_pixels": 262229,
+          "full_mae": 3.4417337169523052,
+          "contact_mae": 8.965104983934843,
+          "other_car_mae": 8.555419238109401,
+          "background_mae": 2.603422195843741,
+          "car_edge_ratio": 1.0274725274725274,
+          "car_texture_ratio": 0.9924135804176331
+        },
+        {
+          "frame": 77,
+          "changed_pixels": 262758,
+          "full_mae": 3.4350556745715424,
+          "contact_mae": 7.043450980392157,
+          "other_car_mae": 8.86837718938711,
+          "background_mae": 2.647099614637668,
+          "car_edge_ratio": 1.023583460949464,
+          "car_texture_ratio": 1.040353775024414
+        },
+        {
+          "frame": 78,
+          "changed_pixels": 264898,
+          "full_mae": 3.6841962684336376,
+          "contact_mae": 7.210718774997144,
+          "other_car_mae": 9.27136231644716,
+          "background_mae": 2.8975443941381402,
+          "car_edge_ratio": 0.9976449808654694,
+          "car_texture_ratio": 1.0310776233673096
+        },
+        {
+          "frame": 79,
+          "changed_pixels": 263284,
+          "full_mae": 3.482414350006643,
+          "contact_mae": 7.022471264367817,
+          "other_car_mae": 8.777876268062414,
+          "background_mae": 2.751356299878599,
+          "car_edge_ratio": 0.9902088772845953,
+          "car_texture_ratio": 1.004825472831726
+        },
+        {
+          "frame": 80,
+          "changed_pixels": 263650,
+          "full_mae": 3.6172061827421276,
+          "contact_mae": 7.002623324779014,
+          "other_car_mae": 9.005640543543286,
+          "background_mae": 2.868042367483292,
+          "car_edge_ratio": 1.0119586296056884,
+          "car_texture_ratio": 1.043617844581604
+        },
+        {
+          "frame": 81,
+          "changed_pixels": 262010,
+          "full_mae": 3.5827427510960543,
+          "contact_mae": 6.572549019607844,
+          "other_car_mae": 8.994364754098362,
+          "background_mae": 2.834209134191501,
+          "car_edge_ratio": 0.9996816300541227,
+          "car_texture_ratio": 1.0174505710601807
+        },
+        {
+          "frame": 82,
+          "changed_pixels": 265065,
+          "full_mae": 3.9552403015809747,
+          "contact_mae": 6.346015125072716,
+          "other_car_mae": 9.87348494582209,
+          "background_mae": 3.1352168563039804,
+          "car_edge_ratio": 1.007881176113974,
+          "car_texture_ratio": 1.0551812648773193
+        },
+        {
+          "frame": 83,
+          "changed_pixels": 262813,
+          "full_mae": 3.849504284575528,
+          "contact_mae": 6.026021429412458,
+          "other_car_mae": 9.923064777734718,
+          "background_mae": 3.061206879873082,
+          "car_edge_ratio": 0.9729563614013523,
+          "car_texture_ratio": 1.0422126054763794
+        },
+        {
+          "frame": 84,
+          "changed_pixels": 263850,
+          "full_mae": 3.9298732894911645,
+          "contact_mae": 5.982358402971217,
+          "other_car_mae": 9.816188074273999,
+          "background_mae": 3.1461256834688283,
+          "car_edge_ratio": 0.9937867887508175,
+          "car_texture_ratio": 1.047427773475647
+        },
+        {
+          "frame": 85,
+          "changed_pixels": 264570,
+          "full_mae": 3.9359389531021667,
+          "contact_mae": 6.064748619587329,
+          "other_car_mae": 9.399934965117653,
+          "background_mae": 3.1596402184143244,
+          "car_edge_ratio": 0.944275582573455,
+          "car_texture_ratio": 1.0202010869979858
+        },
+        {
+          "frame": 86,
+          "changed_pixels": 267822,
+          "full_mae": 4.2775352481068145,
+          "contact_mae": 6.6200634696756,
+          "other_car_mae": 9.467132157670157,
+          "background_mae": 3.4443409161496565,
+          "car_edge_ratio": 0.9494609164420486,
+          "car_texture_ratio": 1.0283640623092651
+        },
+        {
+          "frame": 87,
+          "changed_pixels": 264767,
+          "full_mae": 4.103698560183341,
+          "contact_mae": 6.650507598966782,
+          "other_car_mae": 9.10028866340098,
+          "background_mae": 3.2370557209907895,
+          "car_edge_ratio": 0.8921895861148197,
+          "car_texture_ratio": 1.0253891944885254
+        },
+        {
+          "frame": 88,
+          "changed_pixels": 266409,
+          "full_mae": 4.30520750298924,
+          "contact_mae": 6.687023731765731,
+          "other_car_mae": 9.392533403967274,
+          "background_mae": 3.4412592521279186,
+          "car_edge_ratio": 0.8920299727520437,
+          "car_texture_ratio": 1.0035429000854492
+        },
+        {
+          "frame": 89,
+          "changed_pixels": 265840,
+          "full_mae": 4.334979490500864,
+          "contact_mae": 6.593574656139828,
+          "other_car_mae": 9.290882735770914,
+          "background_mae": 3.461123989370724,
+          "car_edge_ratio": 0.8827913279132791,
+          "car_texture_ratio": 1.029667854309082
+        },
+        {
+          "frame": 90,
+          "changed_pixels": 268167,
+          "full_mae": 4.657255754284575,
+          "contact_mae": 6.564682197296521,
+          "other_car_mae": 9.542703478999972,
+          "background_mae": 3.7411014525370163,
+          "car_edge_ratio": 0.8893267651888341,
+          "car_texture_ratio": 1.0147196054458618
+        },
+        {
+          "frame": 91,
+          "changed_pixels": 266181,
+          "full_mae": 4.526149611398963,
+          "contact_mae": 6.148154869933455,
+          "other_car_mae": 9.040654314513779,
+          "background_mae": 3.6399908059380186,
+          "car_edge_ratio": 0.8922547332185887,
+          "car_texture_ratio": 0.9691299200057983
+        },
+        {
+          "frame": 92,
+          "changed_pixels": 267222,
+          "full_mae": 4.6774798226385,
+          "contact_mae": 6.252895148669796,
+          "other_car_mae": 9.41742773477139,
+          "background_mae": 3.7590676323916217,
+          "car_edge_ratio": 0.8568994889267462,
+          "car_texture_ratio": 1.0146105289459229
+        },
+        {
+          "frame": 93,
+          "changed_pixels": 266740,
+          "full_mae": 4.722342276139233,
+          "contact_mae": 6.904567988668555,
+          "other_car_mae": 9.257176005500174,
+          "background_mae": 3.7920853006332655,
+          "car_edge_ratio": 0.8779912369396697,
+          "car_texture_ratio": 1.0206471681594849
+        },
+        {
+          "frame": 94,
+          "changed_pixels": 268258,
+          "full_mae": 5.108125332137638,
+          "contact_mae": 7.602888730385164,
+          "other_car_mae": 9.95856744585031,
+          "background_mae": 4.135575994054255,
+          "car_edge_ratio": 0.8681501162404517,
+          "car_texture_ratio": 1.001329779624939
+        },
+        {
+          "frame": 95,
+          "changed_pixels": 268317,
+          "full_mae": 5.057337335591869,
+          "contact_mae": 7.352681237310404,
+          "other_car_mae": 10.002804792107119,
+          "background_mae": 4.129976923990147,
+          "car_edge_ratio": 0.8964952505732067,
+          "car_texture_ratio": 0.9418260455131531
+        },
+        {
+          "frame": 96,
+          "changed_pixels": 269018,
+          "full_mae": 5.313980088348611,
+          "contact_mae": 7.92071811554913,
+          "other_car_mae": 10.563823753199143,
+          "background_mae": 4.349289733162498,
+          "car_edge_ratio": 0.8977094446187637,
+          "car_texture_ratio": 0.9402861595153809
+        },
+        {
+          "frame": 97,
+          "changed_pixels": 270058,
+          "full_mae": 5.416733094194235,
+          "contact_mae": 8.369875222816399,
+          "other_car_mae": 10.424467060350965,
+          "background_mae": 4.466057961705849,
+          "car_edge_ratio": 0.9025157232704404,
+          "car_texture_ratio": 0.906498908996582
+        },
+        {
+          "frame": 98,
+          "changed_pixels": 273384,
+          "full_mae": 5.874126062840443,
+          "contact_mae": 8.95722977809592,
+          "other_car_mae": 10.669800807911965,
+          "background_mae": 4.8709897222283445,
+          "car_edge_ratio": 0.9339830242062245,
+          "car_texture_ratio": 0.9496338963508606
+        },
+        {
+          "frame": 99,
+          "changed_pixels": 272969,
+          "full_mae": 5.7952547910854255,
+          "contact_mae": 7.987052146151117,
+          "other_car_mae": 10.493569532027879,
+          "background_mae": 4.889573615448019,
+          "car_edge_ratio": 0.9174341060654175,
+          "car_texture_ratio": 0.9334860444068909
+        },
+        {
+          "frame": 100,
+          "changed_pixels": 273562,
+          "full_mae": 6.054944906669324,
+          "contact_mae": 7.265725213298028,
+          "other_car_mae": 11.252557623567114,
+          "background_mae": 5.112935862791392,
+          "car_edge_ratio": 0.870141608918349,
+          "car_texture_ratio": 0.9388484954833984
+        },
+        {
+          "frame": 101,
+          "changed_pixels": 275059,
+          "full_mae": 6.293849433705328,
+          "contact_mae": 7.56105610561056,
+          "other_car_mae": 11.370762769641933,
+          "background_mae": 5.400102417791434,
+          "car_edge_ratio": 0.9285502520011859,
+          "car_texture_ratio": 0.9277245402336121
+        },
+        {
+          "frame": 102,
+          "changed_pixels": 276319,
+          "full_mae": 6.7342328035738,
+          "contact_mae": 8.059045532018505,
+          "other_car_mae": 11.747242186759788,
+          "background_mae": 5.789736652829349,
+          "car_edge_ratio": 0.9297990096125837,
+          "car_texture_ratio": 0.9533035159111023
+        },
+        {
+          "frame": 103,
+          "changed_pixels": 277040,
+          "full_mae": 6.6819813255613125,
+          "contact_mae": 6.732742840271627,
+          "other_car_mae": 11.76149436859839,
+          "background_mae": 5.7760537061135,
+          "car_edge_ratio": 0.8842135809634358,
+          "car_texture_ratio": 0.9457893371582031
+        },
+        {
+          "frame": 104,
+          "changed_pixels": 277795,
+          "full_mae": 6.859004458947788,
+          "contact_mae": 6.438810249059308,
+          "other_car_mae": 12.0986993623281,
+          "background_mae": 5.980858118419465,
+          "car_edge_ratio": 0.8748213775364391,
+          "car_texture_ratio": 0.9883084893226624
+        },
+        {
+          "frame": 105,
+          "changed_pixels": 276897,
+          "full_mae": 7.0075820795137505,
+          "contact_mae": 7.681543958296725,
+          "other_car_mae": 11.770983887372196,
+          "background_mae": 6.195522398952028,
+          "car_edge_ratio": 0.9326805385556917,
+          "car_texture_ratio": 0.9820402264595032
+        },
+        {
+          "frame": 106,
+          "changed_pixels": 278212,
+          "full_mae": 7.380116995482927,
+          "contact_mae": 8.151122931442082,
+          "other_car_mae": 11.811717495987159,
+          "background_mae": 6.586144837023774,
+          "car_edge_ratio": 0.9166414980368469,
+          "car_texture_ratio": 0.9742761254310608
+        },
+        {
+          "frame": 107,
+          "changed_pixels": 277884,
+          "full_mae": 7.294994270625748,
+          "contact_mae": 7.943712148200926,
+          "other_car_mae": 11.806976218043411,
+          "background_mae": 6.533888997985351,
+          "car_edge_ratio": 0.9324907521578297,
+          "car_texture_ratio": 0.9502925872802734
+        },
+        {
+          "frame": 108,
+          "changed_pixels": 276743,
+          "full_mae": 7.468917106749039,
+          "contact_mae": 8.009525469013184,
+          "other_car_mae": 12.368218277449046,
+          "background_mae": 6.643429750556956,
+          "car_edge_ratio": 0.8923166472642609,
+          "car_texture_ratio": 0.9989200234413147
+        },
+        {
+          "frame": 109,
+          "changed_pixels": 277260,
+          "full_mae": 7.600433232031354,
+          "contact_mae": 8.387378894998692,
+          "other_car_mae": 12.044861144077853,
+          "background_mae": 6.84675948221765,
+          "car_edge_ratio": 0.9020122484689415,
+          "car_texture_ratio": 0.9817821383476257
+        },
+        {
+          "frame": 110,
+          "changed_pixels": 279785,
+          "full_mae": 7.957029693104823,
+          "contact_mae": 8.434651786202746,
+          "other_car_mae": 12.585202117736701,
+          "background_mae": 7.1531728505732035,
+          "car_edge_ratio": 0.9344965675057207,
+          "car_texture_ratio": 1.0020872354507446
+        },
+        {
+          "frame": 111,
+          "changed_pixels": 279665,
+          "full_mae": 7.791560797794607,
+          "contact_mae": 7.925880993645291,
+          "other_car_mae": 11.885692261461475,
+          "background_mae": 7.077042395411679,
+          "car_edge_ratio": 0.9672463768115942,
+          "car_texture_ratio": 0.981829822063446
+        },
+        {
+          "frame": 112,
+          "changed_pixels": 279986,
+          "full_mae": 7.955145849940215,
+          "contact_mae": 7.906791651927839,
+          "other_car_mae": 12.097530287700728,
+          "background_mae": 7.252313326285272,
+          "car_edge_ratio": 0.9680851063829787,
+          "car_texture_ratio": 0.9881188869476318
+        },
+        {
+          "frame": 113,
+          "changed_pixels": 280570,
+          "full_mae": 8.081505538395112,
+          "contact_mae": 7.554479976951886,
+          "other_car_mae": 11.952567737258406,
+          "background_mae": 7.412332647458534,
+          "car_edge_ratio": 0.965151102640893,
+          "car_texture_ratio": 0.9729595184326172
+        },
+        {
+          "frame": 114,
+          "changed_pixels": 280690,
+          "full_mae": 8.399760860900757,
+          "contact_mae": 7.373243102550755,
+          "other_car_mae": 12.406259659969088,
+          "background_mae": 7.6502424791446115,
+          "car_edge_ratio": 0.930202046706901,
+          "car_texture_ratio": 0.9806137681007385
+        },
+        {
+          "frame": 115,
+          "changed_pixels": 279748,
+          "full_mae": 8.282309726650725,
+          "contact_mae": 7.063969571230982,
+          "other_car_mae": 12.267348476143052,
+          "background_mae": 7.575019891224974,
+          "car_edge_ratio": 0.9274948024948024,
+          "car_texture_ratio": 0.9866377115249634
+        },
+        {
+          "frame": 116,
+          "changed_pixels": 280524,
+          "full_mae": 8.436691452437891,
+          "contact_mae": 7.108753163100988,
+          "other_car_mae": 12.828706692489778,
+          "background_mae": 7.6887719068318,
+          "car_edge_ratio": 0.9680470347648261,
+          "car_texture_ratio": 0.9813098907470703
+        },
+        {
+          "frame": 117,
+          "changed_pixels": 280311,
+          "full_mae": 8.46337455991763,
+          "contact_mae": 7.571590844550464,
+          "other_car_mae": 12.027208812406407,
+          "background_mae": 7.742632862744671,
+          "car_edge_ratio": 0.9465254456212866,
+          "car_texture_ratio": 0.9689990282058716
+        },
+        {
+          "frame": 118,
+          "changed_pixels": 281423,
+          "full_mae": 8.745695703799655,
+          "contact_mae": 7.902820251444105,
+          "other_car_mae": 11.970468625289804,
+          "background_mae": 7.943398076765916,
+          "car_edge_ratio": 0.9140282513395032,
+          "car_texture_ratio": 0.9788405895233154
+        },
+        {
+          "frame": 119,
+          "changed_pixels": 281374,
+          "full_mae": 8.76229739604092,
+          "contact_mae": 10.187524967185983,
+          "other_car_mae": 11.900227017651261,
+          "background_mae": 7.8936115880294695,
+          "car_edge_ratio": 0.9638261714008255,
+          "car_texture_ratio": 0.9880797863006592
+        }
+      ]
+    },
+    {
+      "name": "prefix-62",
+      "first_changed": 36,
+      "windows": {
+        "pre": {
+          "full_mae": 0.38986473694699086,
+          "contact_mae": 4.42946744212567,
+          "other_car_mae": 0.7637177805303214,
+          "background_mae": 0.23884092630993514,
+          "car_edge_ratio": 0.9990109056906331,
+          "car_texture_ratio": 1.0002007734775544
+        },
+        "landing": {
+          "full_mae": 2.01496833621186,
+          "contact_mae": 4.099955808630783,
+          "other_car_mae": 4.711798050810917,
+          "background_mae": 1.2138286293049814,
+          "car_edge_ratio": 1.0044538283881241,
+          "car_texture_ratio": 1.00973289542728
+        },
+        "slide": {
+          "full_mae": 3.8196460690233107,
+          "contact_mae": 6.4395133420979205,
+          "other_car_mae": 9.074528154520996,
+          "background_mae": 2.6893479461928838,
+          "car_edge_ratio": 0.9633273446449283,
+          "car_texture_ratio": 1.0276639197881405
+        }
+      },
+      "rows": [
+        {
+          "frame": 0,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 1,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 2,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 3,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 4,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 5,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 6,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 7,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 8,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 9,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 10,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 11,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 12,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 13,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 14,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 15,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 16,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 17,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 18,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 19,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 20,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 21,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 22,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 23,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 24,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 25,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 26,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 27,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 28,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 29,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 30,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 31,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 32,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 33,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 34,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 35,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 36,
+          "changed_pixels": 104555,
+          "full_mae": 0.6949398830875515,
+          "contact_mae": null,
+          "other_car_mae": 1.0465036979552482,
+          "background_mae": 0.4278263911009512,
+          "car_edge_ratio": 0.9948765107724646,
+          "car_texture_ratio": 0.9912275671958923
+        },
+        {
+          "frame": 37,
+          "changed_pixels": 157004,
+          "full_mae": 1.0541892935432446,
+          "contact_mae": null,
+          "other_car_mae": 1.700149621901411,
+          "background_mae": 0.553150871356746,
+          "car_edge_ratio": 0.9927498022673346,
+          "car_texture_ratio": 1.0357203483581543
+        },
+        {
+          "frame": 38,
+          "changed_pixels": 92636,
+          "full_mae": 0.6544170154111865,
+          "contact_mae": null,
+          "other_car_mae": 1.1823836973937043,
+          "background_mae": 0.38524963972345355,
+          "car_edge_ratio": 0.9885390276269754,
+          "car_texture_ratio": 0.999640166759491
+        },
+        {
+          "frame": 39,
+          "changed_pixels": 176469,
+          "full_mae": 1.2446411667995216,
+          "contact_mae": null,
+          "other_car_mae": 2.0613188068853554,
+          "background_mae": 0.7074527189761466,
+          "car_edge_ratio": 1.0122731427079255,
+          "car_texture_ratio": 1.0018000602722168
+        },
+        {
+          "frame": 40,
+          "changed_pixels": 168325,
+          "full_mae": 1.2288511359107215,
+          "contact_mae": null,
+          "other_car_mae": 2.161506394005972,
+          "background_mae": 0.8695765485372906,
+          "car_edge_ratio": 1.0138497050525777,
+          "car_texture_ratio": 0.9908405542373657
+        },
+        {
+          "frame": 41,
+          "changed_pixels": 184512,
+          "full_mae": 1.2963913245649,
+          "contact_mae": null,
+          "other_car_mae": 2.3100449504190097,
+          "background_mae": 0.8553898682361375,
+          "car_edge_ratio": 0.9956819913639828,
+          "car_texture_ratio": 0.9919123649597168
+        },
+        {
+          "frame": 42,
+          "changed_pixels": 165835,
+          "full_mae": 1.2660744237411985,
+          "contact_mae": null,
+          "other_car_mae": 2.5512250770461935,
+          "background_mae": 0.8393874691697889,
+          "car_edge_ratio": 0.9959863062212253,
+          "car_texture_ratio": 0.9941650629043579
+        },
+        {
+          "frame": 43,
+          "changed_pixels": 203115,
+          "full_mae": 1.5294471153846152,
+          "contact_mae": null,
+          "other_car_mae": 2.7781896764775187,
+          "background_mae": 0.9864481385686495,
+          "car_edge_ratio": 0.9812259107298271,
+          "car_texture_ratio": 0.9691319465637207
+        },
+        {
+          "frame": 44,
+          "changed_pixels": 199865,
+          "full_mae": 1.585162166201674,
+          "contact_mae": null,
+          "other_car_mae": 3.1166057766823405,
+          "background_mae": 0.9259732160164514,
+          "car_edge_ratio": 0.9850764525993883,
+          "car_texture_ratio": 1.0078506469726562
+        },
+        {
+          "frame": 45,
+          "changed_pixels": 202890,
+          "full_mae": 1.638700677560781,
+          "contact_mae": null,
+          "other_car_mae": 3.2935204912896348,
+          "background_mae": 0.9989534083458558,
+          "car_edge_ratio": 0.9757812500000002,
+          "car_texture_ratio": 0.987545371055603
+        },
+        {
+          "frame": 46,
+          "changed_pixels": 193896,
+          "full_mae": 1.5962908529294546,
+          "contact_mae": null,
+          "other_car_mae": 3.4055058153101703,
+          "background_mae": 0.9756295727070423,
+          "car_edge_ratio": 1.0102132005617261,
+          "car_texture_ratio": 1.0026099681854248
+        },
+        {
+          "frame": 47,
+          "changed_pixels": 218221,
+          "full_mae": 1.8915269612727512,
+          "contact_mae": null,
+          "other_car_mae": 4.073927833412812,
+          "background_mae": 1.1155839445945785,
+          "car_edge_ratio": 0.9994604073924187,
+          "car_texture_ratio": 0.9989976286888123
+        },
+        {
+          "frame": 48,
+          "changed_pixels": 215665,
+          "full_mae": 1.8886072638501399,
+          "contact_mae": null,
+          "other_car_mae": 4.111648976622689,
+          "background_mae": 1.1688152101803269,
+          "car_edge_ratio": 0.9939088983050848,
+          "car_texture_ratio": 1.026458501815796
+        },
+        {
+          "frame": 49,
+          "changed_pixels": 219515,
+          "full_mae": 1.923997567091803,
+          "contact_mae": 4.42946744212567,
+          "other_car_mae": 4.393358211114004,
+          "background_mae": 1.1326093179833383,
+          "car_edge_ratio": 1.0109226789307273,
+          "car_texture_ratio": 1.0121384859085083
+        },
+        {
+          "frame": 50,
+          "changed_pixels": 208632,
+          "full_mae": 1.782747733160622,
+          "contact_mae": 3.61147362697118,
+          "other_car_mae": 3.9719585031380675,
+          "background_mae": 1.1280957249264538,
+          "car_edge_ratio": 1.0077616077616078,
+          "car_texture_ratio": 0.9863815903663635
+        },
+        {
+          "frame": 51,
+          "changed_pixels": 219608,
+          "full_mae": 1.9949328251627476,
+          "contact_mae": 3.5323990897113426,
+          "other_car_mae": 4.684846935613807,
+          "background_mae": 1.062211034109258,
+          "car_edge_ratio": 1.0128785734503256,
+          "car_texture_ratio": 0.9990103244781494
+        },
+        {
+          "frame": 52,
+          "changed_pixels": 218372,
+          "full_mae": 2.0316516789557593,
+          "contact_mae": null,
+          "other_car_mae": 4.7240099876321375,
+          "background_mae": 1.111283549679871,
+          "car_edge_ratio": 0.9990194705140776,
+          "car_texture_ratio": 1.0039019584655762
+        },
+        {
+          "frame": 53,
+          "changed_pixels": 219118,
+          "full_mae": 2.00548130895443,
+          "contact_mae": null,
+          "other_car_mae": 4.677244405297841,
+          "background_mae": 1.1350868349906063,
+          "car_edge_ratio": 1.0369305282276373,
+          "car_texture_ratio": 1.0188590288162231
+        },
+        {
+          "frame": 54,
+          "changed_pixels": 215839,
+          "full_mae": 1.900131401952969,
+          "contact_mae": null,
+          "other_car_mae": 4.008510711313583,
+          "background_mae": 1.1818208268233146,
+          "car_edge_ratio": 1.0049253257070223,
+          "car_texture_ratio": 0.9978716373443604
+        },
+        {
+          "frame": 55,
+          "changed_pixels": 221134,
+          "full_mae": 1.987081921748373,
+          "contact_mae": null,
+          "other_car_mae": 4.807746586486171,
+          "background_mae": 1.0936362519818674,
+          "car_edge_ratio": 1.0074839629365644,
+          "car_texture_ratio": 1.0083006620407104
+        },
+        {
+          "frame": 56,
+          "changed_pixels": 221069,
+          "full_mae": 1.961674430383951,
+          "contact_mae": null,
+          "other_car_mae": 4.310747377827948,
+          "background_mae": 1.1303775783645609,
+          "car_edge_ratio": 0.9807656741261329,
+          "car_texture_ratio": 1.0111221075057983
+        },
+        {
+          "frame": 57,
+          "changed_pixels": 221795,
+          "full_mae": 1.9248341387671053,
+          "contact_mae": null,
+          "other_car_mae": 4.342551872731029,
+          "background_mae": 1.099794662254365,
+          "car_edge_ratio": 0.9962632343782438,
+          "car_texture_ratio": 1.0120246410369873
+        },
+        {
+          "frame": 58,
+          "changed_pixels": 219677,
+          "full_mae": 1.9215999485186661,
+          "contact_mae": 2.5944700460829493,
+          "other_car_mae": 3.764941428365553,
+          "background_mae": 1.1546234293883082,
+          "car_edge_ratio": 1.0065861690450055,
+          "car_texture_ratio": 1.0061126947402954
+        },
+        {
+          "frame": 59,
+          "changed_pixels": 223877,
+          "full_mae": 1.8542569665869537,
+          "contact_mae": 3.0981664958432984,
+          "other_car_mae": 3.909488073847021,
+          "background_mae": 1.0898636667966477,
+          "car_edge_ratio": 0.9979772439949433,
+          "car_texture_ratio": 0.996543824672699
+        },
+        {
+          "frame": 60,
+          "changed_pixels": 229810,
+          "full_mae": 1.9697619818652845,
+          "contact_mae": 3.3312735493594574,
+          "other_car_mae": 4.21263884316666,
+          "background_mae": 1.2269573452387856,
+          "car_edge_ratio": 1.0124837451235371,
+          "car_texture_ratio": 1.0178265571594238
+        },
+        {
+          "frame": 61,
+          "changed_pixels": 230262,
+          "full_mae": 1.9525427212036672,
+          "contact_mae": 4.982218458933107,
+          "other_car_mae": 4.338553264851663,
+          "background_mae": 1.2317252567139176,
+          "car_edge_ratio": 0.9862455425369331,
+          "car_texture_ratio": 1.0196744203567505
+        },
+        {
+          "frame": 62,
+          "changed_pixels": 235259,
+          "full_mae": 2.15374236083433,
+          "contact_mae": 7.375704567541303,
+          "other_car_mae": 5.270224312590448,
+          "background_mae": 1.3573862554730627,
+          "car_edge_ratio": 0.9798234552332913,
+          "car_texture_ratio": 1.0076279640197754
+        },
+        {
+          "frame": 63,
+          "changed_pixels": 236329,
+          "full_mae": 2.0073298624950175,
+          "contact_mae": 2.8838514680483587,
+          "other_car_mae": 5.210999447320632,
+          "background_mae": 1.2535422272942878,
+          "car_edge_ratio": 0.9882237487733071,
+          "car_texture_ratio": 1.0139514207839966
+        },
+        {
+          "frame": 64,
+          "changed_pixels": 238565,
+          "full_mae": 2.1413141855985116,
+          "contact_mae": null,
+          "other_car_mae": 5.2646650075951005,
+          "background_mae": 1.3385989683083332,
+          "car_edge_ratio": 1.0447834645669294,
+          "car_texture_ratio": 1.0017012357711792
+        },
+        {
+          "frame": 65,
+          "changed_pixels": 239779,
+          "full_mae": 2.091459288229043,
+          "contact_mae": null,
+          "other_car_mae": 5.264372294372294,
+          "background_mae": 1.316111498161701,
+          "car_edge_ratio": 1.0057328015952143,
+          "car_texture_ratio": 1.0129125118255615
+        },
+        {
+          "frame": 66,
+          "changed_pixels": 242707,
+          "full_mae": 2.337439384881095,
+          "contact_mae": 4.730487116795185,
+          "other_car_mae": 6.111763062307906,
+          "background_mae": 1.4748411295222694,
+          "car_edge_ratio": 0.9985228951255539,
+          "car_texture_ratio": 1.0124218463897705
+        },
+        {
+          "frame": 67,
+          "changed_pixels": 246895,
+          "full_mae": 2.2514479125149465,
+          "contact_mae": 4.859513667021654,
+          "other_car_mae": 5.937102800138659,
+          "background_mae": 1.4629590874620548,
+          "car_edge_ratio": 1.0137614678899083,
+          "car_texture_ratio": 1.0489476919174194
+        },
+        {
+          "frame": 68,
+          "changed_pixels": 250557,
+          "full_mae": 2.3996581058190505,
+          "contact_mae": 4.141289875912021,
+          "other_car_mae": 6.40754827013527,
+          "background_mae": 1.613085548015105,
+          "car_edge_ratio": 1.032020997375328,
+          "car_texture_ratio": 1.0395511388778687
+        },
+        {
+          "frame": 69,
+          "changed_pixels": 248495,
+          "full_mae": 2.341409467583367,
+          "contact_mae": 3.843758926021137,
+          "other_car_mae": 6.298975507656153,
+          "background_mae": 1.5588601401859827,
+          "car_edge_ratio": 1.0244473342002602,
+          "car_texture_ratio": 1.02468740940094
+        },
+        {
+          "frame": 70,
+          "changed_pixels": 252636,
+          "full_mae": 2.5886672562109734,
+          "contact_mae": 2.848521424260712,
+          "other_car_mae": 7.099516439889669,
+          "background_mae": 1.7308510053538257,
+          "car_edge_ratio": 1.0100514258999531,
+          "car_texture_ratio": 1.0304045677185059
+        },
+        {
+          "frame": 71,
+          "changed_pixels": 252391,
+          "full_mae": 2.4338921549089942,
+          "contact_mae": null,
+          "other_car_mae": 6.3785603427547155,
+          "background_mae": 1.6161933227178993,
+          "car_edge_ratio": 1.0152367557430848,
+          "car_texture_ratio": 1.0269335508346558
+        },
+        {
+          "frame": 72,
+          "changed_pixels": 254181,
+          "full_mae": 2.5336206323900625,
+          "contact_mae": 5.072209591858829,
+          "other_car_mae": 6.633392267798209,
+          "background_mae": 1.6768230727424658,
+          "car_edge_ratio": 1.0032540675844805,
+          "car_texture_ratio": 1.0165469646453857
+        },
+        {
+          "frame": 73,
+          "changed_pixels": 253167,
+          "full_mae": 2.486014929586821,
+          "contact_mae": 5.145185441142594,
+          "other_car_mae": 6.5782195883514945,
+          "background_mae": 1.6489859893800778,
+          "car_edge_ratio": 0.9840841650930673,
+          "car_texture_ratio": 1.0330889225006104
+        },
+        {
+          "frame": 74,
+          "changed_pixels": 256027,
+          "full_mae": 2.679804786103361,
+          "contact_mae": 5.923949198669489,
+          "other_car_mae": 7.172737613416924,
+          "background_mae": 1.8324120465607403,
+          "car_edge_ratio": 0.9455273698264354,
+          "car_texture_ratio": 1.0334383249282837
+        },
+        {
+          "frame": 75,
+          "changed_pixels": 253787,
+          "full_mae": 2.4970252922811214,
+          "contact_mae": 6.118221812973194,
+          "other_car_mae": 6.469264172742122,
+          "background_mae": 1.6906776397812868,
+          "car_edge_ratio": 0.9883040935672516,
+          "car_texture_ratio": 1.0185331106185913
+        },
+        {
+          "frame": 76,
+          "changed_pixels": 255319,
+          "full_mae": 2.5833208781719144,
+          "contact_mae": 7.17342897706045,
+          "other_car_mae": 6.264740872927355,
+          "background_mae": 1.7759580747005628,
+          "car_edge_ratio": 0.9626951995373048,
+          "car_texture_ratio": 1.0146183967590332
+        },
+        {
+          "frame": 77,
+          "changed_pixels": 254594,
+          "full_mae": 2.580164532682343,
+          "contact_mae": 5.857568627450981,
+          "other_car_mae": 6.5095772877558264,
+          "background_mae": 1.789069538073595,
+          "car_edge_ratio": 0.9491577335375191,
+          "car_texture_ratio": 1.004069209098816
+        },
+        {
+          "frame": 78,
+          "changed_pixels": 257624,
+          "full_mae": 2.776106018333998,
+          "contact_mae": 6.018797851674095,
+          "other_car_mae": 7.049708930267124,
+          "background_mae": 1.9173492271702397,
+          "car_edge_ratio": 0.9726229025610834,
+          "car_texture_ratio": 1.033127784729004
+        },
+        {
+          "frame": 79,
+          "changed_pixels": 254417,
+          "full_mae": 2.6370399893715954,
+          "contact_mae": 5.540114942528735,
+          "other_car_mae": 6.829682157781436,
+          "background_mae": 1.833818934463749,
+          "car_edge_ratio": 0.9774804177545691,
+          "car_texture_ratio": 1.000905156135559
+        },
+        {
+          "frame": 80,
+          "changed_pixels": 256450,
+          "full_mae": 2.812504151720473,
+          "contact_mae": 5.69575135443399,
+          "other_car_mae": 7.182035723442439,
+          "background_mae": 1.9860359267739065,
+          "car_edge_ratio": 0.9773755656108597,
+          "car_texture_ratio": 1.0410455465316772
+        },
+        {
+          "frame": 81,
+          "changed_pixels": 254615,
+          "full_mae": 2.837823419024844,
+          "contact_mae": 5.4034313725490195,
+          "other_car_mae": 7.3243966302367935,
+          "background_mae": 2.0181782558435706,
+          "car_edge_ratio": 0.9863100923272843,
+          "car_texture_ratio": 1.0277318954467773
+        },
+        {
+          "frame": 82,
+          "changed_pixels": 259450,
+          "full_mae": 3.1195799289225454,
+          "contact_mae": 5.7634671320535205,
+          "other_car_mae": 7.944779933473239,
+          "background_mae": 2.2387366338792707,
+          "car_edge_ratio": 0.9960594119430132,
+          "car_texture_ratio": 1.0512737035751343
+        },
+        {
+          "frame": 83,
+          "changed_pixels": 257071,
+          "full_mae": 3.018437790620434,
+          "contact_mae": 5.503591192746968,
+          "other_car_mae": 7.8376752931719995,
+          "background_mae": 2.187522974829261,
+          "car_edge_ratio": 0.96220036877689,
+          "car_texture_ratio": 1.0272780656814575
+        },
+        {
+          "frame": 84,
+          "changed_pixels": 258437,
+          "full_mae": 3.162095622425933,
+          "contact_mae": 5.4665738161559885,
+          "other_car_mae": 7.96548825273218,
+          "background_mae": 2.3104228636744586,
+          "car_edge_ratio": 0.9823413996075866,
+          "car_texture_ratio": 1.066921591758728
+        },
+        {
+          "frame": 85,
+          "changed_pixels": 258596,
+          "full_mae": 3.2159652334927595,
+          "contact_mae": 5.370299331589654,
+          "other_car_mae": 7.746881281778408,
+          "background_mae": 2.3427184429024868,
+          "car_edge_ratio": 0.9311043566362716,
+          "car_texture_ratio": 1.0659329891204834
+        },
+        {
+          "frame": 86,
+          "changed_pixels": 261611,
+          "full_mae": 3.489459819649263,
+          "contact_mae": 5.753878702397743,
+          "other_car_mae": 7.965655118909081,
+          "background_mae": 2.5938837503503547,
+          "car_edge_ratio": 0.9268867924528303,
+          "car_texture_ratio": 1.0568219423294067
+        },
+        {
+          "frame": 87,
+          "changed_pixels": 258543,
+          "full_mae": 3.3075864388202465,
+          "contact_mae": 5.166456418573917,
+          "other_car_mae": 7.868060415208771,
+          "background_mae": 2.3778015650236384,
+          "car_edge_ratio": 0.9389185580774365,
+          "car_texture_ratio": 1.0511119365692139
+        },
+        {
+          "frame": 88,
+          "changed_pixels": 260787,
+          "full_mae": 3.4474101567689655,
+          "contact_mae": 5.18958197256695,
+          "other_car_mae": 8.193404555889105,
+          "background_mae": 2.5224363512118138,
+          "car_edge_ratio": 0.9291553133514986,
+          "car_texture_ratio": 1.0435097217559814
+        },
+        {
+          "frame": 89,
+          "changed_pixels": 261408,
+          "full_mae": 3.4752806563039726,
+          "contact_mae": 5.259546154228115,
+          "other_car_mae": 8.089131463732102,
+          "background_mae": 2.5460865795970675,
+          "car_edge_ratio": 0.926490514905149,
+          "car_texture_ratio": 1.0602866411209106
+        },
+        {
+          "frame": 90,
+          "changed_pixels": 264463,
+          "full_mae": 3.7610124385545367,
+          "contact_mae": 5.254644808743169,
+          "other_car_mae": 8.552243617925495,
+          "background_mae": 2.7593777252651415,
+          "car_edge_ratio": 0.9435139573070609,
+          "car_texture_ratio": 1.0300657749176025
+        },
+        {
+          "frame": 91,
+          "changed_pixels": 261893,
+          "full_mae": 3.5570176531154516,
+          "contact_mae": 5.2027828191167576,
+          "other_car_mae": 8.132610848919187,
+          "background_mae": 2.5230430850189114,
+          "car_edge_ratio": 0.9163511187607575,
+          "car_texture_ratio": 1.0067379474639893
+        },
+        {
+          "frame": 92,
+          "changed_pixels": 263241,
+          "full_mae": 3.6445411103361236,
+          "contact_mae": 5.486447574334898,
+          "other_car_mae": 8.404322866834827,
+          "background_mae": 2.5621736629605016,
+          "car_edge_ratio": 0.9277683134582624,
+          "car_texture_ratio": 1.024135708808899
+        },
+        {
+          "frame": 93,
+          "changed_pixels": 263665,
+          "full_mae": 3.7137783147336263,
+          "contact_mae": 5.742150613786591,
+          "other_car_mae": 8.39251747450441,
+          "background_mae": 2.61344327836082,
+          "car_edge_ratio": 0.8904617458712504,
+          "car_texture_ratio": 1.0101028680801392
+        },
+        {
+          "frame": 94,
+          "changed_pixels": 265041,
+          "full_mae": 4.038566369403481,
+          "contact_mae": 6.45114122681883,
+          "other_car_mae": 8.918535992565587,
+          "background_mae": 2.88345596432553,
+          "car_edge_ratio": 0.9458651610760543,
+          "car_texture_ratio": 1.022140622138977
+        },
+        {
+          "frame": 95,
+          "changed_pixels": 265295,
+          "full_mae": 3.849952670386609,
+          "contact_mae": 6.394183685656275,
+          "other_car_mae": 8.785637773079634,
+          "background_mae": 2.6812505564954145,
+          "car_edge_ratio": 0.8991156239764166,
+          "car_texture_ratio": 1.004315972328186
+        },
+        {
+          "frame": 96,
+          "changed_pixels": 266389,
+          "full_mae": 4.072109157034676,
+          "contact_mae": 7.163082113380325,
+          "other_car_mae": 9.356740679255724,
+          "background_mae": 2.8454830742948394,
+          "car_edge_ratio": 0.9174772513335424,
+          "car_texture_ratio": 1.007123589515686
+        },
+        {
+          "frame": 97,
+          "changed_pixels": 266152,
+          "full_mae": 4.113374144745582,
+          "contact_mae": 7.334343434343434,
+          "other_car_mae": 9.065209197135319,
+          "background_mae": 2.882546520341229,
+          "car_edge_ratio": 0.8915094339622641,
+          "car_texture_ratio": 0.9988030195236206
+        },
+        {
+          "frame": 98,
+          "changed_pixels": 268514,
+          "full_mae": 4.44488798658164,
+          "contact_mae": 7.914280601288476,
+          "other_car_mae": 9.748196127594372,
+          "background_mae": 3.1488972884020603,
+          "car_edge_ratio": 0.9258094938698523,
+          "car_texture_ratio": 1.025138258934021
+        },
+        {
+          "frame": 99,
+          "changed_pixels": 266777,
+          "full_mae": 4.1982373870732035,
+          "contact_mae": 7.620491900201017,
+          "other_car_mae": 9.389783161854188,
+          "background_mae": 2.8901151552199846,
+          "car_edge_ratio": 0.9491902191171799,
+          "car_texture_ratio": 1.0299303531646729
+        },
+        {
+          "frame": 100,
+          "changed_pixels": 266594,
+          "full_mae": 4.33824481865285,
+          "contact_mae": 7.973109738158283,
+          "other_car_mae": 9.835613624224496,
+          "background_mae": 2.9678130681328283,
+          "car_edge_ratio": 0.915335944561615,
+          "car_texture_ratio": 1.0143378973007202
+        },
+        {
+          "frame": 101,
+          "changed_pixels": 267818,
+          "full_mae": 4.371116065497541,
+          "contact_mae": 8.393505421970769,
+          "other_car_mae": 9.928018217022554,
+          "background_mae": 2.99592889279052,
+          "car_edge_ratio": 0.9398161873702936,
+          "car_texture_ratio": 1.0172873735427856
+        },
+        {
+          "frame": 102,
+          "changed_pixels": 270697,
+          "full_mae": 4.6904892387405335,
+          "contact_mae": 8.82828098368639,
+          "other_car_mae": 10.193879346516695,
+          "background_mae": 3.284324034217242,
+          "car_edge_ratio": 0.9723274104281968,
+          "car_texture_ratio": 1.0307233333587646
+        },
+        {
+          "frame": 103,
+          "changed_pixels": 268989,
+          "full_mae": 4.51245619934901,
+          "contact_mae": 7.873870682019486,
+          "other_car_mae": 10.174325104372224,
+          "background_mae": 3.096167326462669,
+          "car_edge_ratio": 0.9483459082994775,
+          "car_texture_ratio": 1.026368260383606
+        },
+        {
+          "frame": 104,
+          "changed_pixels": 270312,
+          "full_mae": 4.6292399445330155,
+          "contact_mae": 7.567042943319597,
+          "other_car_mae": 10.687261205852202,
+          "background_mae": 3.1937683212015413,
+          "car_edge_ratio": 0.9659902829379823,
+          "car_texture_ratio": 1.0403059720993042
+        },
+        {
+          "frame": 105,
+          "changed_pixels": 270173,
+          "full_mae": 4.626289109206856,
+          "contact_mae": 8.406782639254963,
+          "other_car_mae": 10.445439216316043,
+          "background_mae": 3.1975256610947524,
+          "car_edge_ratio": 0.9938800489596084,
+          "car_texture_ratio": 0.9926789999008179
+        },
+        {
+          "frame": 106,
+          "changed_pixels": 272653,
+          "full_mae": 4.904665080709448,
+          "contact_mae": 8.74060283687943,
+          "other_car_mae": 10.895104333868378,
+          "background_mae": 3.4381287213754352,
+          "car_edge_ratio": 1.0045303533675627,
+          "car_texture_ratio": 1.005605936050415
+        },
+        {
+          "frame": 107,
+          "changed_pixels": 271553,
+          "full_mae": 4.721820197289757,
+          "contact_mae": 8.244210901318134,
+          "other_car_mae": 10.733341318321555,
+          "background_mae": 3.286700050184373,
+          "car_edge_ratio": 0.9864364981504316,
+          "car_texture_ratio": 0.9710618853569031
+        },
+        {
+          "frame": 108,
+          "changed_pixels": 271930,
+          "full_mae": 4.796959072339579,
+          "contact_mae": 8.09566126502875,
+          "other_car_mae": 11.508086785009862,
+          "background_mae": 3.2990102625908473,
+          "car_edge_ratio": 0.9775902211874272,
+          "car_texture_ratio": 1.0172085762023926
+        },
+        {
+          "frame": 109,
+          "changed_pixels": 271945,
+          "full_mae": 4.772499211173111,
+          "contact_mae": 7.99759099240639,
+          "other_car_mae": 11.327676240208877,
+          "background_mae": 3.3264816193103046,
+          "car_edge_ratio": 0.9676290463692039,
+          "car_texture_ratio": 1.050272822380066
+        },
+        {
+          "frame": 110,
+          "changed_pixels": 273775,
+          "full_mae": 4.996543692706258,
+          "contact_mae": 7.938672793916515,
+          "other_car_mae": 11.805646422049684,
+          "background_mae": 3.4887345037934274,
+          "car_edge_ratio": 0.9908466819221967,
+          "car_texture_ratio": 1.0525401830673218
+        },
+        {
+          "frame": 111,
+          "changed_pixels": 273138,
+          "full_mae": 4.802630322505648,
+          "contact_mae": 7.237203928365107,
+          "other_car_mae": 11.470322319340468,
+          "background_mae": 3.384811917413142,
+          "car_edge_ratio": 0.9869565217391304,
+          "car_texture_ratio": 1.0771667957305908
+        },
+        {
+          "frame": 112,
+          "changed_pixels": 273190,
+          "full_mae": 4.845547694964794,
+          "contact_mae": 6.8489564909798375,
+          "other_car_mae": 11.694282304718916,
+          "background_mae": 3.4374375574471485,
+          "car_edge_ratio": 0.989649223691777,
+          "car_texture_ratio": 1.0382165908813477
+        },
+        {
+          "frame": 113,
+          "changed_pixels": 273944,
+          "full_mae": 4.8375421399628005,
+          "contact_mae": 6.5583981561509646,
+          "other_car_mae": 11.741478633474438,
+          "background_mae": 3.4135825041889305,
+          "car_edge_ratio": 0.9872039205009528,
+          "car_texture_ratio": 1.0331443548202515
+        },
+        {
+          "frame": 114,
+          "changed_pixels": 274939,
+          "full_mae": 5.055183630596519,
+          "contact_mae": 6.445485568858812,
+          "other_car_mae": 12.105899021123133,
+          "background_mae": 3.610934663421484,
+          "car_edge_ratio": 1.0076095512988716,
+          "car_texture_ratio": 1.0158989429473877
+        },
+        {
+          "frame": 115,
+          "changed_pixels": 274038,
+          "full_mae": 4.935008967716221,
+          "contact_mae": 6.190813739050254,
+          "other_car_mae": 11.927580087077539,
+          "background_mae": 3.5192699647952566,
+          "car_edge_ratio": 0.9617983367983367,
+          "car_texture_ratio": 1.032859444618225
+        },
+        {
+          "frame": 116,
+          "changed_pixels": 274256,
+          "full_mae": 5.061588697356184,
+          "contact_mae": 6.119680239245458,
+          "other_car_mae": 12.406207673514855,
+          "background_mae": 3.618103944139854,
+          "car_edge_ratio": 0.9708588957055214,
+          "car_texture_ratio": 1.0228534936904907
+        },
+        {
+          "frame": 117,
+          "changed_pixels": 275287,
+          "full_mae": 5.053879990368009,
+          "contact_mae": 6.418981087067643,
+          "other_car_mae": 11.881012208431686,
+          "background_mae": 3.6713671045629477,
+          "car_edge_ratio": 0.9612503229139757,
+          "car_texture_ratio": 1.0352199077606201
+        },
+        {
+          "frame": 118,
+          "changed_pixels": 276831,
+          "full_mae": 5.354110618440282,
+          "contact_mae": 6.6833729754219044,
+          "other_car_mae": 11.884218261056844,
+          "background_mae": 3.9765706865709594,
+          "car_edge_ratio": 0.932537749634681,
+          "car_texture_ratio": 1.0271024703979492
+        },
+        {
+          "frame": 119,
+          "changed_pixels": 276334,
+          "full_mae": 5.499436403945794,
+          "contact_mae": 9.03378416937739,
+          "other_car_mae": 12.674841852872156,
+          "background_mae": 4.04173820442049,
+          "car_edge_ratio": 1.0036416605972323,
+          "car_texture_ratio": 1.0113579034805298
+        }
+      ]
+    },
+    {
+      "name": "prefix-70",
+      "first_changed": 43,
+      "windows": {
+        "pre": {
+          "full_mae": 0.18751959612063243,
+          "contact_mae": 3.7743186224198886,
+          "other_car_mae": 0.441114531702495,
+          "background_mae": 0.10462520141189674,
+          "car_edge_ratio": 0.9988272754948045,
+          "car_texture_ratio": 1.0009647464752198
+        },
+        "landing": {
+          "full_mae": 1.852536539753185,
+          "contact_mae": 3.0198527485901754,
+          "other_car_mae": 3.998781262094272,
+          "background_mae": 1.111357629196055,
+          "car_edge_ratio": 1.0043384524903103,
+          "car_texture_ratio": 1.0005354384581249
+        },
+        "slide": {
+          "full_mae": 3.2615061739277067,
+          "contact_mae": 6.133311469119957,
+          "other_car_mae": 7.124766328303547,
+          "background_mae": 2.3816748396759087,
+          "car_edge_ratio": 1.0216686255033005,
+          "car_texture_ratio": 0.9959582801048572
+        }
+      },
+      "rows": [
+        {
+          "frame": 0,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 1,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 2,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 3,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 4,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 5,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 6,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 7,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 8,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 9,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 10,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 11,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 12,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 13,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 14,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 15,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 16,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 17,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 18,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 19,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 20,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 21,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 22,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 23,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 24,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 25,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 26,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 27,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 28,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 29,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 30,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 31,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 32,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 33,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 34,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 35,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 36,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 37,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 38,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 39,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 40,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 41,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 42,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 43,
+          "changed_pixels": 151268,
+          "full_mae": 0.9815590955892124,
+          "contact_mae": null,
+          "other_car_mae": 1.947755918409573,
+          "background_mae": 0.5876733516162155,
+          "car_edge_ratio": 0.9838368767872685,
+          "car_texture_ratio": 0.9900464415550232
+        },
+        {
+          "frame": 44,
+          "changed_pixels": 156649,
+          "full_mae": 1.116882348545237,
+          "contact_mae": null,
+          "other_car_mae": 2.3400807593476323,
+          "background_mae": 0.6249610207917203,
+          "car_edge_ratio": 0.9882568807339448,
+          "car_texture_ratio": 1.013368010520935
+        },
+        {
+          "frame": 45,
+          "changed_pixels": 168350,
+          "full_mae": 1.2383969792081844,
+          "contact_mae": null,
+          "other_car_mae": 2.9156893989579795,
+          "background_mae": 0.7058140813409404,
+          "car_edge_ratio": 0.9975260416666667,
+          "car_texture_ratio": 0.9951710104942322
+        },
+        {
+          "frame": 46,
+          "changed_pixels": 120813,
+          "full_mae": 1.001524719343696,
+          "contact_mae": null,
+          "other_car_mae": 2.6893199710155606,
+          "background_mae": 0.4798120487328498,
+          "car_edge_ratio": 0.9937444146559428,
+          "car_texture_ratio": 0.9982482194900513
+        },
+        {
+          "frame": 47,
+          "changed_pixels": 196489,
+          "full_mae": 1.6281220937956689,
+          "contact_mae": null,
+          "other_car_mae": 3.8925194722619616,
+          "background_mae": 0.9324746428947462,
+          "car_edge_ratio": 0.9979765277215702,
+          "car_texture_ratio": 1.013000726699829
+        },
+        {
+          "frame": 48,
+          "changed_pixels": 197355,
+          "full_mae": 1.6636535555334129,
+          "contact_mae": null,
+          "other_car_mae": 4.016195483252322,
+          "background_mae": 0.9691288221458297,
+          "car_edge_ratio": 0.9882150423728814,
+          "car_texture_ratio": 1.0253440141677856
+        },
+        {
+          "frame": 49,
+          "changed_pixels": 203236,
+          "full_mae": 1.7458410140162088,
+          "contact_mae": 3.7743186224198886,
+          "other_car_mae": 4.254165581879719,
+          "background_mae": 0.9313961030725355,
+          "car_edge_ratio": 0.9918079908019546,
+          "car_texture_ratio": 1.0130589008331299
+        },
+        {
+          "frame": 50,
+          "changed_pixels": 185368,
+          "full_mae": 1.5759494984721667,
+          "contact_mae": 3.3197389885807502,
+          "other_car_mae": 3.887811245437091,
+          "background_mae": 0.8806463727597073,
+          "car_edge_ratio": 0.9941787941787942,
+          "car_texture_ratio": 0.9950295090675354
+        },
+        {
+          "frame": 51,
+          "changed_pixels": 211628,
+          "full_mae": 1.8947185963863424,
+          "contact_mae": 3.6122888968738773,
+          "other_car_mae": 4.541643428146496,
+          "background_mae": 0.9872963657576882,
+          "car_edge_ratio": 1.0035380696292104,
+          "car_texture_ratio": 1.0088094472885132
+        },
+        {
+          "frame": 52,
+          "changed_pixels": 211937,
+          "full_mae": 1.9372737312342228,
+          "contact_mae": null,
+          "other_car_mae": 4.709658600331365,
+          "background_mae": 1.0340214909549585,
+          "car_edge_ratio": 1.0147079422888359,
+          "car_texture_ratio": 1.0009351968765259
+        },
+        {
+          "frame": 53,
+          "changed_pixels": 213721,
+          "full_mae": 1.934197306363757,
+          "contact_mae": null,
+          "other_car_mae": 4.7607245383962935,
+          "background_mae": 1.04922940628389,
+          "car_edge_ratio": 1.01891932798547,
+          "car_texture_ratio": 1.006783127784729
+        },
+        {
+          "frame": 54,
+          "changed_pixels": 205967,
+          "full_mae": 1.7798404908994288,
+          "contact_mae": null,
+          "other_car_mae": 3.7816985389373623,
+          "background_mae": 1.0496681708810855,
+          "car_edge_ratio": 1.0004766444232602,
+          "car_texture_ratio": 1.0001477003097534
+        },
+        {
+          "frame": 55,
+          "changed_pixels": 216629,
+          "full_mae": 1.9351584296532487,
+          "contact_mae": null,
+          "other_car_mae": 4.597668293647583,
+          "background_mae": 1.0451139992407494,
+          "car_edge_ratio": 0.9912687099073413,
+          "car_texture_ratio": 0.9834995865821838
+        },
+        {
+          "frame": 56,
+          "changed_pixels": 217385,
+          "full_mae": 1.9317965740002654,
+          "contact_mae": null,
+          "other_car_mae": 4.262207798316166,
+          "background_mae": 1.0982208546127283,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 0.9932729005813599
+        },
+        {
+          "frame": 57,
+          "changed_pixels": 217122,
+          "full_mae": 1.8934928009167002,
+          "contact_mae": null,
+          "other_car_mae": 4.33792784549846,
+          "background_mae": 1.0717982977423206,
+          "car_edge_ratio": 0.992734066846585,
+          "car_texture_ratio": 0.9868863224983215
+        },
+        {
+          "frame": 58,
+          "changed_pixels": 213443,
+          "full_mae": 1.8518240583897965,
+          "contact_mae": 2.249725696730305,
+          "other_car_mae": 3.737302616680049,
+          "background_mae": 1.0933212951119806,
+          "car_edge_ratio": 1.0017563117453347,
+          "car_texture_ratio": 1.007845401763916
+        },
+        {
+          "frame": 59,
+          "changed_pixels": 216050,
+          "full_mae": 1.813931305633054,
+          "contact_mae": 3.169115134950461,
+          "other_car_mae": 4.030581686220625,
+          "background_mae": 1.0376062842273837,
+          "car_edge_ratio": 1.002022756005057,
+          "car_texture_ratio": 0.9967077970504761
+        },
+        {
+          "frame": 60,
+          "changed_pixels": 217705,
+          "full_mae": 1.8698290321509228,
+          "contact_mae": 3.05074101984426,
+          "other_car_mae": 3.8655888413377713,
+          "background_mae": 1.161573993544771,
+          "car_edge_ratio": 0.9940182054616384,
+          "car_texture_ratio": 1.006366491317749
+        },
+        {
+          "frame": 61,
+          "changed_pixels": 219504,
+          "full_mae": 1.8336395227182147,
+          "contact_mae": 3.482547746730643,
+          "other_car_mae": 3.717620860570362,
+          "background_mae": 1.1758037383401845,
+          "car_edge_ratio": 0.9971981660723382,
+          "car_texture_ratio": 1.001146674156189
+        },
+        {
+          "frame": 62,
+          "changed_pixels": 219647,
+          "full_mae": 1.8446384681812147,
+          "contact_mae": 3.6146744412050538,
+          "other_car_mae": 3.309370477568741,
+          "background_mae": 1.2377926898914906,
+          "car_edge_ratio": 1.033795712484237,
+          "car_texture_ratio": 1.0011049509048462
+        },
+        {
+          "frame": 63,
+          "changed_pixels": 222673,
+          "full_mae": 1.7980354058721932,
+          "contact_mae": 1.8400259067357514,
+          "other_car_mae": 3.7083093650954777,
+          "background_mae": 1.1554353288154378,
+          "car_edge_ratio": 1.01153091265947,
+          "car_texture_ratio": 1.0103156566619873
+        },
+        {
+          "frame": 64,
+          "changed_pixels": 223067,
+          "full_mae": 1.8667567590009306,
+          "contact_mae": null,
+          "other_car_mae": 3.759348437348502,
+          "background_mae": 1.1786937497378833,
+          "car_edge_ratio": 1.0300196850393701,
+          "car_texture_ratio": 1.003130316734314
+        },
+        {
+          "frame": 65,
+          "changed_pixels": 222901,
+          "full_mae": 1.7877111149860505,
+          "contact_mae": null,
+          "other_car_mae": 3.4429112554112553,
+          "background_mae": 1.1739773242004723,
+          "car_edge_ratio": 1.0166999002991026,
+          "car_texture_ratio": 0.9935231804847717
+        },
+        {
+          "frame": 66,
+          "changed_pixels": 225860,
+          "full_mae": 1.9452512621230242,
+          "contact_mae": 3.1276409002570373,
+          "other_car_mae": 3.8621006798919626,
+          "background_mae": 1.2957914742175258,
+          "car_edge_ratio": 0.9938453963564748,
+          "car_texture_ratio": 0.9944905638694763
+        },
+        {
+          "frame": 67,
+          "changed_pixels": 231404,
+          "full_mae": 1.851613358575794,
+          "contact_mae": 2.7320287539936103,
+          "other_car_mae": 3.665588208861328,
+          "background_mae": 1.2784464892087304,
+          "car_edge_ratio": 0.9813815434430653,
+          "car_texture_ratio": 1.0196430683135986
+        },
+        {
+          "frame": 68,
+          "changed_pixels": 234408,
+          "full_mae": 1.9139203035738008,
+          "contact_mae": 2.6367896895137664,
+          "other_car_mae": 3.8066785836534445,
+          "background_mae": 1.342087104489211,
+          "car_edge_ratio": 0.9929133858267718,
+          "car_texture_ratio": 1.0073360204696655
+        },
+        {
+          "frame": 69,
+          "changed_pixels": 236137,
+          "full_mae": 1.8893379666533814,
+          "contact_mae": 2.5421308197657813,
+          "other_car_mae": 3.934479002190969,
+          "background_mae": 1.290128182086459,
+          "car_edge_ratio": 0.9890767230169051,
+          "car_texture_ratio": 1.005313515663147
+        },
+        {
+          "frame": 70,
+          "changed_pixels": 239544,
+          "full_mae": 2.054667779327754,
+          "contact_mae": 1.8849326091329712,
+          "other_car_mae": 4.495331740700988,
+          "background_mae": 1.4094851752910527,
+          "car_edge_ratio": 1.0105189340813465,
+          "car_texture_ratio": 0.9966946244239807
+        },
+        {
+          "frame": 71,
+          "changed_pixels": 239083,
+          "full_mae": 1.9278763119436693,
+          "contact_mae": null,
+          "other_car_mae": 4.129746212866418,
+          "background_mae": 1.320116247705065,
+          "car_edge_ratio": 0.9561650257852791,
+          "car_texture_ratio": 0.9816827178001404
+        },
+        {
+          "frame": 72,
+          "changed_pixels": 243503,
+          "full_mae": 2.0502949797396033,
+          "contact_mae": 5.49994586987117,
+          "other_car_mae": 4.248538425271099,
+          "background_mae": 1.4090552694949077,
+          "car_edge_ratio": 0.9924906132665832,
+          "car_texture_ratio": 0.9828543663024902
+        },
+        {
+          "frame": 73,
+          "changed_pixels": 241260,
+          "full_mae": 1.967606201009699,
+          "contact_mae": 4.609882515549413,
+          "other_car_mae": 4.151800165678965,
+          "background_mae": 1.371211054954897,
+          "car_edge_ratio": 0.9824656056110062,
+          "car_texture_ratio": 0.9898486137390137
+        },
+        {
+          "frame": 74,
+          "changed_pixels": 247358,
+          "full_mae": 2.197232670718746,
+          "contact_mae": 5.531851627860095,
+          "other_car_mae": 4.8317461577123515,
+          "background_mae": 1.5395585395711602,
+          "car_edge_ratio": 0.9604806408544727,
+          "car_texture_ratio": 0.9981777667999268
+        },
+        {
+          "frame": 75,
+          "changed_pixels": 245457,
+          "full_mae": 2.092025998073602,
+          "contact_mae": 5.536627788009004,
+          "other_car_mae": 4.6801853843804375,
+          "background_mae": 1.4278619702069117,
+          "car_edge_ratio": 0.9859649122807017,
+          "car_texture_ratio": 0.9977477192878723
+        },
+        {
+          "frame": 76,
+          "changed_pixels": 248862,
+          "full_mae": 2.167304993689385,
+          "contact_mae": 7.044085780467757,
+          "other_car_mae": 4.6247056782412574,
+          "background_mae": 1.4931910543973752,
+          "car_edge_ratio": 1.0043377674956622,
+          "car_texture_ratio": 0.9865565896034241
+        },
+        {
+          "frame": 77,
+          "changed_pixels": 248125,
+          "full_mae": 2.1532047130330807,
+          "contact_mae": 5.846065359477125,
+          "other_car_mae": 4.598696614476596,
+          "background_mae": 1.5046375662182634,
+          "car_edge_ratio": 1.0327718223583462,
+          "car_texture_ratio": 1.0101295709609985
+        },
+        {
+          "frame": 78,
+          "changed_pixels": 250310,
+          "full_mae": 2.3209612063239007,
+          "contact_mae": 6.212261455833618,
+          "other_car_mae": 5.074012908908248,
+          "background_mae": 1.6217053232666996,
+          "car_edge_ratio": 1.0082425669708566,
+          "car_texture_ratio": 0.9932039380073547
+        },
+        {
+          "frame": 79,
+          "changed_pixels": 248747,
+          "full_mae": 2.147728593729241,
+          "contact_mae": 5.781034482758621,
+          "other_car_mae": 4.734245071968258,
+          "background_mae": 1.4995920154437081,
+          "car_edge_ratio": 1.047976501305483,
+          "car_texture_ratio": 0.9889921545982361
+        },
+        {
+          "frame": 80,
+          "changed_pixels": 250469,
+          "full_mae": 2.2616351966254817,
+          "contact_mae": 5.798688337610494,
+          "other_car_mae": 5.065179614277982,
+          "background_mae": 1.59470268415479,
+          "car_edge_ratio": 1.0087265675500972,
+          "car_texture_ratio": 1.0071853399276733
+        },
+        {
+          "frame": 81,
+          "changed_pixels": 248998,
+          "full_mae": 2.221563828550551,
+          "contact_mae": 4.754963235294117,
+          "other_car_mae": 5.111096880692168,
+          "background_mae": 1.5661611708693353,
+          "car_edge_ratio": 1.0219675262655203,
+          "car_texture_ratio": 0.9836559891700745
+        },
+        {
+          "frame": 82,
+          "changed_pixels": 252729,
+          "full_mae": 2.4537207718878697,
+          "contact_mae": 4.877603257707969,
+          "other_car_mae": 5.669664653732494,
+          "background_mae": 1.7468925959673836,
+          "car_edge_ratio": 1.024856016974841,
+          "car_texture_ratio": 1.0207855701446533
+        },
+        {
+          "frame": 83,
+          "changed_pixels": 250412,
+          "full_mae": 2.2765232662415302,
+          "contact_mae": 4.661544801601318,
+          "other_car_mae": 5.591697885716746,
+          "background_mae": 1.5669046375297464,
+          "car_edge_ratio": 0.9830977258758452,
+          "car_texture_ratio": 1.0174156427383423
+        },
+        {
+          "frame": 84,
+          "changed_pixels": 252345,
+          "full_mae": 2.391967043642886,
+          "contact_mae": 4.864148096564532,
+          "other_car_mae": 5.625385307434774,
+          "background_mae": 1.6975994445946752,
+          "car_edge_ratio": 1.0261608894702419,
+          "car_texture_ratio": 1.015106201171875
+        },
+        {
+          "frame": 85,
+          "changed_pixels": 251989,
+          "full_mae": 2.4075712850405204,
+          "contact_mae": 4.858006393490265,
+          "other_car_mae": 5.716211422490245,
+          "background_mae": 1.6767338446941549,
+          "car_edge_ratio": 1.014859844647079,
+          "car_texture_ratio": 0.9930607080459595
+        },
+        {
+          "frame": 86,
+          "changed_pixels": 256078,
+          "full_mae": 2.635586887206058,
+          "contact_mae": 5.124294781382228,
+          "other_car_mae": 6.029898845224241,
+          "background_mae": 1.8735654387200873,
+          "car_edge_ratio": 1.0508760107816713,
+          "car_texture_ratio": 1.013258934020996
+        },
+        {
+          "frame": 87,
+          "changed_pixels": 252869,
+          "full_mae": 2.4885194549621366,
+          "contact_mae": 5.023788069922508,
+          "other_car_mae": 6.082137858642407,
+          "background_mae": 1.6565963108259174,
+          "car_edge_ratio": 1.022029372496662,
+          "car_texture_ratio": 1.0242799520492554
+        },
+        {
+          "frame": 88,
+          "changed_pixels": 253797,
+          "full_mae": 2.607904253022453,
+          "contact_mae": 5.662312214239059,
+          "other_car_mae": 6.381437989287185,
+          "background_mae": 1.7725028929122237,
+          "car_edge_ratio": 1.0548365122615804,
+          "car_texture_ratio": 0.9975019097328186
+        },
+        {
+          "frame": 89,
+          "changed_pixels": 254260,
+          "full_mae": 2.6293022203401093,
+          "contact_mae": 6.066189979641491,
+          "other_car_mae": 6.273665838362326,
+          "background_mae": 1.7778330600629466,
+          "car_edge_ratio": 0.9928861788617885,
+          "car_texture_ratio": 1.0228655338287354
+        },
+        {
+          "frame": 90,
+          "changed_pixels": 258533,
+          "full_mae": 2.8602375199282584,
+          "contact_mae": 6.186597641645097,
+          "other_car_mae": 6.6405375304082765,
+          "background_mae": 1.9643683011224573,
+          "car_edge_ratio": 0.9980295566502463,
+          "car_texture_ratio": 1.012123465538025
+        },
+        {
+          "frame": 91,
+          "changed_pixels": 254526,
+          "full_mae": 2.714599317457154,
+          "contact_mae": 6.020931639443435,
+          "other_car_mae": 6.332415661597623,
+          "background_mae": 1.8364316574726045,
+          "car_edge_ratio": 1.0227194492254732,
+          "car_texture_ratio": 0.9749045968055725
+        },
+        {
+          "frame": 92,
+          "changed_pixels": 255686,
+          "full_mae": 2.8226800185997076,
+          "contact_mae": 6.0713615023474174,
+          "other_car_mae": 6.736293525847322,
+          "background_mae": 1.917034770193573,
+          "car_edge_ratio": 1.0367972742759797,
+          "car_texture_ratio": 0.995572030544281
+        },
+        {
+          "frame": 93,
+          "changed_pixels": 255972,
+          "full_mae": 2.81545602497675,
+          "contact_mae": 6.379662417374881,
+          "other_car_mae": 6.781411137848057,
+          "background_mae": 1.8987353338256243,
+          "car_edge_ratio": 1.0074148972025614,
+          "car_texture_ratio": 1.0279899835586548
+        },
+        {
+          "frame": 94,
+          "changed_pixels": 259183,
+          "full_mae": 3.1047676282051286,
+          "contact_mae": 6.485080836899668,
+          "other_car_mae": 7.384073200371722,
+          "background_mae": 2.1258305462653286,
+          "car_edge_ratio": 1.0607771504483559,
+          "car_texture_ratio": 1.0127333402633667
+        },
+        {
+          "frame": 95,
+          "changed_pixels": 257185,
+          "full_mae": 3.020621595589213,
+          "contact_mae": 5.991699510330826,
+          "other_car_mae": 7.4959408033826636,
+          "background_mae": 2.0343561719051437,
+          "car_edge_ratio": 1.0422535211267607,
+          "car_texture_ratio": 0.9670891165733337
+        },
+        {
+          "frame": 96,
+          "changed_pixels": 258550,
+          "full_mae": 3.1693808539258663,
+          "contact_mae": 6.852280257846859,
+          "other_car_mae": 7.844725738396625,
+          "background_mae": 2.149837520658088,
+          "car_edge_ratio": 1.086915594603075,
+          "car_texture_ratio": 0.9752694964408875
+        },
+        {
+          "frame": 97,
+          "changed_pixels": 257362,
+          "full_mae": 3.158027974292546,
+          "contact_mae": 6.879322638146167,
+          "other_car_mae": 7.575742346190895,
+          "background_mae": 2.1493966475085178,
+          "car_edge_ratio": 1.0327044025157233,
+          "car_texture_ratio": 0.9675413370132446
+        },
+        {
+          "frame": 98,
+          "changed_pixels": 260491,
+          "full_mae": 3.4074768333997607,
+          "contact_mae": 7.326771653543307,
+          "other_car_mae": 7.893578492826298,
+          "background_mae": 2.3416752988194154,
+          "car_edge_ratio": 1.0789060044011318,
+          "car_texture_ratio": 0.9771971106529236
+        },
+        {
+          "frame": 99,
+          "changed_pixels": 259277,
+          "full_mae": 3.257127466121961,
+          "contact_mae": 6.837767529856924,
+          "other_car_mae": 7.621708706715344,
+          "background_mae": 2.2476213553914413,
+          "car_edge_ratio": 1.048269291838679,
+          "car_texture_ratio": 0.9656789898872375
+        },
+        {
+          "frame": 100,
+          "changed_pixels": 258962,
+          "full_mae": 3.3801097299721006,
+          "contact_mae": 6.693439246837304,
+          "other_car_mae": 7.937548790007806,
+          "background_mae": 2.3330911745982825,
+          "car_edge_ratio": 1.0244049412473637,
+          "car_texture_ratio": 0.9850308895111084
+        },
+        {
+          "frame": 101,
+          "changed_pixels": 259109,
+          "full_mae": 3.485758560847615,
+          "contact_mae": 7.288012729844413,
+          "other_car_mae": 8.21005481469361,
+          "background_mae": 2.4240370898716117,
+          "car_edge_ratio": 1.0228283427216127,
+          "car_texture_ratio": 0.9759894609451294
+        },
+        {
+          "frame": 102,
+          "changed_pixels": 262617,
+          "full_mae": 3.7697850239139092,
+          "contact_mae": 7.593255417579742,
+          "other_car_mae": 8.65219745266036,
+          "background_mae": 2.662876920886318,
+          "car_edge_ratio": 1.0521409845616079,
+          "car_texture_ratio": 0.9826738834381104
+        },
+        {
+          "frame": 103,
+          "changed_pixels": 261630,
+          "full_mae": 3.6472283114122486,
+          "contact_mae": 6.34844995571302,
+          "other_car_mae": 8.645496892325452,
+          "background_mae": 2.5448505713046394,
+          "car_edge_ratio": 1.0252466627974461,
+          "car_texture_ratio": 1.0001575946807861
+        },
+        {
+          "frame": 104,
+          "changed_pixels": 261611,
+          "full_mae": 3.764684635312874,
+          "contact_mae": 5.984829480977125,
+          "other_car_mae": 9.102493443561379,
+          "background_mae": 2.6385091985698024,
+          "car_edge_ratio": 1.0162903686767648,
+          "car_texture_ratio": 1.0218979120254517
+        },
+        {
+          "frame": 105,
+          "changed_pixels": 261282,
+          "full_mae": 3.841934660223196,
+          "contact_mae": 6.852457095999532,
+          "other_car_mae": 8.932096782827472,
+          "background_mae": 2.730468194108439,
+          "car_edge_ratio": 1.0645654834761324,
+          "car_texture_ratio": 0.9753581881523132
+        },
+        {
+          "frame": 106,
+          "changed_pixels": 263138,
+          "full_mae": 4.135189359970773,
+          "contact_mae": 7.158333333333333,
+          "other_car_mae": 9.078624933119315,
+          "background_mae": 3.025882211643447,
+          "car_edge_ratio": 1.0591966173361522,
+          "car_texture_ratio": 0.9832655787467957
+        },
+        {
+          "frame": 107,
+          "changed_pixels": 262835,
+          "full_mae": 4.051421133917896,
+          "contact_mae": 6.86723667022919,
+          "other_car_mae": 8.843640622296748,
+          "background_mae": 3.0121460728909835,
+          "car_edge_ratio": 1.0434648581997534,
+          "car_texture_ratio": 0.9732915163040161
+        },
+        {
+          "frame": 108,
+          "changed_pixels": 263681,
+          "full_mae": 4.200803150325496,
+          "contact_mae": 6.875065342394145,
+          "other_car_mae": 9.175923734385274,
+          "background_mae": 3.108226507432161,
+          "car_edge_ratio": 1.0570430733410943,
+          "car_texture_ratio": 0.9828348159790039
+        },
+        {
+          "frame": 109,
+          "changed_pixels": 263970,
+          "full_mae": 4.289962385412514,
+          "contact_mae": 7.407227022780833,
+          "other_car_mae": 9.079964132183452,
+          "background_mae": 3.216111743502181,
+          "car_edge_ratio": 1.0489938757655293,
+          "car_texture_ratio": 0.9776997566223145
+        },
+        {
+          "frame": 110,
+          "changed_pixels": 266476,
+          "full_mae": 4.598662523249635,
+          "contact_mae": 7.611794955960392,
+          "other_car_mae": 9.87717915369356,
+          "background_mae": 3.475421066824088,
+          "car_edge_ratio": 1.0437643020594964,
+          "car_texture_ratio": 0.9929583668708801
+        },
+        {
+          "frame": 111,
+          "changed_pixels": 266629,
+          "full_mae": 4.54216072140295,
+          "contact_mae": 7.706528018486424,
+          "other_car_mae": 9.44138282444244,
+          "background_mae": 3.527987809091537,
+          "car_edge_ratio": 1.026086956521739,
+          "car_texture_ratio": 0.9826028347015381
+        },
+        {
+          "frame": 112,
+          "changed_pixels": 267898,
+          "full_mae": 4.707634806363758,
+          "contact_mae": 7.458023817945998,
+          "other_car_mae": 9.772770903053415,
+          "background_mae": 3.703104053361816,
+          "car_edge_ratio": 1.0488786658999425,
+          "car_texture_ratio": 0.99836266040802
+        },
+        {
+          "frame": 113,
+          "changed_pixels": 267588,
+          "full_mae": 4.845522784641956,
+          "contact_mae": 7.03468740996831,
+          "other_car_mae": 9.710966121661682,
+          "background_mae": 3.853910486971108,
+          "car_edge_ratio": 1.0245031309556223,
+          "car_texture_ratio": 1.023760437965393
+        },
+        {
+          "frame": 114,
+          "changed_pixels": 270439,
+          "full_mae": 5.151030249435366,
+          "contact_mae": 7.00723003065533,
+          "other_car_mae": 10.011991241628026,
+          "background_mae": 4.1405705990853825,
+          "car_edge_ratio": 1.0102335345053792,
+          "car_texture_ratio": 0.990034282207489
+        },
+        {
+          "frame": 115,
+          "changed_pixels": 269650,
+          "full_mae": 5.109831689252026,
+          "contact_mae": 6.764580451821116,
+          "other_car_mae": 9.852312917352943,
+          "background_mae": 4.125821534839617,
+          "car_edge_ratio": 0.9927234927234928,
+          "car_texture_ratio": 1.0056778192520142
+        },
+        {
+          "frame": 116,
+          "changed_pixels": 270277,
+          "full_mae": 5.371296665338115,
+          "contact_mae": 6.798079135035658,
+          "other_car_mae": 10.32490284687148,
+          "background_mae": 4.361738494135121,
+          "car_edge_ratio": 1.0153374233128833,
+          "car_texture_ratio": 0.9802135229110718
+        },
+        {
+          "frame": 117,
+          "changed_pixels": 271040,
+          "full_mae": 5.403645833333334,
+          "contact_mae": 7.207587891179644,
+          "other_car_mae": 9.881646742303104,
+          "background_mae": 4.446761365597081,
+          "car_edge_ratio": 0.9966416946525446,
+          "car_texture_ratio": 1.0253634452819824
+        },
+        {
+          "frame": 118,
+          "changed_pixels": 272115,
+          "full_mae": 5.812383751826757,
+          "contact_mae": 7.2665080983123795,
+          "other_car_mae": 10.218514436294074,
+          "background_mae": 4.81878558391675,
+          "car_edge_ratio": 0.9907452508524112,
+          "car_texture_ratio": 1.008873701095581
+        },
+        {
+          "frame": 119,
+          "changed_pixels": 271614,
+          "full_mae": 5.902443910256409,
+          "contact_mae": 9.026936026936026,
+          "other_car_mae": 10.575170900928477,
+          "background_mae": 4.873381797897696,
+          "car_edge_ratio": 0.9851905802379217,
+          "car_texture_ratio": 1.0140310525894165
+        }
+      ]
+    },
+    {
+      "name": "prefix-76",
+      "first_changed": 51,
+      "windows": {
+        "pre": {
+          "full_mae": 0.0,
+          "contact_mae": 0.0,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        "landing": {
+          "full_mae": 1.4782319529324064,
+          "contact_mae": 2.5995466473994293,
+          "other_car_mae": 3.497949936516219,
+          "background_mae": 0.8776534246779347,
+          "car_edge_ratio": 1.0013867669144516,
+          "car_texture_ratio": 1.0037096275223627
+        },
+        "slide": {
+          "full_mae": 2.7289586415187377,
+          "contact_mae": 5.790533569310851,
+          "other_car_mae": 6.059329876597234,
+          "background_mae": 1.8786880721592765,
+          "car_edge_ratio": 1.0067654261614802,
+          "car_texture_ratio": 0.9762343007784623
+        }
+      },
+      "rows": [
+        {
+          "frame": 0,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 1,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 2,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 3,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 4,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 5,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 6,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 7,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 8,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 9,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 10,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 11,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 12,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 13,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 14,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 15,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 16,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 17,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 18,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 19,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 20,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 21,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 22,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 23,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 24,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 25,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 26,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 27,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 28,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 29,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 30,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 31,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 32,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 33,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 34,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 35,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 36,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 37,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 38,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 39,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 40,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 41,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 42,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 43,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 44,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 45,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 46,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 47,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 48,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": null,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 49,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": 0.0,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 50,
+          "changed_pixels": 0,
+          "full_mae": 0.0,
+          "contact_mae": 0.0,
+          "other_car_mae": 0.0,
+          "background_mae": 0.0,
+          "car_edge_ratio": 1.0,
+          "car_texture_ratio": 1.0
+        },
+        {
+          "frame": 51,
+          "changed_pixels": 155387,
+          "full_mae": 1.2767028281519859,
+          "contact_mae": 3.494909570008384,
+          "other_car_mae": 3.4598128524508898,
+          "background_mae": 0.7372921869306347,
+          "car_edge_ratio": 1.0157090291536939,
+          "car_texture_ratio": 1.0135490894317627
+        },
+        {
+          "frame": 52,
+          "changed_pixels": 139004,
+          "full_mae": 1.1117695047827818,
+          "contact_mae": null,
+          "other_car_mae": 3.200841636913791,
+          "background_mae": 0.6660567450623494,
+          "car_edge_ratio": 0.990194705140776,
+          "car_texture_ratio": 1.0029653310775757
+        },
+        {
+          "frame": 53,
+          "changed_pixels": 164654,
+          "full_mae": 1.3791174687790617,
+          "contact_mae": null,
+          "other_car_mae": 4.015536308475241,
+          "background_mae": 0.7487116039652355,
+          "car_edge_ratio": 1.0121083699107007,
+          "car_texture_ratio": 1.010645866394043
+        },
+        {
+          "frame": 54,
+          "changed_pixels": 90885,
+          "full_mae": 0.739276106018334,
+          "contact_mae": null,
+          "other_car_mae": 2.7327276314999267,
+          "background_mae": 0.4450263455736237,
+          "car_edge_ratio": 1.0088973625675246,
+          "car_texture_ratio": 0.9970273971557617
+        },
+        {
+          "frame": 55,
+          "changed_pixels": 188800,
+          "full_mae": 1.598698850803773,
+          "contact_mae": null,
+          "other_car_mae": 4.302133052881374,
+          "background_mae": 0.8220478551171255,
+          "car_edge_ratio": 0.9951888809693513,
+          "car_texture_ratio": 0.9911640286445618
+        },
+        {
+          "frame": 56,
+          "changed_pixels": 189233,
+          "full_mae": 1.6104980403879365,
+          "contact_mae": null,
+          "other_car_mae": 4.043488076760266,
+          "background_mae": 0.889859999033365,
+          "car_edge_ratio": 0.9828000739781765,
+          "car_texture_ratio": 0.9970772862434387
+        },
+        {
+          "frame": 57,
+          "changed_pixels": 196474,
+          "full_mae": 1.6522664242061913,
+          "contact_mae": null,
+          "other_car_mae": 4.283413515933217,
+          "background_mae": 0.8908369649372204,
+          "car_edge_ratio": 1.0110026987751712,
+          "car_texture_ratio": 1.0009980201721191
+        },
+        {
+          "frame": 58,
+          "changed_pixels": 178572,
+          "full_mae": 1.4827579048757806,
+          "contact_mae": 2.047838490234804,
+          "other_car_mae": 3.7048874889341823,
+          "background_mae": 0.7899380533192887,
+          "car_edge_ratio": 1.0162458836443469,
+          "car_texture_ratio": 1.0076712369918823
+        },
+        {
+          "frame": 59,
+          "changed_pixels": 202249,
+          "full_mae": 1.678232321974226,
+          "contact_mae": 3.214554151007858,
+          "other_car_mae": 3.986752633618716,
+          "background_mae": 0.897756228678777,
+          "car_edge_ratio": 1.002275600505689,
+          "car_texture_ratio": 1.0121777057647705
+        },
+        {
+          "frame": 60,
+          "changed_pixels": 208137,
+          "full_mae": 1.8025981466719811,
+          "contact_mae": 3.385430796282341,
+          "other_car_mae": 3.953192630796054,
+          "background_mae": 1.0697415975725246,
+          "car_edge_ratio": 0.9968790637191156,
+          "car_texture_ratio": 0.9998612403869629
+        },
+        {
+          "frame": 61,
+          "changed_pixels": 208957,
+          "full_mae": 1.7194973096851331,
+          "contact_mae": 2.9425157587731676,
+          "other_car_mae": 3.649294830352226,
+          "background_mae": 1.0766554118101601,
+          "car_edge_ratio": 0.978604177279674,
+          "car_texture_ratio": 1.0041358470916748
+        },
+        {
+          "frame": 62,
+          "changed_pixels": 206391,
+          "full_mae": 1.6920575511491958,
+          "contact_mae": 3.1597667638483964,
+          "other_car_mae": 3.18956825856247,
+          "background_mae": 1.1193032552826956,
+          "car_edge_ratio": 1.0277427490542244,
+          "car_texture_ratio": 0.9908320903778076
+        },
+        {
+          "frame": 63,
+          "changed_pixels": 212439,
+          "full_mae": 1.7046528331340507,
+          "contact_mae": 2.0988773747841103,
+          "other_car_mae": 3.569959056610158,
+          "background_mae": 1.0539000897004192,
+          "car_edge_ratio": 0.946270853778214,
+          "car_texture_ratio": 1.0068570375442505
+        },
+        {
+          "frame": 64,
+          "changed_pixels": 214489,
+          "full_mae": 1.7782140544041447,
+          "contact_mae": null,
+          "other_car_mae": 3.6874697003975307,
+          "background_mae": 1.0917688339647438,
+          "car_edge_ratio": 1.0236220472440947,
+          "car_texture_ratio": 1.0085439682006836
+        },
+        {
+          "frame": 65,
+          "changed_pixels": 215062,
+          "full_mae": 1.7296295834994022,
+          "contact_mae": null,
+          "other_car_mae": 3.5332251082251087,
+          "background_mae": 1.0999924122755587,
+          "car_edge_ratio": 1.0338983050847457,
+          "car_texture_ratio": 0.984622597694397
+        },
+        {
+          "frame": 66,
+          "changed_pixels": 215553,
+          "full_mae": 1.8504010561976882,
+          "contact_mae": 2.901573569055232,
+          "other_car_mae": 3.831540467542144,
+          "background_mae": 1.1997953300531319,
+          "car_edge_ratio": 1.0086164451009356,
+          "car_texture_ratio": 1.0021772384643555
+        },
+        {
+          "frame": 67,
+          "changed_pixels": 224927,
+          "full_mae": 1.8018051680616456,
+          "contact_mae": 2.75,
+          "other_car_mae": 3.8192556073386497,
+          "background_mae": 1.1990787309259723,
+          "car_edge_ratio": 0.9749055585536968,
+          "car_texture_ratio": 1.0364673137664795
+        },
+        {
+          "frame": 68,
+          "changed_pixels": 226577,
+          "full_mae": 1.8642646887870327,
+          "contact_mae": 2.4706289609628795,
+          "other_car_mae": 3.8635251461098643,
+          "background_mae": 1.2839057897710398,
+          "car_edge_ratio": 0.989238845144357,
+          "car_texture_ratio": 1.0173571109771729
+        },
+        {
+          "frame": 69,
+          "changed_pixels": 228349,
+          "full_mae": 1.8206311445462997,
+          "contact_mae": 2.2657812053698945,
+          "other_car_mae": 3.810487276466052,
+          "background_mae": 1.2308564480448736,
+          "car_edge_ratio": 1.000520156046814,
+          "car_texture_ratio": 1.0111773014068604
+        },
+        {
+          "frame": 70,
+          "changed_pixels": 230670,
+          "full_mae": 1.9484729972100439,
+          "contact_mae": 1.7324481995574332,
+          "other_car_mae": 3.9935717665524124,
+          "background_mae": 1.3310137088706393,
+          "car_edge_ratio": 1.0109864422627395,
+          "car_texture_ratio": 0.9942963123321533
+        },
+        {
+          "frame": 71,
+          "changed_pixels": 230797,
+          "full_mae": 1.8140818055001997,
+          "contact_mae": null,
+          "other_car_mae": 3.475604957702145,
+          "background_mae": 1.2549640206391885,
+          "car_edge_ratio": 0.9805438349742148,
+          "car_texture_ratio": 0.993158221244812
+        },
+        {
+          "frame": 72,
+          "changed_pixels": 237623,
+          "full_mae": 1.9247313836853994,
+          "contact_mae": 2.4958319800801125,
+          "other_car_mae": 3.735891089108911,
+          "background_mae": 1.3525312608078297,
+          "car_edge_ratio": 0.9994993742177721,
+          "car_texture_ratio": 0.9887634515762329
+        },
+        {
+          "frame": 73,
+          "changed_pixels": 236026,
+          "full_mae": 1.8233847731499944,
+          "contact_mae": 2.6387929048606313,
+          "other_car_mae": 3.5911807812400434,
+          "background_mae": 1.2725715991725846,
+          "car_edge_ratio": 0.9700566495818721,
+          "car_texture_ratio": 0.987356960773468
+        },
+        {
+          "frame": 74,
+          "changed_pixels": 242589,
+          "full_mae": 2.026509773149993,
+          "contact_mae": 3.4250579578671507,
+          "other_car_mae": 4.0599820120096295,
+          "background_mae": 1.4553386254737897,
+          "car_edge_ratio": 0.9898531375166891,
+          "car_texture_ratio": 1.0087785720825195
+        },
+        {
+          "frame": 75,
+          "changed_pixels": 241226,
+          "full_mae": 1.9371554072007442,
+          "contact_mae": 3.495191323920606,
+          "other_car_mae": 3.96735853817245,
+          "background_mae": 1.3668479561741462,
+          "car_edge_ratio": 0.972514619883041,
+          "car_texture_ratio": 1.0089701414108276
+        },
+        {
+          "frame": 76,
+          "changed_pixels": 244885,
+          "full_mae": 2.0178949531685935,
+          "contact_mae": 5.208323993125608,
+          "other_car_mae": 3.854041192653729,
+          "background_mae": 1.4308286140580824,
+          "car_edge_ratio": 1.0043377674956622,
+          "car_texture_ratio": 0.9832024574279785
+        },
+        {
+          "frame": 77,
+          "changed_pixels": 242551,
+          "full_mae": 1.9943962152916166,
+          "contact_mae": 4.684444444444444,
+          "other_car_mae": 3.881493018553433,
+          "background_mae": 1.4343775737424884,
+          "car_edge_ratio": 0.9987748851454825,
+          "car_texture_ratio": 0.9945321679115295
+        },
+        {
+          "frame": 78,
+          "changed_pixels": 247491,
+          "full_mae": 2.15580161418892,
+          "contact_mae": 5.052165466803793,
+          "other_car_mae": 4.280335246273895,
+          "background_mae": 1.540408589280929,
+          "car_edge_ratio": 0.9864586399764498,
+          "car_texture_ratio": 0.9929996132850647
+        },
+        {
+          "frame": 79,
+          "changed_pixels": 245596,
+          "full_mae": 2.0083241995482934,
+          "contact_mae": 4.756264367816092,
+          "other_car_mae": 3.978219577054577,
+          "background_mae": 1.437825143789679,
+          "car_edge_ratio": 1.016971279373368,
+          "car_texture_ratio": 0.9803339242935181
+        },
+        {
+          "frame": 80,
+          "changed_pixels": 246715,
+          "full_mae": 2.104933697024047,
+          "contact_mae": 4.839007698887939,
+          "other_car_mae": 4.286001196478933,
+          "background_mae": 1.5149254467182158,
+          "car_edge_ratio": 1.0158371040723981,
+          "car_texture_ratio": 0.9979695081710815
+        },
+        {
+          "frame": 81,
+          "changed_pixels": 245897,
+          "full_mae": 2.098457013086223,
+          "contact_mae": 4.433455882352941,
+          "other_car_mae": 4.303990209471767,
+          "background_mae": 1.4920355022629752,
+          "car_edge_ratio": 1.0050939191340338,
+          "car_texture_ratio": 0.9930803775787354
+        },
+        {
+          "frame": 82,
+          "changed_pixels": 250926,
+          "full_mae": 2.29311042746114,
+          "contact_mae": 4.470098894706225,
+          "other_car_mae": 4.893814153354177,
+          "background_mae": 1.6382814264464227,
+          "car_edge_ratio": 1.0060624431645955,
+          "car_texture_ratio": 1.0143914222717285
+        },
+        {
+          "frame": 83,
+          "changed_pixels": 248892,
+          "full_mae": 2.1888659160356054,
+          "contact_mae": 4.511538914400093,
+          "other_car_mae": 4.994861416124819,
+          "background_mae": 1.5428328206318802,
+          "car_edge_ratio": 0.9609711124769514,
+          "car_texture_ratio": 0.9901058673858643
+        },
+        {
+          "frame": 84,
+          "changed_pixels": 249689,
+          "full_mae": 2.243909426066161,
+          "contact_mae": 4.613915970287835,
+          "other_car_mae": 4.933778741353628,
+          "background_mae": 1.6103072181596063,
+          "car_edge_ratio": 0.9892086330935251,
+          "car_texture_ratio": 1.0002007484436035
+        },
+        {
+          "frame": 85,
+          "changed_pixels": 250261,
+          "full_mae": 2.234908496080776,
+          "contact_mae": 4.797907585004359,
+          "other_car_mae": 4.820961925032518,
+          "background_mae": 1.5711351676783378,
+          "car_edge_ratio": 0.9696048632218845,
+          "car_texture_ratio": 1.0162475109100342
+        },
+        {
+          "frame": 86,
+          "changed_pixels": 253165,
+          "full_mae": 2.4208692457154246,
+          "contact_mae": 4.955806299952986,
+          "other_car_mae": 5.0671530450869815,
+          "background_mae": 1.730183169329364,
+          "car_edge_ratio": 1.0232479784366577,
+          "car_texture_ratio": 1.0138424634933472
+        },
+        {
+          "frame": 87,
+          "changed_pixels": 252584,
+          "full_mae": 2.2994334977414645,
+          "contact_mae": 4.840872229230492,
+          "other_car_mae": 4.833974807557733,
+          "background_mae": 1.6081348585006823,
+          "car_edge_ratio": 1.0110146862483311,
+          "car_texture_ratio": 0.9978499412536621
+        },
+        {
+          "frame": 88,
+          "changed_pixels": 254195,
+          "full_mae": 2.3964550534741598,
+          "contact_mae": 5.5975941650337475,
+          "other_car_mae": 5.125110365530637,
+          "background_mae": 1.6730282419965907,
+          "car_edge_ratio": 1.0330381471389647,
+          "car_texture_ratio": 0.9991534352302551
+        },
+        {
+          "frame": 89,
+          "changed_pixels": 253737,
+          "full_mae": 2.378443852132324,
+          "contact_mae": 5.803068672724565,
+          "other_car_mae": 5.071973730919418,
+          "background_mae": 1.6501535968036785,
+          "car_edge_ratio": 0.962059620596206,
+          "car_texture_ratio": 1.0061330795288086
+        },
+        {
+          "frame": 90,
+          "changed_pixels": 256657,
+          "full_mae": 2.6074112362162887,
+          "contact_mae": 5.674834627552489,
+          "other_car_mae": 5.35269204841877,
+          "background_mae": 1.8272521825564274,
+          "car_edge_ratio": 1.038752052545156,
+          "car_texture_ratio": 0.9873327016830444
+        },
+        {
+          "frame": 91,
+          "changed_pixels": 254047,
+          "full_mae": 2.4729681480005317,
+          "contact_mae": 5.316696914700545,
+          "other_car_mae": 5.103376449338694,
+          "background_mae": 1.7186822591978,
+          "car_edge_ratio": 1.0395869191049916,
+          "car_texture_ratio": 0.9835858941078186
+        },
+        {
+          "frame": 92,
+          "changed_pixels": 255023,
+          "full_mae": 2.5638555367344225,
+          "contact_mae": 5.341846635367762,
+          "other_car_mae": 5.366588385375895,
+          "background_mae": 1.7868182638916035,
+          "car_edge_ratio": 1.0272572402044293,
+          "car_texture_ratio": 0.991630494594574
+        },
+        {
+          "frame": 93,
+          "changed_pixels": 254778,
+          "full_mae": 2.5512125099641287,
+          "contact_mae": 5.756728045325779,
+          "other_car_mae": 5.328262862381116,
+          "background_mae": 1.7576715373656455,
+          "car_edge_ratio": 1.0256150994270306,
+          "car_texture_ratio": 0.9954074621200562
+        },
+        {
+          "frame": 94,
+          "changed_pixels": 256970,
+          "full_mae": 2.766042247907533,
+          "contact_mae": 5.953994293865906,
+          "other_car_mae": 5.760211594824505,
+          "background_mae": 1.9138015607580827,
+          "car_edge_ratio": 0.9966788442377946,
+          "car_texture_ratio": 0.9910522699356079
+        },
+        {
+          "frame": 95,
+          "changed_pixels": 255031,
+          "full_mae": 2.6937846668659486,
+          "contact_mae": 5.912337274573032,
+          "other_car_mae": 5.980577871740663,
+          "background_mae": 1.825520137714065,
+          "car_edge_ratio": 1.0222731739272846,
+          "car_texture_ratio": 0.9721298813819885
+        },
+        {
+          "frame": 96,
+          "changed_pixels": 256715,
+          "full_mae": 2.8317380347415972,
+          "contact_mae": 6.726067835411771,
+          "other_car_mae": 6.400345853219893,
+          "background_mae": 1.8975785935788165,
+          "car_edge_ratio": 1.0034515218073423,
+          "car_texture_ratio": 0.9471468925476074
+        },
+        {
+          "frame": 97,
+          "changed_pixels": 255869,
+          "full_mae": 2.823864296864621,
+          "contact_mae": 6.751396316102199,
+          "other_car_mae": 6.199899484859907,
+          "background_mae": 1.8998497617228307,
+          "car_edge_ratio": 0.9937106918238995,
+          "car_texture_ratio": 0.9275310039520264
+        },
+        {
+          "frame": 98,
+          "changed_pixels": 258466,
+          "full_mae": 3.009784567224658,
+          "contact_mae": 7.2740992603197325,
+          "other_car_mae": 6.480805126062125,
+          "background_mae": 2.05731198436662,
+          "car_edge_ratio": 1.0458975165042441,
+          "car_texture_ratio": 0.9429854154586792
+        },
+        {
+          "frame": 99,
+          "changed_pixels": 258244,
+          "full_mae": 2.901531569682477,
+          "contact_mae": 7.0160813527255526,
+          "other_car_mae": 6.394166943245934,
+          "background_mae": 1.9741015488037477,
+          "car_edge_ratio": 1.043823436011432,
+          "car_texture_ratio": 0.9078550338745117
+        },
+        {
+          "frame": 100,
+          "changed_pixels": 258681,
+          "full_mae": 3.040450212568088,
+          "contact_mae": 7.106913798175934,
+          "other_car_mae": 6.779024062889464,
+          "background_mae": 2.0668101273718253,
+          "car_edge_ratio": 1.0271166013859598,
+          "car_texture_ratio": 0.9439579844474792
+        },
+        {
+          "frame": 101,
+          "changed_pixels": 258112,
+          "full_mae": 3.06343206124618,
+          "contact_mae": 7.7513554926921255,
+          "other_car_mae": 6.914137282172953,
+          "background_mae": 2.063820915176122,
+          "car_edge_ratio": 0.9899199525644827,
+          "car_texture_ratio": 0.9454135298728943
+        },
+        {
+          "frame": 102,
+          "changed_pixels": 260445,
+          "full_mae": 3.3149339461272747,
+          "contact_mae": 8.117177988799611,
+          "other_car_mae": 7.260621810749719,
+          "background_mae": 2.273411172813138,
+          "car_edge_ratio": 1.0043693562481792,
+          "car_texture_ratio": 0.9524063467979431
+        },
+        {
+          "frame": 103,
+          "changed_pixels": 259093,
+          "full_mae": 3.1784606666002384,
+          "contact_mae": 6.822320637732506,
+          "other_car_mae": 7.3277086437651855,
+          "background_mae": 2.143901416776938,
+          "car_edge_ratio": 0.9956471271038886,
+          "car_texture_ratio": 0.9609139561653137
+        },
+        {
+          "frame": 104,
+          "changed_pixels": 259352,
+          "full_mae": 3.29622006609539,
+          "contact_mae": 6.808875350892911,
+          "other_car_mae": 7.8069544843377665,
+          "background_mae": 2.2109266639585137,
+          "car_edge_ratio": 1.006287510717348,
+          "car_texture_ratio": 0.9910944700241089
+        },
+        {
+          "frame": 105,
+          "changed_pixels": 259604,
+          "full_mae": 3.310410646671981,
+          "contact_mae": 7.800152287237157,
+          "other_car_mae": 7.551054547401104,
+          "background_mae": 2.2296398871751086,
+          "car_edge_ratio": 1.006731946144431,
+          "car_texture_ratio": 0.937781035900116
+        },
+        {
+          "frame": 106,
+          "changed_pixels": 262115,
+          "full_mae": 3.5465968347283123,
+          "contact_mae": 7.906382978723404,
+          "other_car_mae": 7.747940074906366,
+          "background_mae": 2.463293954084232,
+          "car_edge_ratio": 1.027786167321051,
+          "car_texture_ratio": 0.9531649351119995
+        },
+        {
+          "frame": 107,
+          "changed_pixels": 261256,
+          "full_mae": 3.4098505795801772,
+          "contact_mae": 7.651644697779361,
+          "other_car_mae": 7.535140602334279,
+          "background_mae": 2.3684914868393303,
+          "car_edge_ratio": 1.0138717632552405,
+          "car_texture_ratio": 0.9393661618232727
+        },
+        {
+          "frame": 108,
+          "changed_pixels": 260455,
+          "full_mae": 3.533506460077056,
+          "contact_mae": 7.54742405761747,
+          "other_car_mae": 8.01008547008547,
+          "background_mae": 2.4209835287242973,
+          "car_edge_ratio": 1.008731082654249,
+          "car_texture_ratio": 0.947885274887085
+        },
+        {
+          "frame": 109,
+          "changed_pixels": 259975,
+          "full_mae": 3.4954881177760058,
+          "contact_mae": 7.578685519769573,
+          "other_car_mae": 7.841456338845373,
+          "background_mae": 2.4031128234315484,
+          "car_edge_ratio": 1.0072907553222514,
+          "car_texture_ratio": 0.9600794315338135
+        },
+        {
+          "frame": 110,
+          "changed_pixels": 263905,
+          "full_mae": 3.7145245864886407,
+          "contact_mae": 7.6992176814924225,
+          "other_car_mae": 8.378486317476582,
+          "background_mae": 2.5780640764953247,
+          "car_edge_ratio": 1.070366132723112,
+          "car_texture_ratio": 0.9621428847312927
+        },
+        {
+          "frame": 111,
+          "changed_pixels": 262280,
+          "full_mae": 3.4872677112395376,
+          "contact_mae": 7.514962449451184,
+          "other_car_mae": 7.9870131566913605,
+          "background_mae": 2.4001960292261755,
+          "car_edge_ratio": 1.047536231884058,
+          "car_texture_ratio": 0.9673065543174744
+        },
+        {
+          "frame": 112,
+          "changed_pixels": 263126,
+          "full_mae": 3.545719783778398,
+          "contact_mae": 7.161596509845537,
+          "other_car_mae": 8.32376060393805,
+          "background_mae": 2.447361155010118,
+          "car_edge_ratio": 1.041115583668775,
+          "car_texture_ratio": 0.9605069160461426
+        },
+        {
+          "frame": 113,
+          "changed_pixels": 263745,
+          "full_mae": 3.4847341238209117,
+          "contact_mae": 6.7220973782771525,
+          "other_car_mae": 8.149572151669322,
+          "background_mae": 2.42409985754908,
+          "car_edge_ratio": 0.9931935747345494,
+          "car_texture_ratio": 0.9553918838500977
+        },
+        {
+          "frame": 114,
+          "changed_pixels": 265744,
+          "full_mae": 3.6601692241264776,
+          "contact_mae": 6.621551275377407,
+          "other_car_mae": 8.583423493044823,
+          "background_mae": 2.5577384135715553,
+          "car_edge_ratio": 1.0191550774075047,
+          "car_texture_ratio": 0.9636431932449341
+        },
+        {
+          "frame": 115,
+          "changed_pixels": 263849,
+          "full_mae": 3.476481541450778,
+          "contact_mae": 6.116009681881051,
+          "other_car_mae": 8.679102667228456,
+          "background_mae": 2.38757007342496,
+          "car_edge_ratio": 0.9747920997920997,
+          "car_texture_ratio": 0.91269451379776
+        },
+        {
+          "frame": 116,
+          "changed_pixels": 264986,
+          "full_mae": 3.5537066560382624,
+          "contact_mae": 6.252300437083046,
+          "other_car_mae": 9.092773326244636,
+          "background_mae": 2.3841531785384045,
+          "car_edge_ratio": 0.994120654396728,
+          "car_texture_ratio": 0.9667360782623291
+        },
+        {
+          "frame": 117,
+          "changed_pixels": 264422,
+          "full_mae": 3.4989330078384486,
+          "contact_mae": 6.605327426591697,
+          "other_car_mae": 8.821708672808954,
+          "background_mae": 2.3500772811562936,
+          "car_edge_ratio": 0.9896667527770601,
+          "car_texture_ratio": 0.9851927161216736
+        },
+        {
+          "frame": 118,
+          "changed_pixels": 266599,
+          "full_mae": 3.5916513053009167,
+          "contact_mae": 6.866859213954015,
+          "other_car_mae": 9.087314557916207,
+          "background_mae": 2.350093982402136,
+          "car_edge_ratio": 0.9839259620068193,
+          "car_texture_ratio": 0.9654573202133179
+        },
+        {
+          "frame": 119,
+          "changed_pixels": 265377,
+          "full_mae": 3.4860834329746244,
+          "contact_mae": 9.854077498145296,
+          "other_car_mae": 10.01763850627487,
+          "background_mae": 2.0869591202486255,
+          "car_edge_ratio": 1.0172371934935662,
+          "car_texture_ratio": 0.9564908146858215
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The prefix intervention removes real local depth changes during the frozen interval.",
+    "A clean prefix therefore does not prove that the model learned causal dynamics.",
+    "Edge and texture ratios are rendering diagnostics, not a photorealism score."
+  ]
+}

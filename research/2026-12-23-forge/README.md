@@ -16,6 +16,7 @@
 | [G28](g28-guard/README.md) | [局部修正与父版对照](g28-guard/outputs/paired-0.mp4) · [慢放](g28-guard/outputs/paired-0-slow.mp4) | 一条接触外亮团从 351 缩至 8 像素，落顶误差反增 0.94 像素。未晋级。 |
 | [G29](g29-fusion/README.md) | [同种子四屏审片](g29-fusion/outputs/paired-0.mp4) · [慢放](g29-fusion/outputs/paired-0-slow.mp4) | 三组轮胎误差平均降低 7.7%，翻滚轮廓保持，落顶未改善且亮团复发，维持四秒。 |
 | [G30](g30-local/README.md) | [顶柱与空路面错位对照](g30-local/outputs/three-way.mp4) · [慢放](g30-local/outputs/three-way-slow.mp4) | 第 50 帧才改顶柱，模型第 33 帧已变化。错位对照生成了多余车道线，未过。 |
+| [G32](g32-causal/README.md) | [世界模型因果校准](g32-causal/outputs/compare.mp4) · [慢放](g32-causal/outputs/compare-slow.mp4) | 首次分叉从第 33 帧推迟到第 51 帧，落顶响应仅保留 37.44%，未过。 |
 <!-- retakes -->
 
 ## G16 至 G24 · 初始六项技术验证
