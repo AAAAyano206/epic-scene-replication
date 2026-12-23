@@ -1,0 +1,241 @@
+[
+  {
+    "parent": "pulse",
+    "child": "reject",
+    "pairs": [
+      {
+        "seed": 9652271,
+        "development": true,
+        "base": {
+          "car": 5.0,
+          "vault": 7.8985,
+          "wheel": 4.0,
+          "door": 3.0,
+          "texture": 0.8822,
+          "luma_change": 8.5881,
+          "roll": 11.3945,
+          "impact": 10.188,
+          "slide": 5.528,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "candidate": {
+          "car": 4.9995,
+          "vault": 7.894,
+          "wheel": 3.397,
+          "door": 3.0,
+          "texture": 0.9,
+          "luma_change": 7.3216,
+          "roll": 12.5075,
+          "impact": 10.394,
+          "slide": 5.0985,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "veto": [
+          "roll-drift"
+        ],
+        "impact_win": false
+      },
+      {
+        "seed": 9652272,
+        "development": false,
+        "base": {
+          "car": 4.2,
+          "vault": 22.5,
+          "wheel": 4.0785,
+          "door": 3.397,
+          "texture": 0.8843,
+          "luma_change": 7.997,
+          "roll": 30.5885,
+          "impact": 9.0,
+          "slide": 4.0985,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 8
+        },
+        "candidate": {
+          "car": 4.394,
+          "vault": 25.0985,
+          "wheel": 4.0,
+          "door": 3.597,
+          "texture": 0.9076,
+          "luma_change": 7.4145,
+          "roll": 32.823,
+          "impact": 6.591,
+          "slide": 3.477,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 8
+        },
+        "veto": [
+          "roll-drift",
+          "vault-drift"
+        ],
+        "impact_win": true
+      },
+      {
+        "seed": 9652273,
+        "development": false,
+        "base": {
+          "car": 4.198,
+          "vault": 10.597,
+          "wheel": 4.9975,
+          "door": 3.197,
+          "texture": 0.8913,
+          "luma_change": 7.9909,
+          "roll": 20.933,
+          "impact": 6.571,
+          "slide": 4.197,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "candidate": {
+          "car": 4.0,
+          "vault": 10.9425,
+          "wheel": 5.266,
+          "door": 3.597,
+          "texture": 0.8982,
+          "luma_change": 7.4288,
+          "roll": 31.63,
+          "impact": 7.197,
+          "slide": 3.597,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "veto": [
+          "roll-drift",
+          "impact-drift"
+        ],
+        "impact_win": false
+      }
+    ],
+    "automatic_screen": false,
+    "accepted": false,
+    "reason": "Insufficient paired improvement or hard veto."
+  },
+  {
+    "parent": "reject",
+    "child": "fused",
+    "pairs": [
+      {
+        "seed": 9652271,
+        "development": true,
+        "base": {
+          "car": 4.9995,
+          "vault": 7.894,
+          "wheel": 3.397,
+          "door": 3.0,
+          "texture": 0.9,
+          "luma_change": 7.3216,
+          "roll": 12.5075,
+          "impact": 10.394,
+          "slide": 5.0985,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "candidate": {
+          "car": 5.2955,
+          "vault": 7.591,
+          "wheel": 3.6575,
+          "door": 3.197,
+          "texture": 1.0144,
+          "luma_change": 12.1543,
+          "roll": 10.0,
+          "impact": 9.0,
+          "slide": 5.2955,
+          "max_orange_air": 58,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "veto": [
+          "inspect-airborne-orange"
+        ],
+        "impact_win": true
+      },
+      {
+        "seed": 9652272,
+        "development": false,
+        "base": {
+          "car": 4.394,
+          "vault": 25.0985,
+          "wheel": 4.0,
+          "door": 3.597,
+          "texture": 0.9076,
+          "luma_change": 7.4145,
+          "roll": 32.823,
+          "impact": 6.591,
+          "slide": 3.477,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 8
+        },
+        "candidate": {
+          "car": 5.0,
+          "vault": 16.386,
+          "wheel": 3.9395,
+          "door": 3.397,
+          "texture": 1.0058,
+          "luma_change": 12.6113,
+          "roll": 35.8305,
+          "impact": 6.0,
+          "slide": 3.7985,
+          "max_orange_air": 40,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 16
+        },
+        "veto": [
+          "roll-drift",
+          "car-drift"
+        ],
+        "impact_win": true
+      },
+      {
+        "seed": 9652273,
+        "development": false,
+        "base": {
+          "car": 4.0,
+          "vault": 10.9425,
+          "wheel": 5.266,
+          "door": 3.597,
+          "texture": 0.8982,
+          "luma_change": 7.4288,
+          "roll": 31.63,
+          "impact": 7.197,
+          "slide": 3.597,
+          "max_orange_air": 0,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 14
+        },
+        "candidate": {
+          "car": 5.374,
+          "vault": 7.394,
+          "wheel": 4.394,
+          "door": 3.197,
+          "texture": 1.0131,
+          "luma_change": 12.0903,
+          "roll": 33.145,
+          "impact": 7.394,
+          "slide": 4.997,
+          "max_orange_air": 14,
+          "visible_door_frames": 30,
+          "first_outline_outlier": 11
+        },
+        "veto": [
+          "roll-drift",
+          "slide-drift",
+          "car-drift"
+        ],
+        "impact_win": false
+      }
+    ],
+    "automatic_screen": false,
+    "accepted": false,
+    "reason": "Insufficient paired improvement or hard veto."
+  }
+]

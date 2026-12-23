@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G22 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [三轮四格原速](research/2026-12-23-forge/outputs/paired-2.mp4)　冲量控制降低落顶偏移，翻滚与滑行出现退步，保留反例。四秒未过。
+**Forge G23 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [六项联合四格](research/2026-12-23-forge/outputs/review-0.mp4)　离地亮斑减少，翻滚偏移恶化。两次自动改写均未获准晋级，未扩片。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
