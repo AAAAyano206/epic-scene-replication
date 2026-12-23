@@ -59,3 +59,7 @@ PYTHONPATH="$PWD/.runtime/keel15/rigid/lib/python3.11/site-packages" \
 python3 research/2026-12-23-forge/substeps/programs/make-video.py
 python3 research/2026-12-23-forge/substeps/programs/check.py
 ```
+
+### 复算接触表
+
+[恢复力 90%](evidence/contacts-roof-090.csv)、[100%](evidence/contacts-roof-100.csv)、[110%](evidence/contacts-roof-110.csv) 各有 480 × 4 行顶柱接触记录，与对应的 forward-roof 状态表配合。运行 [feedback.py](programs/feedback.py) 时同时导出两张表。G20 和 G24 重渲染读取的就是这些文件。请用各次渲染凭据中的 contacts_sha256 检查是否取到了相同版本。

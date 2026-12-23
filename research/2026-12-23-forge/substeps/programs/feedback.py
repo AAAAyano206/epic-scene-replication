@@ -40,7 +40,7 @@ def write_state(path: Path, data: np.recarray) -> None:
         writer.writerows(zip(*(data[name] for name in data.dtype.names)))
 
 
-def replay(scale: float) -> tuple[np.recarray, dict]:
+def replay(scale: float) -> tuple[np.recarray, np.recarray, dict]:
     sys.path.insert(0, str(PROGRAMS))
     world = importlib.import_module("sheave")
     item = json.loads(CHOSEN.read_text())["active"]["inputs"]
@@ -75,10 +75,11 @@ def replay(scale: float) -> tuple[np.recarray, dict]:
             world.E = Path(temporary) / "evidence"
             summary = world.run(0, velocity, friction, 1.0, True, reinforce)
             data = np.genfromtxt(world.E / "states.csv", delimiter=",", names=True).view(np.recarray)
+            contacts = np.genfromtxt(world.E / "contacts.csv", delimiter=",", names=True).view(np.recarray)
         finally:
             world.mj.mj_step = original_step
             world.mj.mj_contactForce = original_force
-    return data, summary
+    return data, contacts, summary
 
 
 def compare(base: np.recarray, candidate: np.recarray) -> dict:
@@ -106,10 +107,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     states = {}; summaries = {}
     for scale in (.9, 1.0, 1.1):
-        data, summary = replay(scale)
+        data, contacts, summary = replay(scale)
         key = f"{scale:.1f}"
         states[key] = data; summaries[key] = summary
         write_state(OUT / f"forward-roof-{int(scale * 100):03d}.csv", data)
+        write_state(OUT / f"contacts-roof-{int(scale * 100):03d}.csv", contacts)
     baseline = states["1.0"]
     report = {
         "question": "Does a roof-only structural change feed back into the full police-car trajectory?",
