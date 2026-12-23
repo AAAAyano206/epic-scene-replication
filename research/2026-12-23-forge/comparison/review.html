@@ -15,7 +15,7 @@ button:hover,a:hover,select:hover{border-color:#8fd2c3}button:focus-visible,sele
 <option value="base">A　固定规则</option><option value="learned">B　学习控制</option>
 <option value="pulse">C　接触冲量</option><option value="joint">D　冲量与高斯材质</option>
 <option value="reject">E　约束非接触区</option><option value="fused">F　六项路线联合</option>
-<option value="world">世界模型 · 通道与真深度</option><option value="replay">物理重算 · 顶柱 100% / 90%</option>
+<option value="world">世界模型 · 通道与真深度</option><option value="nativeworld">世界模型 · 逐时刻深度对照</option><option value="replay">物理重算 · 顶柱 100% / 90%</option>
 <option value="native">神经材质 · 480 帧</option></select></label>
 <label>种子<select id="seed"><option value="0" selected>71　开发</option><option value="1">72　复验</option><option value="2">73　复验</option></select></label>
 <button id="speed" aria-pressed="false">四倍慢放</button><a id="file">单独打开</a><output id="readout">0.000 s</output>
@@ -30,16 +30,18 @@ const $=id=>document.getElementById(id),v=$('v'),view=$('view'),seed=$('seed'),s
 let mult=1;
 function setVideo(){
  const t=v.currentTime/mult||0,play=!v.paused,key=view.value,i=seed.value;
- mult=speed.getAttribute('aria-pressed')==='true'?4:1;
- const other={world:'outputs/world-grid',replay:'replay/outputs/compare-090-100',native:'neural2/outputs/A'};
+ const ratio=key==='nativeworld'?5:4;
+ speed.textContent=ratio===5?'五倍慢放':'四倍慢放';
+ mult=speed.getAttribute('aria-pressed')==='true'?ratio:1;
+ const other={nativeworld:'world4/outputs/native-100-vs-090',world:'outputs/world-grid',replay:'replay/outputs/compare-090-100',native:'neural2/outputs/A'};
  seed.disabled=key in other;
- const path='../'+(other[key]||'outputs/'+key+'-'+i)+(mult===4?'-slow':key==='native'?'-120':'')+'.mp4';
- $('note').textContent=({review:'左上 C　右上 D　左下 E　右下 F。比较 C 与 E 可看非接触区约束，比较 E 与 F 可看加入世界模型监督后的材质变化。',paired:'左上 A　右上 B　左下 C　右下 D。保持相同首尾帧、随机种子和拍摄机位。',world:'左上物理底片　右上错误编号　左下相机深度　右下深度增强。观察金库锁盘和车尾竖条。',native:'120 个物理时刻每秒，实拍背景每秒 24 帧。',replay:'两组只有顶柱恢复力不同，摄影机位置固定。'})[key]||view.selectedOptions[0].text;
+ const path='../'+(other[key]||'outputs/'+key+'-'+i)+(mult>1?'-slow':key==='native'?'-120':'')+'.mp4';
+ $('note').textContent=({review:'左上 C　右上 D　左下 E　右下 F。比较 C 与 E 可看非接触区约束，比较 E 与 F 可看加入世界模型监督后的材质变化。',paired:'左上 A　右上 B　左下 C　右下 D。保持相同首尾帧、随机种子和拍摄机位。',nativeworld:'左侧为完整顶柱恢复力，右侧为 90%。深度每四个物理时刻采样一次。注意接地前后，牌照和道路细节也在变。',world:'左上物理底片　右上错误编号　左下相机深度　右下深度增强。观察金库锁盘和车尾竖条。',native:'120 个物理时刻每秒，实拍背景每秒 24 帧。',replay:'两组只有顶柱恢复力不同，摄影机位置固定。'})[key]||view.selectedOptions[0].text;
  $('file').href=path;
  v.onloadedmetadata=()=>{v.currentTime=Math.min(t*mult,v.duration-.001);if(play)v.play().catch(()=>{})};v.src=path;
 }
 for(const [i,label] of [[13,'侧挤'],[31,'翻滚'],[38,'落顶前'],[41,'接地'],[49,'摩擦'],[58,'滑行'],[76,'滑行后段']]){
- const b=document.createElement('button');b.textContent=i+' · '+label;b.onclick=()=>{v.pause();v.currentTime=i/24*mult};$('cuts').appendChild(b)
+ const b=document.createElement('button');b.textContent=i+' · '+label;b.onclick=()=>{v.pause();v.currentTime=(i/24+.0002)*mult};$('cuts').appendChild(b)
 }
 v.ontimeupdate=()=>{$('readout').textContent=(v.currentTime/mult).toFixed(3)+' s'};
 speed.onclick=()=>{speed.setAttribute('aria-pressed',String(mult===1));setVideo()};

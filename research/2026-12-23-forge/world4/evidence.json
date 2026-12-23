@@ -1,0 +1,85 @@
+{
+  "question": "Can Cosmos preserve native 30 Hz sampling and a 10% roof-feedback perturbation?",
+  "control_w2_vs_native_100": {
+    "mean_abs_pixel": 0.848365,
+    "max_frame_mean_abs": 3.303359,
+    "max_frame": 38,
+    "changed_frames": 120,
+    "first_changed_frame": 0,
+    "max_changed_values": 519198
+  },
+  "control_native_100_vs_090": {
+    "mean_abs_pixel": 0.286029,
+    "max_frame_mean_abs": 1.090407,
+    "max_frame": 73,
+    "changed_frames": 87,
+    "first_changed_frame": 33,
+    "max_changed_values": 86448
+  },
+  "output_w2_vs_native_100": {
+    "mean_abs_pixel": 27.663489,
+    "max_frame_mean_abs": 35.065996,
+    "max_frame": 118,
+    "changed_frames": 120,
+    "first_changed_frame": 0,
+    "max_changed_values": 939092
+  },
+  "output_native_100_vs_090": {
+    "mean_abs_pixel": 12.692206,
+    "max_frame_mean_abs": 23.484425,
+    "max_frame": 119,
+    "changed_frames": 120,
+    "first_changed_frame": 0,
+    "max_changed_values": 927895
+  },
+  "files": {
+    "cosmos-100-slow.mp4": {
+      "bytes": 2294512,
+      "sha256": "f3f579204a877c3ac3859962be79156dfaefdad8c2fbbfd91f478a13ce617d30"
+    },
+    "cosmos-090.mp4": {
+      "bytes": 1761409,
+      "sha256": "5d720a632ad24d279fd3591557d7b900d7c5f00e0f384c859c309231fb7ff2d8"
+    },
+    "cosmos-090-slow.mp4": {
+      "bytes": 2330836,
+      "sha256": "bac97c952b43820bc68d8922e135e336b7783d8c458e49a442bbfae9e57e5467"
+    },
+    "w2-vs-native-100-slow.mp4": {
+      "bytes": 4400455,
+      "sha256": "65486cf3abd0588c096ecac717392b43c96fca0445a5d16149b5fb6b46356727"
+    },
+    "native-100-vs-090-slow.mp4": {
+      "bytes": 4685796,
+      "sha256": "9f9fda0026026fea0ba0916b73c780e58fce8012d37d68b6592b693735bcfd70"
+    },
+    "w2-vs-native-100.mp4": {
+      "bytes": 2924655,
+      "sha256": "91bf15dd8ba2c363533a0e495432fb09076410d8ce051df74a2066312a73fe88"
+    },
+    "w2-native100-090-slow.mp4": {
+      "bytes": 6412270,
+      "sha256": "3ba57bc2ddc064ba817a2c976447ab8c9528a53dddac04c670527ced6d4faac8"
+    },
+    "w2-native100-090.mp4": {
+      "bytes": 4481281,
+      "sha256": "d51d895c473bb7554269eac7063d1fa57f04cd68765413662cfe5c44d25792c0"
+    },
+    "difference-100-090-x8.mp4": {
+      "bytes": 12958955,
+      "sha256": "3696d49861a852642bc507f33007238bbf3e2c68e8897c36352d6058da621c88"
+    },
+    "native-100-vs-090.mp4": {
+      "bytes": 2900436,
+      "sha256": "31875e89efb497c6fe2a833f63c655bcbc924faeb559348e5124f0ee9235546a"
+    },
+    "cosmos-100.mp4": {
+      "bytes": 1803816,
+      "sha256": "d266bb13fd539a929627a1f874bb267d5662507c69a514349c80e9fe9e60acf2"
+    }
+  },
+  "limits": [
+    "Pixel differences do not establish physical correctness or perceptual preference.",
+    "The depth control is 8-bit H.264; physical differences smaller than one code value can disappear."
+  ]
+}

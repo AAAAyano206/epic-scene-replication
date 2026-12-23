@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G23 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [六项联合四格](research/2026-12-23-forge/outputs/review-0.mp4)　离地亮斑减少，翻滚偏移恶化。两次自动改写均未获准晋级，未扩片。
+**Forge G24 · 四秒实验**　[实验记录](research/2026-12-23-forge/README.md) · [六项联合对照](research/2026-12-23-forge/outputs/review-0.mp4)　18 条 H3 和 5 条 Cosmos 已出片。离地火星减少，翻滚和受力传递未过复验。[四倍慢放](research/2026-12-23-forge/outputs/review-0-slow.mp4)
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 
