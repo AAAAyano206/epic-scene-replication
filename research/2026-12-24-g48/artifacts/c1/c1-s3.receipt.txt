@@ -1,0 +1,8 @@
+Video job: 73862b3d-a8af-4062-a25d-47a4ec8abcfd
+Traceback (most recent call last):
+  File "<redacted-remote-path>", line 124, in <module>
+    main()
+  File "<redacted-remote-path>", line 111, in main
+    raise RuntimeError(json.dumps(job, ensure_ascii=False))
+RuntimeError: {"id": "73862b3d-a8af-4062-a25d-47a4ec8abcfd", "object": "video", "model": "MiniMaxAI/MiniMax-H3", "status": "failed", "progress": 99, "created_at": 1798045172, "size": "1344x768", "seconds": "4.458333", "quality": "exact", "url": null, "urls": null, "remixed_from_video_id": null, "completed_at": null, "expires_at": null, "error": {"message": "Video generation failed"}, "file_path": null, "file_paths": null, "num_outputs": null, "peak_memory_mb": null, "inference_time_s": null, "revised_prompt": null, "action": null, "lidar": null}
+

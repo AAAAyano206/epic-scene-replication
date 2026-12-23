@@ -10,7 +10,7 @@ from pathlib import Path
 
 PATTERNS = [
     r"/Users/", r"/home/", r"/mnt/", r"/data/", r"sfs_turbo", r"ayano",
-    r"AAAAyano", r"\.runtime/", r"127\.0\.0\.1", r"\b(?:53[0-9]{3}|54[0-9]{3})\b",
+    r"AAAAyano", r"\.runtime/", r"127\.0\.0\.1", r"(?<![\d.])\b(?:53[0-9]{3}|54[0-9]{3})\b(?![\d.])",
     r"\bssh\b", r"password\s*[:=]", r"token\s*[:=]", r"secret\s*[:=]", r"AKIA[0-9A-Z]{16}",
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
 ]

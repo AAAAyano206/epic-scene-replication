@@ -1,0 +1,154 @@
+{
+  "probe_count": 8,
+  "latent_cells": 32,
+  "shape": [
+    8,
+    32
+  ],
+  "definition": "active = diff_max > 1e-3 between single-frame white probe and gray baseline, independent encode",
+  "observations": [
+    {
+      "source_frame": 0,
+      "active_latent_cells": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "diff_max_by_cell": {
+        "0": 4.20126,
+        "1": 4.60872,
+        "2": 4.00096,
+        "3": 2.78286,
+        "4": 2.01227
+      },
+      "diff_mean_by_cell": {
+        "0": 1.09439,
+        "1": 0.994175,
+        "2": 0.694782,
+        "3": 0.499172,
+        "4": 0.370301
+      }
+    },
+    {
+      "source_frame": 24,
+      "active_latent_cells": [
+        7,
+        8,
+        9
+      ],
+      "diff_max_by_cell": {
+        "7": 3.66232,
+        "8": 1.77473,
+        "9": 1.27544
+      },
+      "diff_mean_by_cell": {
+        "7": 1.028073,
+        "8": 0.554213,
+        "9": 0.396723
+      }
+    },
+    {
+      "source_frame": 34,
+      "active_latent_cells": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "diff_max_by_cell": {
+        "10": 4.22994,
+        "11": 4.64553,
+        "12": 4.01979,
+        "13": 2.77088,
+        "14": 2.01011
+      },
+      "diff_mean_by_cell": {
+        "10": 1.09438,
+        "11": 0.994389,
+        "12": 0.694942,
+        "13": 0.499164,
+        "14": 0.370143
+      }
+    },
+    {
+      "source_frame": 40,
+      "active_latent_cells": [
+        12,
+        13,
+        14
+      ],
+      "diff_max_by_cell": {
+        "12": 3.38925,
+        "13": 2.04841,
+        "14": 1.49287
+      },
+      "diff_mean_by_cell": {
+        "12": 0.932677,
+        "13": 0.471585,
+        "14": 0.318299
+      }
+    },
+    {
+      "source_frame": 49,
+      "active_latent_cells": [
+        14
+      ],
+      "diff_max_by_cell": {
+        "14": 3.56594
+      },
+      "diff_mean_by_cell": {
+        "14": 1.010192
+      }
+    },
+    {
+      "source_frame": 96,
+      "active_latent_cells": [
+        28,
+        29
+      ],
+      "diff_max_by_cell": {
+        "28": 3.65773,
+        "29": 1.80458
+      },
+      "diff_mean_by_cell": {
+        "28": 1.032595,
+        "29": 0.53946
+      }
+    },
+    {
+      "source_frame": 103,
+      "active_latent_cells": [
+        31
+      ],
+      "diff_max_by_cell": {
+        "31": 3.10711
+      },
+      "diff_mean_by_cell": {
+        "31": 0.769345
+      }
+    },
+    {
+      "source_frame": 106,
+      "active_latent_cells": [
+        31
+      ],
+      "diff_max_by_cell": {
+        "31": 2.753
+      },
+      "diff_mean_by_cell": {
+        "31": 0.752095
+      }
+    }
+  ],
+  "summary": {
+    "nonuniform": true,
+    "trailing_frames_103_106_only_cell31": true,
+    "frame0_influences_cells0_to_4": true,
+    "note": "Sparse probes only; cannot interpolate an exact one-to-one map for unprobed cells. One source frame affects a contiguous window, so latent<->source is one-to-many, not uniform 1 cell = N frames."
+  },
+  "npz": "artifacts/pulse-7.npz",
+  "npz_sha256": "784b2b328a5398a87c5c5dddde2b61663f2cc154bb356cbdade1de164ab3c7f9"
+}
