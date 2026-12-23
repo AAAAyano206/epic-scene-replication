@@ -16,6 +16,22 @@
 | 12 月 22 日，生成约束 | [Cosmos](research/2026-12-22-cosmos/README.md) · [Light](research/2026-12-22-negative/README.md) · [G0–3](research/2026-12-22-rsi/README.md) · [G4–15](research/2026-12-22-foundry/README.md) | 深度更利于保持大动作。保留 G10 的相位改进。尚无跨场景持续自我改进证据。 |
 | 12 月 22–23 日，落顶与滑行 | [Stanchion](research/2026-12-22-stanchion/README.md) · [Coast](research/2026-12-23-coast/README.md) · [Fulcrum](research/2026-12-23-fulcrum/finish.md) · [Spindle](research/2026-12-23-spindle/free.md) | 分离旧伤与新伤，取消翻转辅助，保留无路缘反事实。局部补绘不能证明结构稳定。 |
 
+## Forge G47 · 身份/结构引导（2026-12-23 深夜）
+
+**问题**：冻结电影质感，只验四秒 96 帧中同一警车与同一金库从侧挤、翻滚到倒扣滑行的唯一实例与正确前后遮挡。**结果：g001–g005 全部否决，尚无通过轮次。**
+
+| 轮次 | 改变 | 实测/审片 | 决定 |
+|---|---|---|---|
+| [bare](research/2026-12-23-identity/bare/outputs/bare-3-sheet.jpg) | 零更新 H3 对照 | 单车单场景但双手轮、时序晚、亮斑；vs ref MAE 48.75/51.45/58.45 | 仅对照 |
+| g001 / g002 | IECG 原型对比 / 强度消融 | 增益 0.03–0.15 px；画面近 bare，双手轮 | 否决 / 仅消融 |
+| g003 | LRAG 逐格参考特征余弦锚点 | 增益 1.54/1.55/1.71 px；[F54 双手轮](research/2026-12-23-identity/g003/outputs/g003-3-f54.jpg)、[F84 亮斑](research/2026-12-23-identity/g003/outputs/g003-5-f81.jpg) | 否决；policy v4 |
+| g004 | LSRA 直接拉潜变量 | 增益 7.68/9.04/9.70 px 但[双车双金库/重影](research/2026-12-23-identity/g004/outputs/g004-5-sheet.jpg) | 否决；v5 退役 LSRA，像素增益不能压过审片 |
+| g005 | LSMA 潜空间 MSE 损失项 | 增益 1.50/1.64/1.68 px，与 g003 失败键相同、逐粒差 ≤0.081 px | 等价失败；v6 冻结潜空间参考距离锚点族，要求换控制时刻表 |
+| g006 | TW-LRAG：仅局部几何锚点读参考时间前移 12 帧 | 由 `bounded_loop.py` 启动 | 待回收；若等价失败则停止本族，转解码帧/显式遮挡条件 |
+
+- **可重复执行**：`research/2026-12-23-identity/controller/bounded_loop.py` 是非驻留有界入口（状态持久化、幂等 tick、2 轮/0.5 h 预算）；代理仍需编写候选与逐粒目检，入口不冒充全自动。`policy.json` v6、26 项反例测试通过。
+- **交付**：[每轮原速/4× 慢放三列 + 全轮次同种子三列](research/2026-12-23-identity/media/README.md)；详情见 [identity 总索引](research/2026-12-23-identity/README.md)、[g005](research/2026-12-23-identity/g005/README.md)、[g006](research/2026-12-23-identity/g006/README.md)。所有验收门保持原样；未做跨模板/留出验证，审片均为代理目检而非人工验收。
+
 ## Rebar 三轮
 
 | 公开提交 | 关键变化 | 结论 |

@@ -199,6 +199,32 @@ class T(unittest.TestCase):
         self.assertFalse(L.revise_policy(pol3, st3["rounds"]["g003"]))
         self.assertFalse(any(r.get("id") == "visual-fidelity-v5" for r in pol3["rules"]))
 
+    def test_equivalent_failure_revises_strategy_not_another_rule(self):
+        obs = load_obs("g005"); rec = L.adjudicate(obs, self.policy)
+        self.assertEqual(rec["verdict"], "REJECTED")
+        pol = json.loads(json.dumps(self.policy)); pol["version"] = 5
+        pol["rules"] = [r for r in pol["rules"] if r.get("added_version", 0) < 6]
+        pol["revision_log"] = [r for r in pol["revision_log"] if r.get("version", 0) < 6]
+        self.assertEqual(L._equivalent_mechanism_revision(pol, rec)["round"], "g003")
+        self.assertTrue(L.revise_policy(pol, rec)); self.assertEqual(pol["version"], 6)
+        trig = pol["revision_log"][-1]["trigger"]
+        self.assertIn("equivalent_failure_vs_g003", trig)
+        self.assertFalse(any(r.get("id") == "late-glow-v6" for r in pol["rules"]))
+        self.assertTrue(any(r.get("id") == "research-strategy-v6" for r in pol["rules"]))
+        st = {"rounds": {"g005": rec}, "last_round": "g005"}
+        na = L.next_action(st, pol); self.assertTrue(na["actions"][0].get("directive"))
+        self.assertIn("FREEZE", na["actions"][0]["proposal"]); self.assertIn("W=12", na["actions"][0]["proposal"])
+        self.assertFalse(L.revise_policy(pol, rec))  # idempotent
+        # counterexample 1: g004 high-gain ghosting is a different signal, not an equivalent failure
+        pol4 = json.loads(json.dumps(self.policy)); pol4["version"] = 4
+        pol4["rules"] = [r for r in pol4["rules"] if r.get("added_version", 0) < 5]
+        pol4["revision_log"] = [r for r in pol4["revision_log"] if r.get("version", 0) < 5]
+        rec4 = L.adjudicate(load_obs("g004"), pol4)
+        self.assertIsNone(L._equivalent_mechanism_revision(pol4, rec4))
+        # counterexample 2: same-ish gain but one failed gate differs -> not equivalent
+        rec5 = json.loads(json.dumps(rec)); rec5["failed_gates"] = [g for g in rec5["failed_gates"] if g != "timing_within_tolerance"]
+        self.assertIsNone(L._equivalent_mechanism_revision(pol, rec5))
+
     def test_next_uses_actual_failure_keys(self):
         st = {"rounds": {"gx": {"verdict": "REJECTED", "failed_gates": ["vault_handwheel_unique"]}}, "last_round": "gx"}
         rules = [x["rule"] for x in L.proposals(st, self.policy)]

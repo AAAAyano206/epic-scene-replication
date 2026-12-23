@@ -21,6 +21,8 @@ IDENT = HERE.parent
 ROOT = IDENT.parents[1]
 SEEDS = {3: 9653171, 4: 9653172, 5: 9653173}
 PROXY_GAIN_RETIRE_PX = 5.0  # policy-only research threshold: retire a mechanism that buys large MAE proximity but fails visual review; never an acceptance gate
+EQUIVALENCE_MAX_GAIN_DIFF_PX = 0.25  # same failed gates + per-seed gains within this = equivalent failure, not a new research signal
+STRATEGY_TRIGGER = "research-strategy"
 GATES = ["frames_96", "identity_unique_car_vault", "vault_handwheel_unique",
          "flip_direction_and_roof_chassis_visibility_correct", "timing_within_tolerance",
          "no_unsourced_glow", "beats_zero_update_ablation"]
@@ -183,6 +185,34 @@ def adjudicate(obs, policy, base=None):
             "unverified": unverified, "policy_version_at_adjudication": policy["version"],
             "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score"}
 
+def _equivalent_mechanism_revision(policy, record):
+    """Find an earlier mechanism round with identical failed gates and near-identical gains."""
+    if record.get("kind") != "mechanism":
+        return None
+    failed = set(record.get("failed_gates", []))
+    try:
+        gains = [float(record["per_seed"][s]["measurements"]["gain_vs_bare_px"]) for s in ("3", "4", "5")]
+    except (KeyError, TypeError, ValueError):
+        return None
+    for rev in policy.get("revision_log", []):
+        if rev.get("version", 0) <= 1 or rev.get("round") == record.get("round"):
+            continue
+        ev = rev.get("evidence") or {}
+        pf, pg = ev.get("failed_gates"), ev.get("gains_vs_bare_px")
+        if not isinstance(pf, list) or not isinstance(pg, list) or len(pg) != 3:
+            continue
+        if set(pf) != failed:
+            continue
+        try:
+            diffs = [abs(a - float(b)) for a, b in zip(gains, pg)]
+        except (TypeError, ValueError):
+            continue
+        if max(diffs) <= EQUIVALENCE_MAX_GAIN_DIFF_PX:
+            return {"round": rev.get("round"), "trigger": rev.get("trigger"),
+                    "max_gain_delta_px": round(max(diffs), 3), "version": rev.get("version")}
+    return None
+
+
 def revise_policy(policy, record):
     """Evidence-driven policy revision. Called after a measured round; appends once per round."""
     failed = record["failed_gates"]
@@ -208,13 +238,28 @@ def revise_policy(policy, record):
             change = "Add late-glow rule: impose dark-region anchoring on inverted frames and keep orange blob detector as a required review trigger."
             policy["_pending_glow"] = {"id": f"late-glow-v{policy['version'] + 1}", "added_version": policy["version"] + 1, "trigger": "no_unsourced_glow", "priority": 15,
                 "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."}
+    equiv = _equivalent_mechanism_revision(policy, record)
+    if equiv is not None:
+        # Same failed gates and the same measured gain as an earlier mechanism round:
+        # do not mint another identical rule; escalate to a research-strategy revision.
+        prior = equiv["round"]; delta = equiv["max_gain_delta_px"]
+        trigger = f"{record['round']}:equivalent_failure_vs_{prior}(max_gain_delta_px={delta})"
+        change = (f"{record['round']} repeated the same failed gates as {prior} with per-seed gain over bare within {delta} px; "
+                  "stop tuning/incrementally extending the reference-latent distance-anchor family and change the control schedule instead. "
+                  "A repeated warning appended as another identical rule is not research progress.")
+        policy.pop("_pending_glow", None)
+        proxy_retire = False
+    else:
+        equiv = None
     if trigger is None: return False
     for r in policy.get("revision_log", []):
         if r.get("trigger", "").startswith(record["round"] + ":"): return False
     v = policy["version"] + 1
     policy["version"] = v
     policy["revision_log"].append({"version": v, "trigger": trigger, "change": change, "round": record["round"],
-                                   "evidence": {"gains_vs_bare_px": gains, "failed_gates": failed}})
+                                   "evidence": {"gains_vs_bare_px": gains, "failed_gates": failed,
+                                                "equivalent_to": (equiv or {}).get("round"),
+                                                "max_gain_delta_px": (equiv or {}).get("max_gain_delta_px")}})
     # concrete rule added/modified for next generation
     if "beats_zero_update_ablation" in failed:
         policy["rules"] = [r for r in policy["rules"] if r.get("id") != "counterfactual-control-v2"]
@@ -235,6 +280,20 @@ def revise_policy(policy, record):
         rules.append({"id": f"visual-fidelity-v{v}", "added_version": v, "trigger": geom_fail[0], "priority": 30,
                       "proposal": ("evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review.")})
         policy["rules"] = rules
+    if equiv is not None:
+        directive = (
+            f"evidence-revised v{v} research-strategy rule: {record['round']} (latent-MSE loss on g005) and {equiv['round']} "
+            f"(LRAG gradient) failed the SAME gates {sorted(failed)} with gains over bare within {equiv['max_gain_delta_px']} px/seed; "
+            "two mechanism rounds after g001 opened no gate. FREEZE the reference-latent distance-anchor family: do not tune eta/weight, "
+            "do not repeat direct latent pull (LSRA), and do not log another identical glow rule as progress. "
+            "Next hypothesis must change the CONTROL SCHEDULE, not the weight, and name one primary failed gate: keep same-time semantic "
+            "prototypes for appearance, but temporally shift ONLY the local owner-cell geometry anchor ahead (W=12 frames, ~0.5 s) so the "
+            "collision/roll is pulled earlier; predict timing_within_tolerance improves while identity/handwheel uniqueness do not regress. "
+            "Run the same-seed three-card test as a mechanism (code gate) and state falsification up front. Pixel gain never overrides any "
+            "review veto; an equivalent failure ends this family rather than buying another round.")
+        policy["rules"] = [r for r in policy["rules"] if r.get("trigger") != STRATEGY_TRIGGER]
+        policy["rules"].append({"id": f"research-strategy-v{v}", "added_version": v, "trigger": STRATEGY_TRIGGER,
+                                "priority": 40, "proposal": directive})
     return True
 
 def proposals(state, policy):
@@ -242,6 +301,11 @@ def proposals(state, policy):
     if not last or last not in state["rounds"]: return []
     failed = state["rounds"][last].get("failed_gates", [])
     out = []
+    strategy = [r for r in policy["rules"] if r.get("trigger") == STRATEGY_TRIGGER and r.get("added_version", 1) <= policy["version"]]
+    strategy.sort(key=lambda r: -r.get("added_version", 0))
+    if strategy:
+        r = strategy[0]
+        out.append({"rule": r.get("id", STRATEGY_TRIGGER), "priority": r["priority"], "proposal": r["proposal"], "directive": True})
     rules = [r for r in policy["rules"] if failed_gates_match(r, failed) and r.get("added_version", 1) <= policy["version"]]
     rules.sort(key=lambda r: (-r["priority"], r.get("id", r["trigger"])))
     seen_triggers = set()

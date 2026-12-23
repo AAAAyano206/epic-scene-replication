@@ -73,3 +73,20 @@ python3 -m unittest discover -s research/2026-12-23-identity/controller/tests -v
 
 - `controller/sanitize.py`：从 `*/outputs/*.receipt.txt` 提取 job id/model/reported_status/progress/size/seconds，重写成 4 行短摘要，删除内部 `/mnt/...` 路径、URL 与主机信息；幂等，可重复运行；末尾扫描所有回执、probe JSON、review JSON 和 obs JSON，若残留 `/Users/`、`/mnt/`、`sfs_turbo` 则非零退出。
 - `.runtime/g47/fetch.sh` 在每轮下载完自动调用 `controller/sanitize.py`，所以 g004 之后的 g005 及以后每轮都自动脱敏；controller 测试也检查所有已发布回执/探针/评审/obs 不含这些内部前缀。探针 `reference.path` 为相对 `.runtime/g47/stage/clips/identity.mp4`；probe 文件本身哈希变化会由 obs 重新绑定后再 record。
+
+## policy v6：等价失败升级为研究策略指令（g005 之后）
+
+- g005（LSMA 潜空间 MSE 损失项）三粒 gain over bare 1.497/1.635/1.683 px、橙光 15/468/203 px、四门失败 `vault_handwheel_unique / flip_direction_and_roof_chassis_visibility_correct / timing_within_tolerance / no_unsourced_glow`。旧的 `no_unsourced_glow` 触发只会再追加一条同义 glow 规则；新增 `_equivalent_mechanism_revision` 检测：同为 mechanism、失败键集合相同、逐粒 gain 与之前某轮差 ≤ `EQUIVALENCE_MAX_GAIN_DIFF_PX=0.25` → 判为等价失败。
+- g005 与 g003 逐粒增益差 0.042/0.081/0.025 px（max 0.081）→ 触发 `g005:equivalent_failure_vs_g003`；**不再新增 late-glow-v6**，而是追加 priority 40 的 `research-strategy-v6`，`next.actions[0]` 带 `directive:true`：冻结参考潜空间距离锚点家族（LRAG 梯度 / latent-MSE / 直接 LSRA 都不得再调参）；下一假设必须换控制时刻表：语义原型保持同刻，仅把 owner-cell 局部几何锚点读参考的时间前移 W=12 帧（约 0.5 s），并事前写出可证伪预测（时序改善且 uniqueness 不退化）。
+- 策略重放：`python3 replay_policy.py` 从初始 6 条规则 + 已记录 g001–g005 证据确定性地重算到 v6；旧 policy 归档在 `policy-pre-replay.json`，不改变任何裁决/验收门槛。测试新增 `test_equivalent_failure_revises_strategy_not_another_rule`（含 g004 高增益重影为反例、失败键略变不判等价），现 **26 tests OK**。
+
+## 非驻留有界循环入口（`bounded_loop.py`）
+
+- 用法（同一会话由代理按 tick 调用；不需要常驻进程）：
+  `python3 bounded_loop.py init --loop-id g47-bounded-v1 --start-round g006 --parent g005 --max-rounds 2 --max-hours 0.5`
+  `python3 bounded_loop.py tick`（每次只推进一步后退出；`status` 只读查看）。
+- 状态：`controller/loop_state.json`（tmp+`os.replace` 原子写），锁 `loop_state.lock`（flock 非阻塞，并发 tick 返回 `busy`）；预算同时有轮数（每次真实启动扣 1）与壁钟 deadline；到界不再启动，`status=budget_exhausted`。
+- 状态机：`new/awaiting_agent_candidate → gate_candidate（gate.py PASS_MECHANISM_DIFF + sha 核对）→ 上传并核远端 sha → 三卡幂等启动（已有 logs/<name>.receipt 的名字绝不重发）→ launched → tick 轮询 guides/.sampled → 全 sampled 后 fetch.sh（含脱敏）+ probe.py → awaiting_agent_review → 代理写 reviews/agent-<round>.json → build_obs + loop.py record（绑定三片 sha/种子/评审/代码门禁）→ 策略修订 → 生成下一轮作者任务书或预算停止`。
+- 幂等重启：重启后的 tick 读状态；上传/启动/回收/记录都以远端 receipt、本地文件或 state marker 判定；`recorded_obs_sha` 相同不重复 record；等待中的轮次只轮询不重发。若客户端非零退出但 `.sampled` 存在则视为已回收，不重提；receipt_only 长时间无进展就停在 waiting 等代理诊断，不自动烧新任务。`poll_remote` 解析 queued/receipt_only/sampled 三态（有单测）。
+- 真实使用：g006（TW-LRAG）由本入口 `init+tick` 于 23:05:45 启动三卡，预算 2 轮/0.5 h；随后 tick 仅轮询。测试：`tests/test_bounded_loop.py`（init 幂等与无 tmp 残留、轮数耗尽不触发外部调用、壁钟到期、poll 三态解析、三粒未全 sampled 不重提/不提前 fetch）。
+- **入口不做的（必须代理/协调端）**：发明并写下新机制 `constraint.py`、逐粒目检写审片 JSON、独立复核/人工验收、判断跨模板价值。`NEEDS_AGENT`/`still_needs_agent` 每次 tick 明确返回这些环节；它是可重复的半自动研究流程，不是全程序无人值守自动发现系统。

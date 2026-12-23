@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "min_gain_px": 1.0,
   "orange_flag_px": 120,
   "revision_log": [
@@ -25,7 +25,9 @@
           "timing_within_tolerance",
           "no_unsourced_glow",
           "beats_zero_update_ablation"
-        ]
+        ],
+        "equivalent_to": null,
+        "max_gain_delta_px": null
       }
     },
     {
@@ -45,7 +47,9 @@
           "timing_within_tolerance",
           "no_unsourced_glow",
           "beats_zero_update_ablation"
-        ]
+        ],
+        "equivalent_to": null,
+        "max_gain_delta_px": null
       }
     },
     {
@@ -64,7 +68,9 @@
           "flip_direction_and_roof_chassis_visibility_correct",
           "timing_within_tolerance",
           "no_unsourced_glow"
-        ]
+        ],
+        "equivalent_to": null,
+        "max_gain_delta_px": null
       }
     },
     {
@@ -83,7 +89,30 @@
           "vault_handwheel_unique",
           "flip_direction_and_roof_chassis_visibility_correct",
           "timing_within_tolerance"
-        ]
+        ],
+        "equivalent_to": null,
+        "max_gain_delta_px": null
+      }
+    },
+    {
+      "version": 6,
+      "trigger": "g005:equivalent_failure_vs_g003(max_gain_delta_px=0.081)",
+      "change": "g005 repeated the same failed gates as g003 with per-seed gain over bare within 0.081 px; stop tuning/incrementally extending the reference-latent distance-anchor family and change the control schedule instead. A repeated warning appended as another identical rule is not research progress.",
+      "round": "g005",
+      "evidence": {
+        "gains_vs_bare_px": [
+          1.497,
+          1.635,
+          1.683
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow"
+        ],
+        "equivalent_to": "g003",
+        "max_gain_delta_px": 0.081
       }
     }
   ],
@@ -133,18 +162,18 @@
       "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
     },
     {
-      "id": "late-glow-v5",
-      "added_version": 5,
-      "trigger": "no_unsourced_glow",
-      "priority": 15,
-      "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
-    },
-    {
       "id": "visual-fidelity-v5",
       "added_version": 5,
       "trigger": "identity_unique_car_vault",
       "priority": 30,
       "proposal": "evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review."
+    },
+    {
+      "id": "research-strategy-v6",
+      "added_version": 6,
+      "trigger": "research-strategy",
+      "priority": 40,
+      "proposal": "evidence-revised v6 research-strategy rule: g005 (latent-MSE loss on g005) and g003 (LRAG gradient) failed the SAME gates ['flip_direction_and_roof_chassis_visibility_correct', 'no_unsourced_glow', 'timing_within_tolerance', 'vault_handwheel_unique'] with gains over bare within 0.081 px/seed; two mechanism rounds after g001 opened no gate. FREEZE the reference-latent distance-anchor family: do not tune eta/weight, do not repeat direct latent pull (LSRA), and do not log another identical glow rule as progress. Next hypothesis must change the CONTROL SCHEDULE, not the weight, and name one primary failed gate: keep same-time semantic prototypes for appearance, but temporally shift ONLY the local owner-cell geometry anchor ahead (W=12 frames, ~0.5 s) so the collision/roll is pulled earlier; predict timing_within_tolerance improves while identity/handwheel uniqueness do not regress. Run the same-seed three-card test as a mechanism (code gate) and state falsification up front. Pixel gain never overrides any review veto; an equivalent failure ends this family rather than buying another round."
     }
   ]
 }

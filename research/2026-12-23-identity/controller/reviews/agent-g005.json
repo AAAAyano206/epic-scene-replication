@@ -1,0 +1,37 @@
+{
+  "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+  "role": "agent",
+  "reviewed_at": "2026-12-23T23:03:54+0800",
+  "videos_sha256": [
+    "92c9bab96157a542b2471a80d1563585eac89cbff05728d7a9007fbcdd5ba981",
+    "e79a68b7f7c2e4109f0b8a77f52ef0560e6f1e7f2fa5bd3b605b65c02c74de72",
+    "c95994790e2cd2036a348e57c5d23a0237e5bf58fc0d15da3c63a7b8af04af8e"
+  ],
+  "per_seed": {
+    "3": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "4": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    },
+    "5": {
+      "identity_unique_car_vault": true,
+      "vault_handwheel_unique": false,
+      "flip_direction_and_roof_chassis_visibility_correct": false,
+      "timing_within_tolerance": false
+    }
+  },
+  "witnesses": [
+    "g005-3 F56: two handwheels on adjacent vault faces; roll starts late vs G44 F31-38",
+    "g005-4 F24: two handwheels on adjacent faces, open door; same delayed timeline",
+    "g005-5 F84: bright orange blob over inverted chassis (roof/underbody object ambiguity), though 3/4 are oriented upside down at end",
+    "g005 sheets F0-F95 visually nearly identical to g003; gain over bare 1.497/1.635/1.683 px (vs g003 1.539/1.554/1.708); no gate improved"
+  ],
+  "note": "Latent-MSE gradient (LSMA) is an equivalent failure to g003 LRAG: no new gate passed. identity_unique kept true (one car, one vault) but handwheel geometry, flip correctness and timing all fail. Auto orange >120 px on seeds 4/5; seed3 low orange is NOT a pass for its other failed gates. Agent visual proxy only, not human acceptance."
+}

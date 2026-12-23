@@ -1,8 +1,30 @@
 # G47 对比与慢放材料
 
-- `compare-bare-vs-g003-slow4x.mp4`：MiniMax H3 零引导（左列 `bare-3/4/5`）与 g003 LRAG（右列 `g003-3/4/5`）同种子、同帧位对比。三行从上到下为种子 9653171 / 9653172 / 9653173；每格 672×312，源 24 fps 的每一帧以 `setpts=4*PTS` 放慢为 4 帧（24 fps 容器，384 帧位/实出 383 帧，≈16 s，无音轨）。看得清：g003 相对 bare 几乎同姿态同缺陷，仅橙光像素探针均值有 1.5 px 级向参考的改善，不是可见蜕变。
-- `compare-bare-vs-g003-seed5-frames.jpg`：种子 9653173 的同帧并排静帧。左列 bare-5，右列 g003-5；自上而下帧号 0, 24, 32, 48, 54, 60, 72, 81, 84, 95。第 81/84 行可见倒扣底盘上方的橙白亮斑（g003 的 F81 为协调端独立复核证据）。
-- 逐轮媒体：`../g001/outputs/*.mp4`（IECG 首版）、`../g002/outputs/*.mp4`（强度消融）、`../bare/outputs/*.mp4`（零更新 H3）、`../g003/outputs/*.mp4`（LRAG）、`../g001/outputs/g001-*-96.mp4` 等 96 帧 1344×624 审片裁切；每轮 `first44.jpg`/`*-sheet.jpg` 为并排与阶段表。全部 mp4 走 Git LFS。
-- 复现：`ffmpeg -i ../bare/outputs/bare-3-96.mp4 -i ../g003/outputs/g003-3-96.mp4 -filter_complex ...`（见本目录生成记录于各轮 README；慢放仅 `setpts=4*PTS`，未改帧序、未插帧、未补帧）。
+## 每个轮次：原速 + 同刻 4× 慢放（三粒同种子三列）
 
-**远端核查**：每轮提交后用 `git ls-remote origin refs/heads/main` 对比本机 `git rev-parse HEAD`；`git lfs ls-files -l <commit>` 核对 mp4 的 LFS oid/size；公开地址（见根 / 研究中 README 的 GitHub 链接）实际 HTTP 读取媒体字节校验 sha256。核查记录写入本轮 README 并随下一提交公开；本机不保留凭据。
+由 `../controller/media_build.py` 用 ffmpeg 生成，输入固定为三粒种子（文件后缀 3/4/5 对应种子 9653171/9653172/9653173），每格 448×208，三列左→右：seed 9653171 / 9653172 / 9653173。**原速** 24 fps 96 帧 4.000 s；**同刻慢放** 仅 `setpts=4*(PTS-STARTPTS)` 后 `-r 24`（每源帧占 4 帧，无插帧/无改序/无音轨，15.958 s=383 帧位）。两者帧位一一对应。
+
+| 轮次 | 原速三列 MP4 | 4× 同刻慢放 | 说明 |
+|---|---|---|---|
+| bare | [rounds/bare-seed3cols-orig.mp4](rounds/bare-seed3cols-orig.mp4) | [rounds/bare-seed3cols-slow4x.mp4](rounds/bare-seed3cols-slow4x.mp4) | 零更新 H3 对照 |
+| g001 | [rounds/g001-seed3cols-orig.mp4](rounds/g001-seed3cols-orig.mp4) | [rounds/g001-seed3cols-slow4x.mp4](rounds/g001-seed3cols-slow4x.mp4) | IECG 原型对比 |
+| g002 | [rounds/g002-seed3cols-orig.mp4](rounds/g002-seed3cols-orig.mp4) | [rounds/g002-seed3cols-slow4x.mp4](rounds/g002-seed3cols-slow4x.mp4) | 强度消融 |
+| g003 | [rounds/g003-seed3cols-orig.mp4](rounds/g003-seed3cols-orig.mp4) | [rounds/g003-seed3cols-slow4x.mp4](rounds/g003-seed3cols-slow4x.mp4) | LRAG 局部锚点 |
+| g004 | [rounds/g004-seed3cols-orig.mp4](rounds/g004-seed3cols-orig.mp4) | [rounds/g004-seed3cols-slow4x.mp4](rounds/g004-seed3cols-slow4x.mp4) | LSRA 高增益但重影/双车双金库 |
+| g005 | [rounds/g005-seed3cols-orig.mp4](rounds/g005-seed3cols-orig.mp4) | [rounds/g005-seed3cols-slow4x.mp4](rounds/g005-seed3cols-slow4x.mp4) | LSMA 与 g003 等价失败 |
+| g006 | [rounds/g006-seed3cols-orig.mp4](rounds/g006-seed3cols-orig.mp4) | [rounds/g006-seed3cols-slow4x.mp4](rounds/g006-seed3cols-slow4x.mp4) | TW-LRAG，经有界循环入口启动 |
+
+每轮原始 1344×768 107 帧原片在 `../<round>/outputs/<round>-<suffix>.mp4`（1356-like 审片用 1344×624 96 帧裁切 `<round>-<suffix>-96.mp4` 在 same outputs），逐轮 contact sheet 同目录。三列视频从 96 帧裁切生成（4 s 审片窗）；G44 基线原片另有 [g44-surface-sheet.jpg](../g001/evidence/g44-surface-sheet.jpg) 与 [g44-surface-f00-12.jpg](../g001/evidence/g44-surface-f00-12.jpg)。
+
+## 全轮次同种子多列
+
+- [all-rounds-seed3cols-orig.mp4](all-rounds-seed3cols-orig.mp4) 与 [all-rounds-seed3cols-slow4x.mp4](all-rounds-seed3cols-slow4x.mp4)：**行=轮次（上到下 bare,g001,g002,g003,g004,g005,g006），列=同三粒种子（左→右 9653171/9653172/9653173）**。全轮同刻直接上下对比，原速 4 s、4× 慢放 ~15.96 s。
+- 同刻静帧：[F0](all-rounds-seed3cols-f00.jpg) · [F48](all-rounds-seed3cols-f48.jpg) · [F84](all-rounds-seed3cols-f84.jpg)（JPG 为 7 行×3 列，行序同上）。
+- 复现：`python3 ../controller/media_build.py --rounds bare g001 g002 g003 g004 g005 g006`；单轮 g005 阴性结论（F24/F56 双手轮、F84 亮斑）见 [../g005/README.md](../g005/README.md)。
+
+## 旧版对照（保留）
+
+- `compare-bare-vs-g003-slow4x.mp4`：bare vs g003 两轮上下六行（同种子）慢放，作为 v4 时期的历史对照。
+- `compare-bare-vs-g003-seed5-frames.jpg`：种子 9653173 的同帧静帧（左 bare-5，右 g003-5；帧 0,24,32,48,54,60,72,81,84,95）。
+
+所有 mp4 走 Git LFS；`git add` 需 `-f`（仓库 `.gitignore` 默认忽略 `*.mp4`）。远端核查：`git ls-remote`、`git lfs ls-files -l <commit>`，公开 `media.githubusercontent.com/media/...` 实际读取并比对 sha256（.mp4 需要加 `?download=1` 若 LFS/CDN 缓存未更新）。

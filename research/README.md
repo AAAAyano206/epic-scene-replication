@@ -2,6 +2,10 @@
 
 **Forge G46 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [自动返工与摄影对照](2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
+**接手复核 · 12-23**　[“局部实拍”和 RSI 为什么停](2026-12-23-takeover/README.md)　摄影外观只在 open 分支头一两帧成立、第 4–8 帧破；RSI 是两代有界选参、不是常驻循环。方向：停续采样器参数搜索，先量摄影持有窗口，再换显式身份/遮挡条件。
+
+**G47 · 身份/结构引导（12-23）**　[H3 同题逐轮实测与对比](2026-12-23-identity/README.md)　g001–g005 均否决：g004 高像素增益实为双车双金库重影，g005 等价失败；policy v6 冻结参考潜空间距离锚点族，g006 TW-LRAG 经非驻留有界入口 `controller/bounded_loop.py` 实测。[全轮次同种子三列原速](2026-12-23-identity/media/all-rounds-seed3cols-orig.mp4) · [4× 慢放](2026-12-23-identity/media/all-rounds-seed3cols-slow4x.mp4)
+
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
 **当前重点**　[Rebar 部件版](2026-12-23-rebar/physical.md) · [核验与复现](2026-12-23-rebar/reproduce.md) · [四秒主镜](2026-12-23-rebar/outputs/support.mp4) · [实际受力曲线](2026-12-23-rebar/outputs/loads-slow.mp4) · [下一轮](../docs/08-后续研究方向.md)
@@ -27,6 +31,7 @@
 
 ## 生成模型与自我改进
 
+| 12-23 | identity / G47 | [同一警车同一金库：IECG→LRAG→LSRA→LSMA→TW-LRAG 逐轮否决与证据](2026-12-23-identity/README.md) |
 比较外观、结构和运动能否同时保留。两个 Foundry 分别是长片与算法研究。
 
 | 日期 | 代号 | 实验记录 |

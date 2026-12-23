@@ -1,0 +1,176 @@
+{
+  "version": 6,
+  "min_gain_px": 1.0,
+  "orange_flag_px": 120,
+  "revision_log": [
+    {
+      "version": 1,
+      "trigger": "initial",
+      "change": "Rules are keyed by the actual failed gate names. Missing/unknown evidence is False. Automatic gates: frames_96, no_unsourced_glow when orange blob below flag threshold, beats_zero_update_ablation from measured gain over bare H3. Review gates need registered per-seed booleans."
+    },
+    {
+      "version": 2,
+      "trigger": "g001:beats_zero_update_ablation(max_gain_px=0.150<min_gain_px=1.0)",
+      "change": "Add counterfactual-control rule at top priority: when every seed's gain over zero-update H3 is below min_gain_px, no visual credit is allowed. The next proposal must name a structural control change (e.g. stronger local latent anchoring) AND report per-seed vs_bare_mae/gain; a same-mechanism strength tweak is registered as ablation only, never as an accepted new iteration.",
+      "round": "g001",
+      "evidence": {
+        "gains_vs_bare_px": [
+          0.033,
+          0.038,
+          0.15
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow",
+          "beats_zero_update_ablation"
+        ]
+      }
+    },
+    {
+      "version": 3,
+      "trigger": "g002:beats_zero_update_ablation(max_gain_px=0.115<min_gain_px=1.0)",
+      "change": "Add counterfactual-control rule at top priority: when every seed's gain over zero-update H3 is below min_gain_px, no visual credit is allowed. The next proposal must name a structural control change (e.g. stronger local latent anchoring) AND report per-seed vs_bare_mae/gain; a same-mechanism strength tweak is registered as ablation only, never as an accepted new iteration.",
+      "round": "g002",
+      "evidence": {
+        "gains_vs_bare_px": [
+          0.033,
+          0.008,
+          0.115
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow",
+          "beats_zero_update_ablation"
+        ]
+      }
+    },
+    {
+      "version": 4,
+      "trigger": "g003:no_unsourced_glow",
+      "change": "Add late-glow rule: impose dark-region anchoring on inverted frames and keep orange blob detector as a required review trigger.",
+      "round": "g003",
+      "evidence": {
+        "gains_vs_bare_px": [
+          1.539,
+          1.554,
+          1.708
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow"
+        ]
+      }
+    },
+    {
+      "version": 5,
+      "trigger": "g004:proxy_gain_without_fidelity(min_gain_px=7.676>=retire_px=5.0)",
+      "change": "Reference-latent pull (LSRA) bought 7-10 px MAE proximity but introduced double-exposure/ghosted vehicles and duplicated vault faces; retire that mechanism. Next hypothesis must keep g003 LRAG as parent, target occlusion/unique geometry, and pass decoded-frame review; a pixel-MAE gain can never override a review veto.",
+      "round": "g004",
+      "evidence": {
+        "gains_vs_bare_px": [
+          7.676,
+          9.043,
+          9.695
+        ],
+        "failed_gates": [
+          "identity_unique_car_vault",
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance"
+        ]
+      }
+    },
+    {
+      "version": 6,
+      "trigger": "g005:no_unsourced_glow",
+      "change": "Add late-glow rule: impose dark-region anchoring on inverted frames and keep orange blob detector as a required review trigger.",
+      "round": "g005",
+      "evidence": {
+        "gains_vs_bare_px": [
+          1.497,
+          1.635,
+          1.683
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "trigger": "beats_zero_update_ablation",
+      "priority": 10,
+      "proposal": "counterfactual control: guidance did not beat zero-update H3 by the registered margin; do not credit visual gains to the mechanism. Next must change the control point / anchor influence and report per-seed distance-to-bare and reference gain."
+    },
+    {
+      "trigger": "vault_handwheel_unique",
+      "priority": 8,
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
+    },
+    {
+      "trigger": "flip_direction_and_roof_chassis_visibility_correct",
+      "priority": 7,
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
+    },
+    {
+      "trigger": "timing_within_tolerance",
+      "priority": 7,
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
+    },
+    {
+      "trigger": "no_unsourced_glow",
+      "priority": 6,
+      "proposal": "late appearance drift: keep inverted underside dark unless a reviewed friction source exists; the orange blob detector triggers review, never automatic exoneration."
+    },
+    {
+      "trigger": "identity_unique_car_vault",
+      "priority": 5,
+      "proposal": "v5 retire-LSRA guidance: reference-latent pulling caused double exposure and ghosted vehicles; do NOT repeat or tune it. instance exclusivity: keep one police car and one vault through the shot."
+    },
+    {
+      "id": "counterfactual-control-v2",
+      "added_version": 3,
+      "trigger": "beats_zero_update_ablation",
+      "priority": 20,
+      "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."
+    },
+    {
+      "id": "late-glow-v4",
+      "added_version": 4,
+      "trigger": "no_unsourced_glow",
+      "priority": 15,
+      "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
+    },
+    {
+      "id": "late-glow-v5",
+      "added_version": 5,
+      "trigger": "no_unsourced_glow",
+      "priority": 15,
+      "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
+    },
+    {
+      "id": "visual-fidelity-v5",
+      "added_version": 5,
+      "trigger": "identity_unique_car_vault",
+      "priority": 30,
+      "proposal": "evidence-revised v5 rule: g004 LSRA had 7.68/9.04/9.70 px MAE gain over bare H3 yet double-exposed car/vault and duplicated vault faces. Retire reference-latent pull; keep the g003 LRAG parent and change a decoded-frame/occlusion control mechanism. Before submitting, require a visual counterexample check for double exposure; never credit pixel proximity over identity/geometry review."
+    },
+    {
+      "id": "late-glow-v6",
+      "added_version": 6,
+      "trigger": "no_unsourced_glow",
+      "priority": 15,
+      "proposal": "evidence-revised late-glow rule: inverted-chassis late frames still show a measured orange blob; add dark-region/inverted-time anchoring and keep the blob as a veto until reviewed as a sourced spark."
+    }
+  ]
+}
