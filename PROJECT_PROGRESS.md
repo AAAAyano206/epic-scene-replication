@@ -30,8 +30,8 @@
 | g006 | 诊断：参考行 latent 索引 `t→min(t+12,31)`（不得写作“12 帧/0.5 s”；因果父代 g003） | gain 1.424/1.517/1.705 px；[双手轮](research/2026-12-23-identity/g006/outputs/g006-3-f56.jpg)、[亮斑](research/2026-12-23-identity/g006/outputs/g006-5-f84.jpg) | REJECTED；v7 等价失败，原算法/sha 保留并更正 [README](research/2026-12-23-identity/g006/README.md) |
 | g007 | Chunk-17 LRAG 时间对齐对照：每 17 源帧→5 latent tokens，局部锚点取下一个 encoder chunk 的同位置 token（末端 29→31→30 回退，影响未知） | gain 1.340/1.473/1.738 px；橙光 16/389/250 px；[双手轮](research/2026-12-23-identity/g007/outputs/g007-3-f56.jpg)、[亮斑](research/2026-12-23-identity/g007/outputs/g007-5-f84.jpg) | REJECTED；与 g006/g003 等价失败，policy v8，预算 2/2 耗尽；停止 LRAG 续调；[README](research/2026-12-23-identity/g007/README.md) |
 
-- **可重复执行**：`research/2026-12-23-identity/controller/bounded_loop.py` 非驻留有界入口（状态持久化、幂等 tick、2 轮/0.5 h；g006/g007 实际经入口启动），现校验 SSH rc + LAUNCHED 标记 + 远端 receipt/sampled 才标成功；失败/未知存 `launch_unknown` 且不自动重提。代理仍需编写候选与逐粒目检，入口不冒充全自动。`policy.json` v7、28 项测试通过。
-- **交付**：[每轮原速/4× 慢放三列 + 全轮次同种子三列](research/2026-12-23-identity/media/README.md)；详情见 [identity 总索引](research/2026-12-23-identity/README.md)、[g005](research/2026-12-23-identity/g005/README.md)、[g006](research/2026-12-23-identity/g006/README.md)。所有验收门保持原样；未做跨模板/留出验证，审片均为代理目检而非人工验收。
+- **可重复执行**：`research/2026-12-23-identity/controller/bounded_loop.py` 非驻留有界入口（状态持久化、幂等 tick、2 轮/0.5 h；g006/g007 实际经入口启动），现校验 SSH rc + LAUNCHED 标记 + 远端 receipt/sampled 才标成功；失败/未知存 `launch_unknown` 且不自动重提。代理仍需编写候选与逐粒目检，入口不冒充全自动。`policy.json` v8、28 项测试通过。
+- **交付**：[每轮原速/4× 慢放三列 + 全轮次同种子三列](research/2026-12-23-identity/media/README.md)；详情见 [identity 总索引](research/2026-12-23-identity/README.md)、[g005](research/2026-12-23-identity/g005/README.md)、[g006](research/2026-12-23-identity/g006/README.md)、[g007](research/2026-12-23-identity/g007/README.md)。所有验收门保持原样；未做跨模板/留出验证，审片均为代理目检而非人工验收。
 
 ## Rebar 三轮
 
@@ -44,3 +44,4 @@
 ## 仓库整理
 
 本次只整理资料和复现入口，没有新生成或修改影片。删除 317 个已替换的输入、未完成的缓存、临时调试文件、自动备份和空文件。保留 76 个实验入口、全部 1,650 个 MP4、素材署名和历史失败对照。旧版[完整逐轮账本](https://github.com/AAAAyano206/epic-scene-replication/blob/7e69625dd8aa13657c42c52622022bf5a3eeb752/PROJECT_PROGRESS.md)和[放映目录](https://github.com/AAAAyano206/epic-scene-replication/blob/7e69625dd8aa13657c42c52622022bf5a3eeb752/README.md)按提交保留。新增记录只写日期、实验链接、改变决定的证据和下一步，不再向三处首页复制同一份放映单。
+- **成本归纳**：提交尝试 **27 次**（含 g001 首轮 3 次技术失败），24 条 4 秒/96 帧审片素材，**合格 0 秒**；约 721 s 为 g001 三粒计算耗时而非产出时长；**实付未知**（无计费回执，待核实）。
