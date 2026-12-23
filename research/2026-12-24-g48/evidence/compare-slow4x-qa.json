@@ -1,0 +1,78 @@
+{
+  "note": "each composited original-speed frame held 4 consecutive times; compared after H.264 re-encode",
+  "files": {
+    "compare-bare-vs-c1.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.2278,
+      "mean_mae": 1.969,
+      "max_excess_vs_first": 0.0309,
+      "pass": true
+    },
+    "compare-bare-vs-c2s.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.2189,
+      "mean_mae": 1.96,
+      "max_excess_vs_first": 0.0263,
+      "pass": true
+    },
+    "compare-bare-vs-c2z.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.0858,
+      "mean_mae": 1.8735,
+      "max_excess_vs_first": 0.0309,
+      "pass": true
+    },
+    "compare-bare-vs-p2b.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.2386,
+      "mean_mae": 2.1004,
+      "max_excess_vs_first": 0.0393,
+      "pass": true
+    },
+    "compare-bare-vs-p3-tr-shuf-bc.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.2003,
+      "mean_mae": 2.0707,
+      "max_excess_vs_first": 0.0786,
+      "pass": true
+    },
+    "compare-bare-vs-p3-tr-shuf.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.2069,
+      "mean_mae": 2.0535,
+      "max_excess_vs_first": 0.0165,
+      "pass": true
+    },
+    "compare-bare-vs-p3-tr.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.2266,
+      "mean_mae": 2.087,
+      "max_excess_vs_first": 0.0403,
+      "pass": true
+    },
+    "compare-bare-vs-p4-tr-zero.mp4": {
+      "frames": 384,
+      "fps": 24.0,
+      "duration_s": 16.0,
+      "max_mae": 2.207,
+      "mean_mae": 2.071,
+      "max_excess_vs_first": 0.0582,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

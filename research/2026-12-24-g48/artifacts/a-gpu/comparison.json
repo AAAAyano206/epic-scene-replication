@@ -1,0 +1,584 @@
+{
+  "scope": "A-host idle GPU6 RTX 5090 independent lightweight recheck; H3 runtime not loaded; tiny encoder/condition-adapter only",
+  "host": "ecs-koodrive-5090-0004",
+  "cuda_visible_devices": "6",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "encoder": {
+    "config": {
+      "epochs": 350,
+      "seed": 4801,
+      "holdout": [
+        8,
+        9,
+        10,
+        11,
+        22,
+        23,
+        24,
+        25
+      ],
+      "rows": "encoded-7.npz (rows 32256x96 float16 -> 32x24x42x96)",
+      "atlas": "atlas_24x42.npz"
+    },
+    "gpu_a_cuda0": {
+      "train": {
+        "energy": 0.03739,
+        "owner_acc": 0.999,
+        "fg_owner_acc": 1.0,
+        "iou_car": 0.9921,
+        "iou_vault": 0.9936,
+        "part_acc_fg": 0.9676,
+        "depth_mae": 0.4111
+      },
+      "holdout": {
+        "energy": 3.783,
+        "owner_acc": 0.8542,
+        "fg_owner_acc": 0.4715,
+        "iou_car": 0.3502,
+        "iou_vault": 0.3406,
+        "part_acc_fg": 0.5712,
+        "depth_mae": 0.4225,
+        "noise0.1_fg_acc": 0.4729,
+        "noise0.25_fg_acc": 0.464,
+        "noise0.1_iou_vault": 0.3449,
+        "noise0.25_iou_vault": 0.3418
+      },
+      "runtime": {
+        "device": "cuda:0",
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "elapsed_s": 5.702,
+        "peak_mem_mb": 78.62
+      }
+    },
+    "cpu_a_retrain": {
+      "train": {
+        "energy": 0.0371,
+        "owner_acc": 0.9988,
+        "fg_owner_acc": 1.0,
+        "iou_car": 0.99,
+        "iou_vault": 0.9936,
+        "part_acc_fg": 0.9671,
+        "depth_mae": 0.4111
+      },
+      "holdout": {
+        "energy": 3.87457,
+        "owner_acc": 0.8568,
+        "fg_owner_acc": 0.46,
+        "iou_car": 0.3536,
+        "iou_vault": 0.3304,
+        "part_acc_fg": 0.5631,
+        "depth_mae": 0.4218,
+        "noise0.1_fg_acc": 0.4613,
+        "noise0.25_fg_acc": 0.4613,
+        "noise0.1_iou_vault": 0.3359,
+        "noise0.25_iou_vault": 0.3338
+      },
+      "runtime": {
+        "device": "cpu",
+        "elapsed_s": null,
+        "peak_mem_mb": null
+      }
+    },
+    "mps_local_epochs240": {
+      "train": {
+        "energy": 0.05064,
+        "owner_acc": 0.996,
+        "fg_owner_acc": 1.0,
+        "iou_car": 0.9656,
+        "iou_vault": 0.9816,
+        "part_acc_fg": 0.9481,
+        "depth_mae": 0.4111
+      },
+      "holdout": {
+        "energy": 3.13623,
+        "owner_acc": 0.8327,
+        "fg_owner_acc": 0.4953,
+        "iou_car": 0.3297,
+        "iou_vault": 0.337,
+        "part_acc_fg": 0.5868,
+        "depth_mae": 0.4227,
+        "noise0.1_fg_acc": 0.4932,
+        "noise0.25_fg_acc": 0.4973,
+        "noise0.1_iou_vault": 0.3321,
+        "noise0.25_iou_vault": 0.3431
+      },
+      "runtime": {
+        "device": "mps",
+        "epochs": 240,
+        "elapsed_s": null,
+        "peak_mem_mb": null
+      }
+    },
+    "comparison": {
+      "gpu_vs_cpu_holdout": {
+        "energy": -0.09157,
+        "owner_acc": -0.0026,
+        "fg_owner_acc": 0.0115,
+        "iou_car": -0.0034,
+        "iou_vault": 0.0102,
+        "part_acc_fg": 0.0081,
+        "depth_mae": 0.0007
+      },
+      "gpu_vs_mps_holdout": {
+        "energy": 0.64677,
+        "owner_acc": 0.0215,
+        "fg_owner_acc": -0.0238,
+        "iou_car": 0.0205,
+        "iou_vault": 0.0036,
+        "part_acc_fg": -0.0156,
+        "depth_mae": -0.0002
+      },
+      "note": "GPU(350ep) reproduces CPU(350ep) closely; local MPS artifact was trained 240ep so only qualitative comparison. All three show severe train/holdout gap; encoder readout is not a reliable holdout predictor."
+    }
+  },
+  "adapter": {
+    "config": {
+      "epochs": 160,
+      "seed": 4842,
+      "holdout": [
+        8,
+        9,
+        10,
+        11,
+        22,
+        23,
+        24,
+        25
+      ],
+      "rows": "encoded-7.npz",
+      "atlas": "atlas_24x42.npz"
+    },
+    "gpu_true_cond": {
+      "validation": {
+        "train": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.18449,
+            "v_cos": 0.5366,
+            "pred_rms": 0.77528
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.03767,
+            "v_cos": 0.5991,
+            "pred_rms": 0.83404
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.89035,
+            "v_cos": 0.6193,
+            "pred_rms": 0.86973
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.76045,
+            "v_cos": 0.6222,
+            "pred_rms": 0.87737
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.56995,
+            "v_cos": 0.6229,
+            "pred_rms": 0.87916
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.25349,
+            "v_cos": 0.6232,
+            "pred_rms": 0.87706
+          }
+        ],
+        "holdout": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.28816,
+            "v_cos": 0.4244,
+            "pred_rms": 0.60436
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.11045,
+            "v_cos": 0.5367,
+            "pred_rms": 0.68134
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.94456,
+            "v_cos": 0.5739,
+            "pred_rms": 0.73472
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.80355,
+            "v_cos": 0.581,
+            "pred_rms": 0.74518
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.60181,
+            "v_cos": 0.5837,
+            "pred_rms": 0.74821
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.26783,
+            "v_cos": 0.582,
+            "pred_rms": 0.74487
+          }
+        ]
+      },
+      "runtime": {
+        "device": "cuda:0",
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "elapsed_s": 2.261,
+        "peak_mem_mb": 116.68
+      },
+      "cond_shuffle_perm": null
+    },
+    "gpu_train_cond_shuffle": {
+      "validation": {
+        "train": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.19136,
+            "v_cos": 0.5289,
+            "pred_rms": 0.77113
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.04033,
+            "v_cos": 0.5963,
+            "pred_rms": 0.83017
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.89165,
+            "v_cos": 0.6179,
+            "pred_rms": 0.86867
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.76111,
+            "v_cos": 0.6214,
+            "pred_rms": 0.87736
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.57035,
+            "v_cos": 0.6222,
+            "pred_rms": 0.87998
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.25366,
+            "v_cos": 0.6225,
+            "pred_rms": 0.87874
+          }
+        ],
+        "holdout": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.28943,
+            "v_cos": 0.4225,
+            "pred_rms": 0.61708
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.11069,
+            "v_cos": 0.5354,
+            "pred_rms": 0.69232
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.94468,
+            "v_cos": 0.5729,
+            "pred_rms": 0.74349
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.80363,
+            "v_cos": 0.58,
+            "pred_rms": 0.75521
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.60154,
+            "v_cos": 0.5833,
+            "pred_rms": 0.75975
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.26767,
+            "v_cos": 0.5817,
+            "pred_rms": 0.75765
+          }
+        ]
+      },
+      "runtime": {
+        "device": "cuda:0",
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "elapsed_s": 2.129,
+        "peak_mem_mb": 116.68
+      },
+      "cond_shuffle_perm": [
+        31,
+        9,
+        27,
+        19,
+        20,
+        2,
+        14,
+        11,
+        4,
+        6,
+        29,
+        26,
+        5,
+        12,
+        15,
+        23,
+        1,
+        28,
+        0,
+        7,
+        25,
+        3,
+        8,
+        16,
+        10,
+        13,
+        18,
+        17,
+        24,
+        21,
+        30,
+        22
+      ],
+      "perm_meaning": "cond_all = cond_all[perm] along T; latents & t_idx unchanged; same seed/epochs"
+    },
+    "mps_true_cond": {
+      "validation": {
+        "train": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.18944,
+            "v_cos": 0.5312,
+            "pred_rms": 0.77347
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.03816,
+            "v_cos": 0.5985,
+            "pred_rms": 0.83041
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.89043,
+            "v_cos": 0.6193,
+            "pred_rms": 0.87055
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.76046,
+            "v_cos": 0.6227,
+            "pred_rms": 0.87868
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.56985,
+            "v_cos": 0.6235,
+            "pred_rms": 0.88018
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.25346,
+            "v_cos": 0.6229,
+            "pred_rms": 0.87843
+          }
+        ],
+        "holdout": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.28262,
+            "v_cos": 0.4341,
+            "pred_rms": 0.60495
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.11229,
+            "v_cos": 0.5345,
+            "pred_rms": 0.67615
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.94516,
+            "v_cos": 0.5717,
+            "pred_rms": 0.73211
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.80443,
+            "v_cos": 0.5801,
+            "pred_rms": 0.74686
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.60313,
+            "v_cos": 0.5807,
+            "pred_rms": 0.7484
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.26784,
+            "v_cos": 0.5818,
+            "pred_rms": 0.74553
+          }
+        ]
+      },
+      "runtime": {
+        "device": "mps",
+        "epochs": 160
+      }
+    },
+    "inference_cond_probe_gpu": {
+      "intact": {
+        "per_sigma": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.28816,
+            "v_cos": 0.4244
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.11045,
+            "v_cos": 0.5367
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.94456,
+            "v_cos": 0.5739
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.80355,
+            "v_cos": 0.581
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.60181,
+            "v_cos": 0.5837
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.26783,
+            "v_cos": 0.582
+          }
+        ],
+        "mean_x0_rmse": 0.83606,
+        "mean_v_cos": 0.5469
+      },
+      "shuffled": {
+        "per_sigma": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.28908,
+            "v_cos": 0.423
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.1122,
+            "v_cos": 0.5344
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.94616,
+            "v_cos": 0.5717
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.80485,
+            "v_cos": 0.579
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.60273,
+            "v_cos": 0.5818
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.26824,
+            "v_cos": 0.5802
+          }
+        ],
+        "mean_x0_rmse": 0.83721,
+        "mean_v_cos": 0.545
+      },
+      "zero": {
+        "per_sigma": [
+          {
+            "sigma": 0.98,
+            "x0_rmse": 1.29395,
+            "v_cos": 0.4199
+          },
+          {
+            "sigma": 0.905,
+            "x0_rmse": 1.12676,
+            "v_cos": 0.5125
+          },
+          {
+            "sigma": 0.792,
+            "x0_rmse": 0.95109,
+            "v_cos": 0.5642
+          },
+          {
+            "sigma": 0.679,
+            "x0_rmse": 0.80663,
+            "v_cos": 0.5761
+          },
+          {
+            "sigma": 0.509,
+            "x0_rmse": 0.60365,
+            "v_cos": 0.5801
+          },
+          {
+            "sigma": 0.226,
+            "x0_rmse": 0.26846,
+            "v_cos": 0.5795
+          }
+        ],
+        "mean_x0_rmse": 0.84176,
+        "mean_v_cos": 0.5387
+      }
+    },
+    "comparison": {
+      "gpu_vs_mps_true_cond_mean_holdout_x0_rmse": {
+        "gpu": 0.83606,
+        "mps": 0.83591
+      },
+      "train_cond_shuffle_minus_true_mean_holdout_x0_rmse": -0.00021,
+      "inference_shuffled_minus_intact_mean_x0_rmse": 0.00115,
+      "inference_zero_minus_intact_mean_x0_rmse": 0.0057,
+      "note": "Condition contribution is negligible: shuffled training matches intact within noise; inference-time permutation raises mean x0_rmse by only 0.00115 (0.14%), zero condition by 0.00570 (0.68%). This is NOT evidence that conditions cause the observed motion; it indicates the tiny adapter barely uses them."
+    }
+  },
+  "evidence_files": [
+    "recheck.log",
+    "encoder-gpu6-e350.json",
+    "adapter-gpu6-true.json",
+    "adapter-gpu6-shuffle.json",
+    "infer_cond.json",
+    "comparison.json"
+  ],
+  "artifact_sha256_from_A_run": {
+    "out/encoder-gpu6-e350.pt": "e0a2a790397ba091e702c651ae68f1665dfd718d2805047f8c25ba0fd6717b52",
+    "out/adapter-gpu6-true.pt": "3e4d687717321af5d130cca6a4d0f8f23187a8833b5d6c10fcdbcfec3beab5cc",
+    "out/adapter-gpu6-shuffle.pt": "2edfd89fd3c9dece07d422198fb76ef56b95724894af03ec32ce2d13dac0a4bf"
+  }
+}

@@ -81,6 +81,8 @@ def main():
     opt = torch.optim.AdamW(m.parameters(), lr=2.2e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=a.epochs)
     t0 = time.time()
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
     def batch(idx, training):
         x = z[idx].to(dev)
         if training:
@@ -121,7 +123,7 @@ def main():
         if a.device == "cpu":
             pass
         # encode training metadata
-        cfg = dict(channels=a.channels, hidden=a.hidden, grid_t=t, grid_h=h, grid_w=w, seed=a.seed, epochs=a.epochs, t_map=t_map, holdout=sorted(hold), train_idx=train_idx, holdout_idx=hold_idx, class_weights=[float(x) for x in cw], owner_accuracy=res, args=vars(a), model="PhysicsEncoder(g48-explicit-readout-v1)")
+        cfg = dict(channels=a.channels, hidden=a.hidden, grid_t=t, grid_h=h, grid_w=w, seed=a.seed, epochs=a.epochs, t_map=t_map, holdout=sorted(hold), train_idx=train_idx, holdout_idx=hold_idx, class_weights=[float(x) for x in cw], owner_accuracy=res, args=vars(a), model="PhysicsEncoder(g48-explicit-readout-v1)", runtime={"device": str(dev), "device_name": (torch.cuda.get_device_name(dev) if dev.type == "cuda" else str(dev)), "torch": torch.__version__, "cuda": torch.version.cuda, "elapsed_s": round(time.time() - t0, 3), "peak_mem_mb": (round(torch.cuda.max_memory_allocated(dev) / 1048576.0, 2) if dev.type == "cuda" else None)})
         train_pack = {"state_dict": m.state_dict(), "config": cfg, "targets": {
             "owner": tgt["owner"].cpu(), "part": tgt["part"].cpu(), "depth": tgt["depth"].cpu().float(), "events": tgt["events"].cpu().float(), "owner_weight": tgt["owner_weight"].cpu().float()}}
         torch.save(train_pack, a.out)

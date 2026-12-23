@@ -1,0 +1,47 @@
+start 02:04:02 host=ecs-koodrive-5090-0004 pid=149604 CUDA_VISIBLE_DEVICES=6
+6, NVIDIA GeForce RTX 5090, 4 MiB, 32607 MiB, 0 %
+=== encoder-gpu6-true 02:04:02
+ep 0 loss 2.0214 elapsed 1.7s
+ep 25 loss 0.2441 elapsed 1.9s
+ep 50 loss 0.1278 elapsed 2.2s
+ep 75 loss 0.0875 elapsed 2.5s
+ep 100 loss 0.0731 elapsed 2.8s
+ep 125 loss 0.0608 elapsed 3.1s
+ep 150 loss 0.0560 elapsed 3.3s
+ep 175 loss 0.0508 elapsed 3.6s
+ep 200 loss 0.0461 elapsed 3.9s
+ep 225 loss 0.0436 elapsed 4.2s
+ep 250 loss 0.0437 elapsed 4.5s
+ep 275 loss 0.0403 elapsed 4.7s
+ep 300 loss 0.0396 elapsed 5.0s
+ep 325 loss 0.0382 elapsed 5.3s
+ep 349 loss 0.0378 elapsed 5.6s
+saved out/encoder-gpu6-e350.pt 1676941 metrics {"train": {"energy": 0.03739, "owner_acc": 0.999, "fg_owner_acc": 1.0, "iou_car": 0.9921, "iou_vault": 0.9936, "part_acc_fg": 0.9676, "depth_mae": 0.4111, "noise0.1_fg_acc": 1.0, "noise0.1_iou_vault": 0.9917, "noise0.25_fg_acc": 0.9994, "noise0.25_iou_vault": 0.9885}, "holdout": {"energy": 3.783, "owner_acc": 0.8542, "fg_owner_acc": 0.4715, "iou_car": 0.3502, "iou_vault": 0.3406, "part_acc_fg": 0.5712, "depth_mae": 0.4225, "noise0.1_fg_acc": 0.4729, "noise0.1_iou_vault": 0.3449, "noise0.25_fg_acc": 0.464, "noise0.25_iou_vault": 0.3418}}
+=== adapter-gpu6-true 02:04:21
+ep 0 loss 2.04789 elapsed 0.9s
+ep 50 loss 1.40138 elapsed 1.3s
+ep 100 loss 1.26812 elapsed 1.7s
+ep 150 loss 1.26464 elapsed 2.1s
+ep 159 loss 1.25525 elapsed 2.2s
+saved out/adapter-gpu6-true.pt 14714759 {"train": [{"sigma": 0.98, "x0_rmse": 1.18449, "v_cos": 0.5366, "pred_rms": 0.77528}, {"sigma": 0.905, "x0_rmse": 1.03767, "v_cos": 0.5991, "pred_rms": 0.83404}, {"sigma": 0.792, "x0_rmse": 0.89035, "v_cos": 0.6193, "pred_rms": 0.86973}, {"sigma": 0.679, "x0_rmse": 0.76045, "v_cos": 0.6222, "pred_rms": 0.87737}, {"sigma": 0.509, "x0_rmse": 0.56995, "v_cos": 0.6229, "pred_rms": 0.87916}, {"sigma": 0.226, "x0_rmse": 0.25349, "v_cos": 0.6232, "pred_rms": 0.87706}], "holdout": [{"sigma": 0.98, "x0_rmse": 1.28816, "v_cos": 0.4244, "pred_rms": 0.60436}, {"sigma": 0.905, "x0_rmse": 1.11045, "v_cos": 0.5367, "pred_rms": 0.68134}, {"sigma": 0.792, "x0_rmse": 0.94456, "v_cos": 0.5739, "pred_rms": 0.73472}, {"sigma": 0.679, "x0_rmse": 0.80355, "v_cos": 0.581, "pred_rms": 0.74518}, {"sigma": 0.509, "x0_rmse": 0.60181, "v_cos": 0.5837, "pred_rms": 0.74821}, {"sigma": 0.226, "x0_rmse": 0.26783, "v_cos": 0.582, "pred_rms": 0.74487}]}
+=== adapter-gpu6-shuffle 02:04:33
+ep 0 loss 2.04789 elapsed 0.9s
+ep 50 loss 1.40486 elapsed 1.2s
+ep 100 loss 1.27048 elapsed 1.6s
+ep 150 loss 1.26728 elapsed 2.0s
+ep 159 loss 1.25722 elapsed 2.1s
+saved out/adapter-gpu6-shuffle.pt 14714977 {"train": [{"sigma": 0.98, "x0_rmse": 1.19136, "v_cos": 0.5289, "pred_rms": 0.77113}, {"sigma": 0.905, "x0_rmse": 1.04033, "v_cos": 0.5963, "pred_rms": 0.83017}, {"sigma": 0.792, "x0_rmse": 0.89165, "v_cos": 0.6179, "pred_rms": 0.86867}, {"sigma": 0.679, "x0_rmse": 0.76111, "v_cos": 0.6214, "pred_rms": 0.87736}, {"sigma": 0.509, "x0_rmse": 0.57035, "v_cos": 0.6222, "pred_rms": 0.87998}, {"sigma": 0.226, "x0_rmse": 0.25366, "v_cos": 0.6225, "pred_rms": 0.87874}], "holdout": [{"sigma": 0.98, "x0_rmse": 1.28943, "v_cos": 0.4225, "pred_rms": 0.61708}, {"sigma": 0.905, "x0_rmse": 1.11069, "v_cos": 0.5354, "pred_rms": 0.69232}, {"sigma": 0.792, "x0_rmse": 0.94468, "v_cos": 0.5729, "pred_rms": 0.74349}, {"sigma": 0.679, "x0_rmse": 0.80363, "v_cos": 0.58, "pred_rms": 0.75521}, {"sigma": 0.509, "x0_rmse": 0.60154, "v_cos": 0.5833, "pred_rms": 0.75975}, {"sigma": 0.226, "x0_rmse": 0.26767, "v_cos": 0.5817, "pred_rms": 0.75765}]}
+=== done 02:04:44
+6, 4 MiB, 2 %
+sha256sum: tools/encoder.py: No such file or directory
+sha256sum: tools/adapter.py: No such file or directory
+cafaa73c7bb0ce493221abbd1fea3f8c41119a3d52d4a527dc3431d06717879c  tools/train_encoder.py
+f7cf0a30dc0367e2d669ce265d05831c74088ca6aae526b48b1dae63a8ca0abd  tools/train_adapter.py
+f1ec31ea85a8c99c393d451d4d86c226c717b1f9e3b7e65846860fb3eedda995  data/encoded-7.npz
+61d9a430cfe50154eaf02390bad0d76696e10dc66b40fe5566fb8fba9a855e78  tools/atlas_24x42.npz
+75ccd64000374a5ff0d6ac95494fce6e7a976ac3ba817a8c09929d4e01a40490  out/adapter-gpu6-shuffle.json
+3b425ebd12790913924cbfcf4857f71610cec63455528e4a888df94905bb4bf3  out/adapter-gpu6-true.json
+0bf068335d24abb6b6e27adee3879e6ad84b92fdda60ea61185252cbdc6bd2ff  out/encoder-gpu6-e350.json
+2edfd89fd3c9dece07d422198fb76ef56b95724894af03ec32ce2d13dac0a4bf  out/adapter-gpu6-shuffle.pt
+3e4d687717321af5d130cca6a4d0f8f23187a8833b5d6c10fcdbcfec3beab5cc  out/adapter-gpu6-true.pt
+e0a2a790397ba091e702c651ae68f1665dfd718d2805047f8c25ba0fd6717b52  out/encoder-gpu6-e350.pt

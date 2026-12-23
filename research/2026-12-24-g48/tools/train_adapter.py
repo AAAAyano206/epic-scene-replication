@@ -29,6 +29,7 @@ def main():
     ap.add_argument("--holdout", default="8,9,10,11,22,23,24,25")
     ap.add_argument("--tmap", default="")
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--shuffle-cond", action="store_true", help="ablation: permute condition tensors along T, keeping latents and t_idx fixed")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = torch.device(a.device)
@@ -38,6 +39,11 @@ def main():
     else:
         t_map = [min(106, 17 * (i // 5) + 4 * (i % 5)) for i in range(GRID_T)]
     cond_all = make_cond_tensor(a.atlas, t_map)
+    cond_perm = None
+    if a.shuffle_cond:
+        g = torch.Generator().manual_seed(a.seed + 1)
+        cond_perm = torch.randperm(GRID_T, generator=g).tolist()
+        cond_all = cond_all[cond_perm].contiguous()
     hold = set(int(x) for x in a.holdout.split(",") if x.strip())
     train_idx = [i for i in range(GRID_T) if i not in hold]
     hold_idx = sorted(hold)
@@ -46,6 +52,8 @@ def main():
     opt = torch.optim.AdamW(m.parameters(), lr=1.5e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=a.epochs)
     t0 = time.time()
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
     def run_step(idx, training):
         x0 = z[idx].to(dev)
         c = cond_all[idx].to(dev)
@@ -88,7 +96,7 @@ def main():
                 x0_pred = xt + sig * pred
                 vals.append({"sigma": round(sig, 3), "x0_rmse": round(float((x0_pred - x0).square().mean().sqrt().item()), 5), "v_cos": round(float(torch.nn.functional.cosine_similarity(pred.flatten(), ((x0-xt)/sig).flatten(), dim=0).item()), 4), "pred_rms": round(float(pred.square().mean().sqrt().item()), 5)})
             res[split] = vals
-    cfg = dict(channels=a.channels, hidden=a.hidden, grid_t=GRID_T, grid_h=GRID_H, grid_w=GRID_W, seed=a.seed, epochs=a.epochs, t_map=t_map, holdout=sorted(hold), train_idx=train_idx, holdout_idx=hold_idx, validation=res, args=vars(a), model="PhysicsConditionAdapter(g48-forward-v1)")
+    cfg = dict(channels=a.channels, hidden=a.hidden, grid_t=GRID_T, grid_h=GRID_H, grid_w=GRID_W, seed=a.seed, epochs=a.epochs, t_map=t_map, holdout=sorted(hold), train_idx=train_idx, holdout_idx=hold_idx, validation=res, args=vars(a), model="PhysicsConditionAdapter(g48-forward-v1)", cond_shuffle_perm=cond_perm, runtime={"device": str(dev), "device_name": (torch.cuda.get_device_name(dev) if dev.type == "cuda" else str(dev)), "torch": torch.__version__, "cuda": torch.version.cuda, "elapsed_s": round(time.time() - t0, 3), "peak_mem_mb": (round(torch.cuda.max_memory_allocated(dev) / 1048576.0, 2) if dev.type == "cuda" else None)})
     torch.save({"state_dict": m.state_dict(), "config": cfg, "targets": {"conditions": cond_all, "t_map": torch.tensor(t_map)}, "targets_x": z}, a.out)
     Path(a.out).with_suffix(".json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2))
     print("saved", a.out, Path(a.out).stat().st_size, json.dumps(res, ensure_ascii=False))

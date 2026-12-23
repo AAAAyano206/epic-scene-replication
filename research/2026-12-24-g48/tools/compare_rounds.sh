@@ -28,9 +28,8 @@ for round in "$@"; do
   ffmpeg -v error -y "${inputs[@]}" -filter_complex "${filters}${labels}xstack=inputs=${idx}:layout=${layout}:fill=black,format=yuv420p" \
     -frames:v 96 -r 24 -an -c:v libx264 -crf 20 -preset veryfast -movflags +faststart \
     "review/compare-bare-vs-${round}.mp4"
-  # slow 4x: rebuild with setpts per input
-  filters=""; for ((j=0;j<idx;j++)); do filters+="[${j}:v]scale=448:208,setpts=4.0*(PTS-STARTPTS)[v${j}];"; done
-  ffmpeg -v error -y "${inputs[@]}" -filter_complex "${filters}${labels}xstack=inputs=${idx}:layout=${layout}:fill=black,fps=24,format=yuv420p" \
-    -t 16 -an -c:v libx264 -crf 22 -preset veryfast -movflags +faststart \
-    "review/compare-bare-vs-${round}-slow4x.mp4"
 done
+# slow 4x: rebuild EVERY compare-bare-vs-*-slow4x.mp4 by holding each of the 96
+# composited frames 4 consecutive times (no setpts/fps-filter rounding).
+# Output: 384 frames at 24 fps = 16.000 s; per-frame QA in evidence/compare-slow4x-qa.json.
+python3 tools/make_compare_slow4x.py

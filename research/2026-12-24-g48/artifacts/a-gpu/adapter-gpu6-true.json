@@ -1,0 +1,190 @@
+{
+  "channels": 64,
+  "hidden": 96,
+  "grid_t": 32,
+  "grid_h": 24,
+  "grid_w": 42,
+  "seed": 4842,
+  "epochs": 160,
+  "t_map": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    17,
+    21,
+    25,
+    29,
+    33,
+    34,
+    38,
+    42,
+    46,
+    50,
+    51,
+    55,
+    59,
+    63,
+    67,
+    68,
+    72,
+    76,
+    80,
+    84,
+    85,
+    89,
+    93,
+    97,
+    101,
+    102,
+    106
+  ],
+  "holdout": [
+    8,
+    9,
+    10,
+    11,
+    22,
+    23,
+    24,
+    25
+  ],
+  "train_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "holdout_idx": [
+    8,
+    9,
+    10,
+    11,
+    22,
+    23,
+    24,
+    25
+  ],
+  "validation": {
+    "train": [
+      {
+        "sigma": 0.98,
+        "x0_rmse": 1.18449,
+        "v_cos": 0.5366,
+        "pred_rms": 0.77528
+      },
+      {
+        "sigma": 0.905,
+        "x0_rmse": 1.03767,
+        "v_cos": 0.5991,
+        "pred_rms": 0.83404
+      },
+      {
+        "sigma": 0.792,
+        "x0_rmse": 0.89035,
+        "v_cos": 0.6193,
+        "pred_rms": 0.86973
+      },
+      {
+        "sigma": 0.679,
+        "x0_rmse": 0.76045,
+        "v_cos": 0.6222,
+        "pred_rms": 0.87737
+      },
+      {
+        "sigma": 0.509,
+        "x0_rmse": 0.56995,
+        "v_cos": 0.6229,
+        "pred_rms": 0.87916
+      },
+      {
+        "sigma": 0.226,
+        "x0_rmse": 0.25349,
+        "v_cos": 0.6232,
+        "pred_rms": 0.87706
+      }
+    ],
+    "holdout": [
+      {
+        "sigma": 0.98,
+        "x0_rmse": 1.28816,
+        "v_cos": 0.4244,
+        "pred_rms": 0.60436
+      },
+      {
+        "sigma": 0.905,
+        "x0_rmse": 1.11045,
+        "v_cos": 0.5367,
+        "pred_rms": 0.68134
+      },
+      {
+        "sigma": 0.792,
+        "x0_rmse": 0.94456,
+        "v_cos": 0.5739,
+        "pred_rms": 0.73472
+      },
+      {
+        "sigma": 0.679,
+        "x0_rmse": 0.80355,
+        "v_cos": 0.581,
+        "pred_rms": 0.74518
+      },
+      {
+        "sigma": 0.509,
+        "x0_rmse": 0.60181,
+        "v_cos": 0.5837,
+        "pred_rms": 0.74821
+      },
+      {
+        "sigma": 0.226,
+        "x0_rmse": 0.26783,
+        "v_cos": 0.582,
+        "pred_rms": 0.74487
+      }
+    ]
+  },
+  "args": {
+    "rows": "data/encoded-7.npz",
+    "atlas": "tools/atlas_24x42.npz",
+    "out": "out/adapter-gpu6-true.pt",
+    "epochs": 160,
+    "seed": 4842,
+    "channels": 64,
+    "hidden": 96,
+    "holdout": "8,9,10,11,22,23,24,25",
+    "tmap": "",
+    "device": "cuda:0",
+    "shuffle_cond": false
+  },
+  "model": "PhysicsConditionAdapter(g48-forward-v1)",
+  "cond_shuffle_perm": null,
+  "runtime": {
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 5090",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "elapsed_s": 2.261,
+    "peak_mem_mb": 116.68
+  }
+}
