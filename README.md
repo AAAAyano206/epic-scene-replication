@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G44 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [实拍材质监督与 H3 对照](research/2026-12-23-forge/g44-surface/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g44-surface/outputs/paired-0-slow.mp4)　三维条件的轮胎改善未传到生成片，落顶误差降至 4.86 像素，结构投影退至 0.0658。
+**Forge G45 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型因果与编码前视复验](research/2026-12-23-forge/g45-causal/outputs/zero-compare.mp4) · [慢放](research/2026-12-23-forge/g45-causal/outputs/zero-compare-slow.mp4)　关闭前视后首差由第 37 帧推迟到第 49 帧，仍比条件变化早一帧，视觉未过。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

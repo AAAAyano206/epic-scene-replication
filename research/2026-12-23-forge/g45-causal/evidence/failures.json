@@ -1,0 +1,12 @@
+{
+  "generation_submissions": 10,
+  "valid_successes": 6,
+  "technical_failures": 2,
+  "invalidated_successes": 2,
+  "service_setup_failures_before_submission": 2,
+  "notes": [
+    "Two initial requests failed while validating missing dynamic-wrapper imports; neither is counted as a content result.",
+    "Two zero-lookahead returns were invalidated because their copied control filenames selected the full-decoder arm. The controls were renamed and the pair was submitted once more.",
+    "One supplemental service start lacked the runtime CUDA environment and one dynamic patch had an escaped-newline syntax error. Both failed before accepting a request."
+  ]
+}

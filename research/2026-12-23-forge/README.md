@@ -52,6 +52,7 @@ G34 的部件控制让新底盘进入画面，但翻滚配准超出门槛。G35 
 | [G42](g42-evolve/README.md) | [真实结构与自动返工四屏](g42-evolve/outputs/metal-0.mp4) · [慢放](g42-evolve/outputs/metal-0-slow.mp4) | 新增零件已可辨，翻滚偏差增大。两轮自动返工和直接约束对照均未通过，保持四秒。 |
 | [G43](g43-motion/README.md) | [运动与结构分离对照](g43-motion/outputs/paired-0.mp4) · [慢放](g43-motion/outputs/paired-0-slow.mp4) | 翻滚误差下降，滑行退步，底盘结构投影降至 0.0896。六条未过。 |
 | [G44](g44-surface/README.md) | [实拍材质监督与 H3 对照](g44-surface/outputs/paired-0.mp4) · [慢放](g44-surface/outputs/paired-0-slow.mp4) | 三维条件的轮胎改善未传到生成片，落顶误差降至 4.86 像素，结构投影退至 0.0658。 |
+| [G45](g45-causal/README.md) | [世界模型因果与编码前视复验](g45-causal/outputs/zero-compare.mp4) · [慢放](g45-causal/outputs/zero-compare-slow.mp4) | 关闭前视后首差由第 37 帧推迟到第 49 帧，仍比条件变化早一帧，视觉未过。 |
 <!-- retakes -->
 
 ## G16 至 G24 · 初始六项技术验证
