@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G35 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [RSI 多目标自动返工](2026-12-23-forge/g35-revise/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g35-revise/outputs/paired-0-slow.mp4)　三个新种子平均翻滚误差下降 28.5%，滑行退步，两次自动否决，未扩片。
+**Forge G40 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [门板与顶框动态高斯记忆](2026-12-23-forge/g40-memory/outputs/compare.mp4) · [慢放](2026-12-23-forge/g40-memory/outputs/compare-slow.mp4)　840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 

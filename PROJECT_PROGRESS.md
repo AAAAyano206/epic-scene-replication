@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G35 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [RSI 多目标自动返工](research/2026-12-23-forge/g35-revise/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g35-revise/outputs/paired-0-slow.mp4)　三个新种子平均翻滚误差下降 28.5%，滑行退步，两次自动否决，未扩片。
+**Forge G40 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [门板与顶框动态高斯记忆](research/2026-12-23-forge/g40-memory/outputs/compare.mp4) · [慢放](research/2026-12-23-forge/g40-memory/outputs/compare-slow.mp4)　840 个绑定高斯的留出颜色误差降低 43.3%，实拍质感未过，保持四秒。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

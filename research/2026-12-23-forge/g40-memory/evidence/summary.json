@@ -1,0 +1,46 @@
+{
+  "question": "Can part-bound learned appearance retain identity through motion and occlusion?",
+  "passed_joint_visual_acceptance": false,
+  "states": 480,
+  "gaussians": 840,
+  "door_gaussians": 420,
+  "roof_gaussians": 420,
+  "train_ticks": 384,
+  "holdout_ticks": 96,
+  "measurements": [
+    {
+      "model": "view_model",
+      "holdout_ticks": 96,
+      "visible_samples": 23750,
+      "mae_bgr": 22.28483772277832,
+      "p90_bgr": 55.67186737060547
+    },
+    {
+      "model": "constant_colour",
+      "holdout_ticks": 96,
+      "visible_samples": 23750,
+      "mae_bgr": 39.304561614990234,
+      "p90_bgr": 79.53097534179688
+    }
+  ],
+  "ablation": {
+    "reappearance_events": 1967,
+    "mean_identity_colour_jump_bgr": 25.484272634823597,
+    "p90_identity_colour_jump_bgr": 56.61600189208985
+  },
+  "memory_shape": [
+    96,
+    624,
+    1344
+  ],
+  "memory_dtype": "uint8",
+  "input_video": "research/2026-12-23-rebar/outputs/support-120.mp4",
+  "input_sha256": "cf0642e45860f1b3c69f0fbeed5430f547ade2853a875c6f2a31130b69a48530",
+  "states_sha256": "3988c44d7eccb1dc6b848e764cf9a0d9de1c61e2e7622b531de32c42f3971340",
+  "limitations": [
+    "Sparse learned appearance is composited over the existing plate.",
+    "Only door and roof parts are represented.",
+    "The main camera offers few strong door reappearance events.",
+    "This is not a scene-wide learned 4D radiance field."
+  ]
+}
