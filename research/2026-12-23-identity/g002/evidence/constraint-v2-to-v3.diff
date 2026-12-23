@@ -1,0 +1,22 @@
+--- g001/constraint.py	2026-12-23 22:30:02
++++ g002/constraint.py	2026-12-23 22:36:27
+@@ -57,15 +57,15 @@
+ DEVICE = int(os.environ["GUIDE_DEVICE"])
+ control = None
+ 
+-ALGORITHM = "iecg-v2"
++ALGORITHM = "iecg-v3"
+ LATENT_CHANNELS = 96
+ TAU = 8.0                 # contrastive logit scale
+ BG_WEIGHT = 0.75          # weight of the background-exclusion hinge
+ BG_QUANTILE = 0.90        # per-frame reference-background quantile
+ BG_DELTA = 0.03           # similarity margin above that quantile
+-ETA_MAX = 0.06            # max RMS of the x_hat correction per step (latent units)
+-ETA_SCHEDULE = (0.25, 0.40, 0.55, 0.70, 0.85, 0.95, 1.00,
+-                1.00, 0.90, 0.80, 0.65, 0.50, 0.35, 0.20)
++ETA_MAX = 0.10            # g002: 0.06 -> 0.10, stronger pull toward clean reference structure
++ETA_SCHEDULE = (0.40, 0.60, 0.80, 0.95, 1.00, 1.00, 1.00,
++                0.95, 0.85, 0.75, 0.60, 0.45, 0.30, 0.18)
+ STEPS = 14
+ EPS = 1e-8
+ # Object-level spatial/trajectory terms beyond class prototypes.

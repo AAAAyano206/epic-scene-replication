@@ -1,0 +1,464 @@
+{
+  "rounds": {
+    "g001": {
+      "round": "g001",
+      "kind": "mechanism",
+      "verdict": "REJECTED",
+      "failed_gates": [
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance",
+        "no_unsourced_glow",
+        "beats_zero_update_ablation"
+      ],
+      "per_seed": {
+        "3": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": true,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 21,
+            "late_orange_peak_frame": 72,
+            "vs_bare_mae": 4.642,
+            "vs_ref_mae": 48.717,
+            "bare_vs_ref_mae": 48.75,
+            "gain_vs_bare_px": 0.033
+          }
+        },
+        "4": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": false,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 471,
+            "late_orange_peak_frame": 85,
+            "vs_bare_mae": 5.662,
+            "vs_ref_mae": 51.408,
+            "bare_vs_ref_mae": 51.446,
+            "gain_vs_bare_px": 0.038
+          }
+        },
+        "5": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": false,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 181,
+            "late_orange_peak_frame": 85,
+            "vs_bare_mae": 6.248,
+            "vs_ref_mae": 58.302,
+            "bare_vs_ref_mae": 58.452,
+            "gain_vs_bare_px": 0.15
+          }
+        }
+      },
+      "all_seed_AND": {
+        "frames_96": true,
+        "identity_unique_car_vault": true,
+        "vault_handwheel_unique": false,
+        "flip_direction_and_roof_chassis_visibility_correct": false,
+        "timing_within_tolerance": false,
+        "no_unsourced_glow": false,
+        "beats_zero_update_ablation": false
+      },
+      "code_gate": {
+        "required_for_mechanism": true,
+        "passed": false,
+        "verdict": null,
+        "evidence": null
+      },
+      "video_check": {
+        "3": {
+          "path": "research/2026-12-23-identity/g001/outputs/g001-3.mp4",
+          "sha256": "c5125c26e37d556a2d0e325ec0d29b3ec8b56b3c3c91ecd7f93de8412caf22ac",
+          "bytes": 6263605,
+          "seed": 9653171
+        },
+        "4": {
+          "path": "research/2026-12-23-identity/g001/outputs/g001-4.mp4",
+          "sha256": "69925e839d90362efc6e13e6197b92a705da5aff8e4a8a1ba5c04eb6f4d8aa9a",
+          "bytes": 7211249,
+          "seed": 9653172
+        },
+        "5": {
+          "path": "research/2026-12-23-identity/g001/outputs/g001-5.mp4",
+          "sha256": "7da1c1ab0c994e747b94be29d99b85771efbf6615b6a97c1be9bbc94a69ca848",
+          "bytes": 6962126,
+          "seed": 9653173
+        }
+      },
+      "probe": {
+        "path": "research/2026-12-23-identity/controller/evidence/probe-g001.json",
+        "sha256": "a0bb5d31ee3767b3470fe34d95f3e5918ae9fd20b21766b91cce3238901f284d"
+      },
+      "reviews": [
+        {
+          "path": "research/2026-12-23-identity/controller/reviews/agent-g001.json",
+          "sha256": "dc77f5f3632e7055c934de665c212f96370b18d36b165e9a25d8461d5e899d92",
+          "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+          "role": "agent",
+          "reviewed_at": "2026-12-23T22:48:00+08:00"
+        }
+      ],
+      "constraint_path": "research/2026-12-23-identity/g001/constraint.py",
+      "constraint_sha256": "9400edd81258e21c81d930e803f368dc5d2efdd3d89fa24b5109d62f9ca3603d",
+      "unverified": [
+        "code_gate_missing"
+      ],
+      "policy_version_at_adjudication": 1,
+      "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score",
+      "policy_revised_after": 2
+    },
+    "g002": {
+      "round": "g002",
+      "kind": "strength_ablation",
+      "verdict": "ABLATION_ONLY_NOT_FOR_PROMOTION",
+      "failed_gates": [
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance",
+        "no_unsourced_glow",
+        "beats_zero_update_ablation"
+      ],
+      "per_seed": {
+        "3": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": true,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 21,
+            "late_orange_peak_frame": 71,
+            "vs_bare_mae": 5.762,
+            "vs_ref_mae": 48.717,
+            "bare_vs_ref_mae": 48.75,
+            "gain_vs_bare_px": 0.033
+          }
+        },
+        "4": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": false,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 395,
+            "late_orange_peak_frame": 85,
+            "vs_bare_mae": 5.477,
+            "vs_ref_mae": 51.437,
+            "bare_vs_ref_mae": 51.446,
+            "gain_vs_bare_px": 0.008
+          }
+        },
+        "5": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": false,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 357,
+            "late_orange_peak_frame": 78,
+            "vs_bare_mae": 9.595,
+            "vs_ref_mae": 58.337,
+            "bare_vs_ref_mae": 58.452,
+            "gain_vs_bare_px": 0.115
+          }
+        }
+      },
+      "all_seed_AND": {
+        "frames_96": true,
+        "identity_unique_car_vault": true,
+        "vault_handwheel_unique": false,
+        "flip_direction_and_roof_chassis_visibility_correct": false,
+        "timing_within_tolerance": false,
+        "no_unsourced_glow": false,
+        "beats_zero_update_ablation": false
+      },
+      "code_gate": {
+        "required_for_mechanism": true,
+        "passed": false,
+        "verdict": "REJECT_TUNING_ONLY",
+        "evidence": "research/2026-12-23-identity/controller/evidence/gate-g001-to-g002.json",
+        "parent_sha256": "9400edd81258e21c81d930e803f368dc5d2efdd3d89fa24b5109d62f9ca3603d",
+        "candidate_sha256": "e8de49ca5cfd61c9f33b0726742c76a0f141b2d9b5b1e0cf26696e1c1bcecfca"
+      },
+      "video_check": {
+        "3": {
+          "path": "research/2026-12-23-identity/g002/outputs/g002-3.mp4",
+          "sha256": "7ed605213a02d200abf1ba3ad792650373a5f41b8d66cd954772588668088943",
+          "bytes": 6324432,
+          "seed": 9653171
+        },
+        "4": {
+          "path": "research/2026-12-23-identity/g002/outputs/g002-4.mp4",
+          "sha256": "ee7d0bb75afec897ff2ff0f183851961a42735c7828d0ae31860415656d82db3",
+          "bytes": 7217168,
+          "seed": 9653172
+        },
+        "5": {
+          "path": "research/2026-12-23-identity/g002/outputs/g002-5.mp4",
+          "sha256": "4a5c41d23a6de61c8b85e20197a0ec6a1d5214609a35f1488004c9fe09250c08",
+          "bytes": 6949128,
+          "seed": 9653173
+        }
+      },
+      "probe": {
+        "path": "research/2026-12-23-identity/controller/evidence/probe-g002.json",
+        "sha256": "8c4db9ee72d95c6e4393921afe1cd1415108d22e4e644815ccb2d13f099064e8"
+      },
+      "reviews": [
+        {
+          "path": "research/2026-12-23-identity/controller/reviews/agent-g002.json",
+          "sha256": "4b71b9c7436ec7e237e3c2d49fd7dd18f93f12eb698fa881b8a7e3dd43233738",
+          "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+          "role": "agent",
+          "reviewed_at": "2026-12-23T22:48:00+08:00"
+        }
+      ],
+      "constraint_path": "research/2026-12-23-identity/g002/constraint.py",
+      "constraint_sha256": "e8de49ca5cfd61c9f33b0726742c76a0f141b2d9b5b1e0cf26696e1c1bcecfca",
+      "unverified": [
+        "code_gate_not_mechanism_pass"
+      ],
+      "policy_version_at_adjudication": 2,
+      "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score",
+      "policy_revised_after": 3
+    },
+    "bare": {
+      "round": "bare",
+      "kind": "zero_update_control",
+      "verdict": "ABLATION_ONLY_NOT_FOR_PROMOTION",
+      "failed_gates": [
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance",
+        "no_unsourced_glow",
+        "beats_zero_update_ablation"
+      ],
+      "per_seed": {
+        "3": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": true,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 23,
+            "late_orange_peak_frame": 71,
+            "vs_bare_mae": 0.0,
+            "vs_ref_mae": 48.75,
+            "bare_vs_ref_mae": 48.75,
+            "gain_vs_bare_px": 0.0
+          }
+        },
+        "4": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": false,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 470,
+            "late_orange_peak_frame": 85,
+            "vs_bare_mae": 0.0,
+            "vs_ref_mae": 51.446,
+            "bare_vs_ref_mae": 51.446,
+            "gain_vs_bare_px": 0.0
+          }
+        },
+        "5": {
+          "gates": {
+            "frames_96": true,
+            "identity_unique_car_vault": true,
+            "vault_handwheel_unique": false,
+            "flip_direction_and_roof_chassis_visibility_correct": false,
+            "timing_within_tolerance": false,
+            "no_unsourced_glow": false,
+            "beats_zero_update_ablation": false
+          },
+          "unknown_or_missing_review": [],
+          "measurements": {
+            "decoded_frames": 96,
+            "late_orange_max_px": 183,
+            "late_orange_peak_frame": 76,
+            "vs_bare_mae": 0.0,
+            "vs_ref_mae": 58.452,
+            "bare_vs_ref_mae": 58.452,
+            "gain_vs_bare_px": 0.0
+          }
+        }
+      },
+      "all_seed_AND": {
+        "frames_96": true,
+        "identity_unique_car_vault": true,
+        "vault_handwheel_unique": false,
+        "flip_direction_and_roof_chassis_visibility_correct": false,
+        "timing_within_tolerance": false,
+        "no_unsourced_glow": false,
+        "beats_zero_update_ablation": false
+      },
+      "code_gate": {
+        "required_for_mechanism": true,
+        "passed": false,
+        "verdict": null,
+        "evidence": null
+      },
+      "video_check": {
+        "3": {
+          "path": "research/2026-12-23-identity/bare/outputs/bare-3.mp4",
+          "sha256": "bb45a13c0ee479073f51e8f4d97c833f5b0cfc4dea09a0c429f84ff8cf0b8d6e",
+          "bytes": 6271596,
+          "seed": 9653171
+        },
+        "4": {
+          "path": "research/2026-12-23-identity/bare/outputs/bare-4.mp4",
+          "sha256": "a93f0d2b3599be24f7a71f1e152583b696537243c374347a4e59730c20ee1fc8",
+          "bytes": 7262047,
+          "seed": 9653172
+        },
+        "5": {
+          "path": "research/2026-12-23-identity/bare/outputs/bare-5.mp4",
+          "sha256": "86be1363d3ea190e21b49049d3cc54b69d265605f158e6e57c569564bdb6de2e",
+          "bytes": 7046526,
+          "seed": 9653173
+        }
+      },
+      "probe": {
+        "path": "research/2026-12-23-identity/controller/evidence/probe-bare.json",
+        "sha256": "fab167ed7dd8e03f6b8eb8833856a7de62bd83bc01b0a48a8451d8cb6216b6f6"
+      },
+      "reviews": [
+        {
+          "path": "research/2026-12-23-identity/controller/reviews/agent-bare.json",
+          "sha256": "d607f6200c89f41375bedd6ff3668cc5623811ea1c5f3f640a6e06148618a84c",
+          "reviewer": "lead-agent (visual contact sheets + full-res witnesses)",
+          "role": "agent",
+          "reviewed_at": "2026-12-23T22:48:00+08:00"
+        }
+      ],
+      "constraint_path": "research/2026-12-23-identity/bare/constraint.py",
+      "constraint_sha256": "7814fb960b9f64671b4d71ede76ce941ecc915b89a6af96e0cc588ce8ea20bec",
+      "unverified": [
+        "code_gate_missing"
+      ],
+      "policy_version_at_adjudication": 3,
+      "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score"
+    }
+  },
+  "policy_version": 3,
+  "last_round": "bare",
+  "next": {
+    "round": "g001",
+    "last_round": "bare",
+    "last_verdict": "ABLATION_ONLY_NOT_FOR_PROMOTION",
+    "failures": [
+      "vault_handwheel_unique",
+      "flip_direction_and_roof_chassis_visibility_correct",
+      "timing_within_tolerance",
+      "no_unsourced_glow",
+      "beats_zero_update_ablation"
+    ],
+    "unverified": [
+      "code_gate_missing"
+    ],
+    "policy_version": 3,
+    "actions": [
+      {
+        "rule": "counterfactual-control-v2",
+        "priority": 20,
+        "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."
+      },
+      {
+        "rule": "vault_handwheel_unique",
+        "priority": 8,
+        "proposal": "vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
+      },
+      {
+        "rule": "flip_direction_and_roof_chassis_visibility_correct",
+        "priority": 7,
+        "proposal": "orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
+      },
+      {
+        "rule": "timing_within_tolerance",
+        "priority": 7,
+        "proposal": "temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
+      },
+      {
+        "rule": "no_unsourced_glow",
+        "priority": 6,
+        "proposal": "late appearance drift: keep inverted underside dark unless a reviewed friction source exists; the orange blob detector triggers review, never automatic exoneration."
+      }
+    ],
+    "still_needs_agent": [
+      "author/normalize a mechanism with a code change that passes gate.py (not constants-only)",
+      "run three cards on idle cards and collect real video hashes",
+      "register per-seed visual review flags; all gate failures are vetoes even if others pass",
+      "publish per-round evidence/media to main"
+    ],
+    "required_gates_unchanged": [
+      "frames_96",
+      "identity_unique_car_vault",
+      "vault_handwheel_unique",
+      "flip_direction_and_roof_chassis_visibility_correct",
+      "timing_within_tolerance",
+      "no_unsourced_glow",
+      "beats_zero_update_ablation"
+    ]
+  }
+}

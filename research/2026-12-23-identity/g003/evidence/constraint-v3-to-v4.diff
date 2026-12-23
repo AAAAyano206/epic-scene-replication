@@ -1,0 +1,86 @@
+--- g002/constraint.py	2026-12-23 22:36:27
++++ g003/constraint.py	2026-12-23 22:41:59
+@@ -57,21 +57,23 @@
+ DEVICE = int(os.environ["GUIDE_DEVICE"])
+ control = None
+ 
+-ALGORITHM = "iecg-v3"
++ALGORITHM = "lag-v4"
+ LATENT_CHANNELS = 96
+ TAU = 8.0                 # contrastive logit scale
+ BG_WEIGHT = 0.75          # weight of the background-exclusion hinge
+ BG_QUANTILE = 0.90        # per-frame reference-background quantile
+ BG_DELTA = 0.03           # similarity margin above that quantile
+-ETA_MAX = 0.10            # g002: 0.06 -> 0.10, stronger pull toward clean reference structure
+-ETA_SCHEDULE = (0.40, 0.60, 0.80, 0.95, 1.00, 1.00, 1.00,
+-                0.95, 0.85, 0.75, 0.60, 0.45, 0.30, 0.18)
++ETA_MAX = 0.06            # g003: restored to g001 strength to isolate the new mechanism
++ETA_SCHEDULE = (0.25, 0.40, 0.55, 0.70, 0.85, 0.95, 1.00,
++                1.00, 0.90, 0.80, 0.65, 0.50, 0.35, 0.20)
+ STEPS = 14
+ EPS = 1e-8
+ # Object-level spatial/trajectory terms beyond class prototypes.
+ SIL_WEIGHT = 0.50          # 1 - cosine(evidence map, observed soft silhouette)
+ MOMENT_WEIGHT = 2.00       # centroid + spread error (normalised grid units)
+ TRAJ_WEIGHT = 1.00         # frame-to-frame centroid displacement error
++ANCHOR_WEIGHT = 5.00       # g003 LRAG: dense per-cell local reference anchors
++A_REF = 1.0                # placeholder constant
+ EVID_GAIN = 12.0           # softplus sharpness for evidence above bg margin
+ # Gradient RMS for a mean-over-cells clean loss is tiny (e.g. 1e-5), so the
+ # step direction is RMS-normalised; its size is damped by how much loss is
+@@ -305,6 +307,7 @@
+         wvn = state["wv"].to(dev) / state["wv"].to(dev).norm().clamp_min(EPS)
+         obs = {k: {n: v.to(dev) for n, v in d.items()} for k, d in state["obs"].items()}
+         cache = {"pc": pc, "pv": pv, "margin": margin,
++                 "ref_unit": f_ref.detach(),  # LRAG: same (t,h,w,96) local anchors
+                  "wc_norm": wcn, "wv_norm": wvn, "obs": obs,
+                  "proto_cos_mean": float(proto_cos.mean()), "proto_cos_min": float(proto_cos.min()),
+                  "ref_bg_sim_mean": float((sim_max_ref * bg_hard).sum() / bg_hard.sum().clamp_min(1.0)),
+@@ -375,13 +378,26 @@
+     spread_loss = 0.5 * (spread["car"] + spread["vault"])
+     mom_loss = 0.5 * (cent_loss + spread_loss)
+     traj_loss = 0.5 * (traj["car"] + traj["vault"])
++    # LRAG (Local Reference-Anchor Guidance): each owner-dominant latent cell
++    # must agree with the reference video's own unit feature AT THE SAME
++    # (time, row, column), not merely with a class prototype. This keeps
++    # position-specific structure (where the wheel is, which surface faces the
++    # camera) inside the objective and makes unsupported face/underside
++    # inventions costly. 96-d features of the reference rows were computed by
++    # capture(); no reference pixels enter the sampler output.
++    sim_ref = (fz * ctx["ref_u"]).sum(-1)
++    anc_car = ((1.0 - sim_ref) * cm).sum() / cm.sum().clamp_min(1.0)
++    anc_vault = ((1.0 - sim_ref) * vm).sum() / vm.sum().clamp_min(1.0)
++    anchor_loss = 0.5 * (anc_car + anc_vault)
+     total = (0.5 * (ce_car + ce_vault) + BG_WEIGHT * bg_pen
+-             + SIL_WEIGHT * sil_loss + MOMENT_WEIGHT * mom_loss + TRAJ_WEIGHT * traj_loss)
++             + SIL_WEIGHT * sil_loss + MOMENT_WEIGHT * mom_loss + TRAJ_WEIGHT * traj_loss
++             + ANCHOR_WEIGHT * anchor_loss)
+     parts = {
+         "total": total, "ce_car": ce_car, "ce_vault": ce_vault, "bg_pen": bg_pen,
+         "excess": excess, "sil_loss": sil_loss, "sil_car": al_c, "sil_vault": al_v,
+         "cent_loss": cent_loss, "spread_loss": spread_loss, "mom_loss": mom_loss,
+-        "traj_loss": traj_loss, "cent_car": cent["car"], "cent_vault": cent["vault"],
++        "traj_loss": traj_loss, "anchor_loss": anchor_loss, "anchor_car": anc_car, "anchor_vault": anc_vault,
++        "cent_car": cent["car"], "cent_vault": cent["vault"],
+         "spread_car": spread["car"], "spread_vault": spread["vault"],
+         "traj_car": traj["car"], "traj_vault": traj["vault"],
+     }
+@@ -428,7 +444,7 @@
+         active = state["active"].to(dev)
+         ctx = {"t": t, "h": h, "w": w, "pc": pc, "pv": pv, "margin": margin,
+                "wc_norm": cache["wc_norm"], "wv_norm": cache["wv_norm"], "obs": cache["obs"],
+-               "cm": cm, "vm": vm, "bgw": bgw}
++               "cm": cm, "vm": vm, "bgw": bgw, "ref_u": cache["ref_unit"]}
+ 
+     # Autograd on a fresh leaf. This stays correct even when the caller wraps
+     # the denoising loop in torch.inference_mode() or torch.no_grad().
+@@ -530,6 +546,9 @@
+                 "cent_loss": float(parts["cent_loss"].item()), "spread_loss": float(parts["spread_loss"].item()),
+                 "traj_loss": float(parts["traj_loss"].item()),
+                 "spatial_weight_sil": SIL_WEIGHT, "spatial_weight_moment": MOMENT_WEIGHT, "spatial_weight_traj": TRAJ_WEIGHT,
++                "spatial_weight_anchor": ANCHOR_WEIGHT,
++                "anchor_loss": float(parts["anchor_loss"].item()),
++                "anchor_car": float(parts["anchor_car"].item()), "anchor_vault": float(parts["anchor_vault"].item()),
+             }
+             corr = delta  # x_hat-space correction; s * added_velocity == delta
+             corr_rms = float(corr.square().mean().sqrt().item())

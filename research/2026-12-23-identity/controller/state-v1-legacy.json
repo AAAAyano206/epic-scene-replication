@@ -1,0 +1,111 @@
+{
+  "project": "epic-scene-replication",
+  "study": "G47 identity-preserving guidance",
+  "acceptance_policy": {
+    "rule": "identity uniqueness alone does not promote. A round is ACCEPTED only if all gates below are true AND its measured gain over the zero-update H3 ablation is established.",
+    "gates": [
+      "frames_96",
+      "identity_unique_car_vault",
+      "vault_handwheel_unique",
+      "flip_direction_and_roof_chassis_visibility_correct",
+      "timing_within_tolerance",
+      "no_unsourced_glow",
+      "beats_zero_update_ablation"
+    ]
+  },
+  "rounds": {
+    "g001": {
+      "kind": "mechanism",
+      "algorithm": "iecg-v2",
+      "parent": null,
+      "gate": "n/a (first attempt)",
+      "verdict": "REJECTED",
+      "review_sources": [
+        "coordinator visual review 22:38:42",
+        "own frame recheck"
+      ],
+      "failures": [
+        "vault_duplicate_handwheel: g001-3 F44-60 especially F56 two wheels on adjacent faces; g001-4 F24 two wheels on front/right faces",
+        "flip_timing_direction: F34 reference already shows chassis; g001-3 still upright at F36; g001-4/5 only sideways ~F48 showing roof; direction needs check",
+        "g001-5 late inverted glow at ~F64-84 (F76 orange blob on inverted body) without source"
+      ],
+      "note": "static clarity/identity is not quality proof; coordinator vetoed.",
+      "frames_evidence": [
+        "outputs/g001-3-f56.jpg",
+        "outputs/g001-4-f24.jpg",
+        "outputs/g001-5-f76.jpg"
+      ]
+    },
+    "g002": {
+      "kind": "strength_ablation",
+      "algorithm": "iecg-v3",
+      "parent": "g001",
+      "gate": "REJECT_TUNING_ONLY",
+      "gate_evidence": "controller/gate-g001-to-g002.json",
+      "verdict": "REJECTED_AS_ITERATION (strength ablation only)",
+      "failures": [
+        "duplicate_handwheels_remain: g002-3 F56; g002-5 F84",
+        "unsourced_glow_remain: g002-5 F84",
+        "timing_direction_remain: F34 ref vs G002-4/5 still sideways ~F48; g002-3 upright F36",
+        "not compared yet with bare zero-update control"
+      ],
+      "note": "ablation only; duplicates remain; compare with coordinator review",
+      "flags": {
+        "frames_96": true,
+        "identity_unique_car_vault": true,
+        "vault_handwheel_unique": false,
+        "flip_direction_and_roof_chassis_visibility_correct": false,
+        "timing_within_tolerance": false,
+        "no_unsourced_glow": false,
+        "beats_zero_update_ablation": false
+      },
+      "gate_failures": [
+        "vault_handwheel_unique",
+        "flip_direction_and_roof_chassis_visibility_correct",
+        "timing_within_tolerance",
+        "no_unsourced_glow",
+        "beats_zero_update_ablation"
+      ],
+      "frames_evidence": [
+        "outputs/g002-3-f56.jpg",
+        "outputs/g002-5-f84.jpg",
+        "outputs/g002-4-first44.jpg",
+        "outputs/g002-5-sheet.jpg"
+      ]
+    },
+    "bare": {
+      "kind": "zero_update_ablation",
+      "algorithm": "bare-h3-zero-updates",
+      "parent": "g001 harness",
+      "verdict": "PENDING",
+      "note": "same seeds 9653171/72/73, same prompt/hero/end/anchor=0.62/14 steps, same capture+guide hooks; velocity untouched."
+    },
+    "g003": {
+      "kind": "mechanism",
+      "candidate_algorithm": "lag-v4",
+      "parent": "g001",
+      "gate": "PASS_MECHANISM_DIFF",
+      "gate_evidence": "controller/gate-g002-to-g003.json",
+      "hypothesis": "LRAG: dense per-cell spatial anchors to reference video latent rows at the same (t,h,w) for owner-dominant cells; should ty to reference face layout in time to suppress duplicated handwheels, roof/chassis confusion and timing lag.",
+      "verdict": "PENDING"
+    }
+  },
+  "next": {
+    "round": "g003",
+    "action": "agent must author a mechanism with a passing gate (not constants-only), run three cards, compare with bare H3 control and previous round; then record flags and tick again.",
+    "failure_tags": [
+      "vault_handwheel_unique",
+      "flip_direction_and_roof_chassis_visibility_correct",
+      "timing_within_tolerance",
+      "no_unsourced_glow",
+      "beats_zero_update_ablation"
+    ],
+    "suggested_mechanisms": [
+      {
+        "theme": "reference-local appearance anchoring",
+        "hypothesis": "Anchor keeps a dark underside where reference is dark; suppress free emissive drift."
+      }
+    ]
+  },
+  "last_round": "g002"
+}

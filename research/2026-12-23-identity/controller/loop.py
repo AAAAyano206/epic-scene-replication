@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""G47 research loop: evidence-bound adjudication and evidence-driven policy revision.
+
+Design constraints:
+  * An observation cannot promote a round by typing booleans. Every non-automatic
+    gate must come from a review artifact whose declared three video hashes match
+    the actual files. Machine gates come from probe.py output bound by hash.
+  * Strict bool only. Strings, numbers, null and missing keys are rejected or
+    treated as unknown (never True).
+  * The acceptance gates are the standing criteria and are not relaxed here.
+  * All seeds must pass every gate; aggregate scores never hide one seed.
+  * The next hypothesis is derived from the actual failed gate names and the
+    current policy revision; record() revises the policy when evidence demands it.
+"""
+import argparse, copy, hashlib, json, os, sys
+from pathlib import Path
+from gate import classify
+
+HERE = Path(__file__).resolve().parent
+IDENT = HERE.parent
+ROOT = IDENT.parents[1]
+SEEDS = {3: 9653171, 4: 9653172, 5: 9653173}
+GATES = ["frames_96", "identity_unique_car_vault", "vault_handwheel_unique",
+         "flip_direction_and_roof_chassis_visibility_correct", "timing_within_tolerance",
+         "no_unsourced_glow", "beats_zero_update_ablation"]
+AUTO = {"frames_96", "beats_zero_update_ablation", "no_unsourced_glow"}
+REVIEW_ROLES = {"agent", "coordinator", "human"}
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+
+class EvidenceError(ValueError):
+    pass
+
+def strict_bool(v, where):
+    if type(v) is not bool:
+        raise EvidenceError(f"{where} must be a JSON boolean, got {type(v).__name__}: {v!r}")
+    return v
+
+def paths(base=None):
+    base = Path(base) if base else HERE
+    return {"base": base, "state": base / "state.json", "policy": base / "policy.json"}
+
+def load(base=None):
+    p = paths(base)
+    state = json.loads(p["state"].read_text()) if p["state"].exists() else {"rounds": {}, "policy_version": 1}
+    policy = json.loads(p["policy"].read_text())
+    return state, policy
+
+def save(state, policy, base=None):
+    p = paths(base); p["base"].mkdir(parents=True, exist_ok=True)
+    p["state"].write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+    p["policy"].write_text(json.dumps(policy, indent=2, ensure_ascii=False) + "\n")
+
+def _file_matches(rel, declared):
+    f = ROOT / rel if not Path(rel).is_absolute() else Path(rel)
+    if not f.is_file(): raise EvidenceError(f"missing evidence file: {rel}")
+    got = sha(f)
+    if got != declared: raise EvidenceError(f"sha256 mismatch for {rel}: declared {declared}, actual {got}")
+    return f
+
+def _validate_reviews(obs, video_shas):
+    merged = {str(k): {} for k in SEEDS}
+    refs = []
+    reviews = obs.get("reviews", [])
+    if not isinstance(reviews, list): raise EvidenceError("reviews must be a list")
+    for r in reviews:
+        if not isinstance(r, dict) or "path" not in r or "sha256" not in r: raise EvidenceError("each review needs path+sha256")
+        f = _file_matches(r["path"], r["sha256"]); j = json.loads(f.read_text())
+        if j.get("role") not in REVIEW_ROLES: raise EvidenceError(f"review role invalid: {j.get('role')}")
+        if j.get("videos_sha256") != video_shas: raise EvidenceError(f"review {r['path']} is not bound to these exact three videos")
+        ps = j.get("per_seed")
+        if not isinstance(ps, dict): raise EvidenceError("review.per_seed missing")
+        for sfx in SEEDS:
+            flags = ps.get(str(sfx), {})
+            if not isinstance(flags, dict): raise EvidenceError("per_seed flags must be an object")
+            for g, v in flags.items():
+                if g not in GATES: raise EvidenceError(f"unknown gate in review: {g}")
+                strict_bool(v, f"review {r['path']} seed {sfx} gate {g}")
+                # any explicit false is sticky; a later reviewer cannot launder it to true without being a separate registered review run
+                prev = merged[str(sfx)].get(g)
+                merged[str(sfx)][g] = (v if prev is None else (prev and v))
+        refs.append({"path": r["path"], "sha256": r["sha256"], "reviewer": j.get("reviewer"), "role": j.get("role"), "reviewed_at": j.get("reviewed_at")})
+    return merged, refs
+
+def adjudicate(obs, policy, base=None):
+    """Validate observation and compute per-seed gates. Never mutates policy/state."""
+    if not isinstance(obs, dict): raise EvidenceError("observation must be an object")
+    rnd = obs.get("round"); kind = obs.get("kind")
+    if not isinstance(rnd, str) or not rnd: raise EvidenceError("round missing")
+    if kind not in ("mechanism", "strength_ablation", "zero_update_control"): raise EvidenceError("kind invalid")
+    videos = obs.get("videos"); probe_ref = obs.get("probe"); gate_ref = obs.get("code_gate")
+    if not isinstance(videos, list) or len(videos) != 3: raise EvidenceError("exactly three videos required")
+    bys = {str(v.get("suffix")): v for v in videos if isinstance(v, dict)}
+    if set(bys) != {"3", "4", "5"}: raise EvidenceError("videos must cover suffixes 3,4,5")
+    video_shas, video_check = [], {}
+    for sfx in ("3", "4", "5"):
+        v = bys[sfx]
+        if v.get("seed") != SEEDS[int(sfx)]: raise EvidenceError("seed mismatch for suffix " + sfx)
+        if not isinstance(v.get("path"), str) or not isinstance(v.get("sha256"), str): raise EvidenceError("video path+sha256 required")
+        f = _file_matches(v["path"], v["sha256"]); video_shas.append(v["sha256"])
+        video_check[sfx] = {"path": v["path"], "sha256": v["sha256"], "bytes": f.stat().st_size, "seed": v["seed"]}
+    if not isinstance(probe_ref, dict) or not probe_ref.get("path") or not probe_ref.get("sha256"): raise EvidenceError("probe output path+sha256 required")
+    pf = _file_matches(probe_ref["path"], probe_ref["sha256"]); pr = json.loads(pf.read_text())
+    if pr.get("round") != rnd: raise EvidenceError("probe round mismatch")
+    for v in pr.get("videos", []):
+        sfx = str(v.get("suffix"))
+        if sfx not in bys or v.get("sha256") != bys[sfx]["sha256"]: raise EvidenceError("probe is not bound to the same videos as observation")
+    if set(pr.get("measurements", {})) != {"3", "4", "5"}: raise EvidenceError("probe measurements incomplete")
+    # code gate
+    code = {"required_for_mechanism": True, "passed": False, "verdict": None, "evidence": None}
+    if gate_ref is not None:
+        if not isinstance(gate_ref, dict) or not gate_ref.get("path") or not gate_ref.get("sha256"): raise EvidenceError("code_gate needs path+sha256")
+        gf = _file_matches(gate_ref["path"], gate_ref["sha256"]); gj = json.loads(gf.read_text())
+        code.update({"passed": gj.get("verdict") == "PASS_MECHANISM_DIFF", "verdict": gj.get("verdict"), "evidence": gate_ref["path"],
+                     "parent_sha256": gj.get("parent_sha256"), "candidate_sha256": gj.get("candidate_sha256")})
+        if obs.get("constraint_sha256") != gj.get("candidate_sha256"): raise EvidenceError("observation constraint sha does not match gate candidate")
+        if obs.get("constraint_path"): _file_matches(obs["constraint_path"], obs["constraint_sha256"])
+    merged, refs = _validate_reviews(obs, video_shas)
+    per_seed = {}
+    for sfx in ("3", "4", "5"):
+        m = pr["measurements"][sfx]
+        vals = {}
+        vals["frames_96"] = bool(isinstance(m.get("decoded_frames"), int) and m["decoded_frames"] == 96) if "decoded_frames" in m else None
+        vals["frames_96"] = True if vals["frames_96"] is None and pr.get("videos", [{}])[0].get("decoded_frames") == 96 else vals["frames_96"]
+        # old probe format lacks decoded_frames in measurements: fall back to actual decode evidence only if every video has frames==96 & raw recorded
+        if vals["frames_96"] is None:
+            rec = next(x for x in pr["videos"] if str(x["suffix"]) == sfx)
+            vals["frames_96"] = True if rec.get("frames") == 96 and rec.get("decoded") is True else None
+        # no_unsourced_glow: auto true when orange blob below flag threshold; otherwise only explicit review can resolve
+        orange = m.get("late_orange_max_px")
+        auto_ok = isinstance(orange, (int, float)) and orange < policy["orange_flag_px"]
+        rv = merged[sfx].get("no_unsourced_glow")
+        vals["no_unsourced_glow"] = True if auto_ok else (rv if rv is True else False)
+        # control gate auto from measured gain, per seed, min margin
+        gain = m.get("gain_vs_bare_px")
+        vals["beats_zero_update_ablation"] = bool(isinstance(gain, (int, float)) and gain >= policy["min_gain_px"])
+        for g in ("identity_unique_car_vault", "vault_handwheel_unique", "flip_direction_and_roof_chassis_visibility_correct", "timing_within_tolerance"):
+            vals[g] = merged[sfx].get(g)
+        unknown = [g for g in GATES if vals[g] is None]
+        for g in unknown: vals[g] = False
+        per_seed[sfx] = {"gates": {g: bool(vals[g]) for g in GATES}, "unknown_or_missing_review": unknown,
+                         "measurements": m}
+    failed = [g for g in GATES if not all(per_seed[s]["gates"][g] for s in per_seed)]
+    unverified = []
+    if code["verdict"] is None: unverified.append("code_gate_missing")
+    elif not code["passed"]: unverified.append("code_gate_not_mechanism_pass")
+    for s in per_seed:
+        for g in per_seed[s]["unknown_or_missing_review"]:
+            if g not in unverified: unverified.append(g + ":seed" + s)
+    eligible = kind == "mechanism" and code["passed"] and not failed
+    if kind in ("strength_ablation", "zero_update_control"):
+        verdict = "ABLATION_ONLY_NOT_FOR_PROMOTION"
+    elif not eligible: verdict = "REJECTED"
+    else: verdict = "ACCEPTED"
+    return {"round": rnd, "kind": kind, "verdict": verdict, "failed_gates": [g for g in GATES if g in failed],
+            "per_seed": per_seed, "all_seed_AND": {g: all(per_seed[s]["gates"][g] for s in per_seed) for g in GATES},
+            "code_gate": code, "video_check": video_check, "probe": probe_ref, "reviews": refs,
+            "constraint_path": obs.get("constraint_path"), "constraint_sha256": obs.get("constraint_sha256"),
+            "unverified": unverified, "policy_version_at_adjudication": policy["version"],
+            "decision_principal": "automatic evidence validation + registered reviews; promotion never relies on an aggregate score"}
+
+def revise_policy(policy, record):
+    """Evidence-driven policy revision. Called after a measured round; appends once per round."""
+    failed = record["failed_gates"]
+    gains = [record["per_seed"][s]["measurements"].get("gain_vs_bare_px") for s in ("3", "4", "5")]
+    numeric = [g for g in gains if isinstance(g, (int, float))]
+    trigger = None; change = None
+    if "beats_zero_update_ablation" in failed and len(numeric) == 3 and max(numeric) < policy["min_gain_px"]:
+        trigger = f"{record['round']}:beats_zero_update_ablation(max_gain_px={max(numeric):.3f}<min_gain_px={policy['min_gain_px']})"
+        change = ("Add counterfactual-control rule at top priority: when every seed's gain over zero-update H3 is below min_gain_px, no visual credit is allowed. "
+                  "The next proposal must name a structural control change (e.g. stronger local latent anchoring) AND report per-seed vs_bare_mae/gain; a same-mechanism strength tweak is registered as ablation only, never as an accepted new iteration.")
+    else:
+        # if glow caused failure without control failure, add/reinforce a rule
+        if "no_unsourced_glow" in failed:
+            trigger = f"{record['round']}:no_unsourced_glow"
+            change = "Add late-glow rule: impose dark-region anchoring on inverted frames and keep orange blob detector as a required review trigger."
+    if trigger is None: return False
+    for r in policy.get("revision_log", []):
+        if r.get("trigger", "").startswith(record["round"] + ":"): return False
+    v = policy["version"] + 1
+    policy["version"] = v
+    policy["revision_log"].append({"version": v, "trigger": trigger, "change": change, "round": record["round"],
+                                   "evidence": {"gains_vs_bare_px": gains, "failed_gates": failed}})
+    # concrete rule added/modified for next generation
+    if "beats_zero_update_ablation" in failed:
+        policy["rules"] = [r for r in policy["rules"] if r.get("id") != "counterfactual-control-v2"]
+        policy["rules"].append({"id": "counterfactual-control-v2", "added_version": v, "trigger": "beats_zero_update_ablation", "priority": 20,
+                                "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."})
+    return True
+
+def proposals(state, policy):
+    last = state.get("last_round")
+    if not last or last not in state["rounds"]: return []
+    failed = state["rounds"][last].get("failed_gates", [])
+    out = []
+    rules = [r for r in policy["rules"] if failed_gates_match(r, failed) and r.get("added_version", 1) <= policy["version"]]
+    rules.sort(key=lambda r: (-r["priority"], r.get("id", r["trigger"])))
+    seen_triggers = set()
+    for r in rules:
+        if r["trigger"] in seen_triggers: continue
+        seen_triggers.add(r["trigger"])
+        out.append({"rule": r.get("id", r["trigger"]), "priority": r["priority"], "proposal": r["proposal"]})
+    return out
+
+def failed_gates_match(rule, failed):
+    return rule["trigger"] in failed
+
+def next_action(state, policy):
+    last = state.get("last_round")
+    if not last or last not in state["rounds"]:
+        return {"action": "no adjudicated round yet", "failures": []}
+    rec = state["rounds"][last]
+    if rec.get("verdict") == "ACCEPTED":
+        return {"round": "hold", "action": "ACCEPTED on all registered gates; next step is fresh-template validation or stop per budget; this controller never autonomously promotes to product.", "failures": []}
+    num = int(last[1:]) + 1 if last.startswith("g") else 1
+    return {"round": f"g{num:03d}", "last_round": last, "last_verdict": rec.get("verdict"),
+            "failures": rec.get("failed_gates", []), "unverified": rec.get("unverified", []),
+            "policy_version": policy["version"], "actions": proposals(state, policy),
+            "still_needs_agent": ["author/normalize a mechanism with a code change that passes gate.py (not constants-only)", "run three cards on idle cards and collect real video hashes", "register per-seed visual review flags; all gate failures are vetoes even if others pass", "publish per-round evidence/media to main"],
+            "required_gates_unchanged": GATES}
+
+def main():
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status"); sub.add_parser("next"); sub.add_parser("revise")
+    g = sub.add_parser("gate"); g.add_argument("--parent", required=True); g.add_argument("--candidate", required=True); g.add_argument("--round", required=True)
+    r = sub.add_parser("record"); r.add_argument("--obs", required=True); r.add_argument("--no-policy-update", action="store_true")
+    a = ap.parse_args(); state, policy = load()
+    if a.cmd == "status":
+        print(json.dumps({"rounds": {k: {"verdict": v.get("verdict"), "kind": v.get("kind"), "failed_gates": v.get("failed_gates")} for k, v in state["rounds"].items()}, "policy_version": policy["version"]}, indent=2, ensure_ascii=False)); return
+    if a.cmd == "next":
+        print(json.dumps(next_action(state, policy), indent=2, ensure_ascii=False)); return
+    if a.cmd == "revise":
+        last = state.get("last_round"); changed = revise_policy(policy, state["rounds"][last]) if last else False
+        save(state, policy); print("policy_version", policy["version"], "changed", changed); return
+    if a.cmd == "gate":
+        res = classify(a.parent, a.candidate); res["round"] = a.round
+        out = HERE / "evidence" / f"gate-{Path(a.parent).parent.name}-to-{a.round}.json"; out.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
+        print(res["verdict"], res.get("reason", "")); raise SystemExit(0 if res["verdict"].startswith("PASS") else 2)
+    if a.cmd == "record":
+        obs = json.loads(Path(a.obs).read_text()); rec = adjudicate(obs, policy)
+        state["rounds"][rec["round"]] = rec; state["last_round"] = rec["round"]; state["policy_version"] = policy["version"]
+        if not a.no_policy_update and revise_policy(policy, rec):
+            rec["policy_revised_after"] = policy["version"]
+        state["policy_version"] = policy["version"]; state["next"] = next_action(state, policy)
+        save(state, policy); print(json.dumps({"round": rec["round"], "verdict": rec["verdict"], "failed_gates": rec["failed_gates"], "policy_version": policy["version"], "next": state["next"]}, indent=2, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

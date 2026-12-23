@@ -1,0 +1,85 @@
+{
+  "round": "g001",
+  "seeds": {
+    "3": 9653171,
+    "4": 9653172,
+    "5": 9653173
+  },
+  "reference": {
+    "path": "/Users/ayano/work/projects/epic-scene-replication/.runtime/g47/stage/clips/identity.mp4",
+    "sha256": "36f8868b46f39a5e869137be7150e4b80ce722cdf4af624825192fabaef2a86c"
+  },
+  "videos": [
+    {
+      "suffix": "3",
+      "seed": 9653171,
+      "path": "research/2026-12-23-identity/g001/outputs/g001-3.mp4",
+      "sha256": "c5125c26e37d556a2d0e325ec0d29b3ec8b56b3c3c91ecd7f93de8412caf22ac",
+      "bytes": 6263605,
+      "frames": 96,
+      "decoded": true,
+      "decoded_frames": 96,
+      "raw_frames": "107",
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1"
+    },
+    {
+      "suffix": "4",
+      "seed": 9653172,
+      "path": "research/2026-12-23-identity/g001/outputs/g001-4.mp4",
+      "sha256": "69925e839d90362efc6e13e6197b92a705da5aff8e4a8a1ba5c04eb6f4d8aa9a",
+      "bytes": 7211249,
+      "frames": 96,
+      "decoded": true,
+      "decoded_frames": 96,
+      "raw_frames": "107",
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1"
+    },
+    {
+      "suffix": "5",
+      "seed": 9653173,
+      "path": "research/2026-12-23-identity/g001/outputs/g001-5.mp4",
+      "sha256": "7da1c1ab0c994e747b94be29d99b85771efbf6615b6a97c1be9bbc94a69ca848",
+      "bytes": 6962126,
+      "frames": 96,
+      "decoded": true,
+      "decoded_frames": 96,
+      "raw_frames": "107",
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1"
+    }
+  ],
+  "measurements": {
+    "3": {
+      "decoded_frames": 96,
+      "late_orange_max_px": 21,
+      "late_orange_peak_frame": 72,
+      "vs_bare_mae": 4.642,
+      "vs_ref_mae": 48.717,
+      "bare_vs_ref_mae": 48.75,
+      "gain_vs_bare_px": 0.033
+    },
+    "4": {
+      "decoded_frames": 96,
+      "late_orange_max_px": 471,
+      "late_orange_peak_frame": 85,
+      "vs_bare_mae": 5.662,
+      "vs_ref_mae": 51.408,
+      "bare_vs_ref_mae": 51.446,
+      "gain_vs_bare_px": 0.038
+    },
+    "5": {
+      "decoded_frames": 96,
+      "late_orange_max_px": 181,
+      "late_orange_peak_frame": 85,
+      "vs_bare_mae": 6.248,
+      "vs_ref_mae": 58.302,
+      "bare_vs_ref_mae": 58.452,
+      "gain_vs_bare_px": 0.15
+    }
+  }
+}

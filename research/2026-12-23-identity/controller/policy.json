@@ -1,0 +1,91 @@
+{
+  "version": 3,
+  "min_gain_px": 1.0,
+  "orange_flag_px": 120,
+  "revision_log": [
+    {
+      "version": 1,
+      "trigger": "initial",
+      "change": "Rules are keyed by the actual failed gate names. Missing/unknown evidence is False. Automatic gates: frames_96, no_unsourced_glow when orange blob below flag threshold, beats_zero_update_ablation from measured gain over bare H3. Review gates need registered per-seed booleans."
+    },
+    {
+      "version": 2,
+      "trigger": "g001:beats_zero_update_ablation(max_gain_px=0.150<min_gain_px=1.0)",
+      "change": "Add counterfactual-control rule at top priority: when every seed's gain over zero-update H3 is below min_gain_px, no visual credit is allowed. The next proposal must name a structural control change (e.g. stronger local latent anchoring) AND report per-seed vs_bare_mae/gain; a same-mechanism strength tweak is registered as ablation only, never as an accepted new iteration.",
+      "round": "g001",
+      "evidence": {
+        "gains_vs_bare_px": [
+          0.033,
+          0.038,
+          0.15
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow",
+          "beats_zero_update_ablation"
+        ]
+      }
+    },
+    {
+      "version": 3,
+      "trigger": "g002:beats_zero_update_ablation(max_gain_px=0.115<min_gain_px=1.0)",
+      "change": "Add counterfactual-control rule at top priority: when every seed's gain over zero-update H3 is below min_gain_px, no visual credit is allowed. The next proposal must name a structural control change (e.g. stronger local latent anchoring) AND report per-seed vs_bare_mae/gain; a same-mechanism strength tweak is registered as ablation only, never as an accepted new iteration.",
+      "round": "g002",
+      "evidence": {
+        "gains_vs_bare_px": [
+          0.033,
+          0.008,
+          0.115
+        ],
+        "failed_gates": [
+          "vault_handwheel_unique",
+          "flip_direction_and_roof_chassis_visibility_correct",
+          "timing_within_tolerance",
+          "no_unsourced_glow",
+          "beats_zero_update_ablation"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "trigger": "beats_zero_update_ablation",
+      "priority": 10,
+      "proposal": "counterfactual control: guidance did not beat zero-update H3 by the registered margin; do not credit visual gains to the mechanism. Next must change the control point / anchor influence and report per-seed distance-to-bare and reference gain."
+    },
+    {
+      "trigger": "vault_handwheel_unique",
+      "priority": 8,
+      "proposal": "vault surface uniqueness: per-cell local reference anchoring on owner-dominant latent cells so a wheel stays on one face at its reference position; reject solutions that only sharpen pixels."
+    },
+    {
+      "trigger": "flip_direction_and_roof_chassis_visibility_correct",
+      "priority": 7,
+      "proposal": "orientation/visibility: anchor each frame to reference-local surface identity (roof vs chassis) and explicitly inspect reference F31-38; identity of a car does not imply correct orientation."
+    },
+    {
+      "trigger": "timing_within_tolerance",
+      "priority": 7,
+      "proposal": "temporal alignment: anchor to the reference latent frame at the same time index; timing lag is a separate failed gate and cannot be averaged away."
+    },
+    {
+      "trigger": "no_unsourced_glow",
+      "priority": 6,
+      "proposal": "late appearance drift: keep inverted underside dark unless a reviewed friction source exists; the orange blob detector triggers review, never automatic exoneration."
+    },
+    {
+      "trigger": "identity_unique_car_vault",
+      "priority": 5,
+      "proposal": "instance exclusivity: keep one police car and one vault through the shot."
+    },
+    {
+      "id": "counterfactual-control-v2",
+      "added_version": 3,
+      "trigger": "beats_zero_update_ablation",
+      "priority": 20,
+      "proposal": "evidence-revised control rule: every seed's measured gain was below the registered margin; the next mechanism must move the local latent control point and show per-seed distance-to-bare and gain over bare (same-seed control). Reject any candidate whose only change is a strength/name tweak."
+    }
+  ]
+}

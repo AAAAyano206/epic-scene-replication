@@ -1,0 +1,18 @@
+{
+  "gate": "g47-mechanism-v1",
+  "verdict": "REJECT_TUNING_ONLY",
+  "reason": "normalized AST identical: only literals and/or identifier names differ; not a new computational mechanism",
+  "parent": "g001/constraint.py",
+  "candidate": "g002/constraint.py",
+  "parent_sha256": "9400edd81258e21c81d930e803f368dc5d2efdd3d89fa24b5109d62f9ca3603d",
+  "candidate_sha256": "e8de49ca5cfd61c9f33b0726742c76a0f141b2d9b5b1e0cf26696e1c1bcecfca",
+  "same_normalized_ast": true,
+  "functions_added": [],
+  "functions_removed": [],
+  "changed_constants": [
+    "ALGORITHM",
+    "ETA_MAX",
+    "ETA_SCHEDULE"
+  ],
+  "round": "g002"
+}

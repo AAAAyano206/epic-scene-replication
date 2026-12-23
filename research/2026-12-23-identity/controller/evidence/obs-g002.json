@@ -1,0 +1,40 @@
+{
+  "round": "g002",
+  "kind": "strength_ablation",
+  "videos": [
+    {
+      "suffix": "3",
+      "seed": 9653171,
+      "path": "research/2026-12-23-identity/g002/outputs/g002-3.mp4",
+      "sha256": "7ed605213a02d200abf1ba3ad792650373a5f41b8d66cd954772588668088943"
+    },
+    {
+      "suffix": "4",
+      "seed": 9653172,
+      "path": "research/2026-12-23-identity/g002/outputs/g002-4.mp4",
+      "sha256": "ee7d0bb75afec897ff2ff0f183851961a42735c7828d0ae31860415656d82db3"
+    },
+    {
+      "suffix": "5",
+      "seed": 9653173,
+      "path": "research/2026-12-23-identity/g002/outputs/g002-5.mp4",
+      "sha256": "4a5c41d23a6de61c8b85e20197a0ec6a1d5214609a35f1488004c9fe09250c08"
+    }
+  ],
+  "probe": {
+    "path": "research/2026-12-23-identity/controller/evidence/probe-g002.json",
+    "sha256": "8c4db9ee72d95c6e4393921afe1cd1415108d22e4e644815ccb2d13f099064e8"
+  },
+  "reviews": [
+    {
+      "path": "research/2026-12-23-identity/controller/reviews/agent-g002.json",
+      "sha256": "4b71b9c7436ec7e237e3c2d49fd7dd18f93f12eb698fa881b8a7e3dd43233738"
+    }
+  ],
+  "constraint_path": "research/2026-12-23-identity/g002/constraint.py",
+  "constraint_sha256": "e8de49ca5cfd61c9f33b0726742c76a0f141b2d9b5b1e0cf26696e1c1bcecfca",
+  "code_gate": {
+    "path": "research/2026-12-23-identity/controller/evidence/gate-g001-to-g002.json",
+    "sha256": "514e39439132b5fc161584296ba291d5fcbd6b11b9edad058b221477ed795d06"
+  }
+}

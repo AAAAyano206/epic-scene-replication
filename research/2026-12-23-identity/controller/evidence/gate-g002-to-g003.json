@@ -1,0 +1,18 @@
+{
+  "gate": "g47-mechanism-v1",
+  "verdict": "PASS_MECHANISM_DIFF",
+  "reason": "normalized executable AST changed beyond constants/identifiers",
+  "parent": "g002/constraint.py",
+  "candidate": "g003/constraint.py",
+  "parent_sha256": "e8de49ca5cfd61c9f33b0726742c76a0f141b2d9b5b1e0cf26696e1c1bcecfca",
+  "candidate_sha256": "93ddfcd56a6c361a8b501081b2560fefa48a4c1858631de899eca7815b3dfb57",
+  "same_normalized_ast": false,
+  "functions_added": [],
+  "functions_removed": [],
+  "changed_constants": [
+    "ALGORITHM",
+    "ETA_MAX",
+    "ETA_SCHEDULE"
+  ],
+  "round": "g003"
+}
