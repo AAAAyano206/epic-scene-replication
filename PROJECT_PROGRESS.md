@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G25 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [世界模型重复对照](research/2026-12-23-forge/g25-world/outputs/sampling-vs-force.mp4) · [慢放](research/2026-12-23-forge/g25-world/outputs/sampling-vs-force-slow.mp4)　无损输入将首差从第 19 帧推迟到第 50 帧，原始返回第 29 帧已分叉，未过。
+**Forge G26 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [实拍材质五屏对照](research/2026-12-23-forge/g26-material/outputs/final-compare.mp4) · [慢放](research/2026-12-23-forge/g26-material/outputs/final-compare-slow.mp4)　同编码基线下，轮胎归中误差 3.97 → 2.99。最差帧轮廓退步，未过。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

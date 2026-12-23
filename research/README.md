@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G25 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [世界模型重复对照](2026-12-23-forge/g25-world/outputs/sampling-vs-force.mp4) · [慢放](2026-12-23-forge/g25-world/outputs/sampling-vs-force-slow.mp4)　无损输入将首差从第 19 帧推迟到第 50 帧，原始返回第 29 帧已分叉，未过。
+**Forge G26 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [实拍材质五屏对照](2026-12-23-forge/g26-material/outputs/final-compare.mp4) · [慢放](2026-12-23-forge/g26-material/outputs/final-compare-slow.mp4)　同编码基线下，轮胎归中误差 3.97 → 2.99。最差帧轮廓退步，未过。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
