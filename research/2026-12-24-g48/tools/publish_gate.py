@@ -64,8 +64,10 @@ def main():
     # every take must have a viewable 96 cut + 4x slow-mo (except raw bare? bare also has them)
     names = sorted(p.stem for p in (ROOT / "takes").glob("*.mp4"))
     for n in names:
+        # takes/b1-s* is published in media/ under the viewable name bare-s*
+        media_name = "bare-" + n[3:] if n.startswith("b1-") else n
         for suffix in ("-96.mp4", "-slow4x.mp4"):
-            r = f"{REL}/media/{n}{suffix}"
+            r = f"{REL}/media/{media_name}{suffix}"
             if r not in remote:
                 errors.append(f"MISSING companion cut: {r}")
     # side-by-side comparisons, if built
