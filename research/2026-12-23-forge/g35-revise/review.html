@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碰撞实验 · G31 起</title>
+<style>
+*{box-sizing:border-box}body{color:#ecf1f3;background:#0c1115;font:15px/1.6 system-ui,sans-serif;margin:0}main{max-width:1320px;margin:auto;padding:22px 3vw}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(22px,3vw,31px);font-weight:650;margin:0}small,output{color:#95e2d1;font:14px ui-monospace,monospace}select,button,a{font:inherit;color:inherit;border:1px solid #39444c;border-radius:6px;background:#151e24;padding:6px 12px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{border-color:#8fd2c3}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8fd2c3}button[aria-pressed=true]{background:#1b433b;color:#adf4e3}
+.bar{margin:14px 0}video{display:block;width:100%;max-height:65vh;background:#050607;border-radius:6px}#readout{margin-left:auto}p{color:#b4c0c6;margin:8px 0}.flag{color:#ffd1a2}span{font-size:13px;color:#a4b9c8}section{border-top:1px solid #263139;padding-top:8px}option{background:#172228}label{display:flex;gap:6px;align-items:center}
+</style>
+
+<main>
+<header><div><small>FORGE　/　G31 — G36　/　04.00 s</small><h1>底盘、接地与滑行</h1></div><b class="flag">四秒联合验收未通过</b></header>
+<div class="bar">
+<label>实验<select id="view"></select></label>
+<label>组别<select id="seed"><option value="0">01</option><option value="1">02</option><option value="2">03</option></select></label>
+<button id="speed" aria-pressed="false">四倍慢放</button><a id="file">单独打开</a><output id="readout">0.000 s</output>
+</div>
+<div class="bar" id="direct"><small>同刻切换</small></div>
+<video muted playsinline loop controls preload="metadata" id="v"></video>
+<div class="bar" id="cuts"></div>
+<section><p id="note"></p><p>先看车轮离地后，排气管和横梁是否仍能分开。再看左侧旧伤、车顶首次触地和车尾亮点。切换时保留原速时间。左右方向键在暂停时逐帧检查。</p>
+<span>H3 原生每秒 24 帧，Cosmos 每秒 30 帧。三维底盘的四倍慢放保留每秒 120 个物理时刻。各版本按秒对齐，动作可能偏移。帧号从零开始。请保留本地目录及 Git LFS 影片。</span></section>
+</main>
+<script>
+const entries=[
+ ['G33　新旧三维底盘','g33-parent/outputs/compare',4,24,'左为原始筋板，右为替换后的机械结构。两侧共用三维轨迹、投影、场景与光照。原速取 96 帧，慢放用全部 480 个物理时刻。'],
+ ['G35　联合返工','g35-revise/outputs/paired-#',4,24,'上排为同种子父版与首轮部件控制，下排为新底盘三维参考与自适应改写版。三个组别均使用本轮新增的复验种子。'],
+ ['G35　生成单片','g35-revise/outputs/revise-@',4,24,'复验种子。注意 1.45 秒的车底和 2.1 秒以后的亮团。'],
+ ['G34　独立部件控制','g34-parts/outputs/paired-#',4,24,'左列父版，右列部件控制。上排为开发组，下排为新种子。'],
+ ['G33　生成父版','g33-parent/outputs/paired-#',4,24,'左上 G27，右上重跑，左下材质参考，右下同机位新种子。'],
+ ['G31　光照分解','g31-light/outputs/compare',4,24,'左为中性基准，右为弱干预。注意轮胎暗部、车漆高光与玻璃。'],
+ ['G32　因果校准','g32-causal/outputs/compare',5,30,'上排为原始与第 50 帧干预，下排为探针与校准。校准版只保留部分落顶响应。'],
+ ['G36　摄影外观','g36-look/outputs/compare',5,30,'比较同一运动在不同摄影描述和深度条件下的输出，留意钢索、警车身份以及轮胎数量。'],
+ ['G36　摄影单片','g36-look/outputs/b-chassis',5,30,'Cosmos 的第二组机械底盘。看金库底下的空隙、车轮和钢索。环境更接近摄影，物体仍然变形。'],
+ ['G33　机械结构单片','g33-parent/outputs/chassis',4,24,'三维参考版。查看排气管如何经过横梁与隔热板，再切换至 H3 生成片观察对应关系。'],
+ ['G33　父版单片','g33-parent/outputs/parent-@',4,24,'同组别的 H3 新种子基准。该版使用旧几何。'],
+ ['G34　部件单片','g34-parts/outputs/parts-@',4,24,'同组别的首次部件控制。检查翻滚中后轮、管路、车灯，以及倒扣后的亮点。'],
+ ['G32　时间校准单片','g32-causal/outputs/prefix-76',5,30,'校准版的局部响应过弱。需配合因果四屏判断。'],
+ ['G31　弱光照单片','g31-light/outputs/light',4,24,'选择弱干预进入后续部件控制，单独改变光照的收益不足。']
+];
+const $=id=>document.getElementById(id),v=$('v'),seed=$('seed'),view=$('view'),speed=$('speed');
+entries.forEach(([label],i)=>view.add(new Option(label,i)));
+let mult=1,time=0,hz=24;
+function setVideo(){
+ const [label,key,slow,rate,note]=entries[+view.value];
+ if(v.readyState>=1)time=v.currentTime/mult;
+ for(const b of $('direct').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.idx===view.value));
+ const playing=!v.paused;
+ mult=speed.getAttribute('aria-pressed')==='true'?slow:1;
+ hz=[0,5,9,13].includes(+view.value) && mult>1?120:rate;
+ speed.textContent=mult>1?'返回原速':slow===5?'五倍慢放':'四倍慢放';
+ seed.disabled=!/[#@]/.test(key);
+ const path='../'+key.replace('#',seed.value).replace('@',3+Number(seed.value))+(mult>1?'-slow':'')+'.mp4';
+ $('file').href=path;$('note').textContent=note;
+ v.onloadedmetadata=()=>{v.currentTime=Math.min(time*mult,v.duration-.001);if(playing)v.play().catch(()=>{})};v.src=path;
+}
+function seek(t){v.pause();time=Math.max(0,Math.min(4-1/hz,t));v.currentTime=time*mult}
+for(const [t,label] of [[.54,'侧挤'],[31/24,'翻滚'],[35/24,'底盘'],[1.65,'触地'],[2.09,'摩擦'],[2.55,'倒扣'],[3.4,'滑行']]){
+ let b=document.createElement('button');b.textContent=label;b.onclick=()=>seek(t);$('cuts').appendChild(b)
+}
+document.addEventListener('keydown',e=>{if(v.paused&&!['SELECT','VIDEO'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek((Math.round(v.currentTime/mult*hz)+(e.key==='ArrowLeft'?-1:1))/hz)}});
+v.ontimeupdate=()=>{$('readout').textContent=(v.currentTime/mult).toFixed(3)+' s  ·  F'+Math.floor(v.currentTime/mult*hz+0.00001)};
+speed.onclick=()=>{speed.setAttribute('aria-pressed',String(mult===1));setVideo()};
+for(const [idx,label] of [[9,'机械结构'],[10,'H3 基准'],[11,'部件控制'],[2,'RSI 返工'],[8,'Cosmos 摄影'],[1,'四屏对照']]){
+ const btn=document.createElement('button');btn.textContent=label;btn.dataset.idx=String(idx);
+ btn.onclick=()=>{view.value=String(idx);setVideo()};$('direct').appendChild(btn)
+}
+view.onchange=seed.onchange=setVideo;setVideo();
+</script></html>

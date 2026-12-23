@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**Forge G34 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [H3 独立部件对照](research/2026-12-23-forge/g34-parts/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g34-parts/outputs/paired-0-slow.mp4)　新种子接触外亮点累计下降 55.7%，落顶改善，翻滚配准六条超限，未晋级。
+**Forge G35 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [RSI 多目标自动返工](research/2026-12-23-forge/g35-revise/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g35-revise/outputs/paired-0-slow.mp4)　三个新种子平均翻滚误差下降 28.5%，滑行退步，两次自动否决，未扩片。
 
 给出一句要求和一段实拍参考，制作端负责读片、编剧、分镜、动作、摄影、生成、声音和返工。当前用一个四秒长镜头检验这条路线。金库挤到警车左门，右轮被路缘绊住，车身翻转，车顶着地后继续滑行。
 

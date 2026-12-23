@@ -1,6 +1,6 @@
 # 进展账本
 
-**Forge G34 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [H3 独立部件对照](research/2026-12-23-forge/g34-parts/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g34-parts/outputs/paired-0-slow.mp4)　新种子接触外亮点累计下降 55.7%，落顶改善，翻滚配准六条超限，未晋级。
+**Forge G35 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [RSI 多目标自动返工](research/2026-12-23-forge/g35-revise/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g35-revise/outputs/paired-0-slow.mp4)　三个新种子平均翻滚误差下降 28.5%，滑行退步，两次自动否决，未扩片。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)
 

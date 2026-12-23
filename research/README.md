@@ -1,6 +1,6 @@
 # 实验索引
 
-**Forge G34 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [H3 独立部件对照](2026-12-23-forge/g34-parts/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g34-parts/outputs/paired-0-slow.mp4)　新种子接触外亮点累计下降 55.7%，落顶改善，翻滚配准六条超限，未晋级。
+**Forge G35 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [RSI 多目标自动返工](2026-12-23-forge/g35-revise/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g35-revise/outputs/paired-0-slow.mp4)　三个新种子平均翻滚误差下降 28.5%，滑行退步，两次自动否决，未扩片。
 
 按研究问题收录 77 个实验目录。日期均为 2026 年 12 月。每一条链接都指向实验首页，原始目录名保留，避免破坏脚本、模型和媒体间的引用。
 
