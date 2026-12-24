@@ -1,0 +1,86 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r6",
+  "generated_at": "2026-12-24 22:50:50 CST",
+  "generated_by": "program: p1_controller.task from r5-observation.json",
+  "from_round": "r5",
+  "from_verdict": "fail",
+  "failure_codes": [
+    "TYRE_PATTERN_SPILL",
+    "RIM_FLAT",
+    "BODY_FACETING",
+    "BLACK_CRUSH_REAR",
+    "GLASS_HAZE"
+  ],
+  "target_code": "BLACK_CRUSH_REAR",
+  "in_scope_codes": [
+    "BLACK_CRUSH_REAR",
+    "GLASS_HAZE",
+    "TYRE_PATTERN_SPILL",
+    "RIM_FLAT",
+    "BODY_FACETING"
+  ],
+  "deferred_codes": [],
+  "directions": {
+    "BLACK_CRUSH_REAR": "Raise black-paint/black-plastic separation (lamp housing, rear valance, diffuser) without lifting the whole exposure; preserve highlight layering.",
+    "GLASS_HAZE": "Glass needs reflection + visible cockpit depth (thin transparent + Fresnel)."
+  },
+  "candidate": {
+    "id": "r6-wheel-geometry-v1",
+    "created_local": "2026-12-24 22:55 CST",
+    "author": "DSH web session (agent)",
+    "provenance": "agent-written from director-r5 verdict; controller only schedules it",
+    "version": 1,
+    "addresses": [
+      "TYRE_PATTERN_SPILL",
+      "RIM_FLAT",
+      "BODY_FACETING",
+      "BLACK_CRUSH_REAR",
+      "GLASS_HAZE"
+    ],
+    "operator": {
+      "name": "R6: revert to R4 tyre baseline + original 3D brake rotor/center cap/lug bolts built from measured wheel centre/axis/outer diameter",
+      "what_changed": [
+        "R4 operator unchanged (rings scale 15 distortion .08, r>0.335 mask) - no dense R5 pattern",
+        "new 3D parts at 4 measured wheel centres (front x=1.179, rear x=-1.454, y=+-0.82, z=0.357; axis Y): rotor cylinder r=0.170 front / 0.190 rear, 28 mm thick, 24 drilled holes (two rings) via boolean; procedural steel roughness noise + fine ring bump",
+        "hub centre cap cylinder r=0.043, 16 mm deep, bevel; 5 hex lug bolts r=0.0085 at r=0.065 on outer face",
+        "part sizes from measured bbox: tyre outer diameter 0.680 front / 0.714 rear"
+      ],
+      "why_from_failure": [
+        "director-r5: TYRE_PATTERN_SPILL (dense pattern), RIM_FLAT; asked for real-size original parts, not ripples",
+        "director-r5: revert to R4 low-density version; separate coords/materials for tread vs sidewall"
+      ],
+      "not_claimed": "rotor may be partly occluded by existing rim; no claim of pass; BODY_FACETING untouched"
+    },
+    "runner": "controller/candidates/r6_geometry.sh",
+    "code_sha256": {
+      "code/render_stage_r6.py": "73a462c9eb210194ca3a91942e5ce4a936b551887a53c8a22dbab65b02d98a2c",
+      "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c"
+    },
+    "frozen": [
+      "R2/R4 scene ground operator",
+      "camera rig",
+      "exposure 0"
+    ],
+    "risks": [
+      "new rotor may be hidden behind original rim",
+      "cap/bolts maybe z-fight",
+      "tyre still R4 rings"
+    ],
+    "status": "trial_ready"
+  },
+  "gates": {
+    "evidence_integrity": "labels/director/pack/measurement hashes must bind (hard gate)",
+    "angle_pairing": "exactly six standard angles, paired by angle not by blind code",
+    "non_regression": "seam_frac_min_max must fall vs previous round; dark_lt8_frac_max <= prev+0.02; clip_hi_frac_max <= prev+0.005",
+    "identity": "same car GLB sha + same six camera values (frozen spec digest)",
+    "metric_validity": "finite 16-bit frames, luma mean 30..140, dark <= 0.35 (no forced uniform image)",
+    "director_verdict": "only a real director pass keeps the candidate; conflict => reject / rollback"
+  },
+  "budget": {
+    "formal_packs": 1
+  },
+  "veto": false,
+  "hypothesis_registration": "hypothesis/rsi-task-r6.json (agent-written; not controller output)",
+  "preview_note": "previews do not ship; only the formal six-view pack becomes ready-r6"
+}

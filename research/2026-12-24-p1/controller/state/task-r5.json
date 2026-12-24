@@ -1,0 +1,86 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r5",
+  "generated_at": "2026-12-24 22:47:48 CST",
+  "generated_by": "program: p1_controller.task from r4-observation.json",
+  "from_round": "r4",
+  "from_verdict": "fail",
+  "failure_codes": [
+    "TYRE_DETAIL_LOST",
+    "RIM_FLAT",
+    "BODY_FACETING",
+    "BLACK_CRUSH_REAR",
+    "GLASS_HAZE"
+  ],
+  "target_code": "BLACK_CRUSH_REAR",
+  "in_scope_codes": [
+    "BLACK_CRUSH_REAR",
+    "TYRE_DETAIL_LOST",
+    "GLASS_HAZE",
+    "RIM_FLAT",
+    "BODY_FACETING"
+  ],
+  "deferred_codes": [],
+  "directions": {
+    "BLACK_CRUSH_REAR": "Raise black-paint/black-plastic separation (lamp housing, rear valance, diffuser) without lifting the whole exposure; preserve highlight layering.",
+    "TYRE_DETAIL_LOST": "Recover tyre shoulder/tread/brake-disc detail and a readable contact line.",
+    "GLASS_HAZE": "Glass needs reflection + visible cockpit depth (thin transparent + Fresnel)."
+  },
+  "candidate": {
+    "id": "r5-wheel-surface-v1",
+    "created_local": "2026-12-24 22:50 CST",
+    "author": "DSH web session (agent)",
+    "provenance": "agent-written from director-r4 verdict; controller only schedules it",
+    "version": 1,
+    "addresses": [
+      "TYRE_DETAIL_LOST",
+      "RIM_FLAT",
+      "BLACK_CRUSH_REAR",
+      "GLASS_HAZE",
+      "BODY_FACETING"
+    ],
+    "operator": {
+      "name": "R5 wheel-assembly surfaces on R4 body/scene baseline",
+      "what_changed": [
+        "tyre ring band narrowed to r>0.42 (tread only) scale 20 distortion .35 + BANDS(X) angular sipes added into bump height",
+        "radial brake-metal blend for r<0.30 (base .10, metallic .9, rough .35) on the tyre-material objects",
+        "Chrome/Chrome_0 roughness .18 (from .12)",
+        "Glass window alpha .22, coat .12, roughness .018",
+        "dark non-metal local lift x3.0 (was x2.5)"
+      ],
+      "why_from_failure": [
+        "director-r4: TYRE_DETAIL_LOST, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE; wheel assembly surfaces are weakest"
+      ],
+      "not_claimed": "BODY_FACETING still not addressed (no subsurf/smooth here); wheel hub detail still procedural only"
+    },
+    "runner": "controller/candidates/r5_wheel.sh",
+    "code_sha256": {
+      "code/render_stage_r5.py": "4956b0bd5cc7fa61cf5d691ad57680d53d2038568d4fc003ed0676b10274a880",
+      "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c"
+    },
+    "frozen": [
+      "R4 body/scene baseline (R2 ground operator)",
+      "camera rig",
+      "exposure 0"
+    ],
+    "risks": [
+      "brake-metal blend may hit non-brake hub parts",
+      "tyre band may be too narrow"
+    ],
+    "status": "trial_ready"
+  },
+  "gates": {
+    "evidence_integrity": "labels/director/pack/measurement hashes must bind (hard gate)",
+    "angle_pairing": "exactly six standard angles, paired by angle not by blind code",
+    "non_regression": "seam_frac_min_max must fall vs previous round; dark_lt8_frac_max <= prev+0.02; clip_hi_frac_max <= prev+0.005",
+    "identity": "same car GLB sha + same six camera values (frozen spec digest)",
+    "metric_validity": "finite 16-bit frames, luma mean 30..140, dark <= 0.35 (no forced uniform image)",
+    "director_verdict": "only a real director pass keeps the candidate; conflict => reject / rollback"
+  },
+  "budget": {
+    "formal_packs": 1
+  },
+  "veto": false,
+  "hypothesis_registration": "hypothesis/rsi-task-r5.json (agent-written; not controller output)",
+  "preview_note": "previews do not ship; only the formal six-view pack becomes ready-r5"
+}

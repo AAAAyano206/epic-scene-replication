@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 · 静止黑色高性能车 · 六角度实审对照</title>
+<style>
+:root{--bg:#101216;--card:#181c22;--line:#2b3240;--fg:#e8eef6;--mut:#94a3b8;--acc:#ffd166;--bad:#ff6b6b;--ok:#6ee7b7}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+header{padding:18px 22px 6px} h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:22px 0 6px}
+p{margin:6px 0;color:var(--mut)} a{color:#8cc8ff} code{background:#0b0e12;padding:1px 4px;border-radius:4px;font-size:12px}
+.wrap{max-width:1720px;margin:0 auto;padding:0 18px 40px}
+.panelbar{position:sticky;top:0;z-index:5;background:rgba(16,18,22,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button,select{background:#242b36;color:var(--fg);border:1px solid #3a4454;border-radius:7px;padding:5px 10px;font-size:13px;cursor:pointer}
+button.on{background:var(--acc);color:#111;border-color:var(--acc)} button:hover{border-color:#8cc8ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:1200px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.panel .cap{padding:8px 12px;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.panel .cap b{font-size:15px}.badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 9px;color:var(--mut)}
+.badge.fail{color:#ffb4b4;border-color:#7c2c2c}
+.viewport{position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;touch-action:none;cursor:zoom-in}
+.viewport img{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;user-select:none;pointer-events:none;image-rendering:auto}
+.meta{font-size:12px;color:var(--mut);padding:6px 12px 10px;border-top:1px solid var(--line)}
+.meta a{white-space:nowrap}
+.roundcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.roundcard h3{margin:0;font-size:15px} .roundcard .codes{color:#ffb4b4;font-size:12px;word-break:break-word}
+.roundcard .tech{color:#cbd5e1;font-size:13px;margin:4px 0} .roundcard .links{font-size:12px;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:8px} td,th{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500}
+.legend{font-size:12px;color:var(--mut)} .legend b{color:var(--fg)}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>P1 · 静止黑色高性能车 · 六角度实审对照（本地静态页）</h1>
+<p>同一台 2019 Huracán EVO、同一组 6 个机位（<code>front / f34 / side / r34 / rear / oside</code>）；视角按各轮 <code>labels.json</code> 的 <code>angle</code> 字段匹配，不按盲包文件名编号（R1 的 01 是正后，R2–R5 的 01 是正前）。本页只加载本轮原生渲染 PNG（1920×1080，16-bit）；<b>不重贴合成图、不修图</b>。无外部字体/脚本/网络请求，双击即可打开。</p>
+<p><b>当前状态（12-24 晚）</b>：R1–R7 已由导演实审，均 <b>fail</b>；<b>最新实审 R7</b>：「新刹车盘现在明确可见」，但盘面过亮偏平、轮辐/翼子板仍折面。R4 仍是保留车身形状的基准。P1 不晋级，不进视频；下一步需可分件的细分车身/轮组或受控摄影分支。</p>
+</div></header>
+
+<div class="wrap">
+<div class="panelbar">
+  <div class="row"><span class="legend">视角</span><span id="angles"></span></div>
+  <div class="row"><label>左（A）<select id="selA"></select></label><label>右（B）<select id="selB"></select></label>
+    <span class="legend">缩放</span>
+    <button data-z="fit">整车</button><button data-z="front">前轮</button><button data-z="rear">后轮</button><button data-z="one">1:1</button>
+    <span class="legend">（点画面放大到该点，再点复原；放大后可拖动）</span></div>
+</div>
+
+<main class="grid">
+  <div class="panel"><div class="cap"><b id="capA"></b><span class="badge" id="badgeA"></span></div>
+    <div class="viewport" id="vpA"><img id="imgA" alt="round A"></div>
+    <div class="meta" id="metaA"></div></div>
+  <div class="panel"><div class="cap"><b id="capB"></b><span class="badge" id="badgeB"></span></div>
+    <div class="viewport" id="vpB"><img id="imgB" alt="round B"></div>
+    <div class="meta" id="metaB"></div></div>
+</main>
+
+<h2>逐轮真实技术与判词（历史保留）</h2>
+<div id="cards"></div>
+
+<h2>分工（照实）</h2>
+<table>
+<tr><th>角色</th><th>做了什么</th></tr>
+<tr><td>导演（本任务判词作者，非执行代理）</td><td>写 assignment / 冻结验收约定；每轮独立盲审并写 <code>director-rN.md</code>；给技术方向（R1 接地根因、R2 换场地、R3 反例、R4 回退到 R2 几何基准、R5 轮组表面）。</td></tr>
+<tr><td>DSH Web 执行会话（本会话）</td><td>读交接；资产清查与选择；写场景/渲染/合成源码（R1–R5）、写反馈控制器 <code>p1_controller.py</code>、写候选算子并登记；量测、打包、公开推送；写本页。</td></tr>
+<tr><td>程序（p1_controller.py）</td><td>确定性步骤：<code>observe → task → launch → measure → decide</code>；按 angle 配对、哈希绑定、分阶段门控、tried 记录、任务/VETO 生成。</td></tr>
+<tr><td>用户</td><td>给任务与授权；未做人工审片。人工双盲审：无。</td></tr>
+</table>
+
+<h2>复现入口</h2>
+<p>控制器 <a href="controller/README.md">controller/README.md</a> · 状态 <a href="controller/state/state.json">controller/state/state.json</a> · 报告 <a href="README.md">README.md</a> · 冻结约定 <a href="director-test.md">director-test.md</a> · 证据 <a href="evidence/">evidence/</a> · 源码 <a href="code/">code/</a>。全部相对路径。</p>
+
+</div>
+<script id="p1data" type="application/json">{"angles": ["front", "f34", "side", "r34", "rear", "oside"], "angleZh": {"front": "正前", "f34": "前斜", "side": "侧", "r34": "后斜", "rear": "正后", "oside": "对侧"}, "rounds": [{"id": "r1", "label": "R1", "verdict": "fail", "date": "12-24 21:58", "codes": "GROUND_HORIZON_CUT, BLACK_CRUSH_REAR, TYRE_DETAIL_LOST, GLASS_HAZE, CONTACT_SHADOW_AMBIGUOUS", "tech": "Blender 4.5.3 LTS Cycles · 128 spp · 1920×1080 16-bit · 50 mm · urban_street_03 8K HDR（yaw +20°）· 500 m 不透明沥青平面（根因）· AgX Medium High Contrast +0.30 EV", "director": "r1/director-r1.md", "sheet": "r1-qa-sheet.jpg", "labels": "r1/labels.json", "raw": "r1/raw-first-six/sheet.jpg", "files": {"rear": "01.png", "side": "02.png", "oside": "03.png", "r34": "04.png", "f34": "05.png", "front": "06.png"}}, {"id": "r2", "label": "R2", "verdict": "fail", "date": "12-24 22:30", "codes": "TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE, BODY_FACETING, RIM_FLAT", "tech": "移除 500 m 平面 → HDRI 背景 + Cycles shadow catcher + 线性 EXR 预乘 over（out=fg+bg·(1−a)）；换 stadium_exterior 8K（CC0）yaw 0°、同机位 50 mm、exposure 0。六幅再未见地面横切。", "director": "r2/director-r2.md", "sheet": "r2-qa-sheet.jpg", "labels": "r2/labels.json", "files": {"front": "01.png", "f34": "02.png", "side": "03.png", "r34": "04.png", "rear": "05.png", "oside": "06.png"}}, {"id": "r3", "label": "R3", "verdict": "fail（倒退，反例保留）", "date": "12-24 22:38", "codes": "BODY_GAPS, TYRE_PATTERN_SPILL, GLASS_HAZE, RIM_FLAT, BLACK_CRUSH_REAR, BODY_FACETING", "tech": "材质/法线算子：胎皮环向沟槽 bump（Generated 未居中）· 玻璃 Transmission .94 · 局部黑位 · 灯 emission · 全网格 smooth + 22 车漆物体 Catmull-Clark subsurf 1 → 门缝/三角窗拉开；R4 已回退。", "director": "r3/director-r3.md", "sheet": "r3-qa-sheet.jpg", "labels": "r3/labels.json", "files": {"front": "01.png", "f34": "02.png", "side": "03.png", "r34": "04.png", "rear": "05.png", "oside": "06.png"}}, {"id": "r4", "label": "R4", "verdict": "fail（最新实审 · 保留车身结构起点）", "date": "12-24 22:46", "codes": "TYRE_DETAIL_LOST, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE", "tech": "回退 R3 细分/全局 smooth（恢复 R2 几何基准）· 胎皮按对象材质复制，Generated−0.5 以轮轴为中心，r>0.335 掩码防轮辐外溢 · Chrome 粗糙度 .12 · 车窗 115/273/277 独立 Glass_Window_R4，灯罩 245 保留 R2 Glass_Parts · 暗材质局部 ×2.5。", "director": "r4/director-r4.md", "sheet": "r4-qa-sheet.jpg", "labels": "r4/labels.json", "files": {"front": "01.png", "f34": "02.png", "side": "03.png", "r34": "04.png", "rear": "05.png", "oside": "06.png"}}, {"id": "r5", "label": "R5", "verdict": "fail", "date": "12-24 22:48", "codes": "TYRE_PATTERN_SPILL, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE", "tech": "R4 车体/场景基准 + 轮组表面：胎纹带收窄 r>0.42、rings scale20 distortion .35 + BANDS(X) 斜纹 · r<0.30 制动金属混合（base .10 met .9 rough .35）· Chrome 粗糙度 .18 · 车窗 α.22 / coat.12 / rough.018 · 暗材质局部 ×3.0。", "director": "r5/director-r5.md", "sheet": "r5-qa-sheet.jpg", "labels": "r5/labels.json", "files": {"front": "01.png", "f34": "02.png", "side": "03.png", "r34": "04.png", "rear": "05.png", "oside": "06.png"}}, {"id": "r6", "label": "R6", "verdict": "fail", "date": "12-24 22:51", "codes": "RIM_FLAT, BRAKE_OCCLUDED, BODY_FACETING, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR", "tech": "首版 R6：R4 基准 + 原创 3D 制动盘（28 mm 厚、24 钻孔）、中心盖、5 螺栓，由测得轮心/轴/外径定位。初版 bg pass 未隐藏新零件（漏背景）；旧盘/旧螺栓与之重叠 → 判 BRAKE_OCCLUDED。原包/原脚本哈希保留。", "director": "r6/director-r6.md", "sheet": "r6-qa-sheet.jpg", "labels": "r6/labels.json", "files": {"front": "01.png", "f34": "02.png", "side": "03.png", "r34": "04.png", "rear": "05.png", "oside": "06.png"}}, {"id": "r7", "label": "R7", "verdict": "fail", "date": "12-24 22:53", "codes": "BODY_FACETING, RIM_FLAT, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE", "tech": "R7 = R6 修正：新件加入 meshes（bg pass 不漏）、转子移到外侧 cy+0.055、bmesh 删除旧转子/旧螺栓面（159/164/293… faces）。判词：新刹车盘明确可见，孔在实图可见；盘面过亮偏平、缺摩擦带/卡钳材质；轮辐/翼子板仍有折面。", "director": "r7/director-r7.md", "sheet": "r7-qa-sheet.jpg", "labels": "r7/labels.json", "files": {"front": "01.png", "f34": "02.png", "side": "03.png", "r34": "04.png", "rear": "05.png", "oside": "06.png"}}], "anchors": {"front": {"front": [0.3047, 0.7765], "rear": [0.3648, 0.715]}, "f34": {"front": [0.4813, 0.783], "rear": [0.7742, 0.7257]}, "side": {"front": [0.2891, 0.709], "rear": [0.7602, 0.7091]}, "r34": {"front": [0.2524, 0.7251], "rear": [0.5606, 0.7868]}, "rear": {"front": [0.6389, 0.717], "rear": [0.7063, 0.7809]}, "oside": {"front": [0.7107, 0.7095], "rear": [0.24, 0.7096]}}}</script>
+<script>
+const D=JSON.parse(document.getElementById('p1data').textContent);
+const rounds=D.rounds, ANG=D.angles, AZ=D.angleZh;
+const byId=Object.fromEntries(rounds.map(r=>[r.id,r]));
+let st={angle:'front',a:'r4',b:'r5',z:1,cx:.5,cy:.5};
+const $=id=>document.getElementById(id);
+function fillSelect(sel,cur){sel.innerHTML=rounds.map(r=>`<option value="${r.id}" ${r.id===cur?'selected':''}>${r.label} · ${r.verdict.split('（')[0]}</option>`).join('');}
+function buildAngles(){ $('angles').innerHTML=ANG.map(a=>`<button data-a="${a}" class="${a===st.angle?'on':''}">${AZ[a]} <span style="opacity:.55">${a}</span></button>`).join(' ');
+  $('angles').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.angle=b.dataset.a;drawAngles();sync();});}
+function drawAngles(){ $('angles').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a===st.angle)); }
+function src(rId,angle){const r=byId[rId];return r.id+'/'+r.files[angle];}
+function clampC(){ const m=0.5/st.z; st.cx=Math.min(1-m,Math.max(m,st.cx)); st.cy=Math.min(1-m,Math.max(m,st.cy)); }
+function applyEl(vp,img){ const w=vp.clientWidth,h=vp.clientHeight,z=st.z;
+  img.style.transform=`translate(${w/2-st.cx*z*w}px, ${h/2-st.cy*z*h}px) scale(${z})`; }
+function sync(){ clampC();
+  for(const k of ['A','B']){ const rId=st[k.toLowerCase()]; const r=byId[rId];
+    $('img'+k).src=src(rId,st.angle);
+    $('cap'+k).textContent=r.label+' · '+AZ[st.angle]+'（'+st.angle+'）';
+    const bg=$('badge'+k); bg.textContent = r.verdict; bg.className='badge'+(r.verdict.startsWith('fail')?' fail':'');
+    const f=r.files[st.angle];
+    $('meta'+k).innerHTML=`原图：<a href="${r.id}/${f}" target="_blank">${r.id}/${f}</a> · 1920×1080 16-bit · <a href="${r.director}" target="_blank">判词</a> · <a href="${r.sheet}" target="_blank">总览</a> · <a href="${r.labels}" target="_blank">labels</a>`;
+    applyEl($('vp'+k),$('img'+k)); } }
+function setZoom(z,cx,cy){ st.z=z; if(cx!==undefined){st.cx=cx;st.cy=cy;} clampC(); sync(); }
+function zoomPreset(p){ const vp=$('vpA'); if(p==='fit') return setZoom(1,.5,.5);
+  if(p==='one') return setZoom(1920/vp.clientWidth, st.cx, st.cy);
+  const a=D.anchors[st.angle][p]; setZoom(p==='front'?2.4:2.4, a[0], a[1]); }
+for(const id of ['vpA','vpB']){ const el=$(id), img=$(id==='vpA'?'imgA':'imgB');
+  el.addEventListener('click', ev=>{ if(st.z===1){ const b=el.getBoundingClientRect();
+      st.cx=(ev.clientX-b.left)/b.width; st.cy=(ev.clientY-b.top)/b.height; setZoom(1920/el.clientWidth,st.cx,st.cy);} else setZoom(1,.5,.5); });
+  let drag=null;
+  el.addEventListener('pointerdown',ev=>{ if(st.z>1){drag={x:ev.clientX,y:ev.clientY,cx:st.cx,cy:st.cy}; el.setPointerCapture(ev.pointerId);} });
+  el.addEventListener('pointermove',ev=>{ if(drag){ const w=el.clientWidth,h=el.clientHeight;
+      st.cx=drag.cx-(ev.clientX-drag.x)/(w*st.z); st.cy=drag.cy-(ev.clientY-drag.y)/(h*st.z); clampC(); sync(); } });
+  el.addEventListener('pointerup',()=>{drag=null;}); }
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zoomPreset(b.dataset.z));
+$('selA').onchange=e=>{st.a=e.target.value;sync();}; $('selB').onchange=e=>{st.b=e.target.value;sync();};
+fillSelect($('selA'),st.a); fillSelect($('selB'),st.b); buildAngles();
+$('cards').innerHTML=rounds.map(r=>`<div class="roundcard"><h3>${r.label} · ${r.date} · ${r.verdict}</h3>
+ <div class="codes">failure_codes: ${r.codes}</div><div class="tech">${r.tech}</div>
+ <div class="links">判词 <a href="${r.director}" target="_blank">${r.director}</a> · 总览 <a href="${r.sheet}" target="_blank">${r.sheet}</a> · 映射 <a href="${r.labels}" target="_blank">${r.labels}</a> · 原图：${ANG.map(a=>`<a href="${r.id}/${r.files[a]}" target="_blank">${AZ[a]} ${r.id}/${r.files[a]}</a>`).join(' · ')}${r.raw?` · 首套试拍 <a href="${r.raw}" target="_blank">${r.raw}</a>`:''}</div></div>`).join('');
+sync(); addEventListener('resize',sync);
+</script></body></html>

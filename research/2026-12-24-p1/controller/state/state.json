@@ -32,6 +32,66 @@
       ],
       "candidate": "r3-material-normal-v1",
       "decided_at": "2026-12-24 22:43:16 CST"
+    },
+    {
+      "round": "r4",
+      "verdict": "fail",
+      "accepted": false,
+      "action": "rollback_candidate_then_continue",
+      "failure_codes": [
+        "TYRE_DETAIL_LOST",
+        "RIM_FLAT",
+        "BODY_FACETING",
+        "BLACK_CRUSH_REAR",
+        "GLASS_HAZE"
+      ],
+      "candidate": "r4-local-tyre-glass-v1",
+      "decided_at": "2026-12-24 22:46:46 CST"
+    },
+    {
+      "round": "r5",
+      "verdict": "fail",
+      "accepted": false,
+      "action": "rollback_candidate_then_continue",
+      "failure_codes": [
+        "TYRE_PATTERN_SPILL",
+        "RIM_FLAT",
+        "BODY_FACETING",
+        "BLACK_CRUSH_REAR",
+        "GLASS_HAZE"
+      ],
+      "candidate": "r5-wheel-surface-v1",
+      "decided_at": "2026-12-24 22:49:50 CST"
+    },
+    {
+      "round": "r6",
+      "verdict": "fail",
+      "accepted": false,
+      "action": "rollback_candidate_then_continue",
+      "failure_codes": [
+        "RIM_FLAT",
+        "BRAKE_OCCLUDED",
+        "BODY_FACETING",
+        "TYRE_DETAIL_LOST",
+        "BLACK_CRUSH_REAR"
+      ],
+      "candidate": "r6-wheel-geometry-v1",
+      "decided_at": "2026-12-24 22:52:32 CST"
+    },
+    {
+      "round": "r7",
+      "verdict": "fail",
+      "accepted": false,
+      "action": "rollback_candidate_then_continue",
+      "failure_codes": [
+        "BODY_FACETING",
+        "RIM_FLAT",
+        "TYRE_DETAIL_LOST",
+        "BLACK_CRUSH_REAR",
+        "GLASS_HAZE"
+      ],
+      "candidate": "r7-wheel-geometry-v2",
+      "decided_at": "2026-12-24 22:55:54 CST"
     }
   ],
   "tried": {
@@ -59,8 +119,56 @@
         "BLACK_CRUSH_REAR",
         "BODY_FACETING"
       ]
+    },
+    "r4-local-tyre-glass-v1": {
+      "round": "r4",
+      "verdict": "fail",
+      "accepted": false,
+      "failure_codes": [
+        "TYRE_DETAIL_LOST",
+        "RIM_FLAT",
+        "BODY_FACETING",
+        "BLACK_CRUSH_REAR",
+        "GLASS_HAZE"
+      ]
+    },
+    "r5-wheel-surface-v1": {
+      "round": "r5",
+      "verdict": "fail",
+      "accepted": false,
+      "failure_codes": [
+        "TYRE_PATTERN_SPILL",
+        "RIM_FLAT",
+        "BODY_FACETING",
+        "BLACK_CRUSH_REAR",
+        "GLASS_HAZE"
+      ]
+    },
+    "r6-wheel-geometry-v1": {
+      "round": "r6",
+      "verdict": "fail",
+      "accepted": false,
+      "failure_codes": [
+        "RIM_FLAT",
+        "BRAKE_OCCLUDED",
+        "BODY_FACETING",
+        "TYRE_DETAIL_LOST",
+        "BLACK_CRUSH_REAR"
+      ]
+    },
+    "r7-wheel-geometry-v2": {
+      "round": "r7",
+      "verdict": "fail",
+      "accepted": false,
+      "failure_codes": [
+        "BODY_FACETING",
+        "RIM_FLAT",
+        "TYRE_DETAIL_LOST",
+        "BLACK_CRUSH_REAR",
+        "GLASS_HAZE"
+      ]
     }
   },
-  "last_round": "r3",
-  "updated": "2026-12-24 22:43:16 CST"
+  "last_round": "r7",
+  "updated": "2026-12-24 22:55:54 CST"
 }

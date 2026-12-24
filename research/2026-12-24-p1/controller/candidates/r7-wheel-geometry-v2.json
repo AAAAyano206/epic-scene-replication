@@ -1,0 +1,41 @@
+{
+  "id": "r7-wheel-geometry-v2",
+  "created_local": "2026-12-24 22:55 CST",
+  "author": "DSH web session (agent)",
+  "provenance": "agent-written from director-r6 verdict; controller only schedules it",
+  "version": 2,
+  "addresses": [
+    "RIM_FLAT",
+    "BRAKE_OCCLUDED",
+    "TYRE_DETAIL_LOST",
+    "BODY_FACETING",
+    "BLACK_CRUSH_REAR"
+  ],
+  "operator": {
+    "name": "R7: R6 corrected — bg leak fixed (parts appended to meshes), rotor outboard, old rotor/bolt faces removed",
+    "what_changed": [
+      "new parts appended to meshes so bg pass hides them (R6 first draft leaked into bg, kept as r6 counterexample)",
+      "rotor moved from cy-0.015 to cy+0.055 (outboard) using vertex bbox; measured wheel z centre .357 confirmed from vertex bbox",
+      "bmesh delete of old faces: radial < r_rotor*1.03 and |dy|<0.058 in wheel objects -> removes old rotor face/old bolts (R7_REMOVED 159/164/293/...)",
+      "R4 tyre rings kept (no R5 dense bands)"
+    ],
+    "why_from_failure": [
+      "director-r6: BRAKE_OCCLUDED, RIM_FLAT; remove old rotor face and double bolts, confirm new rotor visible"
+    ]
+  },
+  "runner": "controller/candidates/r7_geometry.sh",
+  "code_sha256": {
+    "code/render_stage_r7.py": "a8d90ffe73feffa03da37a3d4cdadf87dd607b20c60d44967df0d5127d719359",
+    "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c"
+  },
+  "frozen": [
+    "R4 body/scene baseline",
+    "camera rig",
+    "exposure 0"
+  ],
+  "risks": [
+    "bmesh removal may delete inner spokes",
+    "rotor may protrude or float"
+  ],
+  "status": "trial_ready"
+}

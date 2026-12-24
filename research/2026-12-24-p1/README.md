@@ -1,6 +1,8 @@
 # P1 · 静止黑色高性能车 · 六角度电影外景（R1）
 
-**状态（2026-12-24 晚）**：正式导演复核 R1 判定 **fail**。六张同车外观可读，电影级外景摄影 **0/6**，不进入 P2。R1 原图、判词、映射（审后揭示）、复跑代码与实测证据在本目录。R2（地面根因）进行中，见下文 §8。
+**状态（2026-12-24 22:57）**：R1–R7 已由导演实审，均 **fail**；**最新实审 = R7**（新刹车盘实图可见）。P1 保留，不进视频。
+
+**本地对照页 → [review.html](review.html)**（静态、相对路径、无需服务：按 angle 对齐任意两轮 6 图，切换整车/前轮/后轮/1:1，逐轮技术/判词/原图直链）。
 
 - 冻结验收约定：[director-test.md](director-test.md)
 - R1 正式判词：[r1/director-r1.md](r1/director-r1.md)（`fail`，`failure_codes = GROUND_HORIZON_CUT, BLACK_CRUSH_REAR, TYRE_DETAIL_LOST, GLASS_HAZE, CONTACT_SHADOW_AMBIGUOUS`）
@@ -67,6 +69,22 @@
 - 实测（[controller/state/r4-measurements.json](controller/state/r4-measurements.json) 按 angle）：seam .4378→.4378，dark .0697→.0682，clip .02303→.02308（均在非退化容差内）。
 - 控制器反例修正：**固定背景 seam 不再要求每轮严格下降** → `non_regression = now ≤ prev + 0.001`；只有 `target_code==GROUND_HORIZON_CUT` 才用預选绝对阈值 0.05。R3 fail 已 observe→decide=rollback（task-r3 veto→DSH 登记 r4 算子→task-r4→launch ok）。
 - 已知未解题：`RIM_FLAT`（仅降 chrome 粗糙度，轮毂中心细节未重建）；`BODY_FACETING`（R4 不改车身，留待保边几何）；`BLACK_CRUSH_REAR`（局部抬暗，仍待判）。
+
+## R5（2026-12-24 22:48 盲包；轮组表面算子，待判）
+
+- 盲包 `.runtime/p1/ready-r5/01..06.png` + `map-r5.json`；公开 `r5/` + [r5-qa-sheet.jpg](r5-qa-sheet.jpg)。判词待 `director-r5.md`。
+- R4 判词（22:46，sha `614813a2…`）：fail；`TYRE_DETAIL_LOST, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE`，「四轮中当前更适合作为保留车身结构的起点」；建议下次对准轮组实体和表面（区分外胎大物体与共享胎皮材质的较小制动组件；胎面纹、胎侧、金属制动、轮圈分别做）。
+- R5 算子（`code/render_stage_r5.py --rework 1`，基于 R4 车身/场景基准）：胎纹带收窄 r>0.42；Wave RINGS scale20 distortion .35 + BANDS(X) 斜纹叠加进 bump；r<0.30 径向制动金属混合（base .10 met .9 rough .35）；Chrome/Chrome_0 roughness .18；车窗 α.22 / coat.12 / rough.018；暗材质局部 ×3.0。
+- 实测（[controller/state/r5-measurements.json](controller/state/r5-measurements.json) 按 angle 比 R4）：seam .4378→.4378、dark .0682→.0682、clip .02308→.02308（无退化）。
+- 控制器：r4 observe→decide rollback；r5-wheel-surface-v1 DSH 登记 → task-r5 → launch-r5-20261224-224748.json/log rc 0。
+
+## R5 / R6 / R7（2026-12-24 22:48–22:55；轮组实体反例链）
+
+- **R5**（22:49:15 fail，sha `20cbed9f…`）：`TYRE_PATTERN_SPILL, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE`。胎纹退化成「针织格」；**反例：R5 的 BANDS 斜纹没有乘遮罩**，溢出/过密。停止同类环纹叠加。
+- **R6 首版**（22:52:11 fail，sha `be231b21…`）：`RIM_FLAT, BRAKE_OCCLUDED, BODY_FACETING, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR`。首版 R6 脚本 sha256 `73a462c9eb210194ca3a91942e5ce4a936b551887a53c8a22dbab65b02d98a2c`；正前 01 sha 前缀 `7cecb9ef6c8c`。**初版 bug**：新零件没加进 `meshes` → bg pass 隐藏原车却没隐藏新件，漏进背景；旧盘/旧螺栓与新件重叠。原包/原脚本不覆盖，保留为反例。
+- **R7**（22:54:53 fail，sha `f610a4e0…`）：`BODY_FACETING, RIM_FLAT, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE`。R6 修正：新件 append 到 meshes（bg 不漏）、用顶点 bbox 核实轮心（x=1.179/−1.454, y=±0.82, z=.357；外侧面 |y| .946–.963）、转子移到 cy+0.055、bmesh 删旧转子/旧螺栓面（159/164/293/… faces）。判词：「**新刹车盘现在明确可见**」，但盘面过亮偏平、缺摩擦带/卡钳材质；轮辐/翼子板折面仍在。
+- **Krea 2 外观上限**：初判「缺权重」已由导演纠正（`/opt/explorations/models` 是软链）；本轮未产出小样，未把 Krea 2 当六角度一致性依据。见 evidence/krea2-blocker.md（更正）。
+- 下一步（导演 R7 原文）：对现有低面数资产继续加环纹/调曝光收益有限 → 需可分件细分车身与轮组、配对实车材质灯光观测，或保持同一车身的受控摄影分支；禁止自由出图替代六角度一致性。
 
 ## 1 冻结问题、否决项、停止条件
 

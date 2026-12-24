@@ -1,0 +1,52 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r8",
+  "generated_at": "2026-12-24 22:55:54 CST",
+  "generated_by": "program: p1_controller.task from r7-observation.json",
+  "from_round": "r7",
+  "from_verdict": "fail",
+  "failure_codes": [
+    "BODY_FACETING",
+    "RIM_FLAT",
+    "TYRE_DETAIL_LOST",
+    "BLACK_CRUSH_REAR",
+    "GLASS_HAZE"
+  ],
+  "veto": true,
+  "veto_reason": "no UNTRIED DSH-registered candidate addresses the current failure codes; a new operator must be researched and registered by DSH before another run",
+  "tried_candidates_by_code": {
+    "BLACK_CRUSH_REAR": [
+      "r3-material-normal-v1",
+      "r4-local-tyre-glass-v1",
+      "r5-wheel-surface-v1",
+      "r6-wheel-geometry-v1",
+      "r7-wheel-geometry-v2"
+    ],
+    "TYRE_DETAIL_LOST": [
+      "r3-material-normal-v1",
+      "r4-local-tyre-glass-v1",
+      "r5-wheel-surface-v1",
+      "r7-wheel-geometry-v2"
+    ],
+    "GLASS_HAZE": [
+      "r3-material-normal-v1",
+      "r4-local-tyre-glass-v1",
+      "r5-wheel-surface-v1",
+      "r6-wheel-geometry-v1"
+    ],
+    "BODY_FACETING": [
+      "r3-material-normal-v1",
+      "r4-local-tyre-glass-v1",
+      "r5-wheel-surface-v1",
+      "r6-wheel-geometry-v1",
+      "r7-wheel-geometry-v2"
+    ],
+    "RIM_FLAT": [
+      "r3-material-normal-v1",
+      "r4-local-tyre-glass-v1",
+      "r5-wheel-surface-v1",
+      "r6-wheel-geometry-v1",
+      "r7-wheel-geometry-v2"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "r5-wheel-surface-v1",
+  "created_local": "2026-12-24 22:50 CST",
+  "author": "DSH web session (agent)",
+  "provenance": "agent-written from director-r4 verdict; controller only schedules it",
+  "version": 1,
+  "addresses": [
+    "TYRE_DETAIL_LOST",
+    "RIM_FLAT",
+    "BLACK_CRUSH_REAR",
+    "GLASS_HAZE",
+    "BODY_FACETING"
+  ],
+  "operator": {
+    "name": "R5 wheel-assembly surfaces on R4 body/scene baseline",
+    "what_changed": [
+      "tyre ring band narrowed to r>0.42 (tread only) scale 20 distortion .35 + BANDS(X) angular sipes added into bump height",
+      "radial brake-metal blend for r<0.30 (base .10, metallic .9, rough .35) on the tyre-material objects",
+      "Chrome/Chrome_0 roughness .18 (from .12)",
+      "Glass window alpha .22, coat .12, roughness .018",
+      "dark non-metal local lift x3.0 (was x2.5)"
+    ],
+    "why_from_failure": [
+      "director-r4: TYRE_DETAIL_LOST, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE; wheel assembly surfaces are weakest"
+    ],
+    "not_claimed": "BODY_FACETING still not addressed (no subsurf/smooth here); wheel hub detail still procedural only"
+  },
+  "runner": "controller/candidates/r5_wheel.sh",
+  "code_sha256": {
+    "code/render_stage_r5.py": "4956b0bd5cc7fa61cf5d691ad57680d53d2038568d4fc003ed0676b10274a880",
+    "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c"
+  },
+  "frozen": [
+    "R4 body/scene baseline (R2 ground operator)",
+    "camera rig",
+    "exposure 0"
+  ],
+  "risks": [
+    "brake-metal blend may hit non-brake hub parts",
+    "tyre band may be too narrow"
+  ],
+  "status": "trial_ready"
+}

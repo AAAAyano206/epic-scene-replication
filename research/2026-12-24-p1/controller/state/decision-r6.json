@@ -1,0 +1,30 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r6",
+  "at": "2026-12-24 22:52:32 CST",
+  "verdict": "fail",
+  "action": "rollback_candidate_then_continue",
+  "accepted": false,
+  "gates": {
+    "files_present": true,
+    "no_veto_task": true,
+    "labels_hash_binds": true,
+    "director_hash_binds": true,
+    "pack_hash_recomputed": true,
+    "measurement_binds_observation": true,
+    "launch_binds_candidate": true,
+    "launch_returncode_zero": true,
+    "non_regression": true,
+    "metric_validity": true,
+    "director_pass": false
+  },
+  "conflict": false,
+  "evidence_hashes": {
+    "observation_sha256": "dabb3a55239517ea24dcb6b9a20cddf0126208d497409506d2fce1771be7bfb6",
+    "measurements_sha256": "9686a202673f99af4884fab4a68568ad2a4f82a2223f97c9d05a4b8cd9b16194",
+    "labels_sha256": "f44c769e73d8960c4dbbe2c3f7e8872fde68c69afeb19ffac3baf7d9f7b78a50",
+    "director_sha256": "be231b21637a1d500b2fb76696e5fe52b544ccc210052330ee1f018282eb85ce",
+    "pack_digest_sha256": "2a4205c9a21fd2d6644d7fe5215c518e20da1645a17974786686b1709934cedb"
+  },
+  "note": "candidate rejected by director; recipe returns to previously active recipe; next task only if an UNTRIED DSH-registered operator exists"
+}
