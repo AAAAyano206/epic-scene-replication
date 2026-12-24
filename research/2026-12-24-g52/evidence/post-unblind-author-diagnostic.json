@@ -2,7 +2,7 @@
   "schema": "g52-postunblind-author-diagnostic/1",
   "role": "NON-BLIND author diagnostic performed AFTER coordinator blind verdict and unblinding. Not a gate, not reviewer evidence; does not replace or upgrade unknown.",
   "question": "Were there non-target appearance differences before source intervention, and were source inputs identical before contact?",
-  "clock": "96-frame 1344x624 public evaluation media; frame index from 0; source physical/visual contact change begins F37",
+  "clock": "96-frame 1344x624 public evaluation media; frame index from 0; decoded source-video pixel difference first appears at F37; physical outward field in actual deform_audit.csv first becomes nonzero at tick201 (separate clocks; do not conflate)",
   "source_reference_pair": {
     "rebound": "research/2026-12-24-g51/inputs/support-rebound/support.mp4",
     "rebound_sha256": "ee346072cf7370aa785ec2359a120badbda493c93832c3d695fbe970c3201c1d",
@@ -18,7 +18,14 @@
       "px_any": 65358,
       "px_gt2": 17457
     },
-    "physical_variable_note": "Per evidence/source-single-variable-audit.json, renderer states/contacts/spark sequence only change when elastic gain becomes nonzero after contact; prior to F37 no contact-driven rebound and independently decoded reference frames are exactly identical. Separate statement from lossy H.264 decode equality below: the video-reference files are themselves compressed H.264; their decoded frames are pixel-identical on F0–36 but the files/bitstreams are not byte-identical.",
+    "physical_variable_note": "F37 is the first decoded pixel difference in the encoded H.264 reference videos, not the physical outward onset. Per the actual deform_audit.csv pair (research/2026-12-24-g51/inputs/support-{rebound,norebound}/deform_audit.csv), the rebound physical outward field is first nonzero at tick201 (g51_rebound_max_m=0.026406189 m, roof_outward_max_m=0.026197404 m; norebound is zero at the same tick). States/contacts/spark CSV sequence are equal by renderer design. Independently decoded reference frames are pixel-identical on F0–36, but the two compressed files/bitstreams are not byte-identical; physical inputs, lossy-source decode equality, and generated-output image equality are distinct statements.",
+    "physical_outward_first_nonzero_tick": 201,
+    "physical_outward_tick201": {
+      "rebound_g51_rebound_max_m": 0.026406189,
+      "rebound_roof_outward_max_m": 0.026197404,
+      "norebound_g51_rebound_max_m": 0.0,
+      "norebound_roof_outward_max_m": 0.0
+    },
     "bitstreams_byte_identical": false,
     "physical_state_inputs_before_contact_equal_by_renderer_design": true
   },

@@ -1,0 +1,201 @@
+{
+  "schema": "g52-labeled-pair-review/1",
+  "role": "POST-BLIND viewing aid only; not reviewer evidence, not a gate, no new generation; labels were absent during blind review.",
+  "layout": {
+    "top": "G51 G2 rebound (local roof rebound ON; reused control)",
+    "bottom": "G52 norebound (local roof rebound OFF; new arm)",
+    "width": 1344,
+    "height": 1316,
+    "banner_height": 34,
+    "fps": "24/1",
+    "frame_index": "0-based F00-F95; slow4x holds each source frame exactly 4 times -> 384 frames / 16.0 s",
+    "content_note": "Labels/diff row are separate panels; source image area is not cropped, overlaid, or content-altered. Diff heatmap = per-pixel max-channel abs difference x4 for viewing only."
+  },
+  "inputs": {
+    "seed1": {
+      "g51_rebound": {
+        "path": "../2026-12-24-g51/media/g2-rebound-s1-96.mp4",
+        "sha256": "c101c71f43c0f5aac86227c0819b54c6f691f79db1e493cd5ec46c6d8657506c"
+      },
+      "g52_norebound": {
+        "path": "media/g52-norebound-s1-96.mp4",
+        "sha256": "73bcea4d8d94e39173c960f58d326e399245712c87dfb299c2d2c53e5cb0f98c"
+      }
+    },
+    "seed2": {
+      "g51_rebound": {
+        "path": "../2026-12-24-g51/media/g2-rebound-s2-96.mp4",
+        "sha256": "715489f9b8ff224ab1a9af85476e1ad2da608ccb49a386eff6128a292edb401b"
+      },
+      "g52_norebound": {
+        "path": "media/g52-norebound-s2-96.mp4",
+        "sha256": "b030085316b98335c7ba427559cfc3fa1109493b43433d9763cfcd447ce74b8d"
+      }
+    },
+    "seed3": {
+      "g51_rebound": {
+        "path": "../2026-12-24-g51/media/g2-rebound-s3-96.mp4",
+        "sha256": "c1735fbb6b04f5dad790a0b358dfe1694547bc4620d993cecfe2f03d02b18e71"
+      },
+      "g52_norebound": {
+        "path": "media/g52-norebound-s3-96.mp4",
+        "sha256": "40e70aef5a49b9257eaaad6954d9ae4d35e7cb67ce2165e468cbe93c62cb856d"
+      }
+    }
+  },
+  "items": {
+    "pair-s1": {
+      "full": {
+        "path": "review/g52-pair-s1-full.mp4",
+        "width": 1344,
+        "height": 1316,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 0,
+        "bytes": 4266063,
+        "sha256": "f10b0830285eb406e2ca7dca3f98b8f37dbfa937a1ead07dd495f1d5b7d0668e"
+      },
+      "slow4x": {
+        "path": "review/g52-pair-s1-slow4x.mp4",
+        "width": 1344,
+        "height": 1316,
+        "fps": "24/1",
+        "frames": 384,
+        "duration": 16.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 0,
+        "bytes": 7475098,
+        "sha256": "10fe86ca9d30cf62358fe1cd2ee69251f812cfd5561886e81955f51760a06fa6"
+      },
+      "keys": {
+        "path": "review/g52-pair-s1-keys.jpg",
+        "frame_ids": [
+          14,
+          24,
+          34,
+          37,
+          40,
+          42,
+          44,
+          48,
+          50,
+          54,
+          60,
+          64,
+          68,
+          84
+        ],
+        "bytes": 393302,
+        "sha256": "b6bd22dbe74714a56bd080d0a53adb11c5f480af9d28ae78740d2c31459ec1fe",
+        "width": 3136,
+        "height": 468
+      }
+    },
+    "pair-s2": {
+      "full": {
+        "path": "review/g52-pair-s2-full.mp4",
+        "width": 1344,
+        "height": 1316,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 0,
+        "bytes": 4347141,
+        "sha256": "a898d34362ce919f3fa1c8a2a8f5b10c89e0ba307ab75cf35c7153f368095301"
+      },
+      "slow4x": {
+        "path": "review/g52-pair-s2-slow4x.mp4",
+        "width": 1344,
+        "height": 1316,
+        "fps": "24/1",
+        "frames": 384,
+        "duration": 16.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 0,
+        "bytes": 7833844,
+        "sha256": "396e1a423c2ad505699f8f22c97e97c0a84ee59c822fb6ed48c396e6f597a899"
+      },
+      "keys": {
+        "path": "review/g52-pair-s2-keys.jpg",
+        "frame_ids": [
+          14,
+          24,
+          34,
+          37,
+          40,
+          42,
+          44,
+          48,
+          50,
+          54,
+          60,
+          64,
+          68,
+          84
+        ],
+        "bytes": 411295,
+        "sha256": "bf6af39201a7eb06893c00623c5058fa85316bda58e45ec261c605d6a05aed4b",
+        "width": 3136,
+        "height": 468
+      }
+    },
+    "pair-s3": {
+      "full": {
+        "path": "review/g52-pair-s3-full.mp4",
+        "width": 1344,
+        "height": 1316,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 0,
+        "bytes": 4272757,
+        "sha256": "e34fb330e14ad304d37d8826e95a2557ad5f2c375bd42309bae38ad3f547a170"
+      },
+      "slow4x": {
+        "path": "review/g52-pair-s3-slow4x.mp4",
+        "width": 1344,
+        "height": 1316,
+        "fps": "24/1",
+        "frames": 384,
+        "duration": 16.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 0,
+        "bytes": 7716541,
+        "sha256": "5f82e5db727a7887ff6508703b10aaeb0a0ae5fb31587cf19d9bf9e6ef66000a"
+      },
+      "keys": {
+        "path": "review/g52-pair-s3-keys.jpg",
+        "frame_ids": [
+          14,
+          24,
+          34,
+          37,
+          40,
+          42,
+          44,
+          48,
+          50,
+          54,
+          60,
+          64,
+          68,
+          84
+        ],
+        "bytes": 410367,
+        "sha256": "35e1beb6cbd0afed73686118803c3612630485d9340dad6f308da7f7aa2aa5a2",
+        "width": 3136,
+        "height": 468
+      }
+    }
+  }
+}
