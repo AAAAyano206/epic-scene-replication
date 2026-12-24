@@ -1,0 +1,243 @@
+{
+  "schema": "g51-auto-research-task/1",
+  "generated_utc": "2026-12-24T06:50:15Z",
+  "from_gen": "g2",
+  "controller_decision": "G2_NO_SUPPORT_STOP",
+  "instruction_to_dsh": "Prioritize the largest observed failure cluster; run its probe experiment; change real inference algorithm/code only if supported, never just coefficients. Record negative controls.",
+  "failures": [
+    {
+      "id": "g2-R01",
+      "target_failure_key": "coordinator_not_pass",
+      "title": "协调端盲评整体否决",
+      "failure_count": 6,
+      "observed_fail_tasks": 6,
+      "unreadable_or_unknown_tasks": 0,
+      "affected_private_tasks": [
+        "g2-nospark-s1",
+        "g2-nospark-s2",
+        "g2-nospark-s3",
+        "g2-rebound-s1",
+        "g2-rebound-s2",
+        "g2-rebound-s3"
+      ],
+      "observed_windows": {},
+      "blind_reasons": [
+        "F40–41近侧姿，F44–47有窄缝，F49–50下沿可见一小团橙亮，F51–52衰减，之后长滑时较暗。可见短火，逐点映射 unknown。",
+        "F40尚侧立，F45–46下部小亮，F48–50似有间隙，F51–54车身下沿出现短火，F56–68多次短擦亮，F73后减弱。倒扣长滑与尾迹最好读，仍不能把亮点当受力证据。逐点 unknown。",
+        "F40车尾仍近直立，F49–52仍斜，约F54起两处窄黄亮，F58–68连续，F77–82仍见尾迹。下沿火清楚，逐点 unknown。",
+        "F40斜立，F46–53斜落至倒扣，路面有反光，无可确认的独立火。",
+        "F40侧姿，F46–49后部与路面之间暗缝，F53后贴地水雾，无可确认的独立火。",
+        "F40近直立，F49–52倾斜较多，F54后滑行未见独立火星。"
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "按协调端原文逐条归并到更小的可证伪 failure_keys；不得把泛化否决改写成自己宣称通过"
+      ],
+      "required_evidence": "verbatim coordinator blind review, itemized frames/fields, transcript hash",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g2-R02",
+      "target_failure_key": "left_door_old_injury_local_preserved",
+      "title": "② 左门旧伤局部坐标、首次写入后冻结与遮挡诚实性",
+      "failure_count": 6,
+      "observed_fail_tasks": 0,
+      "unreadable_or_unknown_tasks": 6,
+      "affected_private_tasks": [
+        "g2-nospark-s1",
+        "g2-nospark-s2",
+        "g2-nospark-s3",
+        "g2-rebound-s1",
+        "g2-rebound-s2",
+        "g2-rebound-s3"
+      ],
+      "observed_windows": {},
+      "blind_reasons": [
+        "F40–41近侧姿，F44–47有窄缝，F49–50下沿可见一小团橙亮，F51–52衰减，之后长滑时较暗。可见短火，逐点映射 unknown。",
+        "F40尚侧立，F45–46下部小亮，F48–50似有间隙，F51–54车身下沿出现短火，F56–68多次短擦亮，F73后减弱。倒扣长滑与尾迹最好读，仍不能把亮点当受力证据。逐点 unknown。",
+        "F40车尾仍近直立，F49–52仍斜，约F54起两处窄黄亮，F58–68连续，F77–82仍见尾迹。下沿火清楚，逐点 unknown。",
+        "F40斜立，F46–53斜落至倒扣，路面有反光，无可确认的独立火。",
+        "F40侧姿，F46–49后部与路面之间暗缝，F53后贴地水雾，无可确认的独立火。",
+        "F40近直立，F49–52倾斜较多，F54后滑行未见独立火星。"
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "逐帧重投影旧伤区域到主视/低位见证，报告可见面积/遮挡比，不以全局相似性替代局部",
+        "检查旧伤是否从首撞到后段被抹平、迁移或随门框新载荷一起变化；不可判帧 abstain 并列入证据"
+      ],
+      "required_evidence": "local-coordinate old-injury vertex maps, visibility/occlusion ratios per frame, failure samples",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g2-R03",
+      "target_failure_key": "roof_contact_timing",
+      "title": "①/时间轴：车顶首次触地/弹离/再触与参考相位",
+      "failure_count": 6,
+      "observed_fail_tasks": 0,
+      "unreadable_or_unknown_tasks": 6,
+      "affected_private_tasks": [
+        "g2-nospark-s1",
+        "g2-nospark-s2",
+        "g2-nospark-s3",
+        "g2-rebound-s1",
+        "g2-rebound-s2",
+        "g2-rebound-s3"
+      ],
+      "observed_windows": {},
+      "blind_reasons": [
+        "F40–41近侧姿，F44–47有窄缝，F49–50下沿可见一小团橙亮，F51–52衰减，之后长滑时较暗。可见短火，逐点映射 unknown。",
+        "F40尚侧立，F45–46下部小亮，F48–50似有间隙，F51–54车身下沿出现短火，F56–68多次短擦亮，F73后减弱。倒扣长滑与尾迹最好读，仍不能把亮点当受力证据。逐点 unknown。",
+        "F40车尾仍近直立，F49–52仍斜，约F54起两处窄黄亮，F58–68连续，F77–82仍见尾迹。下沿火清楚，逐点 unknown。",
+        "F40斜立，F46–53斜落至倒扣，路面有反光，无可确认的独立火。",
+        "F40侧姿，F46–49后部与路面之间暗缝，F53后贴地水雾，无可确认的独立火。",
+        "F40近直立，F49–52倾斜较多，F54后滑行未见独立火星。"
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "对照连续参考的原生帧索引与物理接触阶段 F40/41、F42-46、F47-50、F56-84",
+        "查模型实际时间步/参考帧对应和视觉编码是否丢失顺序；提出算法级时域保真实验，禁止靠后期切镜调整"
+      ],
+      "required_evidence": "native reference frame-time binding audit + same-tick generated comparison",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g2-R04",
+      "target_failure_key": "roof_plastic_residual_persists_after_rebound",
+      "title": "① 车顶首触屈服、弹性回弹后的不可逆残余",
+      "failure_count": 6,
+      "observed_fail_tasks": 0,
+      "unreadable_or_unknown_tasks": 6,
+      "affected_private_tasks": [
+        "g2-nospark-s1",
+        "g2-nospark-s2",
+        "g2-nospark-s3",
+        "g2-rebound-s1",
+        "g2-rebound-s2",
+        "g2-rebound-s3"
+      ],
+      "observed_windows": {},
+      "blind_reasons": [
+        "F40–41近侧姿，F44–47有窄缝，F49–50下沿可见一小团橙亮，F51–52衰减，之后长滑时较暗。可见短火，逐点映射 unknown。",
+        "F40尚侧立，F45–46下部小亮，F48–50似有间隙，F51–54车身下沿出现短火，F56–68多次短擦亮，F73后减弱。倒扣长滑与尾迹最好读，仍不能把亮点当受力证据。逐点 unknown。",
+        "F40车尾仍近直立，F49–52仍斜，约F54起两处窄黄亮，F58–68连续，F77–82仍见尾迹。下沿火清楚，逐点 unknown。",
+        "F40斜立，F46–53斜落至倒扣，路面有反光，无可确认的独立火。",
+        "F40侧姿，F46–49后部与路面之间暗缝，F53后贴地水雾，无可确认的独立火。",
+        "F40近直立，F49–52倾斜较多，F54后滑行未见独立火星。"
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "分开审计弹性g(t)衰减回零与不可逆塑性q_res(t)继续存在；保留tick级别量",
+        "检验主视/低位/模型实际采样尺度是否真能分辨残余与回弹；若源视不可证伪，换单变量并记录被筛掉的负例"
+      ],
+      "required_evidence": "physical residual vs elastic witness curves near F47/F50/F84/F95 and generated silhouette/appearance evidence where visible; no physical-curve-as-pass",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g2-R05",
+      "target_failure_key": "ground_spark_readout",
+      "title": "④ 接地摩擦火花的归属、时窗与可读性",
+      "failure_count": 3,
+      "observed_fail_tasks": 3,
+      "unreadable_or_unknown_tasks": 0,
+      "affected_private_tasks": [
+        "g2-rebound-s1",
+        "g2-rebound-s2",
+        "g2-rebound-s3"
+      ],
+      "observed_windows": {},
+      "blind_reasons": [
+        "F40–41近侧姿，F44–47有窄缝，F49–50下沿可见一小团橙亮，F51–52衰减，之后长滑时较暗。可见短火，逐点映射 unknown。",
+        "F40尚侧立，F45–46下部小亮，F48–50似有间隙，F51–54车身下沿出现短火，F56–68多次短擦亮，F73后减弱。倒扣长滑与尾迹最好读，仍不能把亮点当受力证据。逐点 unknown。",
+        "F40车尾仍近直立，F49–52仍斜，约F54起两处窄黄亮，F58–68连续，F77–82仍见尾迹。下沿火清楚，逐点 unknown。"
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "逐接触事件对齐 contacts.csv 的 ticks/世界接触点/速度/切向功与生成帧；检验 G1 文本先验是否在无火反事实中仍造火",
+        "比较原始主视与低位见证的 F40/41、F42-46、F47-50、F54-84 火花出现时刻和接地支撑；禁止车轴漂火",
+        "G2 必须先做可证伪的算法探针（例如时间-事件条件保真是否被文本先验覆盖），再决定改编码/参考调度，不以增强亮度当结论"
+      ],
+      "required_evidence": "input/effective-condition audit + per-contact aligned frame table (generated vs witness vs physical reference), false-fire examples in nospark",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    }
+  ]
+}

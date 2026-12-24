@@ -1,4 +1,4 @@
-# G51 四秒导演实验复核与接力最终报告（G1 已公开；G2 另次追加）
+# G51 四秒导演实验复核与接力最终报告（G1、G2均已收官）
 
 > 本文件是实验结果报告。`README.md` 是首轮冻结预注册（哈希不动）；G2 补充预注册见 `g2-prereg.md`，方法改前报告见 `g2-method-report.md`。视觉合格与否只来自协调端盲审的逐条转录（`evidence/g1/review-table.json`）；作者不把自动测量或自评记成人工通过。
 
@@ -74,4 +74,15 @@
 
 G1 全组失败后控制器 `--allow-g2` 用真实G1失败键放行一次 G2（`evidence/g1/controller-round.json` / `controller/g1-decision.json`），G2 plan SHA `e693b53a…5cc09b`；具体改法、实际源码哈希差异与新旧测试见 `g2-method-report.md`，预注册见 `g2-prereg.md`。本轮只有G1、G2两代；不授权G3，不延四秒、不改验收标准、不挑种子重跑。G2仍为两臂三同种子，新算法包=**文本去火花枚举+视频速度逐行鲁棒缩尾RFVW**（组合包混杂，无第三臂分解）；六条结果/审片见后续追加。公开的G2输入脚本为去机器路径模板，冻结原件只在私有档案，逐文件hash差异见 `evidence/g2/REDACTION.md` 与 `evidence/g2/redaction-manifest.json`。
 
-## 6. G2 实际执行与结果（追加占位，出片并收到协调端盲审后填写）
+## 6. G2 实际执行与结果
+
+- **执行**：B三卡/三worker同种子（9653171/2/3）各臂一次提交全部回收；rebound三条约06:21:39 UTC开始（墙钟676–686秒），nospark三条06:33:36 UTC开始（665–677秒）；六条原始视频流均1344×768/107帧/24fps，公开 `takes/`、96帧原速与4×慢放无音轨且与原件视频流哈希一致（明细 `g2-method-report.md` §4、`evidence/media.json`、`evidence/silent-raw-audit.json`）。
+- **算法保护真实计数**：RFVW全部实际推断 **84条=42+42全clipped=0、errors=0**，另有6条加载预热，日志共90行；全部步最大/中位范数比≤1.641，低于冻结cap3.0。由此**G2去噪数值恒等，本轮只能解释为文本去枚举/随机性，不能归功于稳幅，也不续跑稳幅**（公开脱敏审计 `evidence/g2/rfvw-runtime-summary-g2.json`）。
+- **独立盲审**：协调端对六条匿名成片先写 `evidence/g2/director-blind-review.md`（模型复核、非人工验收），再揭盲。**六条全fail、合格0秒**；方向顺时针单次翻滚/倒扣长滑/摄影大体保留，但**车顶触地-弹离-再触时序、逐点映射、左门旧伤与顶梁塑性残余均unknown**；v02/v03还有再触偏晚嫌疑。揭盲前预测的可读火组v01/v02/v04恰为rebound s1/s3/s2，其余三条恰为nospark s3/s1/s2：**仅可见火有无分离6/6**，不宣称整片/时序/物理因果通过（原文与转录 `evidence/g2/review-table.json`）。
+- **正式结论**：控制器 `--gen g2` → `G2_NO_SUPPORT_STOP`，保留 `coordinator_not_pass` 与未决 `ground_spark_readout`；旧伤/顶梁相位/残余仍未知（`controller/g2-decision.json`、`next-task-g2.json`）。G2相对G1的可见改善是上一代轮间上喷/悬空亮团大体消失、rebound与nospark出现可读下沿短火有无差别；但物理时序与回弹局部对应未证，不把组合包主功归给未触发的RFVW。**G51两代在此结束，无G3、无扩片、无改门槛/重跑挑好结果**。G2独立普通Git对象追加推送；G52车顶局部回弹单变量补验只由协调端按用户屋顶重点另立，另行报告，不回写本判词。
+- **揭盲后两代G2带标签对照**（盲审后才烧录，不参与评分）：`review/g2-labeled-s{1,2,3}-full.mp4` 原速、`-slow4x.mp4` 慢放、`-keys.jpg` 静态同刻，三行依次G50基准/G2 rebound/G2 nospark。
+
+## 7. 给下一读者的最短复现
+- G1：`README.md`（冻结门/输入）→ `FINAL_REPORT.md` §1–§4 → `evidence/g1/`（协调端原文、转录、A独立轨迹、旧伤校正、控制器）→ `media/` 六条原速/慢放与 `takes/` 六条107帧源。
+- G2：`g2-prereg.md`、`g2-method-report.md`、`evidence/g2/`（协调端原文/转录、实际RFVW计数、滚动辅助、脱敏）→ `media/`六条原速/慢放、`review/g2-labeled-*`。
+- 物理接触来源与待证：G51只渲染了参考；G52（`../2026-12-24-g52/`）是另次单变量探针，不是G51 G3，不预填结果。

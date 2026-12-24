@@ -1,0 +1,66 @@
+{
+  "schema": "g51-rfvw-runtime-summary-v1",
+  "created_utc": "2026-12-24T06:46:53Z",
+  "source_private_log": "rfvw-runtime.jsonl",
+  "source_log_sha256": "7e7b6427a264da3ac4d4e302c447655c354394adf7529ee3ec31e279c0ff93a5",
+  "boot_log_lines": 6,
+  "total_lines": 90,
+  "warmup_records": 6,
+  "actual_inference_records": 84,
+  "actual_inference_per_arm": 42,
+  "arms": [
+    "g2-rebound",
+    "g2-nospark"
+  ],
+  "per_worker": [
+    {
+      "pid": 3933205,
+      "records": 28,
+      "steps": [
+        0,
+        13
+      ],
+      "clipped": 0,
+      "errors": 0,
+      "max_over_median": 1.4699701631352189,
+      "min_cap_over_max": 2.0408576461382895,
+      "first_utc": "2026-12-24T06:22:55Z",
+      "last_utc": "2026-12-24T06:44:37Z"
+    },
+    {
+      "pid": 3933206,
+      "records": 28,
+      "steps": [
+        0,
+        13
+      ],
+      "clipped": 0,
+      "errors": 0,
+      "max_over_median": 1.6410877883156714,
+      "min_cap_over_max": 1.8280557696910578,
+      "first_utc": "2026-12-24T06:22:55Z",
+      "last_utc": "2026-12-24T06:44:28Z"
+    },
+    {
+      "pid": 3933208,
+      "records": 28,
+      "steps": [
+        0,
+        13
+      ],
+      "clipped": 0,
+      "errors": 0,
+      "max_over_median": 1.6361850428660114,
+      "min_cap_over_max": 1.8335335302947884,
+      "first_utc": "2026-12-24T06:22:54Z",
+      "last_utc": "2026-12-24T06:44:18Z"
+    }
+  ],
+  "clipped_total": 0,
+  "errors_total": 0,
+  "max_over_median_all": 1.6410877883156714,
+  "min_cap_over_max_all": 1.8280557696910578,
+  "cap_mult": 3.0,
+  "verdict": "RFVW identity: all 84 actual inference calls clipped=0; max/median 1.641<3.0. G2 differences can be attributed only to the no-enumeration text change or stochastic/config uncertainty, not to winsorization. G2 does not continue stability research.",
+  "note": "Warmup 6 records are module-load probes, excluded from per-arm actual counts. All recorded actual calls are finite. Six worker boots across two waves: warmup pids 3931645,3931646,3931650; actual inference pids 3933205,3933206,3933208."
+}

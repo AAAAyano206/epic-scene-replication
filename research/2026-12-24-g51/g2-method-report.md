@@ -35,3 +35,23 @@ G2 文本只把 G1 的 “Broken glass, water spray and brief orange metal frict
 ## 3. 待结果回答的唯一问题与预判
 
 在B生成机保持模型/步数/种子/两臂源视不变（A只做独立测量，不提交生成）下，是否看到：① nospark 相对 G1 同条件不再容易上喷，rebound 与 nospark 出现可读反事实差异；② rebound 活跃火位置更依附接地/后滑而非上喷，同时不丢回弹后倒扣；③ 摄影结构未被换算法破坏，尤其低机位见证不因动画烟火掉真实感。若只有“完全没火”但构图/结构更差，或仍 under-/over-fire 不可读，均不能报为支持。四秒上限、未知 abstain、六条一起报告与不挑种子沿用原预注册。实际结果另行追加，不由本方法报告代替。
+
+## 4. 实际执行、回收与技术核对（2026-12-24 追加）
+
+- **出片**：B 自有三 GPU worker（卡映射/端口沿用 G1；生成只在 B）各任务一次提交并回收，六条成片均为 1344×768、107 帧、24 fps、H.264；原始下载可含 AAC，公开 `takes/` 一律 `-map 0:v:0 -c:v copy -an` 去音轨（初版 G2 nospark 公开副本仍带音轨，用户实测发现后已纠正并逐条 ffprobe=0 音轨、视频流哈希与原件相同；见 `evidence/silent-raw-audit.json`、`evidence/media.json`）。原速 96 帧/4 s 与 4× 慢放及逐帧元数据见 `evidence/media.json`、`review/`。
+
+| 实际名称 | 臂 | 种子 | UTC 开始–墙钟（秒） | 原始→公开无声视频流同一 | 自动灯线读数（仅辅助） |
+| --- | --- | --- | --- | --- | --- |
+| g2-rebound-s1 | rebound | 9653171 | 06:21:39 起，686 s | 是 | CW/high +190.3°，A180@F50 |
+| g2-rebound-s2 | rebound | 9653172 | 06:21:39 起，684 s | 是 | CW/high +189.9°，A180@F52 |
+| g2-rebound-s3 | rebound | 9653173 | 06:21:39 起，676 s | 是 | CW/high +189.9°，A180@F55 |
+| g2-nospark-s1 | nospark | 9653171 | 06:33:36 起，677 s | 是 | CW/high +190.0°，A180@F52 |
+| g2-nospark-s2 | nospark | 9653172 | 06:33:36 起，675 s | 是 | CW/high +189.9°，A180@F52 |
+| g2-nospark-s3 | nospark | 9653173 | 06:33:36 起，665 s | 是 | CW/high +189.9°，A180@F55 |
+
+自动尾灯几何只确认方向/连续性，不替代接地时序或摄影审片；完整读数 `evidence/g2/roll-eval-summary.json`，带标签三行同刻 G50基准/G2 rebound/G2 nospark 在 `review/g2-labeled-s{1,2,3}-{full,slow4x,mp4|keys.jpg}`。
+
+- **RFVW 是否真的生效：否，数值恒等。** 最终私有日志总90行：6条加载预热 + **实际推断84条（G2 rebound 42 + G2 nospark 42；3个后端 PID 各28条 steps0–13）**；`clipped=0` 共84/84、errors=0，最大范数/中位数最大 **1.641× < cap 3.0**，最小 cap/max=**1.828**；每步数值未动，故整个 G2 不是“RFVW 成功/失败”的检验，只能算**文本条件去枚举**（或随机性）。公开脱敏汇总 `evidence/g2/rfvw-runtime-summary-g2.json`，不公开主机地址/凭据。G2没有续跑此通用稳幅，不授权 G3。
+- **独立盲审（先盲后揭，原文未改）**：`evidence/g2/director-blind-review.md`（协调端模型复核，不是人工验收）；转录 `evidence/g2/review-table.json`。六条全 **fail / 0 合格秒**；方向顺时针单次翻滚、单警车单库、单手轮可见、大体摄影、F56–84倒扣长滑保留；六条 `roof_contact_timing`、左门旧伤局部坐标、车顶塑性残余均 **unknown**，逐点映射 unknown。rebound v01/v02/v04 可见下沿火花但无法当受力/接触时刻证据；nospark v03/v05/v06 无确认的独立火星（v05/v06仍见路面反光/水雾，不冒称绝对无火）。揭盲：导演揭盲前预测有火 v01/v02/v04 恰为 rebound s1/s3/s2；其余三条恰为 nospark s3/s1/s2，**可见火花有无分离 6/6**，仅保留为盲观察，**不宣称四秒整片/时序/因果通过**。上置信/高门不因猜中分组放宽。
+- **控制器正式归并**：`controller/loop.py --gen g2` → `controller/g2-decision.json`：`G2_NO_SUPPORT_STOP`；主/反事实门均未过，六条整体 `coordinator_not_pass`，保留 `ground_spark_readout` 失败/unknown未解，旧伤/顶梁时序/残余未知；`next-task-g2.json`只记录失败，预算结束，无G3。G2可能改善的是**G1 中 nospark 仍有醒目上喷/成片开关不分离**这一点（G2六条均未见上一代明显轮间上喷、摄影大体保留、rebound可见下沿短火而nospark三条未辨认），但此为定性、不可把组合包归功于未触发的RFVW；首触/回弹/再触相位与车顶局部回弹对应仍未读出，最高层结论是六条全否决、合格0秒。
+- **收尾**：G2独立普通Git对象推送（不复用LFS filter），G52仅作为协调端按用户屋顶重点另设的物理单变量探针另行公开发布；它不改G2判词，也不自动升级为G3。G2成功秒数=0；保留全部失败样本与三对分工。

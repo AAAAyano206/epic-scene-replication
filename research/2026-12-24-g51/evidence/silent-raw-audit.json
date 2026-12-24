@@ -1,0 +1,246 @@
+{
+  "schema": "g51-silent-raw-audit-v1",
+  "policy": "All public takes must have exactly one video stream and zero audio streams; audio was stripped with -map 0:v:0 -c:v copy -an; elementary video stream SHA-256 equals private original (bit-identical stream copy). G2 nospark initial public takes were found to still contain AAC audio and were corrected before publication; no G2 public commit had contained them.",
+  "items": {
+    "g1-rebound-s1": {
+      "original_private_sha256": "66e58c298645358af8f7d3ca38b050d1f169e7b045389cded947f31db22943ae",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g1-rebound-s1.mp4",
+      "public_sha256": "332aa7177ba869c381e9aed245c59b09dc06195445634a4ed869c97b4bf8740e",
+      "video_stream_sha256": "dbe50a66649a05c80df6c9cbdb5e17c497a93f731d56909ef2bcb39997238bbe",
+      "public_sha256_for_stream_check": "dbe50a66649a05c80df6c9cbdb5e17c497a93f731d56909ef2bcb39997238bbe",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g1-rebound-s2": {
+      "original_private_sha256": "f972979c68e1a501504414c4862553cc3361bac0b2dd0fbff0b30d2126d3f4e4",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g1-rebound-s2.mp4",
+      "public_sha256": "e5be9db471380c20a7fd3bb77188dbd88189915635b106f0bf7a883de62a16bd",
+      "video_stream_sha256": "98ee948d1c32bf06783f78395d37c25e7e0dcf97ef683690d9b3a0c813c81212",
+      "public_sha256_for_stream_check": "98ee948d1c32bf06783f78395d37c25e7e0dcf97ef683690d9b3a0c813c81212",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g1-rebound-s3": {
+      "original_private_sha256": "c671ac2874f90cfffa4c37f92a548adadb917dd8761791b37cd3d7b82a7babae",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g1-rebound-s3.mp4",
+      "public_sha256": "31b2fd949f9fe7a725504731fc8fb06c86da739b5be456b6d2f13cab0b0550c5",
+      "video_stream_sha256": "de0197d567b19fcccbb4d9bf45d755f27a5567c6922ef44fa1e4a47c02381ab2",
+      "public_sha256_for_stream_check": "de0197d567b19fcccbb4d9bf45d755f27a5567c6922ef44fa1e4a47c02381ab2",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g1-nospark-s1": {
+      "original_private_sha256": "69ab7b514f599e0a2fedb1cc65bd4573e17267fa3db693f6b166f8efdda64fdf",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g1-nospark-s1.mp4",
+      "public_sha256": "28fb642ab6b9b56ee9644508243c77b560ce1e75a2f42a92e0fec96cdea8e197",
+      "video_stream_sha256": "0e3dcd5b3f21ff2fd28e0e5f3dd5c16b0cccb2b1499b47129431a17d9abb3313",
+      "public_sha256_for_stream_check": "0e3dcd5b3f21ff2fd28e0e5f3dd5c16b0cccb2b1499b47129431a17d9abb3313",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g1-nospark-s2": {
+      "original_private_sha256": "4877760ca22008a3575356d3ca60d8aa13bbef3e34582218977d69977b596950",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g1-nospark-s2.mp4",
+      "public_sha256": "a5ab77cb9c8bae32f7117677eae027ee8c3cd06209b50ebeab7b52752e6fd9d4",
+      "video_stream_sha256": "6db5a041f59a0b7e8943868792b304d3f2e05fc713c2f71bc5caa127291c852a",
+      "public_sha256_for_stream_check": "6db5a041f59a0b7e8943868792b304d3f2e05fc713c2f71bc5caa127291c852a",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g1-nospark-s3": {
+      "original_private_sha256": "7d856dfa9cd75ee0920a74d5776c6a5be9a8600fe80249457019bbb3708abe15",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g1-nospark-s3.mp4",
+      "public_sha256": "a1d0f0f739e240ac51217a1b271cfafa30081b042fb0b0bc3e63923a1e6dd270",
+      "video_stream_sha256": "a7c705728083a0995ed3272ef6ec967a8eccc5ea0114fa58fe82e18aba7dd40f",
+      "public_sha256_for_stream_check": "a7c705728083a0995ed3272ef6ec967a8eccc5ea0114fa58fe82e18aba7dd40f",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g2-rebound-s1": {
+      "original_private_sha256": "304e24594265850f5d5bd2b42ba6cf6d56a3d42fc791384b36794ce2d0ddc456",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g2-rebound-s1.mp4",
+      "public_sha256": "98303ed44d1d2b738fb17cb9202a32aefece0d5c036b2ee49b0296e4f65f3df5",
+      "video_stream_sha256": "9097d420e09d689f93119caa3358acdcabecbfdbfb7e02481b43e6fe89644df6",
+      "public_sha256_for_stream_check": "9097d420e09d689f93119caa3358acdcabecbfdbfb7e02481b43e6fe89644df6",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g2-rebound-s2": {
+      "original_private_sha256": "4650622c411c355ce35dd286ac54e32377e6beb242a41c57e1593fc8794dd7cc",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g2-rebound-s2.mp4",
+      "public_sha256": "78c29194af680ebc2a0a1fa796e1398e7e6cec39bdbb3e5e70307a6fa6fea6f8",
+      "video_stream_sha256": "3fe722a85630a64a594b322b69d8387e6442381d7967ac1ccad8f9dabf1175ce",
+      "public_sha256_for_stream_check": "3fe722a85630a64a594b322b69d8387e6442381d7967ac1ccad8f9dabf1175ce",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g2-rebound-s3": {
+      "original_private_sha256": "61d4a15e4e088513984666dcf093aa4812952eb8160c1e3c84e8c1ab24be69c6",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g2-rebound-s3.mp4",
+      "public_sha256": "284c8be6c8bbf3e62a6db7989981edbadf4073036d7e3164b742f42a81d016cf",
+      "video_stream_sha256": "42a335f5d76145b94fc72d695f8b3c41e91c685f2f59883867162539ef183b76",
+      "public_sha256_for_stream_check": "42a335f5d76145b94fc72d695f8b3c41e91c685f2f59883867162539ef183b76",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g2-nospark-s1": {
+      "original_private_sha256": "4a7de604ba69a8a27cc971387e1045367792feba82c858227e0155547ffc9c1a",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g2-nospark-s1.mp4",
+      "public_sha256": "8b3f9e29c984cfeaa57d437037532fa7634cc35fbffa0fb774ed1bbed9a249aa",
+      "video_stream_sha256": "ad7412b56e54ab55e9b6c70d0595fa862882f3972c4e17c441dbed10ea2972f9",
+      "public_sha256_for_stream_check": "ad7412b56e54ab55e9b6c70d0595fa862882f3972c4e17c441dbed10ea2972f9",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g2-nospark-s2": {
+      "original_private_sha256": "2409f25f128730d1a2e434a85250e2daa535db841e368d54ed62ba0c817074db",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g2-nospark-s2.mp4",
+      "public_sha256": "6102f6b0c75d4fb62938f8cc0926bfc06e94a986ef0123127659c12c94c8998d",
+      "video_stream_sha256": "3b2a87b4e6c2310e19a76939984df4f6510bb39f2cf9765f0b3e77b16cf47bf0",
+      "public_sha256_for_stream_check": "3b2a87b4e6c2310e19a76939984df4f6510bb39f2cf9765f0b3e77b16cf47bf0",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    },
+    "g2-nospark-s3": {
+      "original_private_sha256": "23f986f9abcb0d5684347c5bfbc418f91eff403f0703455662647bd6701df348",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g2-nospark-s3.mp4",
+      "public_sha256": "42a9f57d05269ef438d8680a8ebc0cf2c1b7bda07dd9feadb969ddfad3f5b7e8",
+      "video_stream_sha256": "d6d8cfcc3da65244b94e3d3d2254f3bd10378d9faffc10f768db284a3053ad88",
+      "public_sha256_for_stream_check": "d6d8cfcc3da65244b94e3d3d2254f3bd10378d9faffc10f768db284a3053ad88",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0,
+      "note": "private original retained only in local scratch with AAC audio; public take is video-only stream copy and no audio stream; original deleted after verified upload/cleanup"
+    }
+  }
+}

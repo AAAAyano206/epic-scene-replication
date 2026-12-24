@@ -1,0 +1,141 @@
+{
+  "schema": "g51-review-table/1",
+  "reviewer": "coordinator independent blind review of six anonymized G2 videos; model-assisted review, not human final acceptance",
+  "source": "evidence/g2/director-blind-review.md",
+  "source_markdown_sha256": "e590d1adbe6b637c27a5df851120983fba6fe1c4d7166e07301a710431fcb1b3",
+  "transcription_note": "Faithful transcription of director-g2.md. All six fail/zero good seconds; reject overall pass and strict physical causality. All: clockwise single roll pass/high, photography broadly pass, roof_contact_timing/left-door old injury/roof plastic residual unknown. Visible rebound lower-edge sparks do not establish contact linkage; absent_expected only denotes no readable independent sparks in a structurally valid clip, not a reference-toggle timing pass. No unknown promoted to pass.",
+  "decision_context": {
+    "primary_verdict_denied": true,
+    "attribution_denied": true,
+    "coordinator_text": "六条全否决，合格0秒。拒绝整体通过与严格物理因果结论。",
+    "unblind_visible_spark_separation": "v01,v02,v04 predicted readable sparks match rebound s1,s3,s2; v03,v05,v06 no readable independent sparks match nospark s3,s1,s2: 6/6 observable presence/readability separation only; does not establish timing, contact mapping, roof mechanics or whole-clip pass."
+  },
+  "items": {
+    "g2-rebound-s1": {
+      "blind_id": "g2-v01",
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "unknown",
+      "failure_keys": [
+        "ground_spark_readout"
+      ],
+      "reason": "F40–41近侧姿，F44–47有窄缝，F49–50下沿可见一小团橙亮，F51–52衰减，之后长滑时较暗。可见短火，逐点映射 unknown。"
+    },
+    "g2-rebound-s3": {
+      "blind_id": "g2-v02",
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "unknown",
+      "failure_keys": [
+        "ground_spark_readout"
+      ],
+      "reason": "F40车尾仍近直立，F49–52仍斜，约F54起两处窄黄亮，F58–68连续，F77–82仍见尾迹。下沿火清楚，逐点 unknown。"
+    },
+    "g2-nospark-s3": {
+      "blind_id": "g2-v03",
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "absent_expected",
+      "failure_keys": [],
+      "reason": "F40近直立，F49–52倾斜较多，F54后滑行未见独立火星。"
+    },
+    "g2-rebound-s2": {
+      "blind_id": "g2-v04",
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "unknown",
+      "failure_keys": [
+        "ground_spark_readout"
+      ],
+      "reason": "F40尚侧立，F45–46下部小亮，F48–50似有间隙，F51–54车身下沿出现短火，F56–68多次短擦亮，F73后减弱。倒扣长滑与尾迹最好读，仍不能把亮点当受力证据。逐点 unknown。"
+    },
+    "g2-nospark-s1": {
+      "blind_id": "g2-v05",
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "absent_expected",
+      "failure_keys": [],
+      "reason": "F40斜立，F46–53斜落至倒扣，路面有反光，无可确认的独立火。"
+    },
+    "g2-nospark-s2": {
+      "blind_id": "g2-v06",
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "absent_expected",
+      "failure_keys": [],
+      "reason": "F40侧姿，F46–49后部与路面之间暗缝，F53后贴地水雾，无可确认的独立火。"
+    }
+  }
+}

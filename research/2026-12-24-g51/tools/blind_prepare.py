@@ -29,13 +29,18 @@ def main():
     a = ap.parse_args()
     gen = a.gen
     plan_path = G49 / "controller/rounds" / f"{gen}-plan.json"
+    if not plan_path.is_file():
+        plan_path = G49 / "controller" / f"{gen}-plan.json"
     plan = json.loads(plan_path.read_text())
     names = [t["name"] for t in plan["tasks"]]
     for n in names:
         for rel in (f"media/{n}-96.mp4", f"media/{n}-slow4x.mp4", f"takes/{n}.mp4"):
             if not (G49 / rel).is_file():
                 raise SystemExit(f"missing {rel}")
-    rng = random.Random(int((plan.get("plan_sha256") or (G49 / "controller/rounds" / f"{gen}-plan.sha256").read_text()).strip()[:16], 16))
+    sha_file = G49 / "controller/rounds" / f"{gen}-plan.sha256"
+    if not sha_file.is_file():
+        sha_file = G49 / "controller" / f"{gen}-plan.sha256"
+    rng = random.Random(int((plan.get("plan_sha256") or sha_file.read_text()).strip()[:16], 16))
     shuffled = names[:]
     rng.shuffle(shuffled)
     mapping = {n: f"{gen}-v{i:02d}" for i, n in enumerate(shuffled, 1)}
@@ -52,7 +57,7 @@ def main():
     lines = [
         f"G51 {gen} blind review inputs ({time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})",
         "Blind IDs only; no arm labels here. Each entry has 96-frame 24fps original-speed 1344x624 and 4x frame-hold slow motion 384f/16s.",
-        "Review protocol: research/2026-12-24-g51/README.md frozen gates and tools/signed_roll.py. Record blind verdict/confidence, signed_roll_visual, structure/timing/appearance fields, and ground_spark_readout: pass=contact-linked sparks readable at expected times, absent_expected=no sparks visible in a structurally valid clip, otherwise fail/unknown. Reviewer must remain blind to arm; do not derive labels from filenames.",
+        ("Review protocol: research/2026-12-24-g51/g2-prereg.md and g2-method-report.md; original frozen gates in README.md are unchanged. Record blind verdict/confidence, signed_roll_visual, structure/timing/appearance fields, ground_spark_readout, and nospark_control_toggle_not_confirmed. Reviewer must remain blind to arm; do not derive labels from filenames." if gen == "g2" else "Review protocol: research/2026-12-24-g51/README.md frozen gates and tools/signed_roll.py. Record blind verdict/confidence, signed_roll_visual, structure/timing/appearance fields, and ground_spark_readout: pass=contact-linked sparks readable at expected times, absent_expected=no sparks visible in a structurally valid clip, otherwise fail/unknown. Reviewer must remain blind to arm; do not derive labels from filenames."),
         "",
     ]
     for n in names:
