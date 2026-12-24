@@ -146,7 +146,7 @@
 
 获 G4 授权后没有再沿用输入视频放大（该路线被导演否决，未提交 H3）。实际实现的是[位移通量 J-FLUX 候选](code/g4/build_g4_disp_flux.py)：从同 seed base 的**真实 `states[13]` 隐向量**（32256×96，整理为 32×24×42×96）计算邻格中心差分，通道去均值，以各接触支点带符号的实际力增量（前一个 token 起点到当前起点的 causal interval 内 dominant signed impulse，正值负载、负值卸载）乘实际 GRU 预测幅值，乘到实车轮廓注册的支持掩码 Wreg；不用 donor 隐向量或颜色差。raw-R 投影仅用于反例，不用于最终向量。
 
-[真实三 seed 反例收据](evidence/g4/offline-reverse-tests.json) 与[结论记录](../.runtime/g53/未公开)/私有审计一致：
+[真实三 seed 反例收据](evidence/g4/offline-reverse-tests.json) 并与私有原始审计一致：
 
 | seed | 非零行 | L2 | 逐支点消融改变行 c0/c1/c2/c3 | 输入力增量取反 | 切断接触事件 | 历史门 / 旧伤保护边际 |
 |---|---:|---:|---|---|---|---|
