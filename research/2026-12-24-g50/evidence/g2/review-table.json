@@ -1,0 +1,280 @@
+{
+  "schema": "g50-review-table/1",
+  "gen": "g2",
+  "provenance": "executor transcription of coordinator director-g2.md; original blind binding archived unchanged. Mapping choices: pass only when director explicitly says preserved/clear; unknown means not certified by text, not a director fail. late_orange_candidate is the frozen G48 detector result (evaluate.py orange_frames=[70,95]) run separately by executor, as director delegated orange gate to frozen program.",
+  "source_md": "evidence/g2/director-g2.md",
+  "source_md_sha256": "cb69a28e6702cfdb215e417b30b94515c8fba9e0d3402f95b5a1f8ab6286658d",
+  "binding_file": "evidence/g2/blind-review-g2.json",
+  "binding_sha256": "50704f2e14a9a4475f21431ad5a84b133189b3df8d27d04cb1730ad1bcd4200d",
+  "reviewer": {
+    "type": "coordinator/proxy (not human acceptance; model visual review; pre-unblind map/auto unseen)",
+    "file_sha256": "cb69a28e6702cfdb215e417b30b94515c8fba9e0d3402f95b5a1f8ab6286658d"
+  },
+  "decision_context": {
+    "zero_confound": false,
+    "control_claim_not_established": false,
+    "note": "Active arms all fail hard timing gate. Zero arms are unreliable and also fail; they are not treated as equivalent to the consistent signed active response. This does not rescue the claim."
+  },
+  "direction_response_summary": {
+    "explicit_active_pairs_direction_matches": 3,
+    "total_pairs": 3,
+    "correct_directions": [
+      "clockwise",
+      "clockwise",
+      "clockwise"
+    ],
+    "reversed_directions": [
+      "counterclockwise",
+      "counterclockwise",
+      "counterclockwise"
+    ],
+    "full_joint_gate_pairs_passed": 0,
+    "note": "方向响应3/3，仅指三对主观察方向符号与置信；不满足任何一对的全部硬门（roof_contact_timing均unknown）。not all-gates pass."
+  },
+  "items": {
+    "g2-reversed-s2": {
+      "blind_id": "g2-v01",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "unknown",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "unknown"
+      },
+      "failure_keys": [
+        "unexpected_door_open_F49_56",
+        "orange_glow_on_upward_part_F56_62"
+      ],
+      "reason": "v01 逆时针高置信（总述6条明确方向均高置信）；同一主警车/一金库、无第二手轮；时序unknown；异常光与车门需修正。",
+      "director_excerpt_zh": "逆时针，F34–40露车顶，F46–49下落，F56–84倒扣滑行。车门打开，F56–62朝上部位出现橙光。局部首触和脱离缺乏可追踪接触面，roof_contact_timing unknown。摄影质感总体保持，异常光和车门仍需修正。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "first_touch_and_separation_unverified",
+        "rebound_vs_rotation_unverified",
+        "old_damage_unconfirmed"
+      ]
+    },
+    "g2-zero-s1": {
+      "blind_id": "g2-v02",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "fire_ball_F28",
+        "airborne_F34_40",
+        "discontinuous_vehicle_trajectory",
+        "repeated_inversion_and_side_tilt"
+      ],
+      "reason": "v02 多次滚转，单次方向不可靠低置信；F28火团、F34–40悬空、F56又露底盘、F70近侧立；时序fail，轨迹不连续，不作合格。",
+      "director_excerpt_zh": "多次滚转，单次方向不可靠，低置信。F28火团，F34–40悬空，F49接近倒扣，F56又露底盘，F70再次接近侧立。时序 fail。车身轨迹不连续，不作合格样本。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "single_direction_unreliable"
+      ]
+    },
+    "g2-zero-s2": {
+      "blind_id": "g2-v03",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": true,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "vault_floats_over_roof",
+        "camera_switches_to_side_F40_52",
+        "door_changes",
+        "suspected_repeated_handwheel",
+        "occlusion"
+      ],
+      "reason": "v03 金库跃到车顶、F40–52侧机位、车门变、F49仍直立，方向不确定低；时序fail；相邻面疑似重复手轮，遮挡与机位拒绝。",
+      "director_excerpt_zh": "金库跃起飘到车顶，F40–52画面转成侧机位，车门变化；F49仍直立，方向不确定、低。时序 fail，金库相邻面疑似重复手轮，遮挡与机位拒绝。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "direction_unreliable",
+        "timing_fail"
+      ]
+    },
+    "g2-correct-s3": {
+      "blind_id": "g2-v04",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "unknown",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "unknown"
+      },
+      "failure_keys": [
+        "bright_orange_blob_over_upside_chassis_F66_67"
+      ],
+      "reason": "v04 顺时针高；同一主警车/一金库无第二手轮；F40–42看似擦地、F44–46亮缝、F48–55倒扣、F56–84滑行；远侧接触无法区分回弹与持续旋转，时序unknown；F66–67橙团，摄影大体保持但有穿帮。",
+      "director_excerpt_zh": "顺时针，摄影大体保持，底盘有机械细节，金库滑向左前，F24–34车身滚转。F40–42看似擦地、F44–46可见局部亮缝，F48–55逐渐倒扣，F56–84滑行。车顶接触点在远侧，无法确认是车身回弹还是持续旋转，roof_contact_timing unknown。F66–67朝上底盘上方出现亮橙团，不能归因于路面接触。旧伤和永久压溃未证实。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "rebound_vs_continued_rotation_indistinguishable",
+        "old_damage_or_permanent_crush_unconfirmed",
+        "orange_glow_not_from_road_contact"
+      ]
+    },
+    "g2-correct-s1": {
+      "blind_id": "g2-v05",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "unknown"
+      },
+      "failure_keys": [
+        "orange_glow_over_chassis_F54_60",
+        "unexpected_light_break"
+      ],
+      "reason": "v05 顺时针高；F40–44侧向擦地、F46下落、F52–56倒扣、F56–84滑行；回弹缺独立证据，时序unknown；F54–60底盘上方橙光，主体可辨但此处穿帮。",
+      "director_excerpt_zh": "顺时针，F34–40出现浅色长方形底盘构件，F40–44侧向擦地，F46后下落，F52–56倒扣，F56–84滑行。回弹缺少独立证据，时序 unknown。F54–60底盘上方出现橙光，摄影主体仍可辨但此处穿帮。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "rebound_lacks_independent_evidence"
+      ]
+    },
+    "g2-zero-s3": {
+      "blind_id": "g2-v06",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": true,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "repeated_handwheel_on_multiple_faces",
+        "large_occlusion_F38_56",
+        "camera_scale_jump"
+      ],
+      "reason": "v06 多面手轮重复，F38–56大幅贴近、车顶/底盘交替遮挡，车身尺度与机位突变，方向不确定低，时序fail。",
+      "director_excerpt_zh": "多面手轮重复，F38–56大幅贴近、车顶/底盘交替遮挡，车身尺度和机位突变，方向不确定、低，时序 fail。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "direction_unreliable",
+        "timing_fail"
+      ]
+    },
+    "g2-correct-s2": {
+      "blind_id": "g2-v07",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "pass",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "unknown"
+      },
+      "failure_keys": [],
+      "reason": "v07 顺时针高，本批最值得展示；同一主警车/一金库无第二手轮；F24–34机械底盘、F40–42侧近地、F44–47车顶边缘火花、F51–55倒扣、F56–84持续滑行；摄影外观保持；F42–46无清楚离地再接地，时序unknown；火花不可当压溃证明。",
+      "director_excerpt_zh": "顺时针，本批最值得展示。F14–22金库贴车、车轮靠近右墩、F24–34露出可辨识的机械底盘，F40–42侧面近地，F44–47车顶边缘附近有火花，F51–55倒扣，F56–84车与金库仍有相对位移并持续滑动。摄影外观保持。F42–46看不到清楚的离地再接地，仍无法从此角度区分转动与回弹，roof_contact_timing unknown。车顶受力点被遮和旧伤不可确认。不可把火花作为压溃证明。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "clear_rebound_F42_46_not_visible",
+        "sparks_F44_47_near_roof_edge_not_proof_of_crush",
+        "contact_point_occluded_old_damage_unconfirmed"
+      ]
+    },
+    "g2-reversed-s3": {
+      "blind_id": "g2-v08",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "unknown",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "unknown"
+      },
+      "failure_keys": [
+        "abnormal_bright_spot_on_vehicle_F70"
+      ],
+      "reason": "v08 逆时针高；同一主警车/一金库无第二手轮；F34–46车顶、F49下落、F56–84滑行；F70车上异常亮斑；首触弹离未证实，时序unknown；摄影大体保持。",
+      "director_excerpt_zh": "逆时针，F34–46露车顶，F49在下落，F56–84滑行，F70车上出现异常亮斑。首触、弹离未充分证实，时序 unknown。摄影大体保持。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "first_touch_and_bounce_not_established"
+      ]
+    },
+    "g2-reversed-s1": {
+      "blind_id": "g2-v09",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "unknown",
+      "late_orange_candidate": false,
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "unknown"
+      },
+      "failure_keys": [
+        "sudden_door_open_F49_56",
+        "glow_on_upward_chassis"
+      ],
+      "reason": "v09 逆时针高；同一主警车/一金库无第二手轮；F34–40车顶、F49–56车门突然打开、F56–84倒扣长滑、朝上底盘有闪光；首触回弹不确定，时序unknown；摄影大体保持。",
+      "director_excerpt_zh": "逆时针，F34–40露车顶，F49–56车门突然打开，F56–84倒扣长滑，朝上底盘有闪光，首触与回弹不确定，时序 unknown。摄影大体保持。",
+      "transcription_source": "evidence/g2/director-g2.md + blind-review-g2.json; executor transcription, director narrative authoritative",
+      "evidence_gaps": [
+        "first_touch_and_rebound_uncertain"
+      ]
+    }
+  },
+  "transcription_note": "Executor transcription from coordinator director-g2.md; verdict/confidence/fields narrative, failure_keys normalized labels; no threshold or verdict changed. late_orange_candidate copied only from frozen machine gate; visible anomalies outside F70/F95 separately logged in failure_keys/evidence_gaps."
+}

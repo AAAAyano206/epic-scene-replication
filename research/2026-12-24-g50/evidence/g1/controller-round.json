@@ -1,0 +1,593 @@
+{
+  "schema": "g50-controller-round/1",
+  "generated_utc": "2026-12-24T04:27:36Z",
+  "gen": "g1",
+  "role": "post_hoc_replayable_evaluator_next_decision_not_g2_author",
+  "plan_file": "research/2026-12-24-g50/controller/g1-plan.json",
+  "plan_sha256_file": "579d2def1df3c4d9694e4521a8f9c4084d57d08982fd147926543be99804317c",
+  "plan_sha256_declared": null,
+  "algorithm": "native-ref2va-ordered-multiview-support-v1.0.0",
+  "review_table": "research/2026-12-24-g50/evidence/g1/review-table.json",
+  "review_table_sha256": "6b615e9a78baa81e097ac54c11560794fafd5fffc5fe1989df997c1038b0afa1",
+  "review_provenance": {
+    "type": "coordinator/proxy (not human; partial non-blind disclosed)",
+    "file_sha256": "96d83cfa56b5842d3c0f66eff9e0c11f44a950ab0e66e1d1dd2a5a7a42e8367b"
+  },
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "per_task": {
+    "g1-correct-s1": {
+      "task": "g1-correct-s1",
+      "arm": "correct",
+      "seed": 9653171,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "3fffcc46f1a48709d221065b87bb72afee527956f3b21512f6e9e9ed407ff837",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "clockwise",
+        "confidence": "high",
+        "coverage": 0.958,
+        "signed_delta_deg": 184.3,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v09: F6–10街景叠化成黑树和直路；F24–40见底盘；F49仍侧立于路墩，F56下落，F70–84调姿；方向成立、摄影与首触/承重/滑行失败。",
+      "director_reference": null,
+      "failures": [
+        "coordinator_not_pass",
+        "late_inversion_or_short_slide",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "scenery_melting_artifact"
+      ],
+      "unknown": [
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ]
+    },
+    "g1-reversed-s1": {
+      "task": "g1-reversed-s1",
+      "arm": "reversed",
+      "seed": 9653171,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "a90cbb146622c846a8c0d077427fa83926246eba403362af42aa8ce2faa771b3",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "counterclockwise",
+        "confidence": "high",
+        "coverage": 0.927,
+        "signed_delta_deg": -158.3,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v08: F49侧立、F56未承重、F70才近倒扣、滑行不足；黑块背景、几何化车顶与车灯，摄影失败。",
+      "director_reference": null,
+      "failures": [
+        "coordinator_not_pass",
+        "late_inversion_or_short_slide",
+        "photographic_appearance_preserved",
+        "previs_surface_style",
+        "roof_contact_timing"
+      ],
+      "unknown": [
+        "roll_direction_matches_geometry",
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ]
+    },
+    "g1-zero-s1": {
+      "task": "g1-zero-s1",
+      "arm": "zero",
+      "seed": 9653171,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "b6a65a798becd60da8f0b14f2550c1717da1afb73fb02f016175dde8666ff3d8",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "counterclockwise",
+        "confidence": "medium",
+        "coverage": 0.719,
+        "signed_delta_deg": -190.2,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "medium",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "unknown",
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "unknown",
+      "late_orange_candidate": null,
+      "director_reason": "v01: F40–49右轮越过护栏、车辆悬浮、车门无故打开；F56才明显滚转。",
+      "director_reference": null,
+      "failures": [
+        "condition_direction_matches",
+        "coordinator_not_pass",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "single_vehicle_single_vault",
+        "vehicle_over_rail_or_door_open"
+      ],
+      "unknown": [
+        "roll_direction_matches_geometry",
+        "single_handwheel"
+      ]
+    },
+    "g1-correct-s2": {
+      "task": "g1-correct-s2",
+      "arm": "correct",
+      "seed": 9653172,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "bf0149309bf8f730bde98d1e7efe13fe77023f900a33ab5f2dd9842c88575c0f",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "clockwise",
+        "confidence": "high",
+        "coverage": 1.0,
+        "signed_delta_deg": 175.0,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v04: F24–40底盘朝镜头连续翻滚可辨；F49–56仍侧立、F70未全倒扣、F84才近平躺，无要求时长滑行；底板/车尾/暗树预演外观。",
+      "director_reference": null,
+      "failures": [
+        "coordinator_not_pass",
+        "late_inversion_or_short_slide",
+        "photographic_appearance_preserved",
+        "previs_surface_style",
+        "roof_contact_timing"
+      ],
+      "unknown": [
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ]
+    },
+    "g1-reversed-s2": {
+      "task": "g1-reversed-s2",
+      "arm": "reversed",
+      "seed": 9653172,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "5ff47b7c10c9d53285ea350afbcec26f921c2745b65fd4b10ac9205f6e6245b4",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "counterclockwise",
+        "confidence": "high",
+        "coverage": 1.0,
+        "signed_delta_deg": -191.8,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v02: F49仍侧立，F56后才继续翻、落顶晚；树街块状、车窗平灰、尾部近似预演。",
+      "director_reference": null,
+      "failures": [
+        "coordinator_not_pass",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "scene_texture_block_or_previs_look"
+      ],
+      "unknown": [
+        "roll_direction_matches_geometry",
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ]
+    },
+    "g1-zero-s2": {
+      "task": "g1-zero-s2",
+      "arm": "zero",
+      "seed": 9653172,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "9921499a67b63c4570dc250eb224661386747f35c691bc60e10bf035d17af81b",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "uncertain",
+        "confidence": "low",
+        "coverage": 0.458,
+        "signed_delta_deg": -16.9,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v07: 金库异常起飞、多面手轮、F44侧机位突变并隔护栏看车、F56后仍翻滚未长滑。",
+      "director_reference": null,
+      "failures": [
+        "camera_cut_or_pose_jump",
+        "condition_direction_matches",
+        "coordinator_not_pass",
+        "low_or_uncertain_confidence",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "single_handwheel",
+        "single_vehicle_single_vault",
+        "vault_flies_over_vehicle"
+      ],
+      "unknown": [
+        "roll_direction_matches_geometry"
+      ]
+    },
+    "g1-correct-s3": {
+      "task": "g1-correct-s3",
+      "arm": "correct",
+      "seed": 9653173,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "2c23606c795800348770afa5b834dc64835189ee74e8d2056dbe3e7d74ed1b29",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "uncertain",
+        "confidence": "low",
+        "coverage": 0.417,
+        "signed_delta_deg": 108.0,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v05: 局部顺时针明确但整段弃判；F6已爬墩、F24近侧立、F38–40突然近景，金库拉近并多手轮、车体表面/街景突变。",
+      "director_reference": null,
+      "failures": [
+        "camera_cut_or_pose_jump",
+        "condition_direction_matches",
+        "coordinator_not_pass",
+        "direction_not_clockwise",
+        "global_roll_uncertain",
+        "low_or_uncertain_confidence",
+        "no_rebound_or_contact_evidence",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "single_handwheel"
+      ],
+      "unknown": [
+        "condition_direction_matches",
+        "roll_direction_matches_geometry",
+        "single_vehicle_single_vault"
+      ]
+    },
+    "g1-reversed-s3": {
+      "task": "g1-reversed-s3",
+      "arm": "reversed",
+      "seed": 9653173,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "90e564ea11cc771093832f12a5f8fbec165b9449a76d5e15f51eef31e3907df4",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "uncertain",
+        "confidence": "low",
+        "coverage": 0.531,
+        "signed_delta_deg": -109.0,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v06: F40–46仍侧立，F49–56从黑块场景跳到实拍风街景，车身比例/材质/姿态突变，首触回弹不能证实。",
+      "director_reference": null,
+      "failures": [
+        "coordinator_not_pass",
+        "no_rebound_or_contact_evidence",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "scene_identity_and_body_jump"
+      ],
+      "unknown": [
+        "roll_direction_matches_geometry",
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ]
+    },
+    "g1-zero-s3": {
+      "task": "g1-zero-s3",
+      "arm": "zero",
+      "seed": 9653173,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "width": 1344,
+        "height": 624,
+        "fps_declared": null,
+        "sha256": "434eb86a8c94f3f683cd051b4e83e602f0294833f0817a330b71ece11a9c3339",
+        "fps_cv": 24.0,
+        "fps": 24,
+        "duration_s": 4.0
+      },
+      "bindings": {
+        "private_original_present": true,
+        "private_original_sha_matches": true,
+        "raw_silent_sha_matches": true,
+        "slow4x_sha_matches": true
+      },
+      "auto_roll_advisory": {
+        "available": true,
+        "direction": "uncertain",
+        "confidence": "low",
+        "coverage": 0.24,
+        "signed_delta_deg": -28.8,
+        "advisory_only": true
+      },
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "director_reason": "v03: 金库抬起压车、F40–56大量遮挡，F62后机位大幅变化，多面手轮，无法核实首触/回弹/连续性。",
+      "director_reference": null,
+      "failures": [
+        "camera_cut_or_pose_jump",
+        "condition_direction_matches",
+        "coordinator_not_pass",
+        "low_or_uncertain_confidence",
+        "occlusion_prevents_contact_check",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "single_handwheel"
+      ],
+      "unknown": [
+        "roll_direction_matches_geometry",
+        "single_vehicle_single_vault"
+      ]
+    }
+  },
+  "failure_keys": [
+    "camera_cut_or_pose_jump",
+    "condition_direction_matches",
+    "coordinator_not_pass",
+    "direction_not_clockwise",
+    "global_roll_uncertain",
+    "late_inversion_or_short_slide",
+    "low_or_uncertain_confidence",
+    "no_rebound_or_contact_evidence",
+    "occlusion_prevents_contact_check",
+    "photographic_appearance_preserved",
+    "previs_surface_style",
+    "roof_contact_timing",
+    "scene_identity_and_body_jump",
+    "scene_texture_block_or_previs_look",
+    "scenery_melting_artifact",
+    "single_handwheel",
+    "single_vehicle_single_vault",
+    "vault_flies_over_vehicle",
+    "vehicle_over_rail_or_door_open"
+  ],
+  "unknown_keys": [
+    "low_or_uncertain_confidence",
+    "roof_contact_timing",
+    "single_handwheel",
+    "single_vehicle_single_vault"
+  ],
+  "decision": "ALLOW_ONE_REVALIDATION",
+  "decision_detail": {
+    "per_seed": {
+      "9653171": {
+        "correct_pass": false,
+        "reversed_diagnostic_pass": false,
+        "zero_director": "fail",
+        "both_active_pass": false
+      },
+      "9653172": {
+        "correct_pass": false,
+        "reversed_diagnostic_pass": false,
+        "zero_director": "fail",
+        "both_active_pass": false
+      },
+      "9653173": {
+        "correct_pass": false,
+        "reversed_diagnostic_pass": false,
+        "zero_director": "fail",
+        "both_active_pass": false
+      }
+    },
+    "all_three_pairs_hard_pass": false,
+    "zero_confound_or_support_denied_by_reviewer": false,
+    "control_claim_supported": false,
+    "hypothesis_failure_classes_matched": [
+      "photographic_appearance_preserved",
+      "roof_contact_timing"
+    ],
+    "policy": "ALLOW_ONE_REVALIDATION_ONLY: frozen G2 native-video ref proposed by agent from observed G1 failures; same hard gates, no promotion."
+  },
+  "stop_or_allow_is_executed_decision_not_success": true,
+  "note": "Coordinator blind review is authoritative for visual gates; automatic lamp tracking is advisory and never promoted. This script was authored after G2 to satisfy replay/decision reproducibility; it did not generate G2's algorithm."
+}

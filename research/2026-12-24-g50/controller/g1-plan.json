@@ -13,19 +13,16 @@
   "delivery": "first 96 frames @24fps; 1344x624 crop; muted; slow4x 384f",
   "seed_machine": {
     "9653171": {
-      "machine": "B",
-      "gpu": 2,
-      "port": 57530
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     "9653172": {
-      "machine": "B",
-      "gpu": 0,
-      "port": 57510
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     "9653173": {
-      "machine": "B",
-      "gpu": 1,
-      "port": 57520
+      "machine": "fixed-worker",
+      "card_slot": 3
     }
   },
   "tasks": [
@@ -35,8 +32,8 @@
       "arm": "correct",
       "seed": 9653171,
       "reference": "6 x support-correct rendered views",
-      "machine_group": "B",
-      "gpu": 2
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     {
       "name": "g1-reversed-s1",
@@ -44,8 +41,8 @@
       "arm": "reversed",
       "seed": 9653171,
       "reference": "6 x support-reversed rendered views",
-      "machine_group": "B",
-      "gpu": 2
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     {
       "name": "g1-zero-s1",
@@ -53,8 +50,8 @@
       "arm": "zero",
       "seed": 9653171,
       "reference": "six static hero copies",
-      "machine_group": "B",
-      "gpu": 2
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     {
       "name": "g1-correct-s2",
@@ -62,8 +59,8 @@
       "arm": "correct",
       "seed": 9653172,
       "reference": "6 x support-correct rendered views",
-      "machine_group": "B",
-      "gpu": 0
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     {
       "name": "g1-reversed-s2",
@@ -71,8 +68,8 @@
       "arm": "reversed",
       "seed": 9653172,
       "reference": "6 x support-reversed rendered views",
-      "machine_group": "B",
-      "gpu": 0
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     {
       "name": "g1-zero-s2",
@@ -80,8 +77,8 @@
       "arm": "zero",
       "seed": 9653172,
       "reference": "six static hero copies",
-      "machine_group": "B",
-      "gpu": 0
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     {
       "name": "g1-correct-s3",
@@ -89,8 +86,8 @@
       "arm": "correct",
       "seed": 9653173,
       "reference": "6 x support-correct rendered views",
-      "machine_group": "B",
-      "gpu": 1
+      "machine": "fixed-worker",
+      "card_slot": 3
     },
     {
       "name": "g1-reversed-s3",
@@ -98,8 +95,8 @@
       "arm": "reversed",
       "seed": 9653173,
       "reference": "6 x support-reversed rendered views",
-      "machine_group": "B",
-      "gpu": 1
+      "machine": "fixed-worker",
+      "card_slot": 3
     },
     {
       "name": "g1-zero-s3",
@@ -107,9 +104,9 @@
       "arm": "zero",
       "seed": 9653173,
       "reference": "six static hero copies",
-      "machine_group": "B",
-      "gpu": 1
+      "machine": "fixed-worker",
+      "card_slot": 3
     }
   ],
-  "schedule_errata_1119": "A dual-weight warmup recycled before any submission due to memory pressure; seed 9653171 reassigned to B gpu2 port57530. Same machine/card per seed across arms/generations. Final: s1 B/gpu2, s2 B/gpu0, s3 B/gpu1."
+  "schedule_errata_1119": "11:19 scheduling errata before first submission: reused fixed worker/card slots; final mapping s1→卡位1, s2→卡位2, s3→卡位3 across arms and generations. Details remain private."
 }

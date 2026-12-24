@@ -5,8 +5,7 @@
 ## 1. 问题、预注册与变量
 
 - 唯一问题（沿用 [README.md](README.md) v2）：原生 Ref2VA 在相同模型/种子/机位/首尾帧/提示词/步数下，能否把“警车先被悬空金库拨起、以**顺时针**翻滚露底盘→车顶先触地→回弹→倒扣长滑”的条件变成 **3/3 种子全过**的成片？否决项包括三 seed 非全过、任何固定门要求低置信 unknown 充 pass、结构时序/外观损坏、零控同向自翻使条件归因不成立。
-- G1 实际模型：上游 `MiniMaxAI/MiniMax-H3` 的 `fl2va+ref2va` served profile，**九条全走同一 `ref2va` task**。步骤14，flow shift 3.8，audio flow shift 3.0，seconds 4，quality exact，seed 9653171/9653172/9653173 跨臂跨代不变；机器/卡 s1=B/gpu2/57530，s2=B/gpu0/57510，s3=B/gpu1/57520。原请求声明见 [controller/g1-plan.json](controller/g1-plan.json)（SHA-256 `d603b49bacf89afcbc222333fc64f14ccc36d27838ba226a84ff45413b259cfa`）及冻结的 [inputs/timing.txt](inputs/timing.txt)。
-- 提示词、角色与素材：唯一 hero 外观图 `inputs/hero.png`，首帧=F0 hero，尾帧=`inputs/end.png`，无负面词/续写。主动臂每臂同一 hero 图 + 六张由本项目原物理轨迹渲染的静态支持图（120/155/185/200/240/300 帧附近）；correct=原顺时针，reversed=仅滚转方向取反（露车顶/车底与灯线次序对调，只作诊断非反向动力学重求解）；zero=同 Ref2VA profile、六次静态 hero 同图参考。六个 support JPG 无 `frame_index`，G1 只能称**有序静态姿态/外观条件**，不声时钟已注入。
+- G1 实际模型：上游 `MiniMaxAI/MiniMax-H3` 的 `fl2va+ref2va` served profile，**九条全走同一 `ref2va` task**。步骤14，flow shift 3.8，audio flow shift 3.0，seconds 4，quality exact，seed 9653171/9653172/9653173 跨臂跨代不变；机器/卡 s1=固定卡位1，s2=固定卡位2，s3=固定卡位3（端口不公开）；correct=原顺时针，reversed=仅滚转方向取反（露车顶/车底与灯线次序对调，只作诊断非反向动力学重求解）；zero=同 Ref2VA profile、六次静态 hero 同图参考。六个 support JPG 无 `frame_index`，G1 只能称**有序静态姿态/外观条件**，不声时钟已注入。
 - 验收不修改：沿用 [docs/03-实验设计与验收标准.md](../../docs/03-实验设计与验收标准.md) 与 G49 的硬门；两臂 signed roll 必须各自对应（correct 顺时针 +、reversed 逆时针 −），低覆盖/灯不可连续辨认为 unknown 不算过；三 seed 全通过才算 YES；原片 4s 不延长，不因失败换 seed/调系数/加代。预注册纠正见 [README.md](README.md) 与勘误段（早于首采样）。
 
 ## 2. 输入、输出、执行账
@@ -82,7 +81,4 @@ G49 反例工具保留：若每帧按屏幕左/右重命名灯，则在正确s1�
 - 自动量测、执行者目视、协调端盲评三者分栏；上面已把协调签收绑定到具体哈希/盲ID。自动tracker或执行者自评未被写成人工/协调验收。
 - G2（预注册于零G2样本的 [g2-method-report.md](g2-method-report.md)，冻结哈希见其标题）只替换参考时序接口为原生96帧video role=reference；仍旧四秒/同seed/同机卡/同门。其实际生成/盲评/失败记录独立写在 G2 报告，不用G1失败解释成G2必过。
 
-
-- 工程与研究流程实际修订（预注册纠偏、静音/哈希分离、盲审工具修复、证据绑定、失败驱动的G2接口变更）见 [rsi-g1.md](rsi-g1.md)；它不改变任何验收门槛。
-- 自动量测、执行者目视、协调端盲评三者分栏；这里没有把自动 tracker 或执行者自评当人工/协调验收。协调端 `director-g1.md` 返回后在本报告追加逐条盲结果（不改上面的原始轨道/阈值）。
-- G2（预注册于零G2样本的 [g2-method-report.md](g2-method-report.md)）只替换参考时序接口为原生96帧video role=reference；仍旧四秒/同seed/同机卡/同门。其实际生成/盲评/失败记录独立写在 G2 报告，不用G1失败解释成G2必过。
+> 发布脱敏注（12:27 UTC+8）：本报告中的运行机标签/卡号/端口已中文化为固定卡位；原文私有副本与哈希映射见 [evidence/publication-redaction.json](evidence/publication-redaction.json)，不改 G1 结果。

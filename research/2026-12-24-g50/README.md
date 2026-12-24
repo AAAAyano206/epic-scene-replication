@@ -22,9 +22,9 @@
 
 - 生成模型：MiniMax H3，共享只读 `models/MiniMax-H3`；双原生变体服务 `--model-variant fl2va+ref2va`（供 Ref2VA 使用 transformer_2），无模型代码补丁、无 sitecustomize/引导；`--encoder-parallel auto --performance-mode memory --layerwise-offload-components dit,text_encoder,vae --dit-offload-prefetch-size 1 --dit-layerwise-resident-layers 0 --enable-torch-compile false`。
 - 客户端：上游 `generate_video.py` 的标准请求，仅冻结 `num_inference_steps=14`, `flow_shift=3.8`, `audio_flow_shift=3.0`, `seconds=4`, `task=ref2va`, `aspect_ratio=16:9`, `target.short_edge=768`, `quality=exact`, `num_outputs_per_prompt=1`, `seed=9653171/9653172/9653173`；原生输出尺寸实测填入（目标短边768，不预称4K），G50实测帧数另记，交付沿用G49取前96帧。**不加配乐、不写音乐提示、不自作音轨；交付原始审片原件/原速/慢放/对比均 `-an` 静音**（模型原始 take 若带原生音轨只留档，不用于交付）。四个审片版本：原速96帧24fps（1344×624，沿用G49取前96帧并裁 `72:696`，若实际尺寸异先记后同口径裁）、逐帧保持四次的384帧4倍慢放/16s、同种子三列原速/慢放、多组同屏；全部只 H.264 转码与静帧取证，不改内容。
-- 同种子同机器（两代都不换）：**初版排程 9653171 → A 机卡2；9653172 → B 机卡0；9653173 → B 机卡1。调度勘误 11:19（首个提交前、A零任务）：A 双权重预热期间内存 PSI full avg10 12.9–17%、avg60 19–25%，为不影响同机他人，按任务书回收自有 A 预热进程组，不再在 A 生成，只留作独立测量；seed 9653171 改由 B 机卡2（第三路空闲卡，自有新 scratch/端口57530）承接。最终 9653171→B卡2、9653172→B卡0、9653173→B卡1，三臂两代每 seed 均同机同卡；没有跨机比较，也没有 A take 被使用。** 两机均独立 scratch/服务/端口/进程组，共享模型只读；自有资源由执行者回收，不读别人会话/凭证。
+- 同种子同机器（两代都不换）：初版排程在首个提交前调整过一次，最终固定映射为 **9653171→固定运行机卡位1、9653172→固定运行机卡位2、9653173→固定运行机卡位3**。三臂两代每 seed 均同机同卡；未用其他机 take。调度勘误与主机资源现场记录仅留私有运行区，不公开；实验设计结论不变。
 
-| 格 | seed 9653171（B/卡2） | seed 9653172（B/卡0） | seed 9653173（B/卡1） |
+| 格 | seed 9653171（卡位1） | seed 9653172（卡位2） | seed 9653173（卡位3） |
 |---|---|---|---|
 | zero：同 Ref2VA，六张参考均为同一 `hero.png`（静止、无新可见面/方向信息） | zero-s1 | zero-s2 | zero-s3 |
 | correct：Ref2VA 六张 correct 3D 支持 + hero/end 关键帧 | correct-s1 | correct-s2 | correct-s3 |
@@ -47,3 +47,12 @@
 ## 交付与留档
 
 每条原始take（含原生音轨如存在）、静音原速96帧24fps、静音384帧4倍慢放、同种子三列、多组同屏；每代分别推公开 main，MP4全 Git LFS；上游/本工具、冻结配置、哈希、逐代方法报告与两代真实结果、耗时有/无结构通过数、跨模板待验证；公开前脱敏无地址/账号/私钥/私有路径/其他任务标识；更新实验报告、实验索引、进展账本、首页；协调端/审片结论照实引用不回写伪造。可复跑：`.runtime/gl/bin/python research/2026-12-24-g50/tools/support_views.py correct reversed`；`h3/run50.sh` 协议与 `tools/` 公开代码（私有连接由环境注入，不含任何密钥）。
+
+## 实际执行结果与签收（2026-12-24 下午补记；上面的冻结预注册保留不改）
+
+- **G1（有序静态多视图）**：[report-g1.md](report-g1.md)。九条全部成功回收，但协调盲评 **0/9 条全过、整代 NO**；多数 active 有局部转向信号，然而倒扣晚/形变/重复手轮/零控混杂，不能把方向局部信号当控制成立。过程与真实修订见 [rsi-g1.md](rsi-g1.md)。
+- **G2（原生连续视频参考，失败驱动的预注册复验）**：方法冻结 [g2-method-report.md](g2-method-report.md)；实际 [report-g2.md](report-g2.md)、修订 [rsi-g2.md](rsi-g2.md)。九条成功回收（同三种子/机卡/四秒，无重试），协调盲评 **0/9 条全过、联合门 0/3 对、整代 NO**。唯一可单列正向：**方向响应 3/3 对**（correct三条高置信顺时针、reversed三条高置信逆时针）；但三条 correct 车顶首触/回弹时序全 unknown，若干条异常橙光/车门/闪光；三 zero 也失败且方向不可靠，未提供干净零基线。代理盲评非人工验收；单模板，跨模板待验证。按任务书两代止步，不扩片、不改门槛。
+- 可复跑控制器 [controller/loop.py](controller/loop.py) 是 G2 后写的事实回放/失败分类器，不是 G2 策略作者、不是自动进化训练；`python3 controller/loop.py --selftest` 六组反例通过。联合证据与媒体文件清单见两次提交后的仓库历史（G1 媒体为 Git LFS 指针，G2 新增媒体为普通 Git 文件）；`report-g2.md` §5 给可复跑命令。
+- **媒体托管补记（发布时）**：上面冻结预注册“MP4全 Git LFS”的交付计划按实际发布更新：**G1 的 38 个 MP4（3 个参考输入 + 35 个 take/正片/对照）继续使用 Git LFS**，远端已发布且指针不变；**G2 新增的 35 个 MP4（9 个 take、18 个原速/慢放正片、8 个同种子/九格对照）以普通 Git 二进制对象提交分发**，不写入 LFS、不删减、不降质、不分卷。规则仅在本目录 [.gitattributes](.gitattributes) 限定 `takes/g2-*.mp4`、`media/g2-*.mp4`、`review/compare-g2-*.mp4` 为 `-filter -diff -merge -text`，全局及 G1 属性未改；逐条核对 blob 大小/SHA-256 与本地文件一致。
+
+> 公开脱敏注：本文与同目录报告/计划中的内部运行机标签、卡号、端口、上游安装绝对路径在发布前已去除或中性化，保留冻结参数、输入与结果；原私有副本→公开版哈希对照见 [evidence/publication-redaction.json](evidence/publication-redaction.json)。

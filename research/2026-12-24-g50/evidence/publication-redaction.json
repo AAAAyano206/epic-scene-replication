@@ -1,0 +1,89 @@
+{
+  "schema": "g50-publication-redaction-v1",
+  "created_utc": "2026-12-24T04:29:00Z",
+  "note": "发布前去除内部运维元数据的映射。original_private_sha256 指私有原件（仅执行者私有运行区，不公开）；public_redacted_sha256 指 2026-12-24 12:29 UTC+8 公开脱敏版文件哈希。仅文本/元数据/CLI默认值脱敏，未改实验参数、视频/图像/盲评原文、结果门槛或结论。发布说明补记后的当前公开哈希见 publication_note（仅更新媒体托管说明：G1 LFS、G2 普通 Git；不改上述脱敏映射）。",
+  "files": {
+    "README.md": {
+      "original_private_sha256": "ddea383fc9c6eb219c6031be367d09d2699f9b74025299dee9b20cbe9cbbcb3c",
+      "public_redacted_sha256": "1dd19b9d367d68b58ab4bef29e93cde53919339a70d59ec360a6d3a5597863b2"
+    },
+    "controller/g1-plan.json": {
+      "original_private_sha256": "d603b49bacf89afcbc222333fc64f14ccc36d27838ba226a84ff45413b259cfa",
+      "public_redacted_sha256": "579d2def1df3c4d9694e4521a8f9c4084d57d08982fd147926543be99804317c"
+    },
+    "controller/g1-plan.sha256": {
+      "original_private_sha256": "86576f3b8f7662f6a6b2827c84ee6ed938d8bd50bad58de5f2d78517f15e859e",
+      "public_redacted_sha256": "0728f56e2571416d588e968e60060d3ab3ea9988cb4daa3a75603aa6318c22ec"
+    },
+    "controller/g2-plan.json": {
+      "original_private_sha256": "e396b827d6b5d85a72f31f8741e5dde60d88546de1bd704e0629039ec34b61ae",
+      "public_redacted_sha256": "1adf21cbf5ac3513efff280b636ef6af2806e698bd6d7dba1676ba1f101bbfe9"
+    },
+    "controller/g2-plan.sha256": {
+      "original_private_sha256": "bc06a767dd78c875da1d64253f8e9de084e4bc41afa6442fdd0f8a174f6cf95c",
+      "public_redacted_sha256": "23f6229dff735e4439adafb1da40e96f2d46ffd3f22c9b913daf90d0728bc380"
+    },
+    "controller/rounds/g1-plan.json": {
+      "original_private_sha256": "d603b49bacf89afcbc222333fc64f14ccc36d27838ba226a84ff45413b259cfa",
+      "public_redacted_sha256": "579d2def1df3c4d9694e4521a8f9c4084d57d08982fd147926543be99804317c"
+    },
+    "controller/rounds/g1-plan.sha256": {
+      "original_private_sha256": "86576f3b8f7662f6a6b2827c84ee6ed938d8bd50bad58de5f2d78517f15e859e",
+      "public_redacted_sha256": "0728f56e2571416d588e968e60060d3ab3ea9988cb4daa3a75603aa6318c22ec"
+    },
+    "controller/rounds/g2-plan.json": {
+      "original_private_sha256": "e396b827d6b5d85a72f31f8741e5dde60d88546de1bd704e0629039ec34b61ae",
+      "public_redacted_sha256": "1adf21cbf5ac3513efff280b636ef6af2806e698bd6d7dba1676ba1f101bbfe9"
+    },
+    "controller/rounds/g2-plan.sha256": {
+      "original_private_sha256": "bc06a767dd78c875da1d64253f8e9de084e4bc41afa6442fdd0f8a174f6cf95c",
+      "public_redacted_sha256": "23f6229dff735e4439adafb1da40e96f2d46ffd3f22c9b913daf90d0728bc380"
+    },
+    "g2-method-report.md": {
+      "original_private_sha256": "6a70f42c63853c5d3a90f12a0e2914baeb7c59a4ccf26eea77b97e36c1015ab2",
+      "public_redacted_sha256": "71d82e3f235cebcdfa2b2a70052c53d6f2b237b183aaa45e34741db3bd909206"
+    },
+    "h3/h3_client.py": {
+      "original_private_sha256": "14c891f6b05692d6a5a120fbdb1a6aab5d423126c95877179ea40af0fa79507e",
+      "public_redacted_sha256": "fa706069e9b517799de03f14fb334b6ac9cfee11ffdcb8279d4534793147cad9"
+    },
+    "h3/h3_client_video.py": {
+      "original_private_sha256": "471b8bc2f89a70cb53f07c802801c1f53deb62b931372ffeb882eadbbd961bd9",
+      "public_redacted_sha256": "0b524b11d341644e1d376378b125364685ebe1b5b71a1c262c896f990ad530a2"
+    },
+    "report-g1.md": {
+      "original_private_sha256": "65163dedc5330202830b07daf5f68556b9dc6972256a322007bd3622f510824a",
+      "public_redacted_sha256": "9148c197cf7cd625e81da88c1f9bd39f29515acfa044e4ad177359c0cca2ac96"
+    },
+    "report-g2.md": {
+      "original_private_sha256": "dde325ce348a38e4624cba15283a469961daa24ed94acbffb5a894056f525b88",
+      "public_redacted_sha256": "515320d408236c53752fac4ff42322931a2a0b4a41a55fa9f86031bae30dcb7d"
+    },
+    "rsi-g1.md": {
+      "original_private_sha256": "7d852ac2e701f37381b74b16942b7057493754e09b1dd2c75a67abb4d82e98e5",
+      "public_redacted_sha256": "d5def9d5e3b52e4aa9447aaa9cbad5ca2c8b270e9b06c1464271781841e71bcd"
+    },
+    "rsi-g2.md": {
+      "original_private_sha256": "6123c42c82e006784e9d28a7d6a3db8efb2efb5d53f8b3f30d90ab339f28fee4",
+      "public_redacted_sha256": "e6bc73444fb1475c297834b679c870899523bd2701a84aeab361b07a1dabb5da"
+    }
+  },
+  "publication_note": {
+    "updated_utc": "2026-12-24T04:36:00Z",
+    "scope": "发布说明修正：明确 G1 38 个 MP4 使用 Git LFS、G2 新增 35 个 MP4 使用普通 Git；仅文档/说明与哈希索引更新，不改媒体字节、实验参数、盲评原文、门槛或结论。",
+    "files": {
+      "README.md": {
+        "previous_public_redacted_sha256": "1dd19b9d367d68b58ab4bef29e93cde53919339a70d59ec360a6d3a5597863b2",
+        "current_public_sha256": "f47470cecfb8a3f15cd7b15dda46ee08620a95eb025e9cb809415c0ec780c0cb"
+      },
+      "report-g2.md": {
+        "previous_public_redacted_sha256": "515320d408236c53752fac4ff42322931a2a0b4a41a55fa9f86031bae30dcb7d",
+        "current_public_sha256": "d44d5bd7be785eef09af17751af0f4d93b6e6aafd770162d8e3a51989264f16d"
+      },
+      "rsi-g2.md": {
+        "previous_public_redacted_sha256": "e6bc73444fb1475c297834b679c870899523bd2701a84aeab361b07a1dabb5da",
+        "current_public_sha256": "e79c9887fced4eb2529bd7a37ecea2308e0a8981ba98d26da0222cb31b1c3ba5"
+      }
+    }
+  }
+}

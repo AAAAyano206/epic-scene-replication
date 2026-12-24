@@ -13,19 +13,16 @@
   "delivery": "first 96 frames @24fps; 1344x624 crop; muted; slow4x 384f",
   "seed_machine": {
     "9653171": {
-      "machine": "B",
-      "gpu": 2,
-      "port": 57530
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     "9653172": {
-      "machine": "B",
-      "gpu": 0,
-      "port": 57510
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     "9653173": {
-      "machine": "B",
-      "gpu": 1,
-      "port": 57520
+      "machine": "fixed-worker",
+      "card_slot": 3
     }
   },
   "tasks": [
@@ -35,8 +32,8 @@
       "arm": "correct",
       "seed": 9653171,
       "reference": "1 x hero image + 1 x support-correct rendered video (96f/24fps)",
-      "machine_group": "B",
-      "gpu": 2
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     {
       "name": "g2-reversed-s1",
@@ -44,8 +41,8 @@
       "arm": "reversed",
       "seed": 9653171,
       "reference": "1 x hero image + 1 x support-reversed rendered video (96f/24fps)",
-      "machine_group": "B",
-      "gpu": 2
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     {
       "name": "g2-zero-s1",
@@ -53,8 +50,8 @@
       "arm": "zero",
       "seed": 9653171,
       "reference": "1 x hero image + 1 x static hero video (96f/24fps, crop rows 72:696)",
-      "machine_group": "B",
-      "gpu": 2
+      "machine": "fixed-worker",
+      "card_slot": 1
     },
     {
       "name": "g2-correct-s2",
@@ -62,8 +59,8 @@
       "arm": "correct",
       "seed": 9653172,
       "reference": "1 x hero image + 1 x support-correct rendered video (96f/24fps)",
-      "machine_group": "B",
-      "gpu": 0
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     {
       "name": "g2-reversed-s2",
@@ -71,8 +68,8 @@
       "arm": "reversed",
       "seed": 9653172,
       "reference": "1 x hero image + 1 x support-reversed rendered video (96f/24fps)",
-      "machine_group": "B",
-      "gpu": 0
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     {
       "name": "g2-zero-s2",
@@ -80,8 +77,8 @@
       "arm": "zero",
       "seed": 9653172,
       "reference": "1 x hero image + 1 x static hero video (96f/24fps, crop rows 72:696)",
-      "machine_group": "B",
-      "gpu": 0
+      "machine": "fixed-worker",
+      "card_slot": 2
     },
     {
       "name": "g2-correct-s3",
@@ -89,8 +86,8 @@
       "arm": "correct",
       "seed": 9653173,
       "reference": "1 x hero image + 1 x support-correct rendered video (96f/24fps)",
-      "machine_group": "B",
-      "gpu": 1
+      "machine": "fixed-worker",
+      "card_slot": 3
     },
     {
       "name": "g2-reversed-s3",
@@ -98,8 +95,8 @@
       "arm": "reversed",
       "seed": 9653173,
       "reference": "1 x hero image + 1 x support-reversed rendered video (96f/24fps)",
-      "machine_group": "B",
-      "gpu": 1
+      "machine": "fixed-worker",
+      "card_slot": 3
     },
     {
       "name": "g2-zero-s3",
@@ -107,11 +104,11 @@
       "arm": "zero",
       "seed": 9653173,
       "reference": "1 x hero image + 1 x static hero video (96f/24fps, crop rows 72:696)",
-      "machine_group": "B",
-      "gpu": 1
+      "machine": "fixed-worker",
+      "card_slot": 3
     }
   ],
-  "schedule_errata_1119": "No G2 scheduling errata; warmup already performed for G1. Fixed mapping: s1 B/gpu2/57530, s2 B/gpu0/57510, s3 B/gpu1/57520. All three workers available at preregistration; pending G1 tail before G2 submission.",
+  "schedule_errata_1119": "No G2 scheduling errata; same fixed worker/card slots as final G1: s1→卡位1, s2→卡位2, s3→卡位3. Scheduling details remain private.",
   "method_report": {
     "path": "g2-method-report.md",
     "sha256": "6a70f42c63853c5d3a90f12a0e2914baeb7c59a4ccf26eea77b97e36c1015ab2",

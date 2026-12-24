@@ -72,7 +72,7 @@ def main():
     parser.add_argument("--seconds", type=int, default=5)
     parser.add_argument("--aspect-ratio", default="16:9")
     parser.add_argument("--seed", type=int, default=1101)
-    parser.add_argument("--url", default="http://127.0.0.1:30010")
+    parser.add_argument("--url", required=True, help="Base URL of your own H3 server")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 

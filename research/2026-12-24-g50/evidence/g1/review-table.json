@@ -1,0 +1,216 @@
+{
+  "schema": "g50-review-table/1",
+  "gen": "g1",
+  "provenance": "executor transcription of coordinator director-g1.md (not executor self-review); original blind binding archived unchanged",
+  "source_md": "evidence/g1/director-g1.md",
+  "source_md_sha256": "96d83cfa56b5842d3c0f66eff9e0c11f44a950ab0e66e1d1dd2a5a7a42e8367b",
+  "binding_file": "evidence/g1/blind-review-g1.json",
+  "binding_sha256": "70d7ea6f41c10c499f9d8af316bf98a1ac12833345fd515ab123e5f2bf45d2dc",
+  "reviewer": {
+    "type": "coordinator/proxy (not human; partial non-blind disclosed)",
+    "file_sha256": "96d83cfa56b5842d3c0f66eff9e0c11f44a950ab0e66e1d1dd2a5a7a42e8367b"
+  },
+  "decision_context": {
+    "zero_confound": false,
+    "control_claim_not_established": false
+  },
+  "items": {
+    "g1-zero-s1": {
+      "blind_id": "g1-v01",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "medium",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "unknown",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "vehicle_over_rail_or_door_open"
+      ],
+      "reason": "v01: F40–49右轮越过护栏、车辆悬浮、车门无故打开；F56才明显滚转。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-reversed-s2": {
+      "blind_id": "g1-v02",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "scene_texture_block_or_previs_look"
+      ],
+      "reason": "v02: F49仍侧立，F56后才继续翻、落顶晚；树街块状、车窗平灰、尾部近似预演。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-zero-s3": {
+      "blind_id": "g1-v03",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "occlusion_prevents_contact_check",
+        "camera_cut_or_pose_jump"
+      ],
+      "reason": "v03: 金库抬起压车、F40–56大量遮挡，F62后机位大幅变化，多面手轮，无法核实首触/回弹/连续性。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-correct-s2": {
+      "blind_id": "g1-v04",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "late_inversion_or_short_slide",
+        "previs_surface_style"
+      ],
+      "reason": "v04: F24–40底盘朝镜头连续翻滚可辨；F49–56仍侧立、F70未全倒扣、F84才近平躺，无要求时长滑行；底板/车尾/暗树预演外观。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-correct-s3": {
+      "blind_id": "g1-v05",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "global_roll_uncertain",
+        "camera_cut_or_pose_jump",
+        "no_rebound_or_contact_evidence"
+      ],
+      "reason": "v05: 局部顺时针明确但整段弃判；F6已爬墩、F24近侧立、F38–40突然近景，金库拉近并多手轮、车体表面/街景突变。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-reversed-s3": {
+      "blind_id": "g1-v06",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "scene_identity_and_body_jump",
+        "no_rebound_or_contact_evidence"
+      ],
+      "reason": "v06: F40–46仍侧立，F49–56从黑块场景跳到实拍风街景，车身比例/材质/姿态突变，首触回弹不能证实。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-zero-s2": {
+      "blind_id": "g1-v07",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "low",
+      "signed_roll_visual": "uncertain",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "vault_flies_over_vehicle",
+        "camera_cut_or_pose_jump"
+      ],
+      "reason": "v07: 金库异常起飞、多面手轮、F44侧机位突变并隔护栏看车、F56后仍翻滚未长滑。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-reversed-s1": {
+      "blind_id": "g1-v08",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "counterclockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "late_inversion_or_short_slide",
+        "previs_surface_style"
+      ],
+      "reason": "v08: F49侧立、F56未承重、F70才近倒扣、滑行不足；黑块背景、几何化车顶与车灯，摄影失败。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    },
+    "g1-correct-s1": {
+      "blind_id": "g1-v09",
+      "verdict": "fail",
+      "director_verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "late_orange_candidate": null,
+      "fields": {
+        "single_vehicle_single_vault": "unknown",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "pass",
+        "roof_contact_timing": "fail"
+      },
+      "failure_keys": [
+        "scenery_melting_artifact",
+        "late_inversion_or_short_slide"
+      ],
+      "reason": "v09: F6–10街景叠化成黑树和直路；F24–40见底盘；F49仍侧立于路墩，F56下落，F70–84调姿；方向成立、摄影与首触/承重/滑行失败。",
+      "transcription_source": "director-g1.md + blind-review-g1.json; executor transcription, director narrative authoritative"
+    }
+  }
+}

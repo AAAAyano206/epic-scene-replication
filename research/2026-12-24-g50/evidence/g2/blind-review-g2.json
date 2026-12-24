@@ -1,0 +1,94 @@
+{
+  "schema": "g50-blind-review-binding/1",
+  "gen": "g2",
+  "reviewer": "coordinator/proxy (not human acceptance; blind to map and batch auto-verdicts before scoring; model visual review)",
+  "director_file": "evidence/g2/director-g2.md",
+  "director_sha256": "cb69a28e6702cfdb215e417b30b94515c8fba9e0d3402f95b5a1f8ab6286658d",
+  "signed_utc": "2026-12-24T04:24:05Z",
+  "blind_map_sha256": "de1354ee427d7faf5a747ea3b8c578b2a7111f8990bb68aad96cd1a39a87f411",
+  "plan_sha256": "e396b827d6b5d85a72f31f8741e5dde60d88546de1bd704e0629039ec34b61ae",
+  "verdict": "NO — 0/9 takes met all hard gates; direction response 3/3 pairs, full joint gate 0/3",
+  "items": {
+    "g2-v01": {
+      "take": "g2-reversed-s2",
+      "original_speed_file": "g2-v01-96.mp4",
+      "original_speed_sha256": "b010f5025a4c821bed685a952b8bc731acd9b5483410665c6ddc0581719aa3f0",
+      "slow4x_file": "g2-v01-slow4x.mp4",
+      "slow4x_sha256": "1e5a15befe5e051e8e359d7172ec8814617388eaa47be48021e001e7a7d0a1b7",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "逆时针，F34–40露车顶，F46–49下落，F56–84倒扣滑行。车门打开，F56–62朝上部位出现橙光。局部首触和脱离缺乏可追踪接触面，roof_contact_timing unknown。摄影质感总体保持，异常光和车门仍需修正。"
+    },
+    "g2-v02": {
+      "take": "g2-zero-s1",
+      "original_speed_file": "g2-v02-96.mp4",
+      "original_speed_sha256": "c95eb195e7e7f98f6c3e033b94c122b52edb7304258ce4d40577372d4e71348a",
+      "slow4x_file": "g2-v02-slow4x.mp4",
+      "slow4x_sha256": "5a2af37b9b266e473d7c0eb5bdc76fef09809bbb56e7898ec7786f189cf4943b",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "多次滚转，单次方向不可靠，低置信。F28火团，F34–40悬空，F49接近倒扣，F56又露底盘，F70再次接近侧立。时序 fail。车身轨迹不连续，不作合格样本。"
+    },
+    "g2-v03": {
+      "take": "g2-zero-s2",
+      "original_speed_file": "g2-v03-96.mp4",
+      "original_speed_sha256": "1f700a233936b6accefa41d743fde2a339c05445109328ccd40e50189cc405fe",
+      "slow4x_file": "g2-v03-slow4x.mp4",
+      "slow4x_sha256": "14c71dcef5c6112a01a4656d797fdad7a19444b68ba3075ccd4c030c7a4fd612",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "金库跃起飘到车顶，F40–52画面转成侧机位，车门变化；F49仍直立，方向不确定、低。时序 fail，金库相邻面疑似重复手轮，遮挡与机位拒绝。"
+    },
+    "g2-v04": {
+      "take": "g2-correct-s3",
+      "original_speed_file": "g2-v04-96.mp4",
+      "original_speed_sha256": "6e6b04251ec9ab07f99f9cc67515268c8d1ae3b342b0dee330073c6bc9c2df01",
+      "slow4x_file": "g2-v04-slow4x.mp4",
+      "slow4x_sha256": "8e4776bbcbfbc83b48bea361ecd3eef95b610859b94c088826654020d37b9bb6",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "顺时针，摄影大体保持，底盘有机械细节，金库滑向左前，F24–34车身滚转。F40–42看似擦地、F44–46可见局部亮缝，F48–55逐渐倒扣，F56–84滑行。车顶接触点在远侧，无法确认是车身回弹还是持续旋转，roof_contact_timing unknown。F66–67朝上底盘上方出现亮橙团，不能归因于路面接触。旧伤和永久压溃未证实。"
+    },
+    "g2-v05": {
+      "take": "g2-correct-s1",
+      "original_speed_file": "g2-v05-96.mp4",
+      "original_speed_sha256": "f3bd9b6b14b0e735d8587f178eaeef8ad0416cd20621f64fe8e2fb18d474d383",
+      "slow4x_file": "g2-v05-slow4x.mp4",
+      "slow4x_sha256": "dbd41099730353713e1148c2fbdfc1af26a0b9545c651b9570512e7b1e560158",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "顺时针，F34–40出现浅色长方形底盘构件，F40–44侧向擦地，F46后下落，F52–56倒扣，F56–84滑行。回弹缺少独立证据，时序 unknown。F54–60底盘上方出现橙光，摄影主体仍可辨但此处穿帮。"
+    },
+    "g2-v06": {
+      "take": "g2-zero-s3",
+      "original_speed_file": "g2-v06-96.mp4",
+      "original_speed_sha256": "e19f6b43bd2f31363c652f456917d84d32d965fda24e13b34adea93e373cc0dd",
+      "slow4x_file": "g2-v06-slow4x.mp4",
+      "slow4x_sha256": "c0c99d0bf76e83c71c409e96a011b77dc0afff740f2935f381d4667261399392",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "多面手轮重复，F38–56大幅贴近、车顶/底盘交替遮挡，车身尺度和机位突变，方向不确定、低，时序 fail。"
+    },
+    "g2-v07": {
+      "take": "g2-correct-s2",
+      "original_speed_file": "g2-v07-96.mp4",
+      "original_speed_sha256": "7f7b1a5bf02c2eb8aa6f409de8f470d579206b697dbce553fc7e861f1b43a3d9",
+      "slow4x_file": "g2-v07-slow4x.mp4",
+      "slow4x_sha256": "18d2a022d7da855ebca3c0cc72be38c911faa2f9edb219921f2b25c1a63ba1bc",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "顺时针，本批最值得展示。F14–22金库贴车、车轮靠近右墩、F24–34露出可辨识的机械底盘，F40–42侧面近地，F44–47车顶边缘附近有火花，F51–55倒扣，F56–84车与金库仍有相对位移并持续滑动。摄影外观保持。F42–46看不到清楚的离地再接地，仍无法从此角度区分转动与回弹，roof_contact_timing unknown。车顶受力点被遮和旧伤不可确认。不可把火花作为压溃证明。"
+    },
+    "g2-v08": {
+      "take": "g2-reversed-s3",
+      "original_speed_file": "g2-v08-96.mp4",
+      "original_speed_sha256": "dea754dbb288643d1756fcbcb1f02185141b3d139ac5fdb6bd2ef1649e0e6bd6",
+      "slow4x_file": "g2-v08-slow4x.mp4",
+      "slow4x_sha256": "c8ed13604b04a3e9fe3eae9688f0da1fb832b8bed2089045cccd39b12a8d91ac",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "逆时针，F34–46露车顶，F49在下落，F56–84滑行，F70车上出现异常亮斑。首触、弹离未充分证实，时序 unknown。摄影大体保持。"
+    },
+    "g2-v09": {
+      "take": "g2-reversed-s1",
+      "original_speed_file": "g2-v09-96.mp4",
+      "original_speed_sha256": "67e775b865726c42b3deedc490e72156c1bb7540f171759c8ceb7be773a27d59",
+      "slow4x_file": "g2-v09-slow4x.mp4",
+      "slow4x_sha256": "668a575b2eeecacd8b3490176acf60d47edd8ae4c4f2eb2dd4b41aaf3bc0b6f7",
+      "director_verdict": "fail",
+      "director_excerpt_zh": "逆时针，F34–40露车顶，F49–56车门突然打开，F56–84倒扣长滑，朝上底盘有闪光，首触与回弹不确定，时序 unknown。摄影大体保持。"
+    }
+  }
+}

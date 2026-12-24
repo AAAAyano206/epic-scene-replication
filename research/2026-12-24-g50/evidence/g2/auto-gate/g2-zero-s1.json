@@ -1,0 +1,73 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "research/2026-12-24-g50/media/g2-zero-s1-96.mp4",
+  "sha256": "c95eb195e7e7f98f6c3e033b94c122b52edb7304258ce4d40577372d4e71348a",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 110,
+    "late_orange_peak_frame": 77,
+    "late_orange_candidate": false,
+    "late_orange_rows": {
+      "70": 32,
+      "71": 32,
+      "72": 39,
+      "73": 43,
+      "74": 46,
+      "75": 51,
+      "76": 60,
+      "77": 110,
+      "78": 88,
+      "79": 89,
+      "80": 45,
+      "81": 48,
+      "82": 29,
+      "83": 25,
+      "84": 34,
+      "85": 28,
+      "86": 34,
+      "87": 30,
+      "88": 28,
+      "89": 26,
+      "90": 8,
+      "91": 10,
+      "92": 2,
+      "93": 4,
+      "94": 1,
+      "95": 1
+    }
+  },
+  "review": {
+    "provided": false
+  },
+  "verdict": "ABSTAIN",
+  "reasons": [
+    "no_blinded_review_evidence"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}
