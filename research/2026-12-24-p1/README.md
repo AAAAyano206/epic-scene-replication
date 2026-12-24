@@ -59,6 +59,15 @@
 - 实测（[controller/state/r3-measurements.json](controller/state/r3-measurements.json) 按 angle 对 R2）：seam .4378→.4378；dark .0725→.0697；clip .02308→.02303。
 - 控制器：新候选 `r3-material-normal-v1`（DSH 登记，8 codes 中同列 TYRE_DETAIL_LOST/BLACK_CRUSH_REAR/GLASS_HAZE/BODY_FACETING/RIM_FLAT）；`task-r3`由 r2-observation 生成 → `launch-r3-20261224-223653.json/log` rc 0。
 
+## R4（2026-12-24 22:44 盲包；R2 几何基准 + 局部胎/轮圈/玻璃分离）
+
+- 盲包 `.runtime/p1/ready-r4/01..06.png` + `map-r4.json`；公开 `r4/` + [r4-qa-sheet.jpg](r4-qa-sheet.jpg)。判词待 `director-r4.md`。
+- R3 判词（22:38:41，sha256 `f584fce3…`）：**fail，且比 R2 明确倒退**。`BODY_GAPS, TYRE_PATTERN_SPILL, GLASS_HAZE, RIM_FLAT, BLACK_CRUSH_REAR, BODY_FACETING`。R3 应作为反例保留；以 R2 为几何基准；轮胎/轮圈内部按对象分离、车窗/灯罩独立。
+- R4 算子（`code/render_stage_r4.py --rework 1`）：**回退** R3 subsurf/全局 smooth（恢复 R2 钣金硬边）；胎皮按对象复制材质，`Generated − (0.5,0.5,0.5)` 以轮轴为中心，径向 `r>0.335` 掩码只作用于胎面/胎肩（不污染轮辐）；`Wave RINGS(Y) scale15 + noise` bump；Base Color 解链后 0.026；`Chrome/Chrome_0` roughness 0→.12；车窗对象 115/273/277 用独立 `Glass_Window_R4`（α.30, trans0, coat.25, rough.025），灯罩 245 保留 R2 `Glass_Parts`；暗材质局部 ×2.5。
+- 实测（[controller/state/r4-measurements.json](controller/state/r4-measurements.json) 按 angle）：seam .4378→.4378，dark .0697→.0682，clip .02303→.02308（均在非退化容差内）。
+- 控制器反例修正：**固定背景 seam 不再要求每轮严格下降** → `non_regression = now ≤ prev + 0.001`；只有 `target_code==GROUND_HORIZON_CUT` 才用預选绝对阈值 0.05。R3 fail 已 observe→decide=rollback（task-r3 veto→DSH 登记 r4 算子→task-r4→launch ok）。
+- 已知未解题：`RIM_FLAT`（仅降 chrome 粗糙度，轮毂中心细节未重建）；`BODY_FACETING`（R4 不改车身，留待保边几何）；`BLACK_CRUSH_REAR`（局部抬暗，仍待判）。
+
 ## 1 冻结问题、否决项、停止条件
 
 - **问题**：同一辆静止的黑色封闭硬顶高性能公路车，六个独立真实方位（正前、前斜、侧、后斜、正后、对侧）能否**同时**令人信服是电影外景摄影，并保持车辆身份？

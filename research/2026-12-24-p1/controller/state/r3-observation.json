@@ -1,0 +1,323 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r3",
+  "observed_at": "2026-12-24 22:43:15 CST",
+  "actors": {
+    "verdict_author": "director (external blind review; not the executing agent)",
+    "executor": "DSH web session (agent) - candidate code, render, report",
+    "program": "p1_controller.py deterministic parse/measure/gate (this file)"
+  },
+  "inputs": {
+    "director": {
+      "path": "research/2026-12-24-p1/r3/director-r3.md",
+      "sha256": "f584fce36aee0e1d299e92f565808fae3626d68070410731c8b38b95d6f60fc8"
+    },
+    "labels_path": "r3/labels.json",
+    "labels_sha256": "0f61a5e942188b6fe448654158e31d4b006bd044d3f43a52cfa50e315fccf614",
+    "pack": "r3",
+    "pack_digest_sha256": "9a98bffc4b0807570c02a8ae7bd20a4287165d2464a98ac0e19ca1ce1d53647f"
+  },
+  "verdict": "fail",
+  "failure_codes": [
+    "BODY_GAPS",
+    "TYRE_PATTERN_SPILL",
+    "GLASS_HAZE",
+    "RIM_FLAT",
+    "BLACK_CRUSH_REAR",
+    "BODY_FACETING"
+  ],
+  "quotes": [
+    "- 01 正前。车标上下冒出深色尖缝，车头中央从盖板到前保险杠像被剖开。玻璃全是天空，座椅不可追；头灯也被蒙白。",
+    "- 02 前斜。前胎有纹，但从胎肩扭到侧壁，连轮辐内部都有斜条。门与后视镜下方不应出现的黑口、门底不自然起伏比 R2 更显眼。",
+    "- 03 左向侧面。大比例同车，车顶到小窗前后角和车门上沿相接处黑缝扩大，车身像压皱过，违背未损静车要求。",
+    "- 04 后斜。最明显的错误。右下可见轮胎侧面变成偏心层叠同心弧，轮辐后方同样出现波纹。轮拱、尾部反射有折面，窗户黑到看不清驾驶舱。",
+    "- 05 正后。蜂窝网未丢，但左尾灯红色标识和透镜层次退化，尾翼根部出现尖角，排气依旧过黑。",
+    "- 06 右向侧面。小三角窗到门的交点有明显三角缺口，车门上两个尖角和下边缘也被拉扯，车窗变镜面。"
+  ],
+  "measurements": {
+    "01.png": {
+      "seam_boundary_zero_based": 698,
+      "seam_boundary_onebased": [
+        699,
+        700
+      ],
+      "seam_frac_left": 0.0249,
+      "seam_frac_right": 0.0348,
+      "seam_frac_min": 0.0249,
+      "seam_mean_abs_luma": 1.66,
+      "dark_lt8_frac": 0.0483,
+      "luma_mean": 134.02,
+      "luma_p1": 0,
+      "luma_p50": 136,
+      "luma_p99": 210,
+      "luma_max": 223,
+      "clip_hi_frac": 0.0,
+      "angle": "front",
+      "sha256": "d526982745c9e923a26fe5eac01e8abd866d1da54ea1f7750fd133c3a1d2ce5e",
+      "pixel_digest_sha256": "9d4f282f7be7aac6223dfa98635f07e0c6b0ab6b775f7a492aea429666b2e1a5",
+      "hash_matches_labels": true
+    },
+    "02.png": {
+      "seam_boundary_zero_based": 255,
+      "seam_boundary_onebased": [
+        256,
+        257
+      ],
+      "seam_frac_left": 0.4876,
+      "seam_frac_right": 0.4378,
+      "seam_frac_min": 0.4378,
+      "seam_mean_abs_luma": 3.61,
+      "dark_lt8_frac": 0.0583,
+      "luma_mean": 112.07,
+      "luma_p1": 0,
+      "luma_p50": 104,
+      "luma_p99": 209,
+      "luma_max": 225,
+      "clip_hi_frac": 0.0,
+      "angle": "f34",
+      "sha256": "0d4adf5681bc0d2b56de310441b9c428d0170edd0cd4a02a7f277005ff5ee651",
+      "pixel_digest_sha256": "a454d9ad9a3363d3cf5abeaf2dcb5c78a78c5a3f46062b2f1e2b5726efde81ac",
+      "hash_matches_labels": true
+    },
+    "03.png": {
+      "seam_boundary_zero_based": 395,
+      "seam_boundary_onebased": [
+        396,
+        397
+      ],
+      "seam_frac_left": 0.3184,
+      "seam_frac_right": 0.0,
+      "seam_frac_min": 0.0,
+      "seam_mean_abs_luma": 3.48,
+      "dark_lt8_frac": 0.0476,
+      "luma_mean": 107.69,
+      "luma_p1": 0,
+      "luma_p50": 103,
+      "luma_p99": 213,
+      "luma_max": 233,
+      "clip_hi_frac": 0.0,
+      "angle": "side",
+      "sha256": "5cc0cea0ceb1f07f5c83a3a96bfae6a778c7354f419cc1595464ef86c06db3b6",
+      "pixel_digest_sha256": "2d2e0519d7121f33b8f18b44b153bdfe5ae9cfc6dce7a1a63ff79d62597ec324",
+      "hash_matches_labels": true
+    },
+    "04.png": {
+      "seam_boundary_zero_based": 629,
+      "seam_boundary_onebased": [
+        630,
+        631
+      ],
+      "seam_frac_left": 0.0249,
+      "seam_frac_right": 0.1045,
+      "seam_frac_min": 0.0249,
+      "seam_mean_abs_luma": 6.83,
+      "dark_lt8_frac": 0.0596,
+      "luma_mean": 136.9,
+      "luma_p1": 0,
+      "luma_p50": 130,
+      "luma_p99": 254,
+      "luma_max": 255,
+      "clip_hi_frac": 0.02303,
+      "angle": "r34",
+      "sha256": "bf4db607c851c4652642d27959e9e61f42c38aa0dee0216e21aefd2319be9a4a",
+      "pixel_digest_sha256": "f5239a3aaedbfc1db4cc83bff1d7bed71b486d6adcf85e6c2098cf2846172dcc",
+      "hash_matches_labels": true
+    },
+    "05.png": {
+      "seam_boundary_zero_based": 575,
+      "seam_boundary_onebased": [
+        576,
+        577
+      ],
+      "seam_frac_left": 0.01,
+      "seam_frac_right": 0.1095,
+      "seam_frac_min": 0.01,
+      "seam_mean_abs_luma": 5.64,
+      "dark_lt8_frac": 0.0697,
+      "luma_mean": 98.22,
+      "luma_p1": 0,
+      "luma_p50": 107,
+      "luma_p99": 235,
+      "luma_max": 252,
+      "clip_hi_frac": 0.00071,
+      "angle": "rear",
+      "sha256": "f4fc45950d2ac83a01339871cf964d1cb6c31f42a96980b93efb12c075abdbe0",
+      "pixel_digest_sha256": "509e184d7a634b9065ab44aebf1d5e55013dab86abeb5d1de5959bbef26ecbdf",
+      "hash_matches_labels": true
+    },
+    "06.png": {
+      "seam_boundary_zero_based": 523,
+      "seam_boundary_onebased": [
+        524,
+        525
+      ],
+      "seam_frac_left": 0.0597,
+      "seam_frac_right": 0.0,
+      "seam_frac_min": 0.0,
+      "seam_mean_abs_luma": 4.02,
+      "dark_lt8_frac": 0.0417,
+      "luma_mean": 96.14,
+      "luma_p1": 0,
+      "luma_p50": 96,
+      "luma_p99": 208,
+      "luma_max": 254,
+      "clip_hi_frac": 2e-05,
+      "angle": "oside",
+      "sha256": "b798788c9676d047195336dad04454ea6721196581c08128b02091f281a22a6b",
+      "pixel_digest_sha256": "6de8a6786fce2ecb6b3c73b9281a6451e5e0e648a39da306a2388eacb174d3a9",
+      "hash_matches_labels": true
+    }
+  },
+  "measurements_by_angle": {
+    "front": {
+      "seam_boundary_zero_based": 698,
+      "seam_boundary_onebased": [
+        699,
+        700
+      ],
+      "seam_frac_left": 0.0249,
+      "seam_frac_right": 0.0348,
+      "seam_frac_min": 0.0249,
+      "seam_mean_abs_luma": 1.66,
+      "dark_lt8_frac": 0.0483,
+      "luma_mean": 134.02,
+      "luma_p1": 0,
+      "luma_p50": 136,
+      "luma_p99": 210,
+      "luma_max": 223,
+      "clip_hi_frac": 0.0,
+      "angle": "front",
+      "sha256": "d526982745c9e923a26fe5eac01e8abd866d1da54ea1f7750fd133c3a1d2ce5e",
+      "pixel_digest_sha256": "9d4f282f7be7aac6223dfa98635f07e0c6b0ab6b775f7a492aea429666b2e1a5",
+      "hash_matches_labels": true
+    },
+    "f34": {
+      "seam_boundary_zero_based": 255,
+      "seam_boundary_onebased": [
+        256,
+        257
+      ],
+      "seam_frac_left": 0.4876,
+      "seam_frac_right": 0.4378,
+      "seam_frac_min": 0.4378,
+      "seam_mean_abs_luma": 3.61,
+      "dark_lt8_frac": 0.0583,
+      "luma_mean": 112.07,
+      "luma_p1": 0,
+      "luma_p50": 104,
+      "luma_p99": 209,
+      "luma_max": 225,
+      "clip_hi_frac": 0.0,
+      "angle": "f34",
+      "sha256": "0d4adf5681bc0d2b56de310441b9c428d0170edd0cd4a02a7f277005ff5ee651",
+      "pixel_digest_sha256": "a454d9ad9a3363d3cf5abeaf2dcb5c78a78c5a3f46062b2f1e2b5726efde81ac",
+      "hash_matches_labels": true
+    },
+    "side": {
+      "seam_boundary_zero_based": 395,
+      "seam_boundary_onebased": [
+        396,
+        397
+      ],
+      "seam_frac_left": 0.3184,
+      "seam_frac_right": 0.0,
+      "seam_frac_min": 0.0,
+      "seam_mean_abs_luma": 3.48,
+      "dark_lt8_frac": 0.0476,
+      "luma_mean": 107.69,
+      "luma_p1": 0,
+      "luma_p50": 103,
+      "luma_p99": 213,
+      "luma_max": 233,
+      "clip_hi_frac": 0.0,
+      "angle": "side",
+      "sha256": "5cc0cea0ceb1f07f5c83a3a96bfae6a778c7354f419cc1595464ef86c06db3b6",
+      "pixel_digest_sha256": "2d2e0519d7121f33b8f18b44b153bdfe5ae9cfc6dce7a1a63ff79d62597ec324",
+      "hash_matches_labels": true
+    },
+    "r34": {
+      "seam_boundary_zero_based": 629,
+      "seam_boundary_onebased": [
+        630,
+        631
+      ],
+      "seam_frac_left": 0.0249,
+      "seam_frac_right": 0.1045,
+      "seam_frac_min": 0.0249,
+      "seam_mean_abs_luma": 6.83,
+      "dark_lt8_frac": 0.0596,
+      "luma_mean": 136.9,
+      "luma_p1": 0,
+      "luma_p50": 130,
+      "luma_p99": 254,
+      "luma_max": 255,
+      "clip_hi_frac": 0.02303,
+      "angle": "r34",
+      "sha256": "bf4db607c851c4652642d27959e9e61f42c38aa0dee0216e21aefd2319be9a4a",
+      "pixel_digest_sha256": "f5239a3aaedbfc1db4cc83bff1d7bed71b486d6adcf85e6c2098cf2846172dcc",
+      "hash_matches_labels": true
+    },
+    "rear": {
+      "seam_boundary_zero_based": 575,
+      "seam_boundary_onebased": [
+        576,
+        577
+      ],
+      "seam_frac_left": 0.01,
+      "seam_frac_right": 0.1095,
+      "seam_frac_min": 0.01,
+      "seam_mean_abs_luma": 5.64,
+      "dark_lt8_frac": 0.0697,
+      "luma_mean": 98.22,
+      "luma_p1": 0,
+      "luma_p50": 107,
+      "luma_p99": 235,
+      "luma_max": 252,
+      "clip_hi_frac": 0.00071,
+      "angle": "rear",
+      "sha256": "f4fc45950d2ac83a01339871cf964d1cb6c31f42a96980b93efb12c075abdbe0",
+      "pixel_digest_sha256": "509e184d7a634b9065ab44aebf1d5e55013dab86abeb5d1de5959bbef26ecbdf",
+      "hash_matches_labels": true
+    },
+    "oside": {
+      "seam_boundary_zero_based": 523,
+      "seam_boundary_onebased": [
+        524,
+        525
+      ],
+      "seam_frac_left": 0.0597,
+      "seam_frac_right": 0.0,
+      "seam_frac_min": 0.0,
+      "seam_mean_abs_luma": 4.02,
+      "dark_lt8_frac": 0.0417,
+      "luma_mean": 96.14,
+      "luma_p1": 0,
+      "luma_p50": 96,
+      "luma_p99": 208,
+      "luma_max": 254,
+      "clip_hi_frac": 2e-05,
+      "angle": "oside",
+      "sha256": "b798788c9676d047195336dad04454ea6721196581c08128b02091f281a22a6b",
+      "pixel_digest_sha256": "6de8a6786fce2ecb6b3c73b9281a6451e5e0e648a39da306a2388eacb174d3a9",
+      "hash_matches_labels": true
+    }
+  },
+  "signals": {
+    "seam_frac_min_max": 0.4378,
+    "dark_lt8_frac_max": 0.0697,
+    "seam_frac_min_min": 0.0,
+    "angle_set": [
+      "f34",
+      "front",
+      "oside",
+      "r34",
+      "rear",
+      "side"
+    ],
+    "seam_flag": true
+  },
+  "program_checks": {
+    "all_hashes_match_labels": true,
+    "angles_exactly_six_standard": true
+  }
+}

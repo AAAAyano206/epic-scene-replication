@@ -1,0 +1,47 @@
+{
+  "id": "r4-local-tyre-glass-v1",
+  "created_local": "2026-12-24 22:44 CST",
+  "author": "DSH web session (agent)",
+  "provenance": "agent-written from director-r3 regression codes; controller only schedules it",
+  "version": 1,
+  "addresses": [
+    "BODY_GAPS",
+    "TYRE_PATTERN_SPILL",
+    "TYRE_DETAIL_LOST",
+    "GLASS_HAZE",
+    "RIM_FLAT",
+    "BLACK_CRUSH_REAR",
+    "BODY_FACETING"
+  ],
+  "operator": {
+    "name": "R4: R2 geometry baseline restored; local tyre/rim/glass split only",
+    "what_changed": [
+      "REVERT R3 subsurf + global smoothing (R2 body hard edges restored, door seams back to R2)",
+      "tyre: per-object material copy, Generated recentred via subtract (0.5,0.5,0.5), ring bump masked to r>0.335 (no spoke spill), base color link removed/set 0.026, roughness .52",
+      "glass split: Object_115/273/277 -> Glass_Window_R4 (alpha .30, transmission 0, coat .25, roughness .025); Object_245 lamp cover keeps R2 Glass_Parts",
+      "Chrome/Chrome_0 roughness 0->.12, base .82 (softer rim reflection)",
+      "very dark non-metal local lift x2.5 kept (not exposure)"
+    ],
+    "why_from_failure": [
+      "R3: BODY_GAPS, TYRE_PATTERN_SPILL were regressions vs R2; GLASS_HAZE, RIM_FLAT, TYRE_DETAIL_LOST persist"
+    ],
+    "not_claimed": "RIM_FLAT wheel hub detail not rebuilt; BODY_FACETING not addressed in R4 (R2 baseline)"
+  },
+  "runner": "controller/candidates/r4_material.sh",
+  "code_sha256": {
+    "code/render_stage_r4.py": "d473f5c53e62704b193063e8f5379b21664e928e0ac2f742b93bc5efb2200359",
+    "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c"
+  },
+  "frozen": [
+    "R2 stadium yaw0 ground operator (shadow catcher + linear EXR premul over)",
+    "camera rig",
+    "exposure 0",
+    "lens 50mm"
+  ],
+  "risks": [
+    "tyre ring pattern maybe subtle or masked too wide",
+    "glass window alpha .30 may still haze",
+    "BODY_FACETING stays"
+  ],
+  "status": "trial_ready"
+}

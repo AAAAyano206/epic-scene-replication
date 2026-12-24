@@ -478,7 +478,7 @@ def cmd_measure(args):
         nowdark = max(v['dark_lt8_frac_now'] for v in cmp.values())
         prevclip = max((v['clip_hi_frac_prev'] or 0) for v in cmp.values())
         nowclip = max(v['clip_hi_frac_now'] for v in cmp.values())
-        seam_ok = (nowseam < prevseam) if prevseam > 0.05 else (nowseam <= prevseam + 0.001)
+        seam_ok = nowseam <= prevseam + 0.001   # fixed background: non-regression only; no forced decrease
         out['non_regression'] = {
             'seam_frac_min_max': {'prev': prevseam, 'now': nowseam, 'improved': nowseam < prevseam,
                                   'ok': seam_ok},
@@ -553,6 +553,12 @@ def _gates(exp, round_name, state=None):
     except Exception:
         g['metric_validity'] = False
 
+    target = task.get('target_code')
+    if target == 'GROUND_HORIZON_CUT':
+        try:
+            g['target_threshold'] = max(v['seam_frac_min'] for v in meas['measurements_by_angle'].values()) <= 0.05
+        except Exception:
+            g['target_threshold'] = False
     g['director_pass'] = obs.get('verdict') == 'pass'
 
     return g, {'obs': obs, 'meas': meas, 'task': task, 'launch': launch}

@@ -16,6 +16,22 @@
       ],
       "candidate": "r2-ground-shadowcatcher-v1",
       "decided_at": "2026-12-24 22:31:34 CST"
+    },
+    {
+      "round": "r3",
+      "verdict": "fail",
+      "accepted": false,
+      "action": "rollback_candidate_then_continue",
+      "failure_codes": [
+        "BODY_GAPS",
+        "TYRE_PATTERN_SPILL",
+        "GLASS_HAZE",
+        "RIM_FLAT",
+        "BLACK_CRUSH_REAR",
+        "BODY_FACETING"
+      ],
+      "candidate": "r3-material-normal-v1",
+      "decided_at": "2026-12-24 22:43:16 CST"
     }
   ],
   "tried": {
@@ -30,8 +46,21 @@
         "BODY_FACETING",
         "RIM_FLAT"
       ]
+    },
+    "r3-material-normal-v1": {
+      "round": "r3",
+      "verdict": "fail",
+      "accepted": false,
+      "failure_codes": [
+        "BODY_GAPS",
+        "TYRE_PATTERN_SPILL",
+        "GLASS_HAZE",
+        "RIM_FLAT",
+        "BLACK_CRUSH_REAR",
+        "BODY_FACETING"
+      ]
     }
   },
-  "last_round": "r2",
-  "updated": "2026-12-24 22:31:34 CST"
+  "last_round": "r3",
+  "updated": "2026-12-24 22:43:16 CST"
 }
