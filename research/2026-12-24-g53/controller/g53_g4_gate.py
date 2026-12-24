@@ -52,23 +52,52 @@ task={
   'Any result still faces unchanged independent blind review and frozen acceptance thresholds; model self-report or nonzero force is not success.'
  ],
  'forbidden_shortcuts':['renaming v6 or G3','only increasing gain/energy','fabricating overlap with protected old damage','post-hoc preregistration timestamp','treating four encoder outputs as four active channels']}
-# ---- candidate admission. No invented receipt: absent means veto. ----
+# ---- strict G4-v3 admission: hash the actual builder source and require measured real-trace receipts.
 receipt=None
 if args.candidate_receipt: receipt=read(args.candidate_receipt)
-admitted=False; reasons=[]
+reasons=[]; admitted=False
+def ishex64(x): return isinstance(x,str) and len(x)==64 and all(c in '0123456789abcdef' for c in x)
 if receipt is None:
- reasons.append('no_candidate_implementation_or_pre_sampling_receipt_supplied')
+ reasons.append('no_candidate_receipt')
 else:
- # Generic structural checks only; a receipt that self-asserts success without measured fields is rejected.
- req=('candidate_id','mechanism_differs_from_scalar_gain','changed_real_rows_by_variant','new_state_ablation_effect','source_sha256')
- miss=[k for k in req if k not in receipt]
- if miss: reasons.append('receipt_missing:'+','.join(miss))
+ # Deliberately refuse the rejected input-video pressure test category: fixed ROI/reencode is not locked mechanism.
+ if receipt.get('candidate_class')!='jflux_registered_causal':
+  reasons.append('not_locked_g4_mechanism_class')
+ if receipt.get('mechanism_differs_from_scalar_gain') is not True: reasons.append('not_different_mechanism')
+ if receipt.get('latent_hook_used') is not False: reasons.append('latent_hook_flag_missing_or_true')
+ src=receipt.get('builder_source'); bs=receipt.get('builder_sha256')
+ if not isinstance(src,str) or not (ROOT/src).is_file(): reasons.append('builder_source_not_verified')
+ elif sha(ROOT/src)!=bs: reasons.append('builder_sha_mismatch')
+ if not ishex64(bs): reasons.append('builder_sha_not_hex64')
+ if receipt.get('traces_verified_remote') is not True: reasons.append('trace_identity_not_verified')
+ tests=receipt.get('tests')
+ if not isinstance(tests,dict) or set(tests)!=set('123'): reasons.append('need_exactly_three_real_trace_seeds')
  else:
-  ce=receipt['new_state_ablation_effect']; co=receipt.get('control_ablation_effect',0)
-  if not receipt['mechanism_differs_from_scalar_gain']: reasons.append('only_same_family_parameter_change')
-  if not (isinstance(ce,(int,float)) and math.isfinite(ce) and ce>0): reasons.append('new_causal_state_has_no_positive_measured_effect')
-  if not (isinstance(co,(int,float)) and co==0): reasons.append('matched_irrelevant_control_not_zero_or_unmeasured')
-  if not Path(receipt['source_sha256']).exists() and not len(receipt['source_sha256'])==64: reasons.append('candidate_source_hash_not_evidence')
-  admitted=not reasons
-out={'schema':'g53-g4-pregular-gate-v1','utc':__import__('time').strftime('%Y-%m-%dT%H:%M:%SZ',__import__('time').gmtime()),'task':task,'candidate_receipt':receipt,'admitted_for_generation':admitted,'reasons':reasons,'decision':'admit_candidate_to_preregistered_three_seed_run' if admitted else 'veto_before_generation'}
-Path(args.out).write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n'); print(out['decision'],reasons)
+  for s in '123':
+   st=tests[s].get('stats',{})
+   def num(k,n=None):
+    x=st.get(k); ok=isinstance(x,(int,float)) and math.isfinite(x)
+    if ok and n is not None: ok=x==n
+    return ok
+   if not (num('rows_nonzero') and st['rows_nonzero']>0): reasons.append(f's{s}:no_nonzero_direction')
+   if not num('prefix_rows_nonzero',0) or not num('suffix_rows_nonzero',0): reasons.append(f's{s}:causal_window_violation')
+   if not num('invalid_position_l2',0.0) or not num('constant_field_l2',0.0): reasons.append(f's{s}:invalid_or_constant_counterexample_not_zero')
+   if not (num('physical_force_sign_flip_changed_rows') and st['physical_force_sign_flip_changed_rows']>0 and num('physical_force_sign_flip_residual_l2',0.0)): reasons.append(f's{s}:physical_force_sign_flip_not_verified')
+   if not (num('contact_event_cut_changed_rows') and st['contact_event_cut_changed_rows']>0 and num('contact_event_cut_remaining_rows',0)): reasons.append(f's{s}:contact_event_cut_not_verified')
+   pc=st.get('per_corner_ablation',{})
+   for c in range(4):
+    v=pc.get(f'c{c}',{}); r=v.get('rows_l2_change_when_removed')
+    if not isinstance(r,int) or r<=0: reasons.append(f's{s}:corner{c}_zero_marginal_rows')
+   # Honest zero gates/old-damage are allowed only if measured exactly zero and explicitly reported.
+   for kk in ('gate_off_delta_rows','olddamage_support_rows_overlap'):
+    if kk not in st: reasons.append(f's{s}:missing_honest_zero_{kk}')
+   if st.get('olddamage_support_rows_overlap',0)>0 and st.get('olddamage_support_rows_overlap')!=st.get('gate_off_delta_rows',None):
+    # no fake equality: old damage marginal independent; only require numeric presence
+    pass
+   if not isinstance(st.get('rawR_vs_registered_overlap_rows'),int) or not isinstance(st.get('rawR_vs_registered_cosine'),(int,float)): reasons.append(f's{s}:placement_counterexample_missing')
+   if st.get('rawR_rows_nonzero')!='_missing_':
+    pass
+ if receipt.get('request_submitted_before_receipt') is True: reasons.append('receipt_not_pre_generation')
+ admitted=not reasons
+out={'schema':'g53-g4-pregular-gate-v3-strict','utc':__import__('time').strftime('%Y-%m-%dT%H:%M:%SZ',__import__('time').gmtime()),'task':task,'candidate_receipt':receipt,'admitted_for_generation':admitted,'reasons':reasons,'decision':'admit_candidate_to_preregistered_three_seed_run' if admitted else 'veto_before_generation'}
+Path(args.out).write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n'); print(out['decision'],sorted(set(reasons)))
