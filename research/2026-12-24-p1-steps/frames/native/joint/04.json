@@ -1,0 +1,20 @@
+{
+  "job": "native",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 4,
+  "width": 2048,
+  "height": 1152,
+  "seed": 1287,
+  "op": "share",
+  "strength": 0.1,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 27000,
+  "seconds": 17.401,
+  "elapsed": 253.612,
+  "sha256": "e10dfaf244f1bf566c9406c15ad60967a51b230e690cb037c467e9c9b0ff905d"
+}

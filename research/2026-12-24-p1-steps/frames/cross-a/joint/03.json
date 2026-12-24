@@ -1,0 +1,20 @@
+{
+  "job": "cross-a",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 3,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "share",
+  "strength": 0.12,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25643,
+  "seconds": 4.328,
+  "elapsed": 78.803,
+  "sha256": "1dec137c9f2d0c32a69d6d0cd042fa7bdf60a29ec7ca3892a79b1b5933296fe6"
+}

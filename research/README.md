@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 单项复验 · S3 已实测固定光源和卡钳引导，过曝已退回，后斜卡钳仍偏暗**　[研究报告](2026-12-24-p1-steps/README.md) · [图片](2026-12-24-p1-steps/desk-sample.jpg) · [先审后揭盲](2026-12-24-p1-steps/blind.md)
+**P1 单项复验 · S4 原生六视角与车库复验，跨角误差略降，车轮反例被目视退回**　[研究报告](2026-12-24-p1-steps/README.md) · [图片](2026-12-24-p1-steps/yard.jpg) · [先审后揭盲](2026-12-24-p1-steps/blind.md)
 
 **P1 · 静止黑色高性能车六角度电影外景（12-24；R1–R7 实审均 fail，P1 保留，不进视频）**　[对照页 review.html](2026-12-24-p1/review.html) · [总报告](2026-12-24-p1/README.md) · [最新实审 R7 判词](2026-12-24-p1/r7/director-r7.md) · [R7 总览](2026-12-24-p1/r7-qa-sheet.jpg) · [R4 车身基准](2026-12-24-p1/r4/director-r4.md) · [控制器](2026-12-24-p1/controller/README.md)　**K1 fail（4/6 方向）→ K2 fail（6/6 方向，背景漂移）→ K3 fail（方向 6/6、参照保留，部件不稳；Krea2 独立分支，非原生门槛）**；**R7：新刹车盘实图可见（孔可读），仍 fail**：`BODY_FACETING, RIM_FLAT, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE`。路线：R1 地面硬切 → R2 stadium 场地 + shadow catcher 修接地 → R3 细分反例 → R4 回退 R2 几何 + 胎/玻璃局部 → R5 密纹反例 → R6 3D 轮组零件（bg 漏/遮挡）→ R7 修 bg + 去旧盘 + 转子外移。
 

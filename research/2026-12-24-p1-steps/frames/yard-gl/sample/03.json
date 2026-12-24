@@ -1,0 +1,20 @@
+{
+  "job": "yard-gl",
+  "condition": "yard",
+  "cue": "yard",
+  "view": 3,
+  "width": 2048,
+  "height": 1152,
+  "seed": 1287,
+  "op": "guided",
+  "strength": 0.78,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 27000,
+  "seconds": 17.175,
+  "elapsed": 55.102,
+  "sha256": "7ef21c08125441bffc12389cd207c4f5bd71a4eff1bccc9722a205c5d2ad4547"
+}
