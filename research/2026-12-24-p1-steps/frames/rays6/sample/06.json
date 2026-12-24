@@ -1,0 +1,27 @@
+{
+  "width": 2048,
+  "height": 1152,
+  "seed": 1287,
+  "strength": 1.0,
+  "depth_passes": 24,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "bf16",
+  "seconds": 67.34,
+  "peak_allocated_mib": 26765.8,
+  "cue": "yard",
+  "op": "region",
+  "view": 6,
+  "condition": "rays",
+  "regions": [
+    {
+      "kind": "6-brake",
+      "weight": 3.6
+    },
+    {
+      "kind": "6-interior6",
+      "weight": 1.75
+    }
+  ],
+  "sha256": "5544e0fc2868c684623987908d202f269bba7bb4d7bdf01defa3cea780980cec"
+}

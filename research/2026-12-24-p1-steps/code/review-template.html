@@ -22,7 +22,8 @@ details{border-top:1px solid #363b3b;padding:15px 0;margin-top:20px}summary{curs
 const data=__DATA__, groups=data.names, files=data.images, $=id=>document.getElementById(id);
 const angles=['','正前','左前斜','左侧','左后斜','正后','右侧'];
 const tasks=[
- ['车库定稿候选','yard','cabin',2,'比较原始车库与最后一轮。先看前轮里卡钳和轮辐的层次，再换正后查看尾标、排气管和柱顶。'],
+ ['车库定稿候选','yard','cabin',2,'比较原始车库与座舱局部控制。先看前轮里卡钳和轮辐的层次，再换正后查看尾标、排气管和柱顶。'],
+ ['透窗深度','cabin','rays',3,'两次生成只改变窗内深度。透窗组只重算五处可见角度，05 正后没有重采。重点看同一座椅和方向盘如何随视角变化。'],
  ['换背景','lock-a/unlocked','lock-a/locked',4,'车身外的背景可以变化。注意后轮右上方的白条和红条，也看右侧立柱。'],
  ['卡钳过曝','brake','feedback',3,'过强控制会把制动器变成白斑。按当前样本修正后不再发白，但颜色偏暗。'],
  ['投影','sun','soft',1,'看前唇下方和轮胎底部。右侧根据原有照明修正，保留更多暗部。'],
@@ -38,7 +39,7 @@ function paint(side){
  if(!im.complete||!im.naturalWidth)return;
  ctx.imageSmoothingEnabled=false;ctx.drawImage(im,Math.round(cv.width/2-im.naturalWidth*xy[0]),Math.round(cv.height/2-im.naturalHeight*xy[1]))
 }
-function point(){xy=[[0,0],[.5,.57],[.496,.786],[.759,.719],[.589,.732],[.5,.636],[.239,.707]][angle];paint(0);paint(1)}
+function point(){xy=[[0,0],[.5,.57],[.496,.786],[.759,.719],[.589,.732],[.5,.636],[.239,.707]][angle];if(active===1)xy=[.5,.536];paint(0);paint(1)}
 const overlap=i=>pair.every(k=>!!files[k][i]);
 function show(){
  if(!overlap(angle)){const next=angles.findIndex((_,i)=>i>0&&overlap(i));if(next<1)return;angle=next}

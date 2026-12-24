@@ -1,0 +1,35 @@
+{
+  "width": 2048,
+  "height": 1152,
+  "seed": 1287,
+  "strength": 1.0,
+  "depth_passes": 40,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "bf16",
+  "seconds": 101.04,
+  "peak_allocated_mib": 26771.4,
+  "cue": "yard",
+  "op": "region",
+  "view": 4,
+  "condition": "rays",
+  "regions": [
+    {
+      "kind": "4-brake",
+      "weight": 3.6
+    },
+    {
+      "kind": "4-emblem",
+      "weight": 3.6
+    },
+    {
+      "kind": "4-interior4",
+      "weight": 1.75
+    },
+    {
+      "kind": "4-exhaust",
+      "weight": 2.4
+    }
+  ],
+  "sha256": "3daad01fcbe81fba4ca870b79f9bb5417b9bb987a4285abe7fdb9b78c2913fdf"
+}

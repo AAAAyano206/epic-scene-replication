@@ -48,4 +48,8 @@ for j in map(int,views):
     jobs.append(dict(prompt=prefix[j-1],width=size[0],height=size[1],seed=int(seed),
         out=str(out/f'0{j}.png'),model='turbo-bf16',encoder='bf16',
         depth=('conds/rays-depth/' if 'rays' in extras else 'conds/yard-depth/')+f'depth_0{j}.png',strength=1.,regions=regions))
-render_jobs(jobs)
+if 'envelope' in extras:
+    from envelope import constrained
+    constrained(jobs)
+else:
+    render_jobs(jobs)

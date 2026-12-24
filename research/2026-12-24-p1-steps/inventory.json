@@ -1,9 +1,9 @@
 {
  "stats": {
-  "outputs": 152,
-  "unique_png": 138,
-  "large": 43,
-  "inference_seconds": 2209.889
+  "outputs": 157,
+  "unique_png": 143,
+  "large": 48,
+  "inference_seconds": 2574.469
  },
  "names": {
   "identity": "S1 · 同车清单",
@@ -25,6 +25,7 @@
   "fine": "车库 · 自动返工",
   "region": "车库 · 局部语义",
   "cabin": "车库 · 座舱与排气",
+  "rays": "车库 · 透窗深度",
   "lock-a/reference": "S2 · 1287 原文 / 原场地",
   "lock-a/unlocked": "S2 · 1287 原文 / 直接换景",
   "lock-a/locked": "S2 · 1287 原文 / 约束换景",
@@ -1217,6 +1218,53 @@
     "h": 576,
     "passes": 8,
     "sha": "4ee61330b670203d3c20d87f656031d3241eb18d16d4992bc8adc1a3d80e5b31"
+   }
+  },
+  "rays": {
+   "1": {
+    "path": "frames/rays1/sample/01.png",
+    "seconds": 53.15,
+    "seed": 1287,
+    "w": 2048,
+    "h": 1152,
+    "passes": 16,
+    "sha": "298da47d6112fdb35cdd326fddd709cd9c63047c4a7dda526c4ac5a431dd578f"
+   },
+   "2": {
+    "path": "frames/rays2/sample/02.png",
+    "seconds": 58.74,
+    "seed": 1287,
+    "w": 2048,
+    "h": 1152,
+    "passes": 24,
+    "sha": "e860cd43dc65e635c0ccff8cb8c9a728f1255f8729898ca7c1526942b735ead2"
+   },
+   "3": {
+    "path": "frames/rays3/sample/03.png",
+    "seconds": 84.31,
+    "seed": 1287,
+    "w": 2048,
+    "h": 1152,
+    "passes": 24,
+    "sha": "6f9e0ce19c548d0738b06a4853104dd7fd120b60b047b7ce906eec0c7d8c8ad0"
+   },
+   "4": {
+    "path": "frames/rays4/sample/04.png",
+    "seconds": 101.04,
+    "seed": 1287,
+    "w": 2048,
+    "h": 1152,
+    "passes": 40,
+    "sha": "3daad01fcbe81fba4ca870b79f9bb5417b9bb987a4285abe7fdb9b78c2913fdf"
+   },
+   "6": {
+    "path": "frames/rays6/sample/06.png",
+    "seconds": 67.34,
+    "seed": 1287,
+    "w": 2048,
+    "h": 1152,
+    "passes": 24,
+    "sha": "5544e0fc2868c684623987908d202f269bba7bb4d7bdf01defa3cea780980cec"
    }
   },
   "region": {
