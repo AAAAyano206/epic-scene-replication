@@ -2,6 +2,30 @@
 
 **结论：第一代 fail。9/9条真实出片，三独立种子均保持顺时针单次翻滚；但硬控泄漏，协调端视觉盲审未看到可归因局部顶梁响应。注入机制存在不表示学到物理或局部因果成功。**
 
+
+## 直接观看：G1 全部媒体与并列对比
+
+> 九条均为真实 107 帧原始输出静音流拷贝（1344×768）；`-96` 与 `slow4x` 是 96 帧审片时钟的 4.00 s / 16.00 s 播放辅助，不改生成像素。标签仅叠加在对比片顶部，比较画幅为 2690×682、H.264、无音轨。G1 已判 fail，以下均保留作失败证据，不是展示精选。
+
+| seed | base 原始成片 | driver（norebound 记录） | exp 干预成片 | 原速审片 96f | 4× 慢放 24fps 播放 |
+|---|---|---|---|---|---|
+| s1 | [base raw](takes/g1-base-s1.mp4) · [96f](media/g1-base-s1-96.mp4) · [slow4x](media/g1-base-s1-slow4x.mp4) | [driver raw](takes/g1-driver-s1.mp4) · [96f](media/g1-driver-s1-96.mp4) · [slow4x](media/g1-driver-s1-slow4x.mp4) | [exp raw](takes/g1-exp-s1.mp4) · [96f](media/g1-exp-s1-96.mp4) · [slow4x](media/g1-exp-s1-slow4x.mp4) | [base](media/g1-base-s1-96.mp4) ↔ [exp](media/g1-exp-s1-96.mp4) | [base](media/g1-base-s1-slow4x.mp4) ↔ [exp](media/g1-exp-s1-slow4x.mp4) |
+| s2 | [base raw](takes/g1-base-s2.mp4) · [96f](media/g1-base-s2-96.mp4) · [slow4x](media/g1-base-s2-slow4x.mp4) | [driver raw](takes/g1-driver-s2.mp4) · [96f](media/g1-driver-s2-96.mp4) · [slow4x](media/g1-driver-s2-slow4x.mp4) | [exp raw](takes/g1-exp-s2.mp4) · [96f](media/g1-exp-s2-96.mp4) · [slow4x](media/g1-exp-s2-slow4x.mp4) | [base](media/g1-base-s2-96.mp4) ↔ [exp](media/g1-exp-s2-96.mp4) | [base](media/g1-base-s2-slow4x.mp4) ↔ [exp](media/g1-exp-s2-slow4x.mp4) |
+| s3 | [base raw](takes/g1-base-s3.mp4) · [96f](media/g1-base-s3-96.mp4) · [slow4x](media/g1-base-s3-slow4x.mp4) | [driver raw](takes/g1-driver-s3.mp4) · [96f](media/g1-driver-s3-96.mp4) · [slow4x](media/g1-driver-s3-slow4x.mp4) | [exp raw](takes/g1-exp-s3.mp4) · [96f](media/g1-exp-s3-96.mp4) · [slow4x](media/g1-exp-s3-slow4x.mp4) | [base](media/g1-base-s3-96.mp4) ↔ [exp](media/g1-exp-s3-96.mp4) | [base](media/g1-base-s3-slow4x.mp4) ↔ [exp](media/g1-exp-s3-slow4x.mp4) |
+
+**三组带标签并列对比（左 BASELINE record-only；右 INTERVENTION gain-2.0，顶部标注 seed/速度/帧号/时码）：**
+
+| seed | 原速 24fps（左右同刻，4.00 s） | 4× 慢放（16.00 s） |
+|---|---|---|
+| s1 | [base ↔ exp 原速](compare/g1-seed1-base-vs-exp-original.mp4) | [base ↔ exp 慢放](compare/g1-seed1-base-vs-exp-slow4x.mp4) |
+| s2 | [base ↔ exp 原速](compare/g1-seed2-base-vs-exp-original.mp4) | [base ↔ exp 慢放](compare/g1-seed2-base-vs-exp-slow4x.mp4) |
+| s3 | [base ↔ exp 原速](compare/g1-seed3-base-vs-exp-original.mp4) | [base ↔ exp 慢放](compare/g1-seed3-base-vs-exp-slow4x.mp4) |
+
+- 全部 33 个公开 MP4（9 原始成片 + 18 审片/慢放 + 6 带标签对比）的字节数与 SHA-256：[g1-publication-media.json](evidence/g1-publication-media.json)。本目录 `.gitattributes` 的 `*.mp4 -diff` 仅禁止文本 diff；影片实际以普通 Git 二进制跟踪（非 LFS），发布时强制 `git add -f`。
+- **真实运行代码（不是伪代码或事后重写）：** [v2.1.0 worker](code/g53_steer.py)（sha256 `9ec40cee…d663b7`，与 A/B 实际记录的 `g53-part-causal-token-steer-v2.1.0` 源码逐字节相同；`record/apply` 的 target-row 残差逻辑见源码），[H3 视频请求客户端](code/h3_client_video.py)（sha256 `471b8bc2…bd9`），原始请求参数与三 seed 对照表见 [g1-request.json](inputs/g1-request.json)。
+- **冻结提示词：** [timing-rfvw-g2.txt](inputs/timing-rfvw-g2.txt)（sha256 `11bd30ac…7930`），[hero.png](inputs/hero.png)、[end.png](inputs/end.png)；物理参考复用 G51 公开发布的 [rebound support](../2026-12-24-g51/inputs/support-rebound/support.mp4) 和 [norebound support](../2026-12-24-g51/inputs/support-norebound/support.mp4)。14 原生步、flow_shift 3.8、audio_flow_shift 3.0、短边 768、16:9、4 s、seed 9653171/2/3；`record` 为基准/驱动记录、`apply` 为带掩码实验。
+- 观看提示：原速审片对应参考 96 帧时钟；生成容器多出的尾部不足 0.5 s 不影响 4 秒对照。对比片只作标签与并排排布，未改臂像素或盲审映射；盲审只看匿名单条。
+
 ## 1. 问题、输入、配置
 见[G1预注册整理](PREREG_G1.md)。引擎MiniMax H3 Ref2VA，14原生步，1344×768×107帧@24fps，seeds 9653171/2/3。base与driver为同轨迹物理rebound/norebound两种真实渲染参考的自然记录；exp在base正向记录上做历史v2.1.0 target-row掩码残差注入。公开raw为流拷贝静音1344×768；审片96f1344×624和slow4x另有记录，见[media.json](evidence/media.json)。A机GRU物理预测器训练成绩不等于G1端到端推理，G1是直接残差注入。
 

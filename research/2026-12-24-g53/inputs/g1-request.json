@@ -1,0 +1,65 @@
+{
+  "schema": "g53-g1-public-request-v1",
+  "note": "G1 frozen configuration recorded from retained G53 inputs, unchanged v2.1.0 worker, G1 controls and H3 client. The prompt below is the G53 assignment-frozen effect-neutral prompt. Raw run stdout is private; this manifest documents settings reproduced for review.",
+  "engine": "MiniMaxAI/MiniMax-H3",
+  "api_task": "ref2va",
+  "num_inference_steps": 14,
+  "flow_shift": 3.8,
+  "audio_flow_shift": 3.0,
+  "seconds": 4,
+  "target": {
+    "short_edge": 768,
+    "aspect_ratio": "16:9",
+    "duration_seconds": 4.0
+  },
+  "quality": "exact",
+  "num_outputs_per_prompt": 1,
+  "actual_raw": {
+    "width": 1344,
+    "height": 768,
+    "container_frames": 107,
+    "decoded_fps": "24/1",
+    "audio": "stream-copied silent public raw (AAC removed with -c copy -an)"
+  },
+  "seeds": {
+    "s1": 9653171,
+    "s2": 9653172,
+    "s3": 9653173
+  },
+  "arms": {
+    "base": "support-rebound video reference; worker mode record, gain 0",
+    "driver": "support-norebound video reference; worker mode record, gain 0",
+    "exp": "support-rebound video reference; worker mode apply, target-row residual mask gain 2.0, 589 target rows; historical v2.1.0 injection is a hypothesis test, not ground-truth physics"
+  },
+  "steering_mechanism": "g53-part-causal-token-steer-v2.1.0: record donor-minus-base target-latent deltas; apply masked residual from previous step after native update. No architecture or weight change.",
+  "prompt": {
+    "path": "inputs/timing-rfvw-g2.txt",
+    "sha256": "11bd30acbde3171fa13382bf5d0ba602aa7f6d6d3f7ea7c7579227ea58257930",
+    "text": "A single authentic moving rear chase camera recording a spectacular practical car stunt on a wet, overcast urban avenue. Two dark sedans pull a massive steel bank vault by taut steel cables. The vault swings into the left doors of the black-and-white police sedan. Its right tyres catch a low concrete curb and the car rolls, a violent heavy impact on the roof, then a long decelerating slide upside down. The damaged door remains rigidly dented. Broken glass and water spray. Any brief contact effects must be visibly supported by the supplied reference footage; otherwise keep the body panels dark and unchanged. The heavy steel vault continues ahead under tension. The camera stays close enough to see individual wheels, tyres and a real mechanical undercarriage. Natural shutter blur, heavy steel suspension rebound, rough scratched metal, damp reflections, documentary photography, shot with a full-size stunt vehicle. Seamless real time, no cuts, no transitions, no titles.\n"
+  },
+  "conditions": {
+    "reference_image": "inputs/hero.png",
+    "first_keyframe": "inputs/hero.png",
+    "last_keyframe": "inputs/end.png",
+    "reference_video_base_exp": {
+      "public_path": "../2026-12-24-g51/inputs/support-rebound/support.mp4",
+      "sha256": "ee346072cf7370aa785ec2359a120badbda493c93832c3d695fbe970c3201c1d"
+    },
+    "reference_video_driver": {
+      "public_path": "../2026-12-24-g51/inputs/support-norebound/support.mp4",
+      "sha256": "85236dc174089b099688995648b59e63f5d20c20a124970ca9342dea9f0fe0f5"
+    }
+  },
+  "inputs_sha256": {
+    "hero.png": "f391b0ffa2c1c22512cff1e225e94b3fed16bbd9169d540348831b65a2f69352",
+    "end.png": "041f81018cbfe379c68966189f9e3be94aa1008021130124df4178db1443c971"
+  },
+  "implementation": {
+    "worker": "code/g53_steer.py",
+    "worker_version": "g53-part-causal-token-steer-v2.1.0",
+    "worker_sha256": "9ec40cee7d44c39e27fd24f90a7d6dac5a93ebe365273bfa09dbddbaa6d663b7",
+    "h3_client": "code/h3_client_video.py",
+    "h3_client_sha256": "471b8bc2f89a70cb53f07c802801c1f53deb62b931372ffeb882eadbbd961bd9"
+  },
+  "limitations": "G1 is a measured direct latent-residual injection, not a trained physical world model; reviewer verdict fail and raw holdout violation are in README.md."
+}
