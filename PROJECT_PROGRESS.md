@@ -4,6 +4,8 @@
 
 **Forge G48 · 当前停在 PRS / PRS-TR 停止线（2026-12-24 01:53；02:12 核验更正）。** 本轮无成片通过冻结四字段+橙光门；policy-v5 停止 PRS/PRS-TR 全族，下一方向显式几何或更强留出 encoder 尚未实现。 [G48 逐轮证据与代际对比](research/2026-12-24-g48/README.md) · [p4 零对照 vs bare 原速](research/2026-12-24-g48/review/compare-bare-vs-p4-tr-zero.mp4) · [4× 慢放](research/2026-12-24-g48/review/compare-bare-vs-p4-tr-zero-slow4x.mp4) · [实验索引](research/README.md)
 
+**Forge G49 · 显式带符号翻滚与 QWERTY 风格 query warping（2026-12-24 上午；g1 已判负，g2 续跑中）。** [预注册、两代报告与媒体](research/2026-12-24-g49/README.md) · [g1 方法报告](research/2026-12-24-g49/g1-method-report.md) · [g1 三臂三列原速](research/2026-12-24-g49/review/compare-g1-grid.mp4) · [4×慢放](research/2026-12-24-g49/review/compare-g1-grid-slow4x.mp4)　g1（v1.0.1）**FAIL_OR_NOT_SUPPORTED（0/3 种子，0 条合格）**：9/9 可解码回收、哈希核对；6 个 active take qlog 证前 5 步每步 50 层生效，但语义通道实测占 99.41%–99.93%，输出出现重叠黑车板/重影撕裂，尾灯线不可连续测量；3 个零控较稳但均逆时针且落顶晚。已据真实失败改为 g2 v2.0.0（每头 top-25% 相对语义通道 + `map_dist_tok≤1.0` 重投影距离门），同种子/输入/步数/验收标准不变，结果待回收与独立导演代理盲评；非人工验收，跨模板待验证。
+
 **Forge G46 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [自动返工与摄影对照](research/2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
 **2026-12-23 · 当前停在四秒联合验收。** [看主镜](research/2026-12-23-rebar/outputs/support.mp4) · [技术总结](docs/07-阶段总结与技术实现.md) · [后续实验](docs/08-后续研究方向.md) · [逐项记录](research/README.md)

@@ -1,5 +1,7 @@
 # 实验索引
 
+**G49 · 显式带符号翻滚与 QWERTY 风格 query warping（12-24 上午；第一代已判负，第二代续跑中）**　[预注册、两代报告与媒体](2026-12-24-g49/README.md) · [g1 方法报告](2026-12-24-g49/g1-method-report.md) · [g1 三臂三列原速](2026-12-24-g49/review/compare-g1-grid.mp4) · [4×慢放](2026-12-24-g49/review/compare-g1-grid-slow4x.mp4)　**g1（v1.0.1）FAIL_OR_NOT_SUPPORTED：0/3 种子、0 条合格，6 个 active take 崩坏为重叠黑车板/重影撕裂，3 个零控逆时针且落顶晚；qlog 证前 5 步每步 50 层生效但 99.41%–99.93% 通道被替换。** 已按真实失败改算法为 g2（v2.0.0：每头 top-25% 语义通道+重投影距离门≤1.0 token），结果待回收/盲评后追加；两代均非人工验收，跨模板待验证。
+
 **Forge G46 · 四秒实验**　[各轮记录](2026-12-23-forge/README.md) · [自动返工与摄影对照](2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
 
 **G48 · PRS/PRS-TR 停止线与证据闭环（12-24 凌晨）**　[逐轮成片、指标、代际对比与停止线](2026-12-24-g48/README.md)　本轮无通过样片：CPFA 崩坏；PRS 保结构但离流形伪影；PRS-TR-v2 三片保持单警车/单金库与方向但均双手轮+落顶晚（s2/s3 橙光候选）；时间打乱 shuffle 三 seed 同失败。policy-v4 真实生成的零对照 `p4-tr-zero` 三片 14/14 步零更新，**raw 与同种子 bare 字节级相同**（raw MAE=0、SSIM=1），对 p3-tr raw 4.16–8.29 px，复现 bare 同一组失败键 → 残余归因 H3+弱 encoder；**更正：先前 1.57–1.64/5.09–9.94 px 是 media 二次编码差异，非生成误差；24 个 slow4x 已逐帧四次重建并 24/24 验证 384 帧/16 s；A 空闲 5090 只做轻量复验（条件扰动影响 ≤0.68%，可忽略），未生成视频。**证据规则经控制器生成 **policy-v5**，停止 PRS/PRS-TR 族（next_round_spec=null），下一方向显式实例/部件几何或更强留出 encoder（未实现）。34 项测试 OK；审片为代理目检，非真人盲审；对比视频见 [p4 零对照 vs bare](2026-12-24-g48/review/compare-bare-vs-p4-tr-zero.mp4)。

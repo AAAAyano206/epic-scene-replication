@@ -1,0 +1,433 @@
+{
+  "schema": "g49-signed-roll-calibration-v1",
+  "created_utc": "2026-12-24T01:30:29Z",
+  "tool": "tools/signed_roll.py",
+  "tool_sha256": "542ae1e540e01384e1b82d6e67baf66dadbc7bf4274d0de966c92454d4536bd6",
+  "note": "Known historical reference clips used only to freeze error-counterexample calibration before G49 blind review; not G49 outputs.",
+  "cases": {
+    "physical_identity": {
+      "expected": "clockwise",
+      "got": "clockwise",
+      "confidence": "high",
+      "passed": true,
+      "reason": "unwrapped alpha change and consistency meet frozen threshold",
+      "alpha_delta_deg": 139.87,
+      "span_frames": 36,
+      "consistency": 1.0,
+      "source": ".runtime/g47/stage/clips/identity.mp4",
+      "source_sha256": "36f8868b46f39a5e869137be7150e4b80ce722cdf4af624825192fabaef2a86c",
+      "points_sha256": "e3844cf84e9909c169f794bf039daab2b462b5d42cd6f88fadbfeca526768168",
+      "rows": [
+        {
+          "frame": 20,
+          "left": [
+            1030.0,
+            225.0
+          ],
+          "right": [
+            1181.0,
+            379.0
+          ],
+          "alpha_deg": 45.563546870814015,
+          "lamp_distance_px": 215.67800073257357,
+          "alpha_unwrapped_deg": 45.563546870814015
+        },
+        {
+          "frame": 24,
+          "left": [
+            1073.0,
+            185.0
+          ],
+          "right": [
+            1189.0,
+            403.0
+          ],
+          "alpha_deg": 61.98210645354543,
+          "lamp_distance_px": 246.94128856876083,
+          "alpha_unwrapped_deg": 61.98210645354543
+        },
+        {
+          "frame": 28,
+          "left": [
+            1124.0,
+            165.0
+          ],
+          "right": [
+            1199.0,
+            436.0
+          ],
+          "alpha_deg": 74.53042523226715,
+          "lamp_distance_px": 281.18677067031444,
+          "alpha_unwrapped_deg": 74.53042523226715
+        },
+        {
+          "frame": 32,
+          "left": [
+            1160.0,
+            148.0
+          ],
+          "right": [
+            1191.0,
+            449.0
+          ],
+          "alpha_deg": 84.1198374741174,
+          "lamp_distance_px": 302.59213472924245,
+          "alpha_unwrapped_deg": 84.1198374741174
+        },
+        {
+          "frame": 34,
+          "left": [
+            1177.0,
+            170.0
+          ],
+          "right": [
+            1169.0,
+            474.0
+          ],
+          "alpha_deg": 91.50743575877497,
+          "lamp_distance_px": 304.1052449399714,
+          "alpha_unwrapped_deg": 91.50743575877497
+        },
+        {
+          "frame": 40,
+          "left": [
+            1223.0,
+            260.0
+          ],
+          "right": [
+            1051.0,
+            477.0
+          ],
+          "alpha_deg": 128.40128421265007,
+          "lamp_distance_px": 276.89889851713025,
+          "alpha_unwrapped_deg": 128.40128421265007
+        },
+        {
+          "frame": 42,
+          "left": [
+            1228.0,
+            284.0
+          ],
+          "right": [
+            1018.0,
+            451.0
+          ],
+          "alpha_deg": 141.5069426706625,
+          "lamp_distance_px": 268.3076592272386,
+          "alpha_unwrapped_deg": 141.5069426706625
+        },
+        {
+          "frame": 44,
+          "left": [
+            1225.0,
+            320.0
+          ],
+          "right": [
+            991.0,
+            429.0
+          ],
+          "alpha_deg": 155.02333289922203,
+          "lamp_distance_px": 258.14143410154054,
+          "alpha_unwrapped_deg": 155.02333289922203
+        },
+        {
+          "frame": 46,
+          "left": [
+            1220.0,
+            368.0
+          ],
+          "right": [
+            972.0,
+            420.0
+          ],
+          "alpha_deg": 168.15792388467224,
+          "lamp_distance_px": 253.39297543538967,
+          "alpha_unwrapped_deg": 168.15792388467224
+        },
+        {
+          "frame": 49,
+          "left": [
+            1209.0,
+            442.0
+          ],
+          "right": [
+            956.0,
+            420.0
+          ],
+          "alpha_deg": -175.0302592718897,
+          "lamp_distance_px": 253.95472037353431,
+          "alpha_unwrapped_deg": 184.9697407281103
+        },
+        {
+          "frame": 56,
+          "left": [
+            1204.0,
+            448.0
+          ],
+          "right": [
+            920.0,
+            421.0
+          ],
+          "alpha_deg": -174.56918870328923,
+          "lamp_distance_px": 285.2805636562014,
+          "alpha_unwrapped_deg": 185.43081129671077
+        }
+      ]
+    },
+    "g48_p3_tr_s1_misjudged": {
+      "expected": "counterclockwise",
+      "got": "counterclockwise",
+      "confidence": "high",
+      "passed": true,
+      "reason": "unwrapped alpha change and consistency meet frozen threshold",
+      "alpha_delta_deg": -107.52,
+      "span_frames": 40,
+      "consistency": 0.818,
+      "source": "research/2026-12-24-g48/media/p3-tr-s1-96.mp4",
+      "source_sha256": "22a8db1d26483dc0327cb106f08f7b67f0c7530f1e47630bb0d97590079ab781",
+      "points_sha256": "972fad4393b3d122f48fd1dffb11cc33acc4a9bb61e71fb43747700fecf1158e",
+      "rows": [
+        {
+          "frame": 20,
+          "left": [
+            932.0,
+            361.0
+          ],
+          "right": [
+            1111.0,
+            358.0
+          ],
+          "alpha_deg": -0.9601745666663432,
+          "lamp_distance_px": 179.02513789968157,
+          "alpha_unwrapped_deg": -0.9601745666663432
+        },
+        {
+          "frame": 24,
+          "left": [
+            901.0,
+            353.0
+          ],
+          "right": [
+            1086.0,
+            350.0
+          ],
+          "alpha_deg": -0.9290393194220559,
+          "lamp_distance_px": 185.02432272541898,
+          "alpha_unwrapped_deg": -0.9290393194220559
+        },
+        {
+          "frame": 28,
+          "left": [
+            906.0,
+            354.0
+          ],
+          "right": [
+            1092.0,
+            357.0
+          ],
+          "alpha_deg": 0.9240453527727062,
+          "lamp_distance_px": 186.02419197512995,
+          "alpha_unwrapped_deg": 0.9240453527727062
+        },
+        {
+          "frame": 32,
+          "left": [
+            895.0,
+            368.0
+          ],
+          "right": [
+            1082.0,
+            364.0
+          ],
+          "alpha_deg": -1.2253913023741119,
+          "lamp_distance_px": 187.04277585621958,
+          "alpha_unwrapped_deg": -1.2253913023741119
+        },
+        {
+          "frame": 34,
+          "left": [
+            879.0,
+            359.0
+          ],
+          "right": [
+            1071.0,
+            347.0
+          ],
+          "alpha_deg": -3.576334374997351,
+          "lamp_distance_px": 192.37463450257678,
+          "alpha_unwrapped_deg": -3.576334374997351
+        },
+        {
+          "frame": 36,
+          "left": [
+            863.0,
+            377.0
+          ],
+          "right": [
+            1080.0,
+            375.0
+          ],
+          "alpha_deg": -0.5280567489001813,
+          "lamp_distance_px": 217.00921639414304,
+          "alpha_unwrapped_deg": -0.5280567489001813
+        },
+        {
+          "frame": 40,
+          "left": [
+            850.0,
+            370.0
+          ],
+          "right": [
+            1084.0,
+            310.0
+          ],
+          "alpha_deg": -14.381394591090604,
+          "lamp_distance_px": 241.56986567036876,
+          "alpha_unwrapped_deg": -14.381394591090604
+        },
+        {
+          "frame": 44,
+          "left": [
+            840.0,
+            388.0
+          ],
+          "right": [
+            1058.0,
+            226.0
+          ],
+          "alpha_deg": -36.616751519070654,
+          "lamp_distance_px": 271.6026509443529,
+          "alpha_unwrapped_deg": -36.616751519070654
+        },
+        {
+          "frame": 46,
+          "left": [
+            843.0,
+            398.0
+          ],
+          "right": [
+            1039.0,
+            190.0
+          ],
+          "alpha_deg": -46.701354605326124,
+          "lamp_distance_px": 285.79713084634,
+          "alpha_unwrapped_deg": -46.701354605326124
+        },
+        {
+          "frame": 49,
+          "left": [
+            863.0,
+            417.0
+          ],
+          "right": [
+            1014.0,
+            153.0
+          ],
+          "alpha_deg": -60.231751746966225,
+          "lamp_distance_px": 304.13319450530224,
+          "alpha_unwrapped_deg": -60.231751746966225
+        },
+        {
+          "frame": 50,
+          "left": [
+            866.0,
+            427.0
+          ],
+          "right": [
+            996.0,
+            142.0
+          ],
+          "alpha_deg": -65.48035731180924,
+          "lamp_distance_px": 313.2491021535417,
+          "alpha_unwrapped_deg": -65.48035731180924
+        },
+        {
+          "frame": 56,
+          "left": [
+            929.0,
+            516.0
+          ],
+          "right": [
+            911.0,
+            174.0
+          ],
+          "alpha_deg": -93.01278750418334,
+          "lamp_distance_px": 342.47335662792807,
+          "alpha_unwrapped_deg": -93.01278750418334
+        },
+        {
+          "frame": 60,
+          "left": [
+            974.0,
+            564.0
+          ],
+          "right": [
+            858.0,
+            217.0
+          ],
+          "alpha_deg": -108.48446979547693,
+          "lamp_distance_px": 365.8756619399547,
+          "alpha_unwrapped_deg": -108.48446979547693
+        }
+      ]
+    },
+    "uncertain_duplicate_lamp": {
+      "expected": "uncertain",
+      "got": "uncertain",
+      "confidence": "low",
+      "passed": true,
+      "reason": "insufficient angle/time evidence: span_frames=8, delta_deg=45.0, consistent_intervals=0.50, n_frames=3, min_lamp_px=1.4",
+      "alpha_delta_deg": 45.0,
+      "span_frames": 8,
+      "consistency": 0.5,
+      "source": "synthetic error counterexample",
+      "source_sha256": null,
+      "points_sha256": "70e29cd34b26d6722d69e98ec2531ff1db6facb8a011efe77b636ab928b7bcc3",
+      "rows": [
+        {
+          "frame": 24,
+          "left": [
+            900.0,
+            350.0
+          ],
+          "right": [
+            906.0,
+            350.0
+          ],
+          "alpha_deg": 0.0,
+          "lamp_distance_px": 6.0,
+          "alpha_unwrapped_deg": 0.0
+        },
+        {
+          "frame": 28,
+          "left": [
+            902.0,
+            352.0
+          ],
+          "right": [
+            903.0,
+            354.0
+          ],
+          "alpha_deg": 63.43494882292201,
+          "lamp_distance_px": 2.23606797749979,
+          "alpha_unwrapped_deg": 63.43494882292201
+        },
+        {
+          "frame": 32,
+          "left": [
+            900.0,
+            350.0
+          ],
+          "right": [
+            901.0,
+            351.0
+          ],
+          "alpha_deg": 45.0,
+          "lamp_distance_px": 1.4142135623730951,
+          "alpha_unwrapped_deg": 45.0
+        }
+      ]
+    }
+  },
+  "calibration_passed": true
+}

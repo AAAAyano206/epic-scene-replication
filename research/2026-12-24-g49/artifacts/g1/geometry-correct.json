@@ -1,0 +1,360 @@
+{
+  "schema": "g49-explicit-geometry-warp-v1",
+  "arm": "correct",
+  "generated_by": "research/2026-12-24-g49/tools/geometry_maps.py",
+  "created_utc": "2026-12-24T01:26:16Z",
+  "token_grid": [
+    32,
+    24,
+    42
+  ],
+  "source_frames": 96,
+  "latent_to_support_frame": "round(t*107/32), capped at 95",
+  "surface_class_names": [
+    "wheel_rubber",
+    "door_trim_paint",
+    "body_roof_underbody_paint",
+    "glass"
+  ],
+  "surface_encoding_note": "support render geom.y encodes 4 surface classes (wheel/door-trim/body-glass); it is not a full named mesh-part id. Explicit wheel-center and roll-center trajectories are included separately.",
+  "correct_vs_reversed": "Only quaternion roll about local y is sign-reversed; camera, road, vault mesh/pose, translation, timing, body mesh and deformation columns are unchanged; no horizontal image mirror.",
+  "roll_axis_local_y": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "roll_angle_deg_samples": {
+    "0": 0.0,
+    "14": 3.47,
+    "24": 53.69,
+    "34": 91.74,
+    "40": 132.85,
+    "49": 186.28,
+    "56": 185.57,
+    "72": 184.63,
+    "84": 184.26,
+    "95": 184.15
+  },
+  "support_frame_ious_vs_existing_g47_renders": {
+    "0": 1.0,
+    "14": 1.0,
+    "24": 0.999671,
+    "34": 1.0,
+    "40": 0.971296,
+    "49": 0.993206,
+    "56": 0.991446,
+    "72": 0.990743,
+    "84": 0.995223,
+    "95": 0.996219
+  },
+  "warp_counts": {
+    "total_warp_cells": 3640,
+    "kind_counts": {
+      "0": 3355,
+      "1": 0,
+      "2": 0,
+      "3": 285
+    },
+    "kind_meaning": {
+      "0": "target car cell mapped to nearest forward-projected frame-0 car cell (explicit 3D pose/depth)",
+      "1": "reserved (unused)",
+      "2": "reserved (unused)",
+      "3": "source-hole fill from nearest frame-0 background cell"
+    },
+    "per_latent": [
+      {
+        "latent_t": 0,
+        "support_frame": 0,
+        "mapped": false
+      },
+      {
+        "latent_t": 1,
+        "support_frame": 3,
+        "mapped": true,
+        "target_car_cells": 75,
+        "hole_cells": 17,
+        "used_cells": 92,
+        "mean_forward_map_distance_tokens": 0.387
+      },
+      {
+        "latent_t": 2,
+        "support_frame": 7,
+        "mapped": true,
+        "target_car_cells": 80,
+        "hole_cells": 18,
+        "used_cells": 98,
+        "mean_forward_map_distance_tokens": 0.426
+      },
+      {
+        "latent_t": 3,
+        "support_frame": 10,
+        "mapped": true,
+        "target_car_cells": 77,
+        "hole_cells": 15,
+        "used_cells": 92,
+        "mean_forward_map_distance_tokens": 0.456
+      },
+      {
+        "latent_t": 4,
+        "support_frame": 13,
+        "mapped": true,
+        "target_car_cells": 72,
+        "hole_cells": 20,
+        "used_cells": 92,
+        "mean_forward_map_distance_tokens": 0.442
+      },
+      {
+        "latent_t": 5,
+        "support_frame": 17,
+        "mapped": true,
+        "target_car_cells": 85,
+        "hole_cells": 10,
+        "used_cells": 95,
+        "mean_forward_map_distance_tokens": 0.613
+      },
+      {
+        "latent_t": 6,
+        "support_frame": 20,
+        "mapped": true,
+        "target_car_cells": 119,
+        "hole_cells": 6,
+        "used_cells": 125,
+        "mean_forward_map_distance_tokens": 1.064
+      },
+      {
+        "latent_t": 7,
+        "support_frame": 23,
+        "mapped": true,
+        "target_car_cells": 141,
+        "hole_cells": 5,
+        "used_cells": 146,
+        "mean_forward_map_distance_tokens": 1.475
+      },
+      {
+        "latent_t": 8,
+        "support_frame": 27,
+        "mapped": true,
+        "target_car_cells": 162,
+        "hole_cells": 4,
+        "used_cells": 166,
+        "mean_forward_map_distance_tokens": 1.784
+      },
+      {
+        "latent_t": 9,
+        "support_frame": 30,
+        "mapped": true,
+        "target_car_cells": 173,
+        "hole_cells": 3,
+        "used_cells": 176,
+        "mean_forward_map_distance_tokens": 1.783
+      },
+      {
+        "latent_t": 10,
+        "support_frame": 33,
+        "mapped": true,
+        "target_car_cells": 171,
+        "hole_cells": 4,
+        "used_cells": 175,
+        "mean_forward_map_distance_tokens": 1.604
+      },
+      {
+        "latent_t": 11,
+        "support_frame": 37,
+        "mapped": true,
+        "target_car_cells": 163,
+        "hole_cells": 6,
+        "used_cells": 169,
+        "mean_forward_map_distance_tokens": 1.399
+      },
+      {
+        "latent_t": 12,
+        "support_frame": 40,
+        "mapped": true,
+        "target_car_cells": 147,
+        "hole_cells": 8,
+        "used_cells": 155,
+        "mean_forward_map_distance_tokens": 1.233
+      },
+      {
+        "latent_t": 13,
+        "support_frame": 43,
+        "mapped": true,
+        "target_car_cells": 126,
+        "hole_cells": 11,
+        "used_cells": 137,
+        "mean_forward_map_distance_tokens": 1.2
+      },
+      {
+        "latent_t": 14,
+        "support_frame": 47,
+        "mapped": true,
+        "target_car_cells": 103,
+        "hole_cells": 4,
+        "used_cells": 107,
+        "mean_forward_map_distance_tokens": 1.169
+      },
+      {
+        "latent_t": 15,
+        "support_frame": 50,
+        "mapped": true,
+        "target_car_cells": 98,
+        "hole_cells": 0,
+        "used_cells": 98,
+        "mean_forward_map_distance_tokens": 1.164
+      },
+      {
+        "latent_t": 16,
+        "support_frame": 54,
+        "mapped": true,
+        "target_car_cells": 95,
+        "hole_cells": 1,
+        "used_cells": 96,
+        "mean_forward_map_distance_tokens": 1.114
+      },
+      {
+        "latent_t": 17,
+        "support_frame": 57,
+        "mapped": true,
+        "target_car_cells": 93,
+        "hole_cells": 2,
+        "used_cells": 95,
+        "mean_forward_map_distance_tokens": 0.93
+      },
+      {
+        "latent_t": 18,
+        "support_frame": 60,
+        "mapped": true,
+        "target_car_cells": 99,
+        "hole_cells": 3,
+        "used_cells": 102,
+        "mean_forward_map_distance_tokens": 0.893
+      },
+      {
+        "latent_t": 19,
+        "support_frame": 64,
+        "mapped": true,
+        "target_car_cells": 92,
+        "hole_cells": 6,
+        "used_cells": 98,
+        "mean_forward_map_distance_tokens": 0.784
+      },
+      {
+        "latent_t": 20,
+        "support_frame": 67,
+        "mapped": true,
+        "target_car_cells": 91,
+        "hole_cells": 8,
+        "used_cells": 99,
+        "mean_forward_map_distance_tokens": 0.706
+      },
+      {
+        "latent_t": 21,
+        "support_frame": 70,
+        "mapped": true,
+        "target_car_cells": 92,
+        "hole_cells": 9,
+        "used_cells": 101,
+        "mean_forward_map_distance_tokens": 0.702
+      },
+      {
+        "latent_t": 22,
+        "support_frame": 74,
+        "mapped": true,
+        "target_car_cells": 92,
+        "hole_cells": 10,
+        "used_cells": 102,
+        "mean_forward_map_distance_tokens": 0.708
+      },
+      {
+        "latent_t": 23,
+        "support_frame": 77,
+        "mapped": true,
+        "target_car_cells": 94,
+        "hole_cells": 11,
+        "used_cells": 105,
+        "mean_forward_map_distance_tokens": 0.75
+      },
+      {
+        "latent_t": 24,
+        "support_frame": 80,
+        "mapped": true,
+        "target_car_cells": 99,
+        "hole_cells": 9,
+        "used_cells": 108,
+        "mean_forward_map_distance_tokens": 0.767
+      },
+      {
+        "latent_t": 25,
+        "support_frame": 84,
+        "mapped": true,
+        "target_car_cells": 95,
+        "hole_cells": 12,
+        "used_cells": 107,
+        "mean_forward_map_distance_tokens": 0.772
+      },
+      {
+        "latent_t": 26,
+        "support_frame": 87,
+        "mapped": true,
+        "target_car_cells": 100,
+        "hole_cells": 12,
+        "used_cells": 112,
+        "mean_forward_map_distance_tokens": 0.778
+      },
+      {
+        "latent_t": 27,
+        "support_frame": 90,
+        "mapped": true,
+        "target_car_cells": 103,
+        "hole_cells": 12,
+        "used_cells": 115,
+        "mean_forward_map_distance_tokens": 0.773
+      },
+      {
+        "latent_t": 28,
+        "support_frame": 94,
+        "mapped": true,
+        "target_car_cells": 106,
+        "hole_cells": 14,
+        "used_cells": 120,
+        "mean_forward_map_distance_tokens": 0.814
+      },
+      {
+        "latent_t": 29,
+        "support_frame": 95,
+        "mapped": true,
+        "target_car_cells": 104,
+        "hole_cells": 15,
+        "used_cells": 119,
+        "mean_forward_map_distance_tokens": 0.81
+      },
+      {
+        "latent_t": 30,
+        "support_frame": 95,
+        "mapped": true,
+        "target_car_cells": 104,
+        "hole_cells": 15,
+        "used_cells": 119,
+        "mean_forward_map_distance_tokens": 0.81
+      },
+      {
+        "latent_t": 31,
+        "support_frame": 95,
+        "mapped": true,
+        "target_car_cells": 104,
+        "hole_cells": 15,
+        "used_cells": 119,
+        "mean_forward_map_distance_tokens": 0.81
+      }
+    ]
+  },
+  "source_hashes": {
+    "states_csv": "3988c44d7eccb1dc6b848e764cf9a0d9de1c61e2e7622b531de32c42f3971340",
+    "body_py": "6f2dbce75839dc1b34b237f3bd990739c4cef1f19cf692be71e9734d926df52a",
+    "props_py": "2793ee6597c248312347483912fa2954d00b315b6eed944d0f8691e84f74439e",
+    "dolly_py": "02e2ed7fb8904cbf129f1af0c6f503fc44514da9520e88688ecc29e3a9754d85",
+    "lens_py": "4ff8523fdc4d553decb0f3ac50b1bf6e359ef7229da79491fbd4747cc4b63d1a",
+    "sedan_glb": "8e1980cd33a60310f8511aee6bd774c08e7f338989e0c161c3541a3d013bf35c"
+  },
+  "output_sha_placeholder": null
+}

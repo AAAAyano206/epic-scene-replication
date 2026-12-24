@@ -1,0 +1,136 @@
+{
+  "schema": "g49-plan/1",
+  "gen": "g2",
+  "algorithm": "qwerty-query-warp-v2.0.0-sel25-visconf",
+  "hypothesis": "H2: top-25% per-head STCD query channels + forward-reprojection distance gate (<=1.0 token) preserve native trajectory/appearance and avoid v1 duplication while testing geometry-derived direction control; pending validation.",
+  "policy": "controller/policy-v2.json",
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "arms": [
+    {
+      "arm": "zero",
+      "mode": "zero",
+      "plan": null
+    },
+    {
+      "arm": "correct",
+      "mode": "correct",
+      "plan": "artifacts/warp-correct.npz"
+    },
+    {
+      "arm": "reversed",
+      "mode": "reversed",
+      "plan": "artifacts/warp-reversed.npz"
+    }
+  ],
+  "steps": 14,
+  "flow_shift": 3.8,
+  "prompt": "inputs/prompt.txt",
+  "first": "inputs/hero.png",
+  "last": "inputs/end.png",
+  "pre_registration": "README.md",
+  "code_hashes": {
+    "h3/qwerty_guidance.py": "dd6cefff569e98a23b7c94feafd9cd03e33bbd5a70748bf17805b1f89759ac9e",
+    "h3/sitecustomize.py": "c4d058d8a3b378c2c188e137f87d121e85475258db7273e3b16c0e884e893c96",
+    "h3/launch.sh": "2204ef01e3149bbd65c68f7079ff3e00578b4ecf255953eef174cc2229f0de44",
+    "h3/run49.sh": "7a4c4464c3663278ff71ed15ca9acf10038f3d745738d63deafb4a517a5abe93",
+    "h3/start49.sh": "ce10eb4702881562ac539011a9f65cba5344d8b72f41cbd6f4c54e6ab43d894e",
+    "tools/evaluate.py": "6070f8665fbd6f5b84516dc3e2375e144d949f1867a25a6cbb267ad2a4a87c83",
+    "tools/signed_roll.py": "542ae1e540e01384e1b82d6e67baf66dadbc7bf4274d0de966c92454d4536bd6",
+    "tools/geometry_maps.py": "c4f377d4c5fd709a069bc73e691d51ad58e6bbe9bc0a17186b2da6ffe06fce3e",
+    "evidence/reviewer-calibration.json": "ce22c1e0474722388365ca47c951198027634a9517f7c67dc5b2589bf4e0b578",
+    "review/calibration_points.json": "1d09ce72cd758f3abaa6a60667262c9b678316ab08fdbc97e4e75df82deee7f5",
+    "inputs/prompt.txt": "b149ebde10f0284cb78bef7839b36e29437be415b116f6295c15e75745402de3",
+    "inputs/hero.png": "f391b0ffa2c1c22512cff1e225e94b3fed16bbd9169d540348831b65a2f69352",
+    "inputs/end.png": "041f81018cbfe379c68966189f9e3be94aa1008021130124df4178db1443c971",
+    "artifacts/warp-correct.npz": "e181d88b8557ebffea4b50b1ef577c8b5aa0ef9eb831961abb3ee40c02d67f71",
+    "artifacts/warp-reversed.npz": "e9c249b1850e88000029be33e6bef81f5aa76ae5df0000f7d83973709dd01e7d"
+  },
+  "tasks": [
+    {
+      "name": "g2-zero-s1",
+      "gen": "g2",
+      "arm": "zero",
+      "mode": "zero",
+      "seed": 9653171,
+      "plan": null,
+      "warp_steps": 0
+    },
+    {
+      "name": "g2-correct-s1",
+      "gen": "g2",
+      "arm": "correct",
+      "mode": "correct",
+      "seed": 9653171,
+      "plan": "artifacts/warp-correct.npz",
+      "warp_steps": 5
+    },
+    {
+      "name": "g2-reversed-s1",
+      "gen": "g2",
+      "arm": "reversed",
+      "mode": "reversed",
+      "seed": 9653171,
+      "plan": "artifacts/warp-reversed.npz",
+      "warp_steps": 5
+    },
+    {
+      "name": "g2-zero-s2",
+      "gen": "g2",
+      "arm": "zero",
+      "mode": "zero",
+      "seed": 9653172,
+      "plan": null,
+      "warp_steps": 0
+    },
+    {
+      "name": "g2-correct-s2",
+      "gen": "g2",
+      "arm": "correct",
+      "mode": "correct",
+      "seed": 9653172,
+      "plan": "artifacts/warp-correct.npz",
+      "warp_steps": 5
+    },
+    {
+      "name": "g2-reversed-s2",
+      "gen": "g2",
+      "arm": "reversed",
+      "mode": "reversed",
+      "seed": 9653172,
+      "plan": "artifacts/warp-reversed.npz",
+      "warp_steps": 5
+    },
+    {
+      "name": "g2-zero-s3",
+      "gen": "g2",
+      "arm": "zero",
+      "mode": "zero",
+      "seed": 9653173,
+      "plan": null,
+      "warp_steps": 0
+    },
+    {
+      "name": "g2-correct-s3",
+      "gen": "g2",
+      "arm": "correct",
+      "mode": "correct",
+      "seed": 9653173,
+      "plan": "artifacts/warp-correct.npz",
+      "warp_steps": 5
+    },
+    {
+      "name": "g2-reversed-s3",
+      "gen": "g2",
+      "arm": "reversed",
+      "mode": "reversed",
+      "seed": 9653173,
+      "plan": "artifacts/warp-reversed.npz",
+      "warp_steps": 5
+    }
+  ],
+  "plan_sha256": "3d48569deccb8920ee866a8f503fa5409877cfd7b8f2045c023801ecc08b584c"
+}

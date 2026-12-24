@@ -1,0 +1,50 @@
+{
+  "note": "Pre-generation calibration points for the frozen signed-roll protocol. Coordinates are in 1344x624 review-frame pixels (x right, y down). Lamp identities follow the car's rear-left/rear-right lamps continuously from the rear view. These are known historical reference clips, not G49 outputs.",
+  "cases": {
+    "physical_identity": {
+      "expected": "clockwise",
+      "source": ".runtime/g47/stage/clips/identity.mp4",
+      "points": {
+        "20": {"left": [1030, 225], "right": [1181, 379]},
+        "24": {"left": [1073, 185], "right": [1189, 403]},
+        "28": {"left": [1124, 165], "right": [1199, 436]},
+        "32": {"left": [1160, 148], "right": [1191, 449]},
+        "34": {"left": [1177, 170], "right": [1169, 474]},
+        "40": {"left": [1223, 260], "right": [1051, 477]},
+        "42": {"left": [1228, 284], "right": [1018, 451]},
+        "44": {"left": [1225, 320], "right": [991, 429]},
+        "46": {"left": [1220, 368], "right": [972, 420]},
+        "49": {"left": [1209, 442], "right": [956, 420]},
+        "56": {"left": [1204, 448], "right": [920, 421]}
+      }
+    },
+    "g48_p3_tr_s1_misjudged": {
+      "expected": "counterclockwise",
+      "source": "research/2026-12-24-g48/media/p3-tr-s1-96.mp4",
+      "points": {
+        "20": {"left": [932, 361], "right": [1111, 358]},
+        "24": {"left": [901, 353], "right": [1086, 350]},
+        "28": {"left": [906, 354], "right": [1092, 357]},
+        "32": {"left": [895, 368], "right": [1082, 364]},
+        "34": {"left": [879, 359], "right": [1071, 347]},
+        "36": {"left": [863, 377], "right": [1080, 375]},
+        "40": {"left": [850, 370], "right": [1084, 310]},
+        "44": {"left": [840, 388], "right": [1058, 226]},
+        "46": {"left": [843, 398], "right": [1039, 190]},
+        "49": {"left": [863, 417], "right": [1014, 153]},
+        "50": {"left": [866, 427], "right": [996, 142]},
+        "56": {"left": [929, 516], "right": [911, 174]},
+        "60": {"left": [974, 564], "right": [858, 217]}
+      }
+    },
+    "uncertain_duplicate_lamp": {
+      "expected": "uncertain",
+      "source": "synthetic error counterexample",
+      "points": {
+        "24": {"left": [900, 350], "right": [906, 350]},
+        "28": {"left": [902, 352], "right": [903, 354]},
+        "32": {"left": [900, 350], "right": [901, 351]}
+      }
+    }
+  }
+}

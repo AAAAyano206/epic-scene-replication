@@ -1,0 +1,56 @@
+{
+  "schema": "g49-policy/1",
+  "version": 2,
+  "policy_id": "g49-g1-to-g2",
+  "from_gen": "g1",
+  "to_gen": "g2",
+  "evidence_sha256": "ffe11681174be031c0f667519641c4d087c3d78d55a69945953ef58e5f066188",
+  "failure_keys_matched": [
+    "photographic_appearance_failed",
+    "roof_contact_timing",
+    "single_handwheel",
+    "single_vehicle_single_vault"
+  ],
+  "failure_keys_actual": [
+    "condition_direction_matches",
+    "condition_direction_not_pass",
+    "direction_not_clockwise",
+    "direction_not_counterclockwise",
+    "photographic_appearance_failed",
+    "photographic_appearance_preserved",
+    "roll_direction_matches_geometry",
+    "roof_contact_timing",
+    "signed_roll_evidence_low_or_unbound",
+    "signed_roll_evidence_unbound_or_mismatch",
+    "signed_roll_low_confidence",
+    "signed_roll_visual",
+    "single_handwheel",
+    "single_vehicle_single_vault"
+  ],
+  "hypothesis_id": "H2-sparse-stcd-plus-reprojection-confidence",
+  "hypothesis": "v1 replaced nearly all query channels (semantic_channel_fraction 0.995-0.999) and copied frame-0 car queries onto all kind-0 target cells even when the nearest forward-reprojected source was far from the target cell. Wholesale query replacement overwrites the trajectory-native query and forces first-frame rear appearance onto newly exposed surfaces; in active takes this produced duplications, layered black plates, ghost wheels/doors and other cars (0/9, six control arms unusable). v2 keeps the model's native query for 75% of channels per head, chosen as the bottom-ranked relative semantic share, and warps only kind-0 target cells whose forward reprojection lands within 1.0 token cell of the target (map_dist_tok <= 1.0). Source-hole background fill (kind 3) is retained. This is intended to preserve a continuous single-vehicle appearance while still supplying geometry-derived directional query signal for correct/reversed arms.",
+  "algorithm": "qwerty-query-warp-v2.0.0-sel25-visconf",
+  "changes": [
+    "h3/qwerty_guidance.py: GUIDANCE_VERSION g49-qwerty-query-warp/1.0.1 -> 2.0.0; _stcd_mask now ranks per-head ratio sal_sem/(sal_sem+sal_tmp) and marks exactly top 25% channels (k=round(D*0.25)=32 per head) as semantic/warped; 75% remain native (v1 raw saliency comparison yielded ~99.5-99.9% warped fraction).",
+    "h3/qwerty_guidance.py: plan loader requires map_dist_tok; apply_mask = (kind==3) | ((kind==0) & (map_dist_tok<=1.0 token)) ; _plan_devices selects only apply_mask entries; far/newly-exposed kind-0 target cells are left native (no nearest-car copy); source-hole background fill kind=3 retained.",
+    "h3/qwerty_guidance.py: reset/step logs now record semantic_channel_fraction (expected 0.25), semantic_channel_quantile, max_map_dist_tokens, total/effective/skipped target cells, hole cells and warped target cells per step; runtime guard still aborts technical failure if active warped layers < required.",
+    "tools/geometry_maps.py: make_plan records map_dist_tok per destination cell (kind0 Euclidean token-grid distance to nearest forward-reprojected frame-0 car cell; kind3=0), geometry-*.npz unchanged; warp-*.npz schema g49-explicit-geometry-warp-v1.1 (adds map_dist_tok) and json quantiles; g1 artifacts archived under artifacts/g1/.",
+    "tests/test_qwerty_guidance.py: active-forward CUDA unit test adapted: fixture map_dist_tok=0.25, asserts semantic_channel_fraction ==0.25 each step, effective_warp_cells==1, out_proj shape 7168->5376, 5 warped steps, 2 layers/step, fallback raises technical failure."
+  ],
+  "code_changed_since_from_gen": [
+    "h3/qwerty_guidance.py",
+    "tools/geometry_maps.py",
+    "artifacts/warp-correct.npz",
+    "artifacts/warp-reversed.npz"
+  ],
+  "status": "pending_validation",
+  "claimed_success": false,
+  "stop_if": [
+    "First active take: any qwerty_step missing, warped_layers < 50 in any of steps 0-4, semantic_channel_fraction != 0.25 (tol 1e-3), or effective_warp_cells==0 => technical failure; stop, verify loaded code/plan and fix/rerun rather than treat as negative result.",
+    "All g1 tasks remain recorded as FAIL_OR_NOT_SUPPORTED and are never relabelled or included as g2 positives.",
+    "No post-hoc relaxation of preregistered blind gate, seeds, arms, contrast, or acceptance thresholds; if g2 blind review yields no correct positive / reversed negative pair or photographic appearance/structure fails, record hypothesis rejected or inconclusive and do not claim success.",
+    "No changes to warp_steps, seeds, CFG, flow shift, hero/end inputs, camera, or acceptance thresholds in g2; only algorithm code above changes."
+  ],
+  "created_utc": "2026-12-24T02:18:21Z",
+  "note": "Agent-authored rule pack mechanically verified against real round failure keys; this is a pending hypothesis, not evidence of success."
+}
