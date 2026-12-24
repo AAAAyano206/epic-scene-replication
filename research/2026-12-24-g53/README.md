@@ -1,6 +1,6 @@
-# G53 第一代：冻结四秒轨迹的局部因果物理残差注入（G1否决）
+# G53：冻结四秒轨迹的局部因果物理残差注入（G1–G4 均被独立盲审否决）
 
-**结论：第一代 fail。9/9条真实出片，三独立种子均保持顺时针单次翻滚；但硬控泄漏，协调端视觉盲审未看到可归因局部顶梁响应。注入机制存在不表示学到物理或局部因果成功。**
+**最终结论：G1 fail、G2 fail、G3 fail、G4-v2.2 fail（0/3对证明改善，不扩片，停在本轮，不进入下一代）。G1 9/9条真实出片，三独立种子均保持顺时针单次翻滚；但硬控泄漏，协调端视觉盲审未看到可归因局部顶梁响应。后续 G2–G4 的工程证据、失败样本与公开原件全部保留；注入机制存在或数值锁定生效不表示学到物理、局部因果或可见车损成功。**
 
 
 ## 直接观看：G1 全部媒体与并列对比
@@ -170,14 +170,33 @@
 
 | seed | 正式 G4 成片 | 状态 | 请求／工位 | 硬控实测 |
 |---|---|---|---|---|
-| s1 | [G4 raw 1344×768](takes/g4-jflux-s1.mp4) · [96f 审片](media/g4-jflux-s1-96.mp4) · [4×慢放](media/g4-jflux-s1-slow4x.mp4) | 20:11–20:23Z，正确条件；保留 | job `791798b2…` / seed 9653171 / 端口58650 | packed 目标行 min/max **36678/68933**；14 forward+14 lock，`ok=true`；每步实改14行、L2 **7.5759015**；原生选中更新保留，未选中maxabs=0、音频回锁 |
-| s2 | [修正 s2 raw](takes/g4-jflux-correct-s2.mp4) · [96f](media/g4-jflux-correct-s2-96.mp4) · [4×](media/g4-jflux-correct-s2-slow4x.mp4) | 20:38:52Z重启校正，20:49Z完成；正式 | job `dfb77640…` / seed 9653172 / 端口58660 | packed min/max **36678/68933**；14+14、`ok=true`；每步13行 L2 **6.6690063**；原生选中保留、未选中maxabs=0、音频回锁 |
-| s3 | [修正 s3 raw](takes/g4-jflux-correct-s3.mp4) · [96f](media/g4-jflux-correct-s3-96.mp4) · [4×](media/g4-jflux-correct-s3-slow4x.mp4) | 20:38:52Z重启校正，20:49Z完成；正式 | job `2a123d47…` / seed 9653173 / 端口58670 | packed min/max **36678/68933**；14+14、`ok=true`；每步8行 L2 **4.8180437**；原生选中保留、未选中maxabs=0、音频回锁 |
+| s1 | [G4 raw 1344×768](takes/g4-jflux-s1.mp4) · [96f 审片](media/g4-jflux-s1-96.mp4) · [4×慢放](media/g4-jflux-s1-slow4x.mp4) | 20:11–20:23 CST（12:11–12:23Z），正确条件；保留 | job `791798b2…` / seed 9653171 / 端口58650 | packed 目标行 min/max **36678/68933**；14 forward+14 lock，`ok=true`；每步实改14行、L2 **7.5759015**；原生选中更新保留，未选中maxabs=0、音频回锁 |
+| s2 | [修正 s2 raw](takes/g4-jflux-correct-s2.mp4) · [96f](media/g4-jflux-correct-s2-96.mp4) · [4×](media/g4-jflux-correct-s2-slow4x.mp4) | 20:38:52 CST（12:38:52Z）重启校正，20:49 CST（12:49Z）完成；正式 | job `dfb77640…` / seed 9653172 / 端口58660 | packed min/max **36678/68933**；14+14、`ok=true`；每步13行 L2 **6.6690063**；原生选中保留、未选中maxabs=0、音频回锁 |
+| s3 | [修正 s3 raw](takes/g4-jflux-correct-s3.mp4) · [96f](media/g4-jflux-correct-s3-96.mp4) · [4×](media/g4-jflux-correct-s3-slow4x.mp4) | 20:38:52 CST（12:38:52Z）重启校正，20:49 CST（12:49Z）完成；正式 | job `2a123d47…` / seed 9653173 / 端口58670 | packed min/max **36678/68933**；14+14、`ok=true`；每步8行 L2 **4.8180437**；原生选中保留、未选中maxabs=0、音频回锁 |
 
-- **20:25 错参 s2/s3（不计正式，保留为公开负对照）。** 当时两次调用误把 `end.png` 当第二张 `role=reference`，漏了 `--first-frame hero.png --last-frame end.png`；worker 实际 `packed_target_idx_min/max=36686/68941`，与正确条件 36678/68933 不同，因此即使出片也不能与 s1 合计。两条原件已独立留存、**无声化并公开**，以免只报好结果：[错参 s2 raw](takes/g4-jflux-wrongargs-s2.mp4)（[96f](media/g4-jflux-wrongargs-s2-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s2-slow4x.mp4)）、[错参 s3 raw](takes/g4-jflux-wrongargs-s3.mp4)（[96f](media/g4-jflux-wrongargs-s3-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s3-slow4x.mp4)）。它们仅诊断条件控制失败，不作新算法对照、不进最终盲包、不参与任何成功统计。
+- **20:25 CST（12:25Z）错参 s2/s3（不计正式，保留为公开负对照）。** 当时两次调用误把 `end.png` 当第二张 `role=reference`，漏了 `--first-frame hero.png --last-frame end.png`；worker 实际 `packed_target_idx_min/max=36686/68941`，与正确条件 36678/68933 不同，因此即使出片也不能与 s1 合计。两条原件已独立留存、**无声化并公开**，以免只报好结果：[错参 s2 raw](takes/g4-jflux-wrongargs-s2.mp4)（[96f](media/g4-jflux-wrongargs-s2-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s2-slow4x.mp4)）、[错参 s3 raw](takes/g4-jflux-wrongargs-s3.mp4)（[96f](media/g4-jflux-wrongargs-s3-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s3-slow4x.mp4)）。它们仅诊断条件控制失败，不作新算法对照、不进最终盲包、不参与任何成功统计。
 - **已撤回的错误自动判断。** 早先私有状态把 `g4-jflux-s1` 的 crossings 与别的 seed 的基线比，宣称“翻滚提早”；这是跨 seed 误比，**已撤回**。同种子比较 s1 与 `g1-base-s1` 的八个节点 **20/26/36/41/45/46/49/50 逐项相同**；F17 的解码像素差可能含编码/VAE 等影响，不能单独归因于转向或证明提前。最终校正 s2/s3 的自动读数同样只与各自同种子 base 对照。
 - **真实运行及负对照收据。** [脱敏实跑收据](evidence/g4/run-receipts.json)记录3条正式+2条错参的 job、每步强制L2、行数、packed索引和 `ok`。s1 原生选中行更新L2累计31.973，末次原生选中回锁后 post-selected L2=6.241；修正 s2/s3 分别28.699/5.583、20.799/4.095。三者 L2 总和与逐支点离线实测一致（s1 106.063、s2 93.366、s3 67.453），这是**修改确实发生**的证据，不是画面局部性或物理学习证据。
-- **公开媒体完整性。** 原始生成私藏带 AAC；公开 takes 用 `-map 0:v:0 -c:v copy -an -map_metadata -1`，逐条 ffprobe 仅1条视频流、0音频、H264 1344×768 24fps 107f，video-stream SHA 与私藏原片一致。96f/slow4x 为1344×624 审片辅助，4×慢放384f/16s无音轨；全部流参数、原私藏与公开 SHA 见 [run-receipts.json](evidence/g4/run-receipts.json)、[media.json](evidence/media.json)。自动 roll 仅作方向核对（非独立视觉门）：三正式成片高置信单次顺时针约+190°，八个 crossings 各自与同种子 base 相同；未由此推断局部顶梁可见性。
+- **公开媒体完整性。** 原始生成私藏带 AAC；公开 takes 用 `-map 0:v:0 -c:v copy -an -map_metadata -1`，逐条 ffprobe 仅1条视频流、0音频、H264 1344×768 24fps 107f，video-stream SHA 与私藏原片一致。96f/slow4x 为1344×624 审片辅助，4×慢放384f/16s无音轨；全部流参数、原私藏与公开 SHA 见 [run-receipts.json](evidence/g4/run-receipts.json)、[media.json](evidence/media.json)、[G4 发布流清单](evidence/g4/publication-media.json)。自动 roll 仅作方向核对（非独立视觉门）：三正式成片高置信单次顺时针约+190°，八个 crossings 各自与同种子 base 相同；未由此推断局部顶梁可见性。
 
 ### 11.2 独立盲审与代际结论
-待协调端读 `ready-g4-final` 后写入正式意见；未获独立意见前本节不作通过宣称，也不修改冻结验收门槛。
+**独立盲审已返回（coordinator，2026-12-24 20:54 CST=12:54Z；原文见 [director-g4-final.md](review/director-g4-final.md)，原样复存）。判定：G4-v2.2 `fail，0/3 对证明改善，不扩片`；协调端先看盲包六条，不是独立人工验收。**
+
+- `v01`（base s1）↔`v06`（G4 s1）：翻转较早，F40 车尾角部近路、F45–46 尾抬起、F50–51 下沿短橙光；**沿同一根顶梁看不到局部受压与恢复**，整车位姿不代表回弹。
+- `v02`（base s2）↔`v05`（G4 s2）：F45–46 靠左下轮廓有亮点，F54 路面变多簇亮线；可读滑行但不能把三处亮线起点逐一对应实际承力点。
+- `v03`（base s3）↔`v04`（G4 s3）：较晚倒扣，F45–46 仍见底盘，F50 下缘擦亮，F54 火星扩大；无局部压扁后留下永久形变。
+- 三对中**无可可靠指认的实验侧结构优势**；保住湿路反光、背景景深变化、警车与金库分离、翻滚/倒扣滑行的大动作。前段左侧被金库遮挡、后段尾部朝向及可见侧变化，无法追踪左门同一旧折线；车顶近地有效轮廓被车尾、反射与暗部遮蔽。`failure_codes = NO_LOCALIZED_RESPONSE_VISIBLE, CONTACT_REGISTRATION_UNPROVEN, OLD_DAMAGE_UNOBSERVABLE`。**不得用数值锁定、火星或亮度差代替车损证据。**
+- 本代公开三对带标签左右同帧对比（左同一 G1-base；右校正 G4-v2.2，s2/s3 用正确配对，错参负对照不混入），均为 H.264 2690×682、24fps、无音轨，原速 96f/4.00s、4×慢放 384f/16.00s；由 [make_labeled_compare_g4.py](tools/make_labeled_compare_g4.py) 仅叠顶部标签并排，不改臂像素：
+
+| seed | 原速 24fps | 4× 慢放 |
+|---|---|---|
+| s1 | [G4 s1 base ↔ J-FLUX 原速](compare-g4/g4-seed1-base-vs-jflux-original.mp4) | [4×慢放](compare-g4/g4-seed1-base-vs-jflux-slow4x.mp4) |
+| s2（修正配对） | [G4 s2 base ↔ J-FLUX 原速](compare-g4/g4-seed2-base-vs-jflux-original.mp4) | [4×慢放](compare-g4/g4-seed2-base-vs-jflux-slow4x.mp4) |
+| s3（修正配对） | [G4 s3 base ↔ J-FLUX 原速](compare-g4/g4-seed3-base-vs-jflux-original.mp4) | [4×慢放](compare-g4/g4-seed3-base-vs-jflux-slow4x.mp4) |
+
+### 11.3 公开顺序、时区勘误与停止线
+1. G4-v2.1 预先登记：**19:42 CST = 11:42Z**；strict gate 实际 UTC=**11:41:51Z**。原公开稿误写19:42Z，已勘误而非改历史含义。
+2. G4-v2.2 补遗（真实 packed 行修正）在 s1 完成后公开：**20:33 CST = 12:33Z**（s1 尚未盲审）；配对纠错补遗：**20:41 CST = 12:41Z**。两处原稿误加Z，均已勘误。
+3. s1 正确采样完成 **12:11–12:23Z＝20:11–20:23 CST**；20:25 CST＝12:25Z 的 s2/s3 错参负对照；20:38:52 CST＝12:38:52Z 同 s1 参数仅改 seed/port 重采并保存独立文件；修正 s2/s3 在 **12:49Z＝20:49 CST**完成。
+4. 校正匿名六片成包发协调端；**20:54 CST＝12:54Z** 收到独立盲审 fail。之后才据其指定用校正三对制作比较片、补本报告与索引。时区统一写法为 `CST（UTC+8）＝UTC`。
+5. **停止线：不扩片、不开下一代。** G4-v2.2 的 J-FLUX 选定真实目标行/14步/锁回与数值响应成立，只证明机制实际执行；视觉验收无局部形变/承力点可辨，并保留错配与不可观测边界。所有正式成片、审片、对比、错参负对照、worker/测试及脱敏收据均已公开；后续若重开，须另立可证伪预注册，不能继承“通过”声称。
