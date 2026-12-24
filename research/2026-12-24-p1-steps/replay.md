@@ -68,3 +68,15 @@ python3 code/rays.py .
 ## 复核
 
 [archive.py](code/archive.py) 只拷贝 PNG 与允许公开的参数。批次另存后使用 [blind.py](code/blind.py) 将顺序打乱，按 [blind.md](blind.md) 先记录观察再读映射。归档哈希相同表示重现同一文件，不计作额外独立证据。用 [gallery.py](code/gallery.py) 检查所有 PNG 解码、长宽、哈希、基线引用和反馈源，再写出页面。不要将新试验覆盖在当前 frames 目录。
+
+## 车窗局部去噪复跑
+
+保留透窗与原始两份深度。每个机位一次启动内部连续重采两张，第一张记录基准预测，第二张限制车内变化。使用同一份权重，退出采样上下文即恢复原函数。
+
+```sh
+for j in 1 2 3 4 6; do
+  sample_p1 code/detail.py "sealed$j" "$j" 1287 2 3.6 interior exhaust rays envelope
+done
+```
+
+在公开副本中执行 python3 code/verify.py 可离线核对图片文件、尺寸、深度、区域次数、审片序号和 Markdown 链接。对照图由 sets.py、window-check.py 生成，轮内检查使用 position-check.py。参考原图和计算结果分别保留。
