@@ -1,0 +1,20 @@
+{
+  "job": "lock-a",
+  "condition": "k1",
+  "cue": "legacy",
+  "view": 2,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "record",
+  "strength": 0,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25615,
+  "seconds": 4.036,
+  "elapsed": 48.298,
+  "sha256": "8eadbbc8eb8a8eb0486b124977b3eaeae0b268718a408ec39f5effeba0a9c8bb"
+}
