@@ -1,0 +1,67 @@
+{
+  "schema": "g50-support-views-v1",
+  "inputs": {
+    "hero.png": "f391b0ffa2c1c22512cff1e225e94b3fed16bbd9169d540348831b65a2f69352",
+    "end.png": "041f81018cbfe379c68966189f9e3be94aa1008021130124df4178db1443c971",
+    "timing.txt": "b149ebde10f0284cb78bef7839b36e29437be415b116f6295c15e75745402de3",
+    "states.csv": "3988c44d7eccb1dc6b848e764cf9a0d9de1c61e2e7622b531de32c42f3971340",
+    "sedan.glb": "8e1980cd33a60310f8511aee6bd774c08e7f338989e0c161c3541a3d013bf35c"
+  },
+  "arms": {
+    "correct": {
+      "sha256": "28a3ede420ec5a4cdb5f40d98b21b138823d8244bd7585abe0dfb60cd23ce101",
+      "fps": 24,
+      "frames": 96,
+      "width": 1344,
+      "height": 624,
+      "duration_s": 4.0,
+      "roll_axis_local_y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "roll_sign": 1,
+      "roll_angle_deg_samples": {
+        "0": 0.0,
+        "12": 0.014,
+        "24": 53.688,
+        "31": 79.246,
+        "37": 109.634,
+        "40": 132.852,
+        "48": 182.949,
+        "60": 184.991,
+        "75": 184.77,
+        "95": 184.146
+      },
+      "render_seconds": 70.8
+    },
+    "reversed": {
+      "sha256": "adda6c42cd1859f2321ac2ec1d367c40b0d85a9c7fdbd55942b49ab4518b2a10",
+      "fps": 24,
+      "frames": 96,
+      "width": 1344,
+      "height": 624,
+      "duration_s": 4.0,
+      "roll_axis_local_y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "roll_sign": -1,
+      "roll_angle_deg_samples": {
+        "0": -0.0,
+        "12": -0.014,
+        "24": -53.688,
+        "31": -79.246,
+        "37": -109.634,
+        "40": -132.852,
+        "48": -182.949,
+        "60": -184.991,
+        "75": -184.77,
+        "95": -184.146
+      },
+      "render_seconds": 75.5
+    }
+  },
+  "note": "Metadata only; original paths retained privately. Correct=clockwise (+); reversed=sign-flipped counterfactual roll, not a re-solved dynamical trajectory."
+}

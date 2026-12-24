@@ -1,0 +1,115 @@
+{
+  "schema": "g50-plan-v1",
+  "gen": "g1",
+  "algorithm": "native-ref2va-ordered-multiview-support-v1.0.0",
+  "created_utc": "2026-12-24T03:14:00Z",
+  "prereg": "README.md v2 (11:12 UTC+8)",
+  "model": "MiniMax-H3 fl2va+ref2va dual; Ref2VA profile for all arms",
+  "steps": 14,
+  "flow_shift": 3.8,
+  "audio_flow_shift": 3.0,
+  "seconds": 4,
+  "short_edge": 768,
+  "delivery": "first 96 frames @24fps; 1344x624 crop; muted; slow4x 384f",
+  "seed_machine": {
+    "9653171": {
+      "machine": "B",
+      "gpu": 2,
+      "port": 57530
+    },
+    "9653172": {
+      "machine": "B",
+      "gpu": 0,
+      "port": 57510
+    },
+    "9653173": {
+      "machine": "B",
+      "gpu": 1,
+      "port": 57520
+    }
+  },
+  "tasks": [
+    {
+      "name": "g1-correct-s1",
+      "gen": "g1",
+      "arm": "correct",
+      "seed": 9653171,
+      "reference": "6 x support-correct rendered views",
+      "machine_group": "B",
+      "gpu": 2
+    },
+    {
+      "name": "g1-reversed-s1",
+      "gen": "g1",
+      "arm": "reversed",
+      "seed": 9653171,
+      "reference": "6 x support-reversed rendered views",
+      "machine_group": "B",
+      "gpu": 2
+    },
+    {
+      "name": "g1-zero-s1",
+      "gen": "g1",
+      "arm": "zero",
+      "seed": 9653171,
+      "reference": "six static hero copies",
+      "machine_group": "B",
+      "gpu": 2
+    },
+    {
+      "name": "g1-correct-s2",
+      "gen": "g1",
+      "arm": "correct",
+      "seed": 9653172,
+      "reference": "6 x support-correct rendered views",
+      "machine_group": "B",
+      "gpu": 0
+    },
+    {
+      "name": "g1-reversed-s2",
+      "gen": "g1",
+      "arm": "reversed",
+      "seed": 9653172,
+      "reference": "6 x support-reversed rendered views",
+      "machine_group": "B",
+      "gpu": 0
+    },
+    {
+      "name": "g1-zero-s2",
+      "gen": "g1",
+      "arm": "zero",
+      "seed": 9653172,
+      "reference": "six static hero copies",
+      "machine_group": "B",
+      "gpu": 0
+    },
+    {
+      "name": "g1-correct-s3",
+      "gen": "g1",
+      "arm": "correct",
+      "seed": 9653173,
+      "reference": "6 x support-correct rendered views",
+      "machine_group": "B",
+      "gpu": 1
+    },
+    {
+      "name": "g1-reversed-s3",
+      "gen": "g1",
+      "arm": "reversed",
+      "seed": 9653173,
+      "reference": "6 x support-reversed rendered views",
+      "machine_group": "B",
+      "gpu": 1
+    },
+    {
+      "name": "g1-zero-s3",
+      "gen": "g1",
+      "arm": "zero",
+      "seed": 9653173,
+      "reference": "six static hero copies",
+      "machine_group": "B",
+      "gpu": 1
+    }
+  ],
+  "schedule_errata_1119": "A dual-weight warmup recycled before any submission due to memory pressure; seed 9653171 reassigned to B gpu2 port57530. Same machine/card per seed across arms/generations. Final: s1 B/gpu2, s2 B/gpu0, s3 B/gpu1."
+}
