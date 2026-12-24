@@ -103,7 +103,7 @@
 **编号约定**：R2–R7 的 `01..06.png` = front, f34, side, r34, rear, oside；**R1 的映射不同**（01 rear, 02 side, 03 oside, 04 r34, 05 f34, 06 front）。逐轮 `labels.json` 为准。
 **时间口径**：未确认的时分以 launch/判词文件 mtime 与 JSON 为准（如 R1 ready 21:58:27 / director 21:58:47；R2 director 22:30:31 / launch 22:29:06–22:29:47、重跑 22:30:36–22:31:17）。
 
-## K1 · Krea 2 depth-control 六角度独立研究分支（2026-12-24 23:xx 交盲包；不进原生门槛）
+## K1 · Krea 2 depth-control 六角度独立研究分支（2026-12-24 23:10:39 盲包 → 23:11:19 判 fail；不进原生门槛）
 
 - 盲包 `.runtime/p1/ready-k1/01..06.png`（**1024×576**，Krea2 输出 PNG，非 Blender 原生 16-bit 门槛包）+ 私有 `map-k1.json`；公开 `k1/01..06.png` + `k1/labels.json` + [k1-qa-sheet.jpg](k1-qa-sheet.jpg)。
 - K0 对照：`k1/k0_nodepth.png`（同 prompt、同 seed 1287、同 1024×576、同 turbo-bf16、8 steps、CFG 1.0；**唯一去掉 depth**）。
@@ -111,7 +111,15 @@
 - 生成：B 机既有 ComfyUI 原生 Krea2 runtime headless（不改共享文件、不启动服务），**GPU0=01–03 / GPU1=04–06 两进程并发**；第 4–6 组第一次因 shell 作用域 `cd` 失败，显式 subshell 补跑（未重提 01–03）。K0 单独 1 张（GPU0）。每张 metadata 记录 depth_passes/秒数。
 - **限制（如实）**：depth 脚本用**原始 GLB + 地平面**、复用 R7 机位，**未包含 R7 新加的制动盘/中心盖几何**；K1 的 prompt 与自由 Krea 样本（"a black Italian mid-engine supercar … detailed wheels"）**不是同一词**，所以 K0 才是同词对照。K1 是独立研究对照，**不能替代 Blender 原生六角度门槛**、不进 P2。
 - 观察（待导演判词）：front/f34/side 方向对；rear/oside 生成成了前视方向（depth 控制未完全约束朝向）；整体光影/材质较像摄影，车型品牌标记不可全信。
-- 判词：待 `director-k1.md`。
+- **判词 [k1/director-k1.md](k1/director-k1.md)（23:11:19，fail）**：`REAR_AS_FRONT, GHOST_CONTOUR, BACKGROUND_DRIFT, TRIM_DRIFT`。六预期机位仅 **4/6 大方向正确**；04 应后斜却生成右向前斜、车身两侧透明边框；05 应正后却生成左向前斜（无尾灯尾排）；看台像固定在相机后，01/05/06 右侧长阴影与其余机位光源对不上。K0 同词无 depth 得到右向前斜，黑漆/胎侧/地面阴影有摄影感。深度无法稳定区分同轮廓的车头车尾 —— 头灯文字条件可能在后方机位竞争（待 K2 对照）。
+- 深度输入：`k1-depth/depth_01..06.png`（8-bit 逆深度，1024×576，非彩色）；导出 [code/k1_depth.py](code/k1_depth.py) + EXR→PNG [code/k1_depth_to_png.py](code/k1_depth_to_png.py)，方法见 [k1-depth/README.md](k1-depth/README.md)。K1/K2 元数据 `depth` 已改仓内相对路径（`k1-depth/depth_NN.png`），无机器绝对路径。
+
+## K2 · 只修后斜/正后（2026-12-24 23:13；Krea2 depth 分支配对）
+
+- 盲包 `.runtime/p1/ready-k2/04.png`、`05.png`（1024×576）＋同批无 depth 同词对照 `04_nodepth.png`、`05_nodepth.png`。**01/02/03/06 原样继承 K1**（`k1/01.png` 等；[k2-qa-sheet.jpg](k2-qa-sheet.jpg) 与 `k2/labels.json` 的 `inherited_from` 逐张标注）。
+- 唯一改动变量 = 提示词：删去「three-prong LED headlights」等前脸条件；04 开头写 `Rear three-quarter view (rear close to camera at image right, nose receding to image left)`；05 开头写 `Direct rear view, symmetric composition`；强调 twin high-mounted circular exhaust pipes、red Y-shaped taillights、rear engine cover louvers、rear diffuser、fixed small rear wing、hardtop、five Y-shaped spoke wheels。
+- 其余冻结：同 depth（k1-depth/depth_04.png、depth_05.png）、seed **1287**、turbo-bf16、qwen3vl_4b_bf16、8 steps、CFG 1.0、1024×576、strength 1.0；同批 4 jobs（04/05 depth + 04/05 nodepth 同词对照）。metadata 04/05 `depth_passes=8`，nodepth 为 `{}`。
+- 判词：待 `director-k2.md`。
 
 ## 1 冻结问题、否决项、停止条件
 
