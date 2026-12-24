@@ -17,7 +17,7 @@ for name in sys.argv[2:]:
         if 'op' not in a:
             meta.update(cue='fixed',op='base',view=int(f.stem),condition='k3')
         if 'regions' in a:
-            meta.update(cue='yard',condition='yard',op='region',
+            meta.update(cue='yard',condition='rays' if 'rays-depth' in a['depth'] else 'yard',op='region',
                 regions=[dict(kind=Path(t['mask']).stem,weight=t['weight']) for t in a['regions']])
         meta.update(sha256=digest(f))
         if 'sha256' in a: assert a['sha256']==meta['sha256']

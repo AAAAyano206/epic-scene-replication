@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六面看车 ｜ P1 静帧审片室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111416;color:#e7e9e9;font:15px/1.5 system-ui,"PingFang SC",sans-serif}main{max-width:1810px;margin:auto;padding:24px 3.4vw 60px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #363b3b;padding-bottom:17px}
+h1{font-size:clamp(23px,2.35vw,40px);margin:4px 0;font-weight:620}aside{font-size:13px;color:#c9d1cf}small{color:#9ba7a7;font-size:13px}
+mark{background:#373126;color:#f7cf92;padding:6px 10px;border-radius:4px}nav{justify-content:flex-start;margin:18px 0 10px}
+button,select{background:#202528;color:#c5cccf;border:1px solid #414649;padding:8px 13px;border-radius:5px;cursor:pointer;font:inherit}button:hover,select:hover{border-color:#afc0bf}button[aria-pressed="true"]{color:#0d211f;background:#90e2cb;border-color:#90e2cb}
+select{width:100%;color:#edf5f6}section{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}article{min-width:0}img{width:100%;height:auto;display:block;margin:10px 0;aspect-ratio:16/9;object-fit:contain;background:#060808;cursor:crosshair}
+canvas{display:block;width:100%;height:205px;background:#090b0e;border:1px solid #383e40;margin:8px 0}a{color:#8bdcc9;text-decoration:none}a:hover{text-decoration:underline}#note{margin:12px 0 17px;border-left:2px solid #8bdcc9;padding:3px 12px;color:#ced6d6}
+details{border-top:1px solid #363b3b;padding:15px 0;margin-top:20px}summary{cursor:pointer}#archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;padding:16px 0}#archive div{background:#1d2224;padding:13px}#archive a{display:inline-block;padding:5px 10px 0 0}#angles{margin-top:8px}#angles button{font-size:14px}button:disabled{opacity:.35;cursor:default}.line{min-height:30px}footer{color:#a9b1b3;font-size:13px}
+@media(max-width:720px){section{grid-template-columns:1fr}main{padding:14px}button{font-size:13px;padding:7px}canvas{height:147px}nav{gap:6px}}
+</style>
+<main>
+<header><div><small>双索 &nbsp; / &nbsp; P1 &nbsp; / &nbsp; 六机位静态复验</small><h1>同一辆车，换个角度还认得吗？</h1><aside>__COUNT__ 次生成记录 · 全部为 AI 生成静帧 · 点击车身任意位置，同步查看两张原图局部</aside></div><mark>整组未通过 · 未进入动态</mark></header>
+<nav id="tasks"></nav><div id="note"></div><nav id="angles"></nav>
+<section id="split"></section><details><summary>全部批次与原图</summary><div id="archive"></div></details>
+<footer>局部框按每个画布像素对应一个原图像素取样，超出图像边界显示深色。方向键切换共有角度。<a href="inventory.json">生成记录和文件校验值</a>　<a href="README.md">实验报告</a></footer>
+</main>
+<script>
+const data=__DATA__, groups=data.names, files=data.images, $=id=>document.getElementById(id);
+const angles=['','正前','左前斜','左侧','左后斜','正后','右侧'];
+const tasks=[
+ ['车库定稿候选','yard','cabin',2,'比较原始车库与最后一轮。先看前轮里卡钳和轮辐的层次，再换正后查看尾标、排气管和柱顶。'],
+ ['换背景','lock-a/unlocked','lock-a/locked',4,'车身外的背景可以变化。注意后轮右上方的白条和红条，也看右侧立柱。'],
+ ['卡钳过曝','brake','feedback',3,'过强控制会把制动器变成白斑。按当前样本修正后不再发白，但颜色偏暗。'],
+ ['投影','sun','soft',1,'看前唇下方和轮胎底部。右侧根据原有照明修正，保留更多暗部。'],
+ ['跨角交换','native/solo','native/joint',5,'两张均为原生 2048。看尾徽和墙上方的矩形，降低色差未能修好这些破绽。'],
+ ['自动误判','fine','region',3,'左侧有红色跑到另一边，在自动颜色评分中却通过。右侧改用区域文字，注意后轮两边。'],
+ ['座舱与尾管','region','cabin',4,'比较车窗内的方向盘和尾管内壁。多路条件会相互干扰，逐个部件复核。']
+];
+let angle=2,xy=[.497,.79],pair=['yard','cabin'],active=0;
+function button(host,label,cb){const b=document.createElement('button');b.textContent=label;b.onclick=cb;host.append(b);return b}
+function paint(side){
+ let im=$('p'+side),cv=$('c'+side),ctx=cv.getContext('2d');
+ cv.width=Math.round(cv.clientWidth*devicePixelRatio);cv.height=Math.round(cv.clientHeight*devicePixelRatio);
+ if(!im.complete||!im.naturalWidth)return;
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(im,Math.round(cv.width/2-im.naturalWidth*xy[0]),Math.round(cv.height/2-im.naturalHeight*xy[1]))
+}
+function point(){xy=[[0,0],[.5,.57],[.496,.786],[.759,.719],[.589,.732],[.5,.636],[.239,.707]][angle];paint(0);paint(1)}
+const overlap=i=>pair.every(k=>!!files[k][i]);
+function show(){
+ if(!overlap(angle)){const next=angles.findIndex((_,i)=>i>0&&overlap(i));if(next<1)return;angle=next}
+ [...$('angles').children].forEach((b,i)=>{b.disabled=!overlap(i+1);b.setAttribute('aria-pressed',i+1===angle)});
+ [...$('tasks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+ $('note').textContent=active>=0?tasks[active][4]:'自选对照。灰色机位没有成对样本，所有原图可从下方批次表打开。';
+ pair.forEach((k,s)=>{
+ const a=files[k][angle],sel=$('g'+s);
+ sel.value=k;for(let opt of sel.options)opt.disabled=!Object.keys(files[pair[1-s]]).some(i=>files[opt.value][i]);
+ $('meta'+s).textContent=a.w+' × '+a.h+' · 种子 '+a.seed+' · '+a.passes+' 次深度前向';
+ $('f'+s).href=a.path;$('p'+s).alt=groups[k]+' '+angles[angle];$('p'+s).src=a.path;
+ });point()
+}
+for(let s=0;s<2;s++){
+ let art=document.createElement('article');
+ art.innerHTML='<select aria-label="对照组 '+(s+1)+'" id="g'+s+'"></select><img id="p'+s+'"><div class="line"><small id="meta'+s+'"></small><a target="_blank" rel="noopener" id="f'+s+'">打开原图 ↗</a></div><canvas id="c'+s+'"></canvas>';
+ $('split').append(art);
+ for(let [k,t] of Object.entries(groups))$('g'+s).add(new Option(t,k));
+ $('g'+s).onchange=e=>{active=-1;pair[s]=e.target.value;show()};
+ $('p'+s).onload=()=>paint(s);
+ $('p'+s).onclick=e=>{let b=e.target.getBoundingClientRect();xy=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];paint(0);paint(1)}
+}
+tasks.forEach(([name,a,b,i],n)=>button($('tasks'),name,()=>{active=n;angle=i;pair=[a,b];show()}));
+angles.slice(1).forEach((t,i)=>button($('angles'),'0'+(i+1)+' '+t,()=>{angle=i+1;show()}));
+for(let [k,t] of Object.entries(groups)){
+ let box=document.createElement('div');box.textContent=t;box.append(document.createElement('br'));
+ for(let [i,f] of Object.entries(files[k])){let a=document.createElement('a');a.textContent='0'+i;a.href=f.path;a.target='_blank';box.append(a)}
+ $('archive').append(box)
+}
+window.onresize=()=>{paint(0);paint(1)};
+window.onkeydown=e=>{if(e.target.tagName==='SELECT'||!['ArrowLeft','ArrowRight'].includes(e.key))return;let d=e.key==='ArrowLeft'?-1:1;do{angle=(angle+5+d)%6+1}while(!overlap(angle));show()};show();
+</script></html>
