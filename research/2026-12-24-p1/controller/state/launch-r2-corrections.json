@@ -1,0 +1,30 @@
+{
+  "schema": "p1-feedback-controller-v2-corrections",
+  "at": "2026-12-24 22:34 CST",
+  "what": "launch-r2.json was overwritten by the second launch; first log lost; launch record code sha was a stale task snapshot",
+  "verdict_time": "2026-12-24 22:30:31 CST",
+  "first_launch": {
+    "started": "2026-12-24 22:29:06 CST",
+    "ended": "2026-12-24 22:29:47 CST",
+    "returncode": 0,
+    "log_sha256": "38321be19ce7f90ccf9f82653cbe69f1bd85c2e04dfb12930da923b523d0a6b2",
+    "log_retained": false,
+    "note": "director-side record of the sha; local file was overwritten by the second launch"
+  },
+  "second_launch": {
+    "started": "2026-12-24 22:30:36 CST",
+    "ended": "2026-12-24 22:31:17 CST",
+    "returncode": 0,
+    "log_sha256": "faa4a2786efa15aeb25041a329ba94271da9b72cb043f333fb7206bedd38032a"
+  },
+  "sequence_correction": "the second launch began AFTER director-r2.md was written (22:30:31), not before; the executor had not read the verdict yet",
+  "executed_code_sha256": {
+    "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c",
+    "code/render_stage_r2.py": "7f87c8e3b2978e4fc0235ed027917a10c562d4b601ffb455517b092f16b36a00"
+  },
+  "stale_launch_record_code_sha256": {
+    "code/compose_linear.py": "2881612728d94e4d752b95437605d677e32e989a2af8f5200e04ce94c0df6623"
+  },
+  "why_stale": "cmd_launch read candidate from the task-r2.json snapshot (before the premul fix was reflected there); actual remote + .runtime + public code hashes are the executed value above",
+  "fix": "every launch now writes launch-<round>-<stamp>.json and .log with a unique stamp (never overwrites); gates read newest by glob"
+}

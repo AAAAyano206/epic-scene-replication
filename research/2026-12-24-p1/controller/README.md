@@ -35,7 +35,7 @@ python3 .../p1_controller.py alpha-probe --shadow ... --bg ... --out ...
 ## 当前状态（2026-12-24 22:31）
 
 - `r1-observation.json`：from director-r1 → task-r2 (ground 算子)
-- `launch-r2.json`：22:29:06 → 22:29:47，rc 0（真实渲染）。**注**：因 r34 天空 clip，判词前又做了一次 `--exposure −0.25` 的 compose 小样，覆盖了这份 launch 记录的 `started/ended`（当前文件是第二跑的）；原 22:29:06–47 时间来自控制台输出。**已审 ready-r2 原包未变**（digest `53ef6e9d…`）。
+- `launch-r2.json`：**第二跑**记录（22:30:36 → 22:31:17，rc 0；log sha256 `faa4a278…`）。**第一跑**22:29:06 → 22:29:47，rc 0，原 log sha256 `38321be19ce7f90ccf9f82653cbe69f1bd85c2e04dfb12930da923b523d0a6b2`（导演端记录）——它的 log/记录被第二跑覆盖，**首次日志已不再保留**。更正：第二跑开始于判词 22:30:31 **之后**（执行代理当时还没读到判词，因 r34 天空 clip 做了 `--exposure −0.25` 的 compose 小样），不能写成"判词前"。**已审 ready-r2 原包未变**（digest `53ef6e9d…`）。同一次覆盖也导致 `launch-r2.json.code_sha256.compose_linear` 是 task 快照旧值 `28816127…`；实际执行/远端/public 的 compose_linear sha256 = `945aeef8…`（已核远端）。后续每次 launch 用唯一 ID 的 `launch-<round>-<stamp>.json/.log`，不再覆盖（见 `launch-r2-corrections.json`）。
 - `r2-measurements.json`：按 angle 比 R1；seam .915→.438（残差=f34 真实围栏顶线）；dark .176→.0725；clip 0→.02308（non_regression=false）。
 - `r2-observation.json`：真实 director-r2（sha256 `89570b51…`，fail，5 codes）。
 - `decision-r2.json`：`rollback_candidate_then_continue`，gates 中 `non_regression=false`、`director_pass=false` 如实保留；state.tried 记入 r2 候选。

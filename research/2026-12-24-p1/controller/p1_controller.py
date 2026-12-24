@@ -427,7 +427,8 @@ def cmd_launch(args):
     runner = (exp / cand['runner']).resolve()
     if not runner.exists():
         raise SystemExit('runner missing: %s' % runner)
-    log = sd / ('launch-%s.log' % args.round)
+    stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+    log = sd / ('launch-%s-%s.log' % (args.round, stamp))
     t0 = now()
     env = dict(os.environ, P1_ROUND=args.round, P1_EXP=str(exp), P1_TASK=str(sd / ('task-%s.json' % args.round)))
     with open(log, 'w') as f:
@@ -439,7 +440,7 @@ def cmd_launch(args):
            'candidate_id': cand['id'], 'candidate_sha256': sha256(exp / 'controller' / 'candidates' / (cand['id'] + '.json')),
            'code_sha256': cand.get('code_sha256'),
            'launched_by': 'program: p1_controller.launch (DSH wrote the runner)'}
-    jsave(sd / ('launch-%s.json' % args.round), rec)
+    jsave(sd / ('launch-%s-%s.json' % (args.round, stamp)), rec)
     print('[launch] rc=%s -> %s' % (rc, log))
     if rc != 0:
         raise SystemExit(rc)
@@ -504,7 +505,8 @@ def _gates(exp, round_name, state=None):
     op = sd / ('%s-observation.json' % round_name)
     mp = sd / ('%s-measurements.json' % round_name)
     tp = sd / ('task-%s.json' % round_name)
-    lpath = sd / ('launch-%s.json' % round_name)
+    ls = sorted(sd.glob('launch-%s-*.json' % round_name))
+    lpath = ls[-1] if ls else sd / ('launch-%s.json' % round_name)
     g['files_present'] = all(p.exists() for p in (op, mp, tp, lpath))
     if not g['files_present']:
         return g, d

@@ -4,7 +4,7 @@
 
 - 冻结验收约定：[director-test.md](director-test.md)
 - R1 正式判词：[r1/director-r1.md](r1/director-r1.md)（`fail`，`failure_codes = GROUND_HORIZON_CUT, BLACK_CRUSH_REAR, TYRE_DETAIL_LOST, GLASS_HAZE, CONTACT_SHADOW_AMBIGUOUS`）
-- R1 六张原图总览（带标签，仅审后 QA）：[r1/qa-sheet.jpg](r1/qa-sheet.jpg)
+- R1 六张原图总览（带标签，仅审后 QA）：[r1-qa-sheet.jpg](r1-qa-sheet.jpg)
 - R1 首套试拍（被导演先否的 `r1-raw`）：[r1/director-first-six.md](r1/director-first-six.md) · [raw-first-six/sheet.jpg](r1/raw-first-six/sheet.jpg)
 - 本轮没有视频；不扩片，不进入动态阶段。
 
@@ -33,6 +33,17 @@
 - 角色：判词作者=外部导演（非执行代理）；DSH=写候选代码/渲染/报告；程序=`p1_controller.py` 做解析/量测/门控/状态。手写 [hypothesis/rsi-task-r2.json](hypothesis/rsi-task-r2.json) 只是假设登记，不是程序生成。
 - **R2 产物**：`r2/`（6 原图+labels+director）、`r2-qa-sheet.jpg`、`controller/`、`code/render_stage_r2.py`、`code/compose_linear.py`、`code/alpha_exr_probe.py`、`evidence/alpha*`、`evidence/tyre-texture-probe.json`、`code/glb_probe.py`。
 - **R3 待办（锁 R2 场地）**：`TYRE_DETAIL_LOST`（GLB 胎皮纹理 1024² 灰度 min/中位/max=0/5/9，p90=5，无胎纹法线——[evidence/tyre-texture-probe.json](evidence/tyre-texture-probe.json) 已复核实测）；`BLACK_CRUSH_REAR`（排气/饰条/灯腔）；`GLASS_HAZE`；`BODY_FACETING`（轮拱/翼子板折线）；`RIM_FLAT`（轮毂心实心、轮辐白描、制动盘）。
+
+## 交付目录（最终，按轮）
+
+| 轮次 | 匿名原图目录 | 判词 | QA 总览 | 控制器/证据 |
+|---|---|---|---|---|
+| R1 | [r1/](r1/)（01..06.png、labels.json） | [r1/director-r1.md](r1/director-r1.md) · [director-first-six.md](r1/director-first-six.md) | [r1-qa-sheet.jpg](r1-qa-sheet.jpg) | [controller/](controller/) · [evidence/](evidence/) |
+| R2 | [r2/](r2/)（01..06.png、labels.json） | [r2/director-r2.md](r2/director-r2.md) | [r2-qa-sheet.jpg](r2-qa-sheet.jpg) | [controller/state/](controller/state/) · [code/](code/) |
+| 代码 | [code/](code/)（R1/R2 render、linear compose、alpha probe、glb probe） | | | [hypothesis/](hypothesis/) · [evidence/alpha/](evidence/alpha/) |
+
+原始单张入口：R1 [01](r1/01.png)·[02](r1/02.png)·[03](r1/03.png)·[04](r1/04.png)·[05](r1/05.png)·[06](r1/06.png)；R2 [01](r2/01.png)·[02](r2/02.png)·[03](r2/03.png)·[04](r2/04.png)·[05](r2/05.png)·[06](r2/06.png)。
+
 
 ## 1 冻结问题、否决项、停止条件
 
@@ -126,7 +137,7 @@
 README.md                      本报告
 director-test.md               冻结验收约定
 r1/01.png .. 06.png            匿名 16-bit 原图（盲包原样）
-r1/qa-sheet.jpg               带标签总览（审后）
+r1-qa-sheet.jpg               带标签总览（审后）
 r1/labels.json                审后揭示的角度/哈希
 r1/director-r1.md             正式判词
 r1/director-first-six.md      首套 r1-raw 判词
