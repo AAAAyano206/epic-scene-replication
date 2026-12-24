@@ -1,0 +1,134 @@
+{
+  "schema": "g52-rfvw-runtime-summary-v1",
+  "note": "own G52 records only, lines after original90 (G1+G2). Sanitized no host paths/credentials. RFVW is kept identical for parity, not a tested intervention.",
+  "items": {
+    "g52-norebound-s1": {
+      "name": "g52-norebound-s1",
+      "seed": 9653171,
+      "job_id": "7a539ed1-df73-408e-909c-7a9acd3bd0d3",
+      "job_status": "completed",
+      "job_returned_seconds": "4.458333",
+      "start_utc": "2026-12-24T06:49:49Z",
+      "end_utc": "2026-12-24T07:01:04Z",
+      "wall_seconds": 675,
+      "raw_sha256": "aff5843a5018766680ea38c7a75c49db042e7e3217733d7af43bdc4deb004151"
+    },
+    "g52-norebound-s2": {
+      "name": "g52-norebound-s2",
+      "seed": 9653172,
+      "job_id": "9a1bbfd7-88ae-4907-8ce6-5b3575c07535",
+      "job_status": "completed",
+      "job_returned_seconds": "4.458333",
+      "start_utc": "2026-12-24T06:49:49Z",
+      "end_utc": "2026-12-24T07:01:04Z",
+      "wall_seconds": 675,
+      "raw_sha256": "16629e4c7dccb3120c36907fad852b9dced7e8833fefd65fc1ec54e1e89ef8ce"
+    },
+    "g52-norebound-s3": {
+      "name": "g52-norebound-s3",
+      "seed": 9653173,
+      "job_id": "a8462fd1-1656-4dcb-a668-61991b526b1a",
+      "job_status": "completed",
+      "job_returned_seconds": "4.458333",
+      "start_utc": "2026-12-24T06:49:49Z",
+      "end_utc": "2026-12-24T07:00:56Z",
+      "wall_seconds": 667,
+      "raw_sha256": "a5f267d5b1a4d9a4109850883002ed9c00af7ed12b125c8983b00957ebf24f18"
+    }
+  },
+  "guard": {
+    "total_log_rows": 132,
+    "g52_new_rows": 42,
+    "g52_inference_shape_records": 42,
+    "clipped_total": 0,
+    "per_backend": {
+      "3933208": {
+        "rows": 14,
+        "clipped": 0,
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "max_over_median": 1.6319476178920191,
+        "min_cap_over_max": 1.8382942553235775,
+        "min_median_norm": 12.498246192932129,
+        "max_max_norm": 22.542644500732422,
+        "min_cap": 37.4947395324707
+      },
+      "3933206": {
+        "rows": 14,
+        "clipped": 0,
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "max_over_median": 1.5151263692143049,
+        "min_cap_over_max": 1.9800329564233858,
+        "min_median_norm": 12.48094654083252,
+        "max_max_norm": 20.04206657409668,
+        "min_cap": 37.442840576171875
+      },
+      "3933205": {
+        "rows": 14,
+        "clipped": 0,
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "max_over_median": 1.4679826441989592,
+        "min_cap_over_max": 2.0436209436182216,
+        "min_median_norm": 12.45769214630127,
+        "max_max_norm": 19.71437644958496,
+        "min_cap": 37.373077392578125
+      }
+    },
+    "boot_guard_note": "earlier 6 boot records from G1; G51+G2 inference84 rows; new G52 rows start at row91 index90",
+    "summary": {
+      "records": 42,
+      "clipped": 0,
+      "max_over_median_max": 1.6319476178920191,
+      "min_cap_over_max": 1.8382942553235775,
+      "cap_mult": 3.0,
+      "steps_per_backend": [
+        0,
+        13
+      ]
+    }
+  }
+}

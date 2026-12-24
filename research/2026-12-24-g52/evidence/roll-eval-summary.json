@@ -1,0 +1,67 @@
+{
+  "schema": "g52-author-auto-roll-v1",
+  "role": "AUTHOR instrumentation only (lamp-line geometry on declared tails); NOT independent blind review, NOT a gate; pairwise roof/rebound causal question requires coordinator independent blind review of ready packet",
+  "method": "96 frames; image coords y down; clockwise positive; see tools/roll_eval.py, signed_roll.py, lamp_tracker.py",
+  "new_norebound": {
+    "g52-norebound-s1": {
+      "label": "clockwise",
+      "confidence": "high",
+      "abstain": false,
+      "signed_delta_deg": 190.3,
+      "coverage": 1.0,
+      "trend_consistency": 0.953,
+      "crossings": {
+        "first_A30": 21,
+        "first_A60": 26,
+        "first_A90": 36,
+        "first_A120": 41,
+        "first_A144": 45,
+        "first_A150": 46,
+        "first_A170": 49,
+        "first_A180": 50
+      },
+      "state_at_end": "inverted",
+      "reasons": []
+    },
+    "g52-norebound-s2": {
+      "label": "clockwise",
+      "confidence": "high",
+      "abstain": false,
+      "signed_delta_deg": 190.2,
+      "coverage": 1.0,
+      "trend_consistency": 0.969,
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 38,
+        "first_A120": 43,
+        "first_A144": 46,
+        "first_A150": 47,
+        "first_A170": 50,
+        "first_A180": 51
+      },
+      "state_at_end": "inverted",
+      "reasons": []
+    },
+    "g52-norebound-s3": {
+      "label": "clockwise",
+      "confidence": "high",
+      "abstain": false,
+      "signed_delta_deg": 190.0,
+      "coverage": 1.0,
+      "trend_consistency": 0.974,
+      "crossings": {
+        "first_A30": 23,
+        "first_A60": 29,
+        "first_A90": 40,
+        "first_A120": 46,
+        "first_A144": 50,
+        "first_A150": 50,
+        "first_A170": 53,
+        "first_A180": 55
+      },
+      "state_at_end": "inverted",
+      "reasons": []
+    }
+  }
+}

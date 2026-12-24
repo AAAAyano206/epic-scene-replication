@@ -1,0 +1,104 @@
+{
+  "schema": "g52-review-table/1",
+  "reviewer": "coordinator independent blind review of six anonymized G52 videos; model-assisted review, not human final acceptance and not fully first-blind (three reused G51 G2 controls had been viewed before)",
+  "source": "evidence/g2/director-blind-review.md",
+  "source_markdown_sha256": "70706b2b96479b6ffdfc04ec875b194b075baa399edd87aeb0f3482d73b7662f",
+  "review_conditions": {
+    "fully_first_blind": false,
+    "pre_mapping_score_written": true,
+    "reviewer_saw_g51_g2_controls": true,
+    "reviewer_did_not_read_map_hotmap_or_diff_values": true
+  },
+  "transcription_note": "Verbatim transcription of director.md completed review, then mapping added by author after review. No confidence label or whole-clip verdict was assigned by director per item; unknown is not a pass. Director explicitly rejected advancement for all three pairs. Fields preserved as unknown, not promoted.",
+  "director_conclusion": "**0条能凭同一根车顶导轨读出局部弹性形变方向**；三对均未证实对应局部响应，拒绝晋级。",
+  "pairs": [
+    {
+      "seed": 1,
+      "blind_control_rebound": "g52-v04",
+      "blind_new_norebound": "g52-v05",
+      "predicted_by_director": true,
+      "local_response_confirmed": false
+    },
+    {
+      "seed": 2,
+      "blind_control_rebound": "g52-v01",
+      "blind_new_norebound": "g52-v03",
+      "predicted_by_director": true,
+      "local_response_confirmed": false
+    },
+    {
+      "seed": 3,
+      "blind_control_rebound": "g52-v06",
+      "blind_new_norebound": "g52-v02",
+      "predicted_by_director": true,
+      "local_response_confirmed": false
+    }
+  ],
+  "local_response_pairs_confirmed": 0,
+  "pairs_rejected_for_advancement": 3,
+  "items": {
+    "g52-v01": {
+      "blind_id": "g52-v01",
+      "arm_after_unblinding": "g2-rebound-s2",
+      "roof_elastic_rebound_visible": "unknown",
+      "global_runaway_or_camera_break": "未见（导演原文；不编码为通过门槛）",
+      "body_deformation_overreach": "unknown",
+      "photographic_structure": "pass",
+      "evidence": "F40侧立，F45–46下沿出现短亮，F49后车顶被挡；F51–53亮迹不能当作导轨弹起。"
+    },
+    "g52-v02": {
+      "blind_id": "g52-v02",
+      "arm_after_unblinding": "g52-norebound-s3",
+      "roof_elastic_rebound_visible": "unknown",
+      "global_runaway_or_camera_break": "未见（导演原文；不编码为通过门槛）",
+      "body_deformation_overreach": "unknown",
+      "photographic_structure": "pass",
+      "evidence": "F40近直立离地，F44角部靠路，F49–53仍倾斜。无法分开整车高度变化与回弹。"
+    },
+    "g52-v03": {
+      "blind_id": "g52-v03",
+      "arm_after_unblinding": "g52-norebound-s2",
+      "roof_elastic_rebound_visible": "unknown",
+      "global_runaway_or_camera_break": "未见（导演原文；不编码为通过门槛）",
+      "body_deformation_overreach": "unknown",
+      "photographic_structure": "pass",
+      "evidence": "与v01非常近，F45–46短亮，F51左右下沿亮度稍异，未见可辨的顶梁褶皱展开。"
+    },
+    "g52-v04": {
+      "blind_id": "g52-v04",
+      "arm_after_unblinding": "g2-rebound-s1",
+      "roof_elastic_rebound_visible": "unknown",
+      "global_runaway_or_camera_break": "未见（导演原文；不编码为通过门槛）",
+      "body_deformation_overreach": "unknown",
+      "photographic_structure": "pass",
+      "evidence": "F43–47整车斜翻离地间隙增大，F49–50下沿微亮，之后消退，未见可追踪局部断面。"
+    },
+    "g52-v05": {
+      "blind_id": "g52-v05",
+      "arm_after_unblinding": "g52-norebound-s1",
+      "roof_elastic_rebound_visible": "unknown",
+      "global_runaway_or_camera_break": "未见（导演原文；不编码为通过门槛）",
+      "body_deformation_overreach": "unknown",
+      "photographic_structure": "pass",
+      "evidence": "F34–40底盘中央浅色长条与v04观感有差异，F43–47斜翻间隙和v04类似，F49–50亮度变化不证明回弹。"
+    },
+    "g52-v06": {
+      "blind_id": "g52-v06",
+      "arm_after_unblinding": "g2-rebound-s3",
+      "roof_elastic_rebound_visible": "unknown",
+      "global_runaway_or_camera_break": "未见（导演原文；不编码为通过门槛）",
+      "body_deformation_overreach": "unknown",
+      "photographic_structure": "pass",
+      "evidence": "F40到F45由近直立向倒扣，F50仍斜，与v02下沿相近，无独立局部回弹证据。"
+    }
+  },
+  "unblinding_map": {
+    "g2-rebound-s2": "g52-v01",
+    "g52-norebound-s3": "g52-v02",
+    "g52-norebound-s2": "g52-v03",
+    "g2-rebound-s1": "g52-v04",
+    "g52-norebound-s1": "g52-v05",
+    "g2-rebound-s3": "g52-v06"
+  },
+  "unblinding_note": "The three pairs predicted from appearance by director before unblinding exactly equal true seed pairs; however director could not tell turned-on from turned-off within any pair, and roof local elastic rebound was unknown for all six."
+}

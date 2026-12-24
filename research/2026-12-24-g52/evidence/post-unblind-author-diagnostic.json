@@ -1,0 +1,120 @@
+{
+  "schema": "g52-postunblind-author-diagnostic/1",
+  "role": "NON-BLIND author diagnostic performed AFTER coordinator blind verdict and unblinding. Not a gate, not reviewer evidence; does not replace or upgrade unknown.",
+  "question": "Were there non-target appearance differences before source intervention, and were source inputs identical before contact?",
+  "clock": "96-frame 1344x624 public evaluation media; frame index from 0; source physical/visual contact change begins F37",
+  "source_reference_pair": {
+    "rebound": "research/2026-12-24-g51/inputs/support-rebound/support.mp4",
+    "rebound_sha256": "ee346072cf7370aa785ec2359a120badbda493c93832c3d695fbe970c3201c1d",
+    "norebound": "research/2026-12-24-g51/inputs/support-norebound/support.mp4",
+    "norebound_sha256": "85236dc174089b099688995648b59e63f5d20c20a124970ca9342dea9f0fe0f5",
+    "decoded_frames_compared": 96,
+    "pixels_with_any_difference_F0_36": 0,
+    "first_frame_with_decoded_difference": 37,
+    "first_diff_F37": {
+      "f": 37,
+      "max": 23,
+      "mae": 0.12191887973137973,
+      "px_any": 65358,
+      "px_gt2": 17457
+    },
+    "physical_variable_note": "Per evidence/source-single-variable-audit.json, renderer states/contacts/spark sequence only change when elastic gain becomes nonzero after contact; prior to F37 no contact-driven rebound and independently decoded reference frames are exactly identical. Separate statement from lossy H.264 decode equality below: the video-reference files are themselves compressed H.264; their decoded frames are pixel-identical on F0–36 but the files/bitstreams are not byte-identical.",
+    "bitstreams_byte_identical": false,
+    "physical_state_inputs_before_contact_equal_by_renderer_design": true
+  },
+  "generated_output_pair_metrics": {
+    "g52-norebound-s1": {
+      "preF0_36": {
+        "mae": 4.005178029592092,
+        "px_gt8": 113765.8918918919,
+        "px_gt24": 19513.27027027027,
+        "px_gt40": 7478.810810810811,
+        "top_mae": 7.822607484716859,
+        "top_px_gt24": 7900.648648648648,
+        "red_iou": 0.6657220165187644,
+        "max_px_gt24": 32327,
+        "max_top_px_gt24": 13857,
+        "min_red_iou": 0.20801526717557253,
+        "frames_with_any_gt8": 37
+      },
+      "postF37_95": {
+        "mae": 4.353411665282692,
+        "px_gt8": 111168.79661016949,
+        "px_gt24": 26532.627118644068,
+        "px_gt40": 12282.0,
+        "top_mae": 7.345215710754641,
+        "top_px_gt24": 10234.06779661017,
+        "red_iou": 0.6308730512155665,
+        "max_px_gt24": 47567,
+        "max_px_gt40": 27325
+      }
+    },
+    "g52-norebound-s2": {
+      "preF0_36": {
+        "mae": 7.569909055260617,
+        "px_gt8": 195832.64864864864,
+        "px_gt24": 65645.83783783784,
+        "px_gt40": 36285.2972972973,
+        "top_mae": 15.176368109180608,
+        "top_px_gt24": 25323.108108108107,
+        "red_iou": 0.44466777438447647,
+        "max_px_gt24": 92413,
+        "max_top_px_gt24": 40316,
+        "min_red_iou": 0.021493820526598602,
+        "frames_with_any_gt8": 37
+      },
+      "postF37_95": {
+        "mae": 4.663908439944589,
+        "px_gt8": 129015.27118644067,
+        "px_gt24": 30455.813559322032,
+        "px_gt40": 13341.372881355932,
+        "top_mae": 6.964793726459511,
+        "top_px_gt24": 9329.186440677966,
+        "red_iou": 0.5531941126862974,
+        "max_px_gt24": 71492,
+        "max_px_gt40": 34558
+      }
+    },
+    "g52-norebound-s3": {
+      "preF0_36": {
+        "mae": 5.7754091552919675,
+        "px_gt8": 167546.32432432432,
+        "px_gt24": 42064.91891891892,
+        "px_gt40": 19411.486486486487,
+        "top_mae": 7.343550581831832,
+        "top_px_gt24": 7983.027027027027,
+        "red_iou": 0.2540007538459419,
+        "max_px_gt24": 59922,
+        "max_top_px_gt24": 15043,
+        "min_red_iou": 0.03532008830022075,
+        "frames_with_any_gt8": 37
+      },
+      "postF37_95": {
+        "mae": 4.447684778292564,
+        "px_gt8": 121214.28813559322,
+        "px_gt24": 28046.457627118645,
+        "px_gt40": 11447.406779661016,
+        "top_mae": 5.011522544222491,
+        "top_px_gt24": 3828.830508474576,
+        "red_iou": 0.4946187933071224,
+        "max_px_gt24": 50880,
+        "max_px_gt40": 24426
+      }
+    }
+  },
+  "findings": [
+    "Before source F37, every pair already differs in decoded generated pixels: mean per-frame pixels with any-channel abs diff >24 are 19,513(s1), 65,646(s2), 42,065(s3); top-band (trees/buildings/sky, y<120) mean per-frame pixels >24 are 7,901, 25,323, 7,983. Red-lamp-mask IoU means are low (pre means 0.666/0.445/0.254).",
+    "Pre-intervention inspected pairs show visible differences in chassis underside detail/highlights, tail-lamp/body edges, and trees/buildings (especially s2 F14 and s3 F24/F34, less but nonzero s1 F24/F34).",
+    "Whole-frame difference does not rise uniquely after F37: mean pixels >24 for pre vs post are 19,513→26,533(s1), 65,646→30,456(s2), 42,065→28,046(s3). This is not evidence of a time-localized causal roof rebound response.",
+    "Conclusion: post-F37 appearance differences cannot be assigned to turned-on roof rebound, because non-target differences already exist before the physical intervention. Source references are pixel-identical before F37 after H.264 decode, but paired generated outputs are not; physical-input equivalence, compressed-source decode equivalence, and generated-output image equality are three distinct statements."
+  ],
+  "visual_examples_public": [
+    "evidence/post-unblind/pair_s1_F24.jpg",
+    "evidence/post-unblind/pair_s1_F34.jpg",
+    "evidence/post-unblind/pair_s2_F14.jpg",
+    "evidence/post-unblind/pair_s2_F24.jpg",
+    "evidence/post-unblind/pair_s2_F34.jpg",
+    "evidence/post-unblind/pair_s3_F24.jpg",
+    "evidence/post-unblind/pair_s3_F34.jpg"
+  ]
+}

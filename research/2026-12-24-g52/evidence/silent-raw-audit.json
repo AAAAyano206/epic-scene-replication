@@ -1,0 +1,63 @@
+{
+  "schema": "g52-silent-raw-audit-v1",
+  "note": "Private raw originals retained locally with AAC audio. Public takes are video-only stream copies: -map 0:v:0 -c:v copy -an -map_metadata -1 -map_chapters -1 -movflags +faststart. Every public take has exactly one video stream and zero audio streams, 1344x768, 107 decoded frames, 24fps; elementary H.264 stream SHA-256 identical to raw original. Verified again before publication with ffprobe.",
+  "items": {
+    "g52-norebound-s1": {
+      "original_private_sha256": "aff5843a5018766680ea38c7a75c49db042e7e3217733d7af43bdc4deb004151",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g52-norebound-s1.mp4",
+      "public_sha256": "130ff3ce9634915a501c3ad05d7048e6cf171c93fd769063db75849204ca34bb",
+      "video_stream_sha256": "33d64f53ff2a491205c890adea915883f76a550fb10dd89bfeb3ccb130e72b24",
+      "public_sha256_for_stream_check": "33d64f53ff2a491205c890adea915883f76a550fb10dd89bfeb3ccb130e72b24",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0
+    },
+    "g52-norebound-s2": {
+      "original_private_sha256": "16629e4c7dccb3120c36907fad852b9dced7e8833fefd65fc1ec54e1e89ef8ce",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g52-norebound-s2.mp4",
+      "public_sha256": "7fe30b0475ef24873c4bf73956a34bc0144c106e81eb4532db73db7ece43c9a8",
+      "video_stream_sha256": "ba54969c552cd98096417148317b302f959968e0cccdbf469bcb38a45cdf4a5f",
+      "public_sha256_for_stream_check": "ba54969c552cd98096417148317b302f959968e0cccdbf469bcb38a45cdf4a5f",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0
+    },
+    "g52-norebound-s3": {
+      "original_private_sha256": "a5f267d5b1a4d9a4109850883002ed9c00af7ed12b125c8983b00957ebf24f18",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_silent": "takes/g52-norebound-s3.mp4",
+      "public_sha256": "b2e440df1b6997268f4d5ece53103d5002462c3cee92645e2cc809672b7ecd72",
+      "video_stream_sha256": "0945b23be5618588f00531154cd36b9142fd54aa54de86d45c6e6dccdce86884",
+      "public_sha256_for_stream_check": "0945b23be5618588f00531154cd36b9142fd54aa54de86d45c6e6dccdce86884",
+      "video_stream_identical": true,
+      "width": 1344,
+      "height": 768,
+      "fps": "24/1",
+      "decoded_video_frames": 107,
+      "video_duration": "4.458333",
+      "public_audio_streams": 0
+    }
+  }
+}
