@@ -1,0 +1,160 @@
+{
+  "schema": "g53-g3-controller-decision-v1",
+  "utc": "2026-12-24T19:03:00Z",
+  "trigger": {
+    "review_path": "research/2026-12-24-g53/review/director-g2.md",
+    "review_sha256": "8a6d47bb0e2b2de071205bfd3794b02e03cf27669f2910345fae2d6e3577b68f",
+    "verdict": "fail",
+    "failure_codes": [
+      "NO_LOCALIZED_RESPONSE_VISIBLE",
+      "CONTACT_REGISTRATION_UNPROVEN",
+      "OLD_DAMAGE_UNOBSERVABLE",
+      "SPARK_CHANGE_WITHOUT_IDENTIFIABLE_LOAD"
+    ]
+  },
+  "selected_candidate_created_after_real_failure": "g3-fused-registered-gru-contact-coupled-v1.0.0",
+  "trial": {
+    "actually_executed": true,
+    "three_real_requests": [
+      "g53-g3-exp-s1",
+      "g53-g3-exp-s2",
+      "g53-g3-exp-s3"
+    ],
+    "steps": 14,
+    "verified_gru_amplitudes_used": true,
+    "independent_force_identity_max_abs_error": 3.814697265625e-06,
+    "counterexamples": {
+      "s1": {
+        "rows": 63,
+        "unique_positive_values": [
+          0.8025974035263062,
+          0.8163275718688965,
+          0.8302149772644043,
+          0.8984224796295166,
+          0.9138032793998718,
+          0.9814384579658508
+        ],
+        "histogram": [
+          11,
+          15,
+          6,
+          7,
+          8,
+          16
+        ],
+        "gain3_max_amplitude": 2.9443154335021973,
+        "zero_gru_counterfactual": {
+          "rows": 0,
+          "force_l2_expected": 0.0,
+          "delta_vs_real": null
+        },
+        "binary_only_counterfactual": "v6 (all weights=1 on its own support) already run; cannot represent learned amplitude differences"
+      },
+      "s2": {
+        "rows": 76,
+        "unique_positive_values": [
+          0.8025974035263062,
+          0.8163275718688965,
+          0.8302149772644043,
+          0.8984224796295166,
+          0.9138032793998718,
+          0.9814384579658508
+        ],
+        "histogram": [
+          6,
+          24,
+          9,
+          6,
+          7,
+          24
+        ],
+        "gain3_max_amplitude": 2.9443154335021973,
+        "zero_gru_counterfactual": {
+          "rows": 0,
+          "force_l2_expected": 0.0,
+          "delta_vs_real": null
+        },
+        "binary_only_counterfactual": "v6 (all weights=1 on its own support) already run; cannot represent learned amplitude differences"
+      },
+      "s3": {
+        "rows": 74,
+        "unique_positive_values": [
+          0.8025974035263062,
+          0.8163275718688965,
+          0.8302149772644043,
+          0.8984224796295166,
+          0.9138032793998718,
+          0.9814384579658508
+        ],
+        "histogram": [
+          15,
+          17,
+          11,
+          5,
+          5,
+          21
+        ],
+        "gain3_max_amplitude": 2.9443154335021973,
+        "zero_gru_counterfactual": {
+          "rows": 0,
+          "force_l2_expected": 0.0,
+          "delta_vs_real": null
+        },
+        "binary_only_counterfactual": "v6 (all weights=1 on its own support) already run; cannot represent learned amplitude differences"
+      },
+      "s1_vs_s2": {
+        "support_iou": 0.4946236559139785,
+        "symmetric_diff_rows": 47
+      },
+      "s1_vs_s3": {
+        "support_iou": 0.3431372549019608,
+        "symmetric_diff_rows": 67
+      },
+      "s2_vs_s3": {
+        "support_iou": 0.47058823529411764,
+        "symmetric_diff_rows": 54
+      }
+    },
+    "time_reversed_negative_control": {
+      "rmse_mm": 13.200684547424316,
+      "mae_mm": 8.888144493103027,
+      "nrmse_rmse_over_std": 1.1195384679964409,
+      "nrmse_over_zero_predictor": 0.9957652041020983,
+      "zero_predictor_rmse_mm": 13.256824493408203,
+      "positive_rmse_mm": 3.232659339904785,
+      "positive_mae_mm": 2.527892589569092,
+      "peak_abs_error_mm": 43.96345138549805,
+      "pred_peak_mm": 49.781951904296875,
+      "true_peak_mm": 56.017276763916016,
+      "detect_f1_threshold_0p05_mm": 0.46975806451612906,
+      "precision": 0.3069828722002635,
+      "recall": 1.0,
+      "tp": 3262,
+      "fp": 7364,
+      "fn": 0,
+      "correlation": 0.5882056099354559
+    }
+  },
+  "rejection": {
+    "blind_review": "research/2026-12-24-g53/review/director-g3.md",
+    "review_sha256": "fa72045d86013ee502e8c2cc99978819b466e7b326ab54030550c658bbbcbac9",
+    "blind_verdict": "fail",
+    "blind_failure_codes": [
+      "NO_LOCALIZED_RESPONSE_VISIBLE",
+      "CONTACT_REGISTRATION_UNPROVEN",
+      "OLD_DAMAGE_UNOBSERVABLE",
+      "SPARK_CHANGE_WITHOUT_IDENTIFIABLE_LOAD",
+      "NON_TARGET_LIGHT_BAND"
+    ],
+    "pixel_prefix_leak_first_changed_frames": {
+      "s1": 17,
+      "s2": 11,
+      "s3": 9
+    },
+    "reason": "Frozen visual gate failed; also pixel prefix not identical to baseline before direct support. No visual-localized causal physics established."
+  },
+  "decision": "reject_g3_fused_gru_registration; retain as negative result; stop this candidate; do not advance via rename/seed swap/lower gate",
+  "accepted": false,
+  "next_task": null,
+  "next_task_reason": "Prereg stop condition met. No new generation authorized after G3 fail; only publish/cleanup. A genuinely new mechanism would require separate user authorization and new preregistration."
+}

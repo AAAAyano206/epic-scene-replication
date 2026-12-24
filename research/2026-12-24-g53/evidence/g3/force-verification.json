@@ -1,0 +1,435 @@
+{
+  "schema": "g53-g3-independent-real-force-check-v1",
+  "note": "Offline CPU recomputation from actual saved traces and learned fused weights; compared to logged force actually applied to packed inputs by live H3 hook. Confirms numerical identity of force, not visual success.",
+  "seeds": {
+    "1": {
+      "seed": 9653171,
+      "weight_file_sha256": "1a9fcb88d808216ed2334b07f1f9444921460767989388a3d50c365dd2117f59",
+      "checked_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "max_abs_error_l2": 3.814697265625e-06,
+      "rows_match_all_steps": true,
+      "steps": [
+        {
+          "step": 1,
+          "expected_force_l2": 0.4160881042480469,
+          "actual_input_change_l2": 0.4160880744457245,
+          "abs_error": 2.9802322387695312e-08,
+          "relative_error": 7.162502865001146e-08,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 2,
+          "expected_force_l2": 0.6696727871894836,
+          "actual_input_change_l2": 0.6696729063987732,
+          "abs_error": 1.1920928955078125e-07,
+          "relative_error": 1.7801124942090716e-07,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 3,
+          "expected_force_l2": 1.3840845823287964,
+          "actual_input_change_l2": 1.384084701538086,
+          "abs_error": 1.1920928955078125e-07,
+          "relative_error": 8.612861603458167e-08,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 4,
+          "expected_force_l2": 2.199639320373535,
+          "actual_input_change_l2": 2.1996397972106934,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 2.1677970282971217e-07,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 5,
+          "expected_force_l2": 2.9667608737945557,
+          "actual_input_change_l2": 2.9667608737945557,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 6,
+          "expected_force_l2": 4.062647819519043,
+          "actual_input_change_l2": 4.062648296356201,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 1.1737102977820396e-07,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 7,
+          "expected_force_l2": 5.300503253936768,
+          "actual_input_change_l2": 5.300503730773926,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 8.996073303963554e-08,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 8,
+          "expected_force_l2": 6.82636833190918,
+          "actual_input_change_l2": 6.8263678550720215,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 6.985224573572996e-08,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 9,
+          "expected_force_l2": 8.867398262023926,
+          "actual_input_change_l2": 8.867398262023926,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 10,
+          "expected_force_l2": 11.422611236572266,
+          "actual_input_change_l2": 11.422612190246582,
+          "abs_error": 9.5367431640625e-07,
+          "relative_error": 8.349004414619575e-08,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 11,
+          "expected_force_l2": 15.126200675964355,
+          "actual_input_change_l2": 15.126200675964355,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 12,
+          "expected_force_l2": 19.69404411315918,
+          "actual_input_change_l2": 19.694042205810547,
+          "abs_error": 1.9073486328125e-06,
+          "relative_error": 9.684900784486648e-08,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        },
+        {
+          "step": 13,
+          "expected_force_l2": 26.09186553955078,
+          "actual_input_change_l2": 26.091861724853516,
+          "abs_error": 3.814697265625e-06,
+          "relative_error": 1.4620254959702192e-07,
+          "expected_nonzero_rows": 63,
+          "actual_forced_rows": 63
+        }
+      ],
+      "sample_step5_force_rows_nonzero": 63,
+      "n_gru_unique_amplitudes": 6,
+      "all_zero_expected_at_step0": true
+    },
+    "2": {
+      "seed": 9653172,
+      "weight_file_sha256": "b5ece37f2919ecde71ab7a73ad82891f14565ccb00a1ba3ebc3c27b0db458dd1",
+      "checked_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "max_abs_error_l2": 3.814697265625e-06,
+      "rows_match_all_steps": true,
+      "steps": [
+        {
+          "step": 1,
+          "expected_force_l2": 0.5379079580307007,
+          "actual_input_change_l2": 0.5379078388214111,
+          "abs_error": 1.1920928955078125e-07,
+          "relative_error": 2.2161651964996114e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 2,
+          "expected_force_l2": 1.0446242094039917,
+          "actual_input_change_l2": 1.0446243286132812,
+          "abs_error": 1.1920928955078125e-07,
+          "relative_error": 1.1411691254867229e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 3,
+          "expected_force_l2": 2.2456843852996826,
+          "actual_input_change_l2": 2.2456841468811035,
+          "abs_error": 2.384185791015625e-07,
+          "relative_error": 1.0616744751054853e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 4,
+          "expected_force_l2": 3.3922362327575684,
+          "actual_input_change_l2": 3.392235517501831,
+          "abs_error": 7.152557373046875e-07,
+          "relative_error": 2.1085080407954136e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 5,
+          "expected_force_l2": 4.8940229415893555,
+          "actual_input_change_l2": 4.894023418426514,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 9.743255474978833e-08,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 6,
+          "expected_force_l2": 6.572096347808838,
+          "actual_input_change_l2": 6.572096347808838,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 7,
+          "expected_force_l2": 8.606121063232422,
+          "actual_input_change_l2": 8.606119155883789,
+          "abs_error": 1.9073486328125e-06,
+          "relative_error": 2.2162698140062047e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 8,
+          "expected_force_l2": 11.015973091125488,
+          "actual_input_change_l2": 11.015973091125488,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 9,
+          "expected_force_l2": 14.046677589416504,
+          "actual_input_change_l2": 14.046677589416504,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 10,
+          "expected_force_l2": 17.71377944946289,
+          "actual_input_change_l2": 17.71377944946289,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 11,
+          "expected_force_l2": 22.151870727539062,
+          "actual_input_change_l2": 22.151872634887695,
+          "abs_error": 1.9073486328125e-06,
+          "relative_error": 8.610327571302122e-08,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 12,
+          "expected_force_l2": 27.82697868347168,
+          "actual_input_change_l2": 27.826982498168945,
+          "abs_error": 3.814697265625e-06,
+          "relative_error": 1.3708628985621087e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        },
+        {
+          "step": 13,
+          "expected_force_l2": 35.5300178527832,
+          "actual_input_change_l2": 35.53002166748047,
+          "abs_error": 3.814697265625e-06,
+          "relative_error": 1.0736547562207825e-07,
+          "expected_nonzero_rows": 76,
+          "actual_forced_rows": 76
+        }
+      ],
+      "sample_step5_force_rows_nonzero": 76,
+      "n_gru_unique_amplitudes": 6,
+      "all_zero_expected_at_step0": true
+    },
+    "3": {
+      "seed": 9653173,
+      "weight_file_sha256": "63c83f38265a52e41dff335445f86d8d3415bdd2ef24aa2545a00a336af92844",
+      "checked_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "max_abs_error_l2": 3.814697265625e-06,
+      "rows_match_all_steps": true,
+      "steps": [
+        {
+          "step": 1,
+          "expected_force_l2": 0.7893418073654175,
+          "actual_input_change_l2": 0.789341926574707,
+          "abs_error": 1.1920928955078125e-07,
+          "relative_error": 1.510236610279969e-07,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 2,
+          "expected_force_l2": 1.3473470211029053,
+          "actual_input_change_l2": 1.3473469018936157,
+          "abs_error": 1.1920928955078125e-07,
+          "relative_error": 8.847704984956248e-08,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 3,
+          "expected_force_l2": 2.7874677181243896,
+          "actual_input_change_l2": 2.7874677181243896,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 4,
+          "expected_force_l2": 5.091277122497559,
+          "actual_input_change_l2": 5.0912766456604,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 9.365767109711157e-08,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 5,
+          "expected_force_l2": 7.706327438354492,
+          "actual_input_change_l2": 7.70632791519165,
+          "abs_error": 4.76837158203125e-07,
+          "relative_error": 6.187605730712924e-08,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 6,
+          "expected_force_l2": 10.681020736694336,
+          "actual_input_change_l2": 10.681020736694336,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 7,
+          "expected_force_l2": 14.216693878173828,
+          "actual_input_change_l2": 14.216692924499512,
+          "abs_error": 9.5367431640625e-07,
+          "relative_error": 6.708130065812122e-08,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 8,
+          "expected_force_l2": 18.043298721313477,
+          "actual_input_change_l2": 18.043296813964844,
+          "abs_error": 1.9073486328125e-06,
+          "relative_error": 1.0570953029555856e-07,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 9,
+          "expected_force_l2": 22.479124069213867,
+          "actual_input_change_l2": 22.479127883911133,
+          "abs_error": 3.814697265625e-06,
+          "relative_error": 1.69699551187112e-07,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 10,
+          "expected_force_l2": 27.910913467407227,
+          "actual_input_change_l2": 27.91091537475586,
+          "abs_error": 1.9073486328125e-06,
+          "relative_error": 6.833701931826032e-08,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 11,
+          "expected_force_l2": 34.763763427734375,
+          "actual_input_change_l2": 34.763763427734375,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 12,
+          "expected_force_l2": 43.69841003417969,
+          "actual_input_change_l2": 43.69841003417969,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        },
+        {
+          "step": 13,
+          "expected_force_l2": 55.96467971801758,
+          "actual_input_change_l2": 55.96467971801758,
+          "abs_error": 0.0,
+          "relative_error": 0.0,
+          "expected_nonzero_rows": 74,
+          "actual_forced_rows": 74
+        }
+      ],
+      "sample_step5_force_rows_nonzero": 74,
+      "n_gru_unique_amplitudes": 6,
+      "all_zero_expected_at_step0": true
+    }
+  }
+}
