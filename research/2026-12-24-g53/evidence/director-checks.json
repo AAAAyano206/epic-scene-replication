@@ -1,0 +1,207 @@
+{
+  "scope": "G53, same 4 second shot. Counts are decoded image diagnostics, not visual acceptance or evidence of model causality.",
+  "method": "OpenCV 5.1.0 CPU. First 96 frames, index starts at zero, rows [72,696) of silent 1344x768 takes. First changed frame = nonzero absolute BGR difference in at least one channel. Counts = pixels where max channel difference > 24. Range boundaries are inclusive. Angle crossings are the lamp orientation proxy from G49 roll evaluator, not body telemetry.",
+  "seeds": {
+    "9653171": {
+      "base": "g1-base-s1.mp4",
+      "g51_equal_file": "g2-rebound-s1.mp4",
+      "sha256": "98303ed44d1d2b738fb17cb9202a32aefece0d5c036b2ee49b0296e4f65f3df5",
+      "angles_base": {
+        "first_A30": 20,
+        "first_A60": 26,
+        "first_A90": 36,
+        "first_A120": 41,
+        "first_A144": 45,
+        "first_A150": 46,
+        "first_A170": 49,
+        "first_A180": 50
+      },
+      "angles_g4": {
+        "first_A30": 20,
+        "first_A60": 26,
+        "first_A90": 36,
+        "first_A120": 41,
+        "first_A144": 45,
+        "first_A150": 46,
+        "first_A170": 49,
+        "first_A180": 50
+      },
+      "candidates": {
+        "1": {
+          "take": "g1-exp-s1.mp4",
+          "sha256": "de7a715e10030982034a3fa7671e90a7b7de14a36b8a3cb813fac6cff863f28c",
+          "first_changed_frame": 25,
+          "peak_changed_pixels_gt24": {
+            "0-38": 713,
+            "39-56": 11816,
+            "57-95": 9602
+          }
+        },
+        "2": {
+          "take": "g2-v6-exp-s1.mp4",
+          "sha256": "20dcd8b8cfd8d9b6ed89d2d3e8cf9911b6754cd666b9b4ea4d4b270a2ff34e0c",
+          "first_changed_frame": 21,
+          "peak_changed_pixels_gt24": {
+            "0-38": 405,
+            "39-56": 1189,
+            "57-95": 412
+          }
+        },
+        "3": {
+          "take": "g3-exp-s1.mp4",
+          "sha256": "6b5cd108168aa8baee781bf8e6bf136724a54c68bfb6c042a71fb8d0c10c3d28",
+          "first_changed_frame": 25,
+          "peak_changed_pixels_gt24": {
+            "0-38": 380,
+            "39-56": 1243,
+            "57-95": 381
+          }
+        },
+        "4": {
+          "take": "g4-jflux-s1.mp4",
+          "sha256": "085d11c6e10a15ac1e436317eb47628326d1b36bdfee3eb1f46f8a4ee9afd326",
+          "first_changed_frame": 25,
+          "peak_changed_pixels_gt24": {
+            "0-38": 286,
+            "39-56": 973,
+            "57-95": 378
+          }
+        }
+      }
+    },
+    "9653172": {
+      "base": "g1-base-s2.mp4",
+      "g51_equal_file": "g2-rebound-s2.mp4",
+      "sha256": "78c29194af680ebc2a0a1fa796e1398e7e6cec39bdbb3e5e70307a6fa6fea6f8",
+      "angles_base": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 38,
+        "first_A120": 43,
+        "first_A144": 47,
+        "first_A150": 47,
+        "first_A170": 50,
+        "first_A180": 52
+      },
+      "angles_g4": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 38,
+        "first_A120": 43,
+        "first_A144": 47,
+        "first_A150": 47,
+        "first_A170": 50,
+        "first_A180": 52
+      },
+      "candidates": {
+        "1": {
+          "take": "g1-exp-s2.mp4",
+          "sha256": "b068da8525942a946d4f1f0e51e5545fd26bbfec16c4d54f263ebc156cbe7261",
+          "first_changed_frame": 17,
+          "peak_changed_pixels_gt24": {
+            "0-38": 497,
+            "39-56": 21156,
+            "57-95": 6866
+          }
+        },
+        "2": {
+          "take": "g2-v6-exp-s2.mp4",
+          "sha256": "37403f25b9468f50ac9711a6daf7d967332cbdb069c9e0b6668933e8704d19e7",
+          "first_changed_frame": 21,
+          "peak_changed_pixels_gt24": {
+            "0-38": 393,
+            "39-56": 2242,
+            "57-95": 442
+          }
+        },
+        "3": {
+          "take": "g3-exp-s2.mp4",
+          "sha256": "ba192deda4512b5e01863036bded514a031b1e3437f6832144515b72bb51badb",
+          "first_changed_frame": 21,
+          "peak_changed_pixels_gt24": {
+            "0-38": 309,
+            "39-56": 2743,
+            "57-95": 462
+          }
+        },
+        "4": {
+          "take": "g4-jflux-correct-s2.mp4",
+          "sha256": "ec2a82727100df309d3395c1507a74ad2d5975e8e2ee7c9b6732b448b927f595",
+          "first_changed_frame": 25,
+          "peak_changed_pixels_gt24": {
+            "0-38": 338,
+            "39-56": 939,
+            "57-95": 494
+          }
+        }
+      }
+    },
+    "9653173": {
+      "base": "g1-base-s3.mp4",
+      "g51_equal_file": "g2-rebound-s3.mp4",
+      "sha256": "284c8be6c8bbf3e62a6db7989981edbadf4073036d7e3164b742f42a81d016cf",
+      "angles_base": {
+        "first_A30": 23,
+        "first_A60": 29,
+        "first_A90": 40,
+        "first_A120": 46,
+        "first_A144": 49,
+        "first_A150": 50,
+        "first_A170": 53,
+        "first_A180": 55
+      },
+      "angles_g4": {
+        "first_A30": 23,
+        "first_A60": 29,
+        "first_A90": 40,
+        "first_A120": 46,
+        "first_A144": 49,
+        "first_A150": 50,
+        "first_A170": 53,
+        "first_A180": 55
+      },
+      "candidates": {
+        "1": {
+          "take": "g1-exp-s3.mp4",
+          "sha256": "18bff4ef228f48a5ccefe1929a1e67053f2c1a4c02241e586a5f854602f1397f",
+          "first_changed_frame": 21,
+          "peak_changed_pixels_gt24": {
+            "0-38": 506,
+            "39-56": 26223,
+            "57-95": 12303
+          }
+        },
+        "2": {
+          "take": "g2-v6-exp-s3.mp4",
+          "sha256": "4ecf9d944d892e2d73974e676d4c466e4cfe454571f2b7e786ea30a892e5baa0",
+          "first_changed_frame": 17,
+          "peak_changed_pixels_gt24": {
+            "0-38": 290,
+            "39-56": 2437,
+            "57-95": 946
+          }
+        },
+        "3": {
+          "take": "g3-exp-s3.mp4",
+          "sha256": "63a0adb6f5d1d0f4318fffb31fa2514d035376ecd97e1023e7861394ee9f9ce6",
+          "first_changed_frame": 17,
+          "peak_changed_pixels_gt24": {
+            "0-38": 289,
+            "39-56": 3090,
+            "57-95": 986
+          }
+        },
+        "4": {
+          "take": "g4-jflux-correct-s3.mp4",
+          "sha256": "2326f9adf43bf0bb416b47be9b95ac2db6cd021c32ec03316dc9794bad0b099e",
+          "first_changed_frame": 25,
+          "peak_changed_pixels_gt24": {
+            "0-38": 222,
+            "39-56": 421,
+            "57-95": 483
+          }
+        }
+      }
+    }
+  }
+}

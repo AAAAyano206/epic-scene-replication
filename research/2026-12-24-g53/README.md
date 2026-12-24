@@ -1,11 +1,12 @@
 # G53：冻结四秒轨迹的局部因果物理残差注入（G1–G4 均被独立盲审否决）
+[G53 四代导演复核与看片入口](review/director-summary.md) · [第四代 4 秒原速](media/g4-jflux-correct-s2-96.mp4) · [4 倍慢放](media/g4-jflux-correct-s2-slow4x.mp4) · [同屏对比](compare-g4/g4-seed2-base-vs-jflux-slow4x.mp4)
 
 **最终结论：G1 fail、G2 fail、G3 fail、G4-v2.2 fail（0/3对证明改善，不扩片，停在本轮，不进入下一代）。G1 9/9条真实出片，三独立种子均保持顺时针单次翻滚；但硬控泄漏，协调端视觉盲审未看到可归因局部顶梁响应。后续 G2–G4 的工程证据、失败样本与公开原件全部保留；注入机制存在或数值锁定生效不表示学到物理、局部因果或可见车损成功。**
 
 
 ## 直接观看：G1 全部媒体与并列对比
 
-> 九条均为真实 107 帧原始输出静音流拷贝（1344×768）；`-96` 与 `slow4x` 是 96 帧审片时钟的 4.00 s / 16.00 s 播放辅助，不改生成像素。标签仅叠加在对比片顶部，比较画幅为 2690×682、H.264、无音轨。G1 已判 fail，以下均保留作失败证据，不是展示精选。
+> 九条均为真实 107 帧原始输出静音流拷贝（1344×768）；`-96` 与 `slow4x` 是 96 帧审片时钟的 4.00 s / 16.00 s 播放辅助。取前 96 帧，上下各裁去 72 行再编码。标签仅叠加在对比片顶部，比较画幅为 2690×682、H.264、无音轨。G1 已判 fail，以下均保留作失败证据，不是展示精选。
 
 | seed | base 原始成片 | driver（norebound 记录） | exp 干预成片 | 原速审片 96f | 4× 慢放 24fps 播放 |
 |---|---|---|---|---|---|
@@ -170,9 +171,9 @@
 
 | seed | 正式 G4 成片 | 状态 | 请求／工位 | 硬控实测 |
 |---|---|---|---|---|
-| s1 | [G4 raw 1344×768](takes/g4-jflux-s1.mp4) · [96f 审片](media/g4-jflux-s1-96.mp4) · [4×慢放](media/g4-jflux-s1-slow4x.mp4) | 20:11–20:23 CST（12:11–12:23Z），正确条件；保留 | job `791798b2…` / seed 9653171 / 端口58650 | packed 目标行 min/max **36678/68933**；14 forward+14 lock，`ok=true`；每步实改14行、L2 **7.5759015**；原生选中更新保留，未选中maxabs=0、音频回锁 |
-| s2 | [修正 s2 raw](takes/g4-jflux-correct-s2.mp4) · [96f](media/g4-jflux-correct-s2-96.mp4) · [4×](media/g4-jflux-correct-s2-slow4x.mp4) | 20:38:52 CST（12:38:52Z）重启校正，20:49 CST（12:49Z）完成；正式 | job `dfb77640…` / seed 9653172 / 端口58660 | packed min/max **36678/68933**；14+14、`ok=true`；每步13行 L2 **6.6690063**；原生选中保留、未选中maxabs=0、音频回锁 |
-| s3 | [修正 s3 raw](takes/g4-jflux-correct-s3.mp4) · [96f](media/g4-jflux-correct-s3-96.mp4) · [4×](media/g4-jflux-correct-s3-slow4x.mp4) | 20:38:52 CST（12:38:52Z）重启校正，20:49 CST（12:49Z）完成；正式 | job `2a123d47…` / seed 9653173 / 端口58670 | packed min/max **36678/68933**；14+14、`ok=true`；每步8行 L2 **4.8180437**；原生选中保留、未选中maxabs=0、音频回锁 |
+| s1 | [G4 raw 1344×768](takes/g4-jflux-s1.mp4) · [96f 审片](media/g4-jflux-s1-96.mp4) · [4×慢放](media/g4-jflux-s1-slow4x.mp4) | 20:11–20:23 CST（12:11–12:23Z），正确条件；保留 | job `791798b2…` / seed 9653171 | packed 目标行 min/max **36678/68933**；14 forward+14 lock，`ok=true`；每步实改14行、L2 **7.5759015**；原生选中更新保留，未选中maxabs=0、音频回锁 |
+| s2 | [修正 s2 raw](takes/g4-jflux-correct-s2.mp4) · [96f](media/g4-jflux-correct-s2-96.mp4) · [4×](media/g4-jflux-correct-s2-slow4x.mp4) | 20:38:52 CST（12:38:52Z）重启校正，20:49 CST（12:49Z）完成；正式 | job `dfb77640…` / seed 9653172 | packed min/max **36678/68933**；14+14、`ok=true`；每步13行 L2 **6.6690063**；原生选中保留、未选中maxabs=0、音频回锁 |
+| s3 | [修正 s3 raw](takes/g4-jflux-correct-s3.mp4) · [96f](media/g4-jflux-correct-s3-96.mp4) · [4×](media/g4-jflux-correct-s3-slow4x.mp4) | 20:38:52 CST（12:38:52Z）重启校正，20:49 CST（12:49Z）完成；正式 | job `2a123d47…` / seed 9653173 | packed min/max **36678/68933**；14+14、`ok=true`；每步8行 L2 **4.8180437**；原生选中保留、未选中maxabs=0、音频回锁 |
 
 - **20:25 CST（12:25Z）错参 s2/s3（不计正式，保留为公开负对照）。** 当时两次调用误把 `end.png` 当第二张 `role=reference`，漏了 `--first-frame hero.png --last-frame end.png`；worker 实际 `packed_target_idx_min/max=36686/68941`，与正确条件 36678/68933 不同，因此即使出片也不能与 s1 合计。两条原件已独立留存、**无声化并公开**，以免只报好结果：[错参 s2 raw](takes/g4-jflux-wrongargs-s2.mp4)（[96f](media/g4-jflux-wrongargs-s2-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s2-slow4x.mp4)）、[错参 s3 raw](takes/g4-jflux-wrongargs-s3.mp4)（[96f](media/g4-jflux-wrongargs-s3-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s3-slow4x.mp4)）。它们仅诊断条件控制失败，不作新算法对照、不进最终盲包、不参与任何成功统计。
 - **已撤回的错误自动判断。** 早先私有状态把 `g4-jflux-s1` 的 crossings 与别的 seed 的基线比，宣称“翻滚提早”；这是跨 seed 误比，**已撤回**。同种子比较 s1 与 `g1-base-s1` 的八个节点 **20/26/36/41/45/46/49/50 逐项相同**；F17 的解码像素差可能含编码/VAE 等影响，不能单独归因于转向或证明提前。最终校正 s2/s3 的自动读数同样只与各自同种子 base 对照。
@@ -186,7 +187,7 @@
 - `v02`（base s2）↔`v05`（G4 s2）：F45–46 靠左下轮廓有亮点，F54 路面变多簇亮线；可读滑行但不能把三处亮线起点逐一对应实际承力点。
 - `v03`（base s3）↔`v04`（G4 s3）：较晚倒扣，F45–46 仍见底盘，F50 下缘擦亮，F54 火星扩大；无局部压扁后留下永久形变。
 - 三对中**无可可靠指认的实验侧结构优势**；保住湿路反光、背景景深变化、警车与金库分离、翻滚/倒扣滑行的大动作。前段左侧被金库遮挡、后段尾部朝向及可见侧变化，无法追踪左门同一旧折线；车顶近地有效轮廓被车尾、反射与暗部遮蔽。`failure_codes = NO_LOCALIZED_RESPONSE_VISIBLE, CONTACT_REGISTRATION_UNPROVEN, OLD_DAMAGE_UNOBSERVABLE`。**不得用数值锁定、火星或亮度差代替车损证据。**
-- 本代公开三对带标签左右同帧对比（左同一 G1-base；右校正 G4-v2.2，s2/s3 用正确配对，错参负对照不混入），均为 H.264 2690×682、24fps、无音轨，原速 96f/4.00s、4×慢放 384f/16.00s；由 [make_labeled_compare_g4.py](tools/make_labeled_compare_g4.py) 仅叠顶部标签并排，不改臂像素：
+- 本代公开三对带标签左右同帧对比（左同一 G1-base；右校正 G4-v2.2，s2/s3 用正确配对，错参负对照不混入），均为 H.264 2690×682、24fps、无音轨，原速 96f/4.00s、4×慢放 384f/16.00s；由 [make_labeled_compare_g4.py](tools/make_labeled_compare_g4.py) 在两侧视频上方加标签并排重编码：
 
 | seed | 原速 24fps | 4× 慢放 |
 |---|---|---|
