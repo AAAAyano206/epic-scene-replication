@@ -1,5 +1,7 @@
 # 进展账本
 
+> **G49 勘误（2026-12-24，优先于以下 G48 历史记录；历史原文保留）**：G48 账本与报告里 p3-tr / p3-tr-shuf / p4-tr-zero 的“翻滚方向 PASS / 方向正确”**是错判，现予更正为 FAIL（方向与物理参考相反）**。解码复核：物理 `identity.mp4` F24–34 底盘朝镜头、车尾连线顺时针立起；F40/41 首触、F42–46 弹离、F47–50 再次触地并完全倒扣、F56–84 倒扣长滑。G48 p3-tr-s1 F40–56 车顶朝镜头、车尾连线逆时针，F49 仍见两个金库手轮；F40 不是已平躺。原 G48 结论“仅剩单手轮/时序/橙光”应改为“同时翻滚方向相反”，PRS/PRS-TR 全族停止保持不变且更强。见 [G49 预注册与结果](research/2026-12-24-g49/README.md)。
+
 **Forge G48 · 当前停在 PRS / PRS-TR 停止线（2026-12-24 01:53；02:12 核验更正）。** 本轮无成片通过冻结四字段+橙光门；policy-v5 停止 PRS/PRS-TR 全族，下一方向显式几何或更强留出 encoder 尚未实现。 [G48 逐轮证据与代际对比](research/2026-12-24-g48/README.md) · [p4 零对照 vs bare 原速](research/2026-12-24-g48/review/compare-bare-vs-p4-tr-zero.mp4) · [4× 慢放](research/2026-12-24-g48/review/compare-bare-vs-p4-tr-zero-slow4x.mp4) · [实验索引](research/README.md)
 
 **Forge G46 · 四秒实验**　[各轮记录](research/2026-12-23-forge/README.md) · [自动返工与摄影对照](research/2026-12-23-forge/g46-evolve/outputs/paired-0.mp4) · [慢放](research/2026-12-23-forge/g46-evolve/outputs/paired-0-slow.mp4)　两次自动改写均被否决。摄影分支出现重复车尾，未通过，仍保持四秒。
