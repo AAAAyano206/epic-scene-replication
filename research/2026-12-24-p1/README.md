@@ -103,6 +103,16 @@
 **编号约定**：R2–R7 的 `01..06.png` = front, f34, side, r34, rear, oside；**R1 的映射不同**（01 rear, 02 side, 03 oside, 04 r34, 05 f34, 06 front）。逐轮 `labels.json` 为准。
 **时间口径**：未确认的时分以 launch/判词文件 mtime 与 JSON 为准（如 R1 ready 21:58:27 / director 21:58:47；R2 director 22:30:31 / launch 22:29:06–22:29:47、重跑 22:30:36–22:31:17）。
 
+## K1 · Krea 2 depth-control 六角度独立研究分支（2026-12-24 23:xx 交盲包；不进原生门槛）
+
+- 盲包 `.runtime/p1/ready-k1/01..06.png`（**1024×576**，Krea2 输出 PNG，非 Blender 原生 16-bit 门槛包）+ 私有 `map-k1.json`；公开 `k1/01..06.png` + `k1/labels.json` + [k1-qa-sheet.jpg](k1-qa-sheet.jpg)。
+- K0 对照：`k1/k0_nodepth.png`（同 prompt、同 seed 1287、同 1024×576、同 turbo-bf16、8 steps、CFG 1.0；**唯一去掉 depth**）。
+- 条件：R7 同六机位导出的 Blender Cycles **Depth（真实相机 Z，1024×576，EXR→逆深度归一 8-bit，非彩色图）**；六个 job prompt 同词同 seed，`strength=1.0`；metadata 六个 `depth_passes=8`（确认控制通路真的执行）。prompt 全文见 k1/01.json：black 2019 Lamborghini Huracán EVO hardtop coupe, five Y-shaped spoke wheels, three-prong LED headlights, wide concrete stadium plaza, overcast soft daylight, 50mm, real car photography.
+- 生成：B 机既有 ComfyUI 原生 Krea2 runtime headless（不改共享文件、不启动服务），**GPU0=01–03 / GPU1=04–06 两进程并发**；第 4–6 组第一次因 shell 作用域 `cd` 失败，显式 subshell 补跑（未重提 01–03）。K0 单独 1 张（GPU0）。每张 metadata 记录 depth_passes/秒数。
+- **限制（如实）**：depth 脚本用**原始 GLB + 地平面**、复用 R7 机位，**未包含 R7 新加的制动盘/中心盖几何**；K1 的 prompt 与自由 Krea 样本（"a black Italian mid-engine supercar … detailed wheels"）**不是同一词**，所以 K0 才是同词对照。K1 是独立研究对照，**不能替代 Blender 原生六角度门槛**、不进 P2。
+- 观察（待导演判词）：front/f34/side 方向对；rear/oside 生成成了前视方向（depth 控制未完全约束朝向）；整体光影/材质较像摄影，车型品牌标记不可全信。
+- 判词：待 `director-k1.md`。
+
 ## 1 冻结问题、否决项、停止条件
 
 - **问题**：同一辆静止的黑色封闭硬顶高性能公路车，六个独立真实方位（正前、前斜、侧、后斜、正后、对侧）能否**同时**令人信服是电影外景摄影，并保持车辆身份？
