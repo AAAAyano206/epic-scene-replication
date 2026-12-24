@@ -5,7 +5,7 @@ Run:
       --root <assets_dir> --out out/r1-final --samples 128 \
       --views front,f34,side,r34,rear,oside --yaw 20 --exposure 0.30
 
-<assets_dir> must contain the four licensed files listed in ../README.md:
+<assets_dir> must contain the five licensed files listed in ../README.md:
   huracan.glb
   urban_street_03_8k.hdr
   aerial_asphalt_01_diff_2k.jpg

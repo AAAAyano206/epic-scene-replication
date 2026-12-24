@@ -133,6 +133,7 @@ python3 code/measure_r1.py --pack out/ready-r1 --labels out/labels.json --out ev
 ```
 
 - 匿名包重新生成时像素与 `r1/01..06.png` 逐一相等；PNG 字节哈希可能因压缩参数不同而不同。
+- **版本区分**：公开的 `code/render_stage_r1.py` 是从 R1 实跑后已追加后续 pass-mode 的私有原稿里**清理回 R1 单 pass 的重排版**（去默认绝对路径、去后续原型）；R1 实跑脚本的字节级副本已被后续追加覆盖，不宣称逐字节可复跑。参数值逐项 1:1 保留在本 README §3。
 - 没有使用视频；没有其他任务资产；未使用需要授权/付费的材料。
 
 ## 9 结论与下一步
