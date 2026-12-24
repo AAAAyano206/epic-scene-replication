@@ -126,3 +126,17 @@
 
 - G3 是真机摄入连续幅值的三支路潜变量扰动（c0/c1/c2），且独立盲审 fail；不得把四角编码器或四支点的存在当成四路闭环成功，更不能由非零 immediate force 推断学会接触卸载/回弹。原始否决、盲审码与停止结论保留。
 - 由此类审计发现的投影/硬 max 丢失须先修正并做逐支点反事实，再决定是否进正式采样；旧候选保留作反例，不能回写成新机制成功。任何后续候选仍须先通过真实程序消费失败证据的控制器门槛与同一验收标准。
+
+## 9. G4 前置闸门：没有可诚实提交的新机制候选，本轮不启动生成
+
+审计后读取导演的新授权与原 G3 实测，新增[程序化 G4 闸门](controller/g53_g4_gate.py)与[决策记录](evidence/g4/gate.json)。该程序在没有任何 G4 生成前运行，实际消费 G3 盲审原文哈希/五项 failure codes、[自动诊断](evidence/g3/results.json)与[归因审计](evidence/g3/attribution-counterfactual-audit.json)，从数据中提取：
+
+- 三个 seed 都为 **0 实际行**的支点：`c3`；三个 seed 都 **0 边际**的门控：`contact_history_off`、`old_damage_protection_off`；实际有效行 63/76/74。
+- 相对同 seed G1 base，自动像素首差为 F17/F11/F9，F9–42 单帧最多 9758/7018/7740 个 >12/255 像素；这说明共享注意力泄漏是实际故障，不是减一个 gain 能解释的。
+- 因此闸门把 G4 问题冻结为：“是否存在非单调增益、真正改变所计算的量或控制拓扑的新干预，能在三 seed 上给出物理顺序的局部顶梁可辨响应而不带非目标亮带/早漏？”并登记提交前必须满足的要求：新状态消融有正的实际行/力效果、匹配无效对照为 0、不得把四路编码器当四路起效、不得靠放大 gain/改名/造旧伤重叠。
+
+**本轮没有实现出满足上述准入的新机制，也没有提交自证收据**：审查过“把硬 max 改软叠加/重分配权重”只能修复登记算术，本质仍是同一潜变量残差加性 steering；G3 的视觉失败是缺少可辨局部结构响应而非权重行数不足，无法据此声称新机制会改变故障。其它需要空间注意力/解码器级约束的方向在本轮没有可执行、可验证的实现，不能拿口号当候选。闸门因此输出 `veto_before_generation`（原因 `no_candidate_implementation_or_pre_sampling_receipt_supplied`），**G4 请求数 0、没有新成片、没有 ready-g4、没有事后伪造控制器时间**。这不是视觉验收通过或新机制已被证伪，而是提交前否决：若未来提出实质新算法，应先实现候选和预采样反事实收据，再由同一闸门决定是否运行三种子。
+
+### 9.1 补充公开：GRU 训练与逐角点掩码构建源码
+
+为让 G3 的数值与局限可独立复核，补充脱敏源码：[encoder_model.py](code/g3/encoder/encoder_model.py)、[make_dataset.py](code/g3/encoder/make_dataset.py)、[train_encoder.py](code/g3/encoder/train_encoder.py)、[export_response.py](code/g3/encoder/export_response.py)、[训练指标](code/g3/encoder/metrics.json)、[逐角点投影/保护掩码构建](code/g3/build_g53_corner_mask.py)。它们仅证明编码器拟合、留出误差与掩码构造过程；低阈值 F1、同轨迹内插值、四路未全部实际起效等限制仍以前文与审计表为准。
