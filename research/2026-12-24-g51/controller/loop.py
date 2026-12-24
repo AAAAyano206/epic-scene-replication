@@ -129,7 +129,7 @@ FAILURE_RESEARCH = {
  "nospark_control_toggle_not_confirmed": ("反事实开关未在成片中确认分离",
     ["检验无火 nospark 原生视频是否确被编码且 role=reference（核对 hash/conditions/log timeout），排除控制端未生效",
      "对同一位置/时窗做物理有火 vs 无火源视图及两臂输出对照，区分模型先验合成与条件读取"],
-    "video-condition effective token/time audit + paired fire evidence at same seed/frame"), 
+    "video-condition effective token/time audit + paired fire evidence at same seed/frame"),
  "left_door_old_injury_local_preserved": ("② 左门旧伤局部坐标、首次写入后冻结与遮挡诚实性",
     ["逐帧重投影旧伤区域到主视/低位见证，报告可见面积/遮挡比，不以全局相似性替代局部",
      "检查旧伤是否从首撞到后段被抹平、迁移或随门框新载荷一起变化；不可判帧 abstain 并列入证据"],

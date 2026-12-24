@@ -75,4 +75,3 @@
 G1 全组失败后控制器 `--allow-g2` 用真实G1失败键放行一次 G2（`evidence/g1/controller-round.json` / `controller/g1-decision.json`），G2 plan SHA `e693b53a…5cc09b`；具体改法、实际源码哈希差异与新旧测试见 `g2-method-report.md`，预注册见 `g2-prereg.md`。本轮只有G1、G2两代；不授权G3，不延四秒、不改验收标准、不挑种子重跑。G2仍为两臂三同种子，新算法包=**文本去火花枚举+视频速度逐行鲁棒缩尾RFVW**（组合包混杂，无第三臂分解）；六条结果/审片见后续追加。公开的G2输入脚本为去机器路径模板，冻结原件只在私有档案，逐文件hash差异见 `evidence/g2/REDACTION.md` 与 `evidence/g2/redaction-manifest.json`。
 
 ## 6. G2 实际执行与结果（追加占位，出片并收到协调端盲审后填写）
-
