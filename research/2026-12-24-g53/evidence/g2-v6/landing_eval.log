@@ -1,0 +1,104 @@
+/opt/homebrew/lib/python3.15/site-packages/numpy/lib/_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+{
+  "in_sample_mean": {
+    "v6": {
+      "hit_fraction": 0.5569444444444445,
+      "within16px": 0.7232638888888889,
+      "median_px": Infinity,
+      "mean_px": Infinity
+    },
+    "v5": {
+      "hit_fraction": 0.1840277777777778,
+      "within16px": 0.34861111111111115,
+      "median_px": Infinity,
+      "mean_px": Infinity
+    }
+  },
+  "loo_mean": {
+    "v6": {
+      "hit_fraction": 0.5069444444444444,
+      "within16px": 0.8194444444444444,
+      "within32px": 0.9381944444444444,
+      "median_px": 1.9492003240005777,
+      "mean_px": 8.202008680012135
+    },
+    "v5": {
+      "hit_fraction": 0.3104166666666666,
+      "within16px": 0.5215277777777778,
+      "within32px": 0.6013888888888891,
+      "median_px": 14.738219307685464,
+      "mean_px": 41.287182197283514
+    }
+  },
+  "protect": {
+    "1": {
+      "v6": {
+        "cell_instances": 80,
+        "red_or_white_over_8pct_instances": 1,
+        "fraction_contaminated": 0.0125,
+        "mean_max_red_white_pct": 1.015625
+      },
+      "v5": {
+        "cell_instances": 84,
+        "red_or_white_over_8pct_instances": 18,
+        "fraction_contaminated": 0.21428571428571427,
+        "mean_max_red_white_pct": 6.6289992559523805
+      }
+    },
+    "2": {
+      "v6": {
+        "cell_instances": 94,
+        "red_or_white_over_8pct_instances": 4,
+        "fraction_contaminated": 0.0425531914893617,
+        "mean_max_red_white_pct": 1.399393284574468
+      },
+      "v5": {
+        "cell_instances": 84,
+        "red_or_white_over_8pct_instances": 16,
+        "fraction_contaminated": 0.19047619047619047,
+        "mean_max_red_white_pct": 6.6289992559523805
+      }
+    },
+    "3": {
+      "v6": {
+        "cell_instances": 94,
+        "red_or_white_over_8pct_instances": 1,
+        "fraction_contaminated": 0.010638297872340425,
+        "mean_max_red_white_pct": 0.622298869680851
+      },
+      "v5": {
+        "cell_instances": 84,
+        "red_or_white_over_8pct_instances": 10,
+        "fraction_contaminated": 0.11904761904761904,
+        "mean_max_red_white_pct": 3.4726097470238098
+      }
+    }
+  },
+  "shift": {
+    "1": {
+      "v6_rows_shifted_up_3": {
+        "mean_hit_fraction": 0.0
+      },
+      "v6_rows_shifted_down_3": {
+        "mean_hit_fraction": 0.0
+      }
+    },
+    "2": {
+      "v6_rows_shifted_up_3": {
+        "mean_hit_fraction": 0.0
+      },
+      "v6_rows_shifted_down_3": {
+        "mean_hit_fraction": 0.0
+      }
+    },
+    "3": {
+      "v6_rows_shifted_up_3": {
+        "mean_hit_fraction": 0.0
+      },
+      "v6_rows_shifted_down_3": {
+        "mean_hit_fraction": 0.0
+      }
+    }
+  }
+}
