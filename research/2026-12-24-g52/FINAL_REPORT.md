@@ -112,7 +112,7 @@ B 机同一组三张卡/三个 H3 实例各生成一次 `norebound`，没有重�
 ## 6. 复现与文件
 
 ```bash
-cd /Users/ayano/work/projects/epic-scene-replication   # 本项目根目录
+cd "$(git rev-parse --show-toplevel)"
 # 1) 本次成片评测媒体、慢放、作者自动灯线辅助（仅仪表）
 python3 research/2026-12-24-g52/tools/prepare_media.py g52-norebound-s1 g52-norebound-s2 g52-norebound-s3
 python3 research/2026-12-24-g52/tools/roll_eval.py research/2026-12-24-g52/takes/g52-norebound-s1.mp4 --json /tmp/g52-s1.json

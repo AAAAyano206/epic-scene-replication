@@ -9,4 +9,4 @@ G2 预注册后、提交前的真实运行脚本与工具输出原件只保存�
 | `evidence/g2/after/sitecustomize.py`, before/after `reference_first_sampling.py` | 同上 | 未改 |
 | `evidence/g2-test-executed.json`, `g2-submit-authorized.json` | 同上 | 捕获 stderr 中的本机绝对项目路径替换为 `<PROJECT_ROOT>`；原 stdout 哈希字段保留指代私有原件，公开副本散列见清单 |
 
-发布后核验：`sha256sum` 公开副本必须等于本清单 `public_sha256`；`git ls-files` 中不得出现 `/Users/`, `/mnt/sfs_turbo`, `/home/dev` 或主机名。冻结原件与私有原始日志仍保留到清理前，只记录必要审计数字；用户授权清理后本地私有目录可去标识移除，历史提交中的公开脱敏副本保留。
+发布后核验：`sha256sum` 公开副本必须等于本清单 `public_sha256`；`git ls-files` 中不得出现本机用户主目录、内部挂载目录、远端工作目录或主机名。冻结原件与私有原始日志仍保留到清理前，只记录必要审计数字；用户授权清理后本地私有目录可去标识移除，历史提交中的公开脱敏副本保留。
