@@ -1,0 +1,1018 @@
+{
+  "schema": "g49-round-evidence/1",
+  "gen": "g2",
+  "created_utc": "2026-12-24T02:44:09Z",
+  "plan_sha256": "3d48569deccb8920ee866a8f503fa5409877cfd7b8f2045c023801ecc08b584c",
+  "algorithm": "qwerty-query-warp-v2.0.0-sel25-visconf",
+  "seeds": [
+    9653171,
+    9653172,
+    9653173
+  ],
+  "review_sha256": "7679c984c59915636233b71ca143d9151744bc014fd771885fd8421cc84d4b96",
+  "blind_map_sha256": "8b87a859f6c2e5138fe548952937a00fa8c94b49d45e18fbd93f4c2fa8527c2b",
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "evaluator_file_sha256": "6070f8665fbd6f5b84516dc3e2375e144d949f1867a25a6cbb267ad2a4a87c83",
+  "reviewer_type": "agent",
+  "not_human_acceptance": true,
+  "per_task": {
+    "g2-zero-s1": {
+      "task": {
+        "name": "g2-zero-s1",
+        "gen": "g2",
+        "arm": "zero",
+        "mode": "zero",
+        "seed": 9653171,
+        "plan": null,
+        "warp_steps": 0
+      },
+      "blind_id": "g2-v09",
+      "media": "media/g2-zero-s1-96.mp4",
+      "media_sha256": "26fc7bb1183aa8b5b67924b4ed4d42b243ac8a91e0e7bf188188912c8f75db02",
+      "review_record_sha256": "7558773ac305bf23434a6cf76b1cd878ec05975aaf8344be67401aeddcaa1d24",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "medium",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "counterclockwise",
+      "signed_roll_confidence": "medium",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "pass",
+      "signed_roll_evidence_file": "review_evidence/g2-v09.json",
+      "signed_roll_evidence_sha256": "b431aef651e0497c747b59ff8f27be374c7c77265b7455754d9787d0b066bba0",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "review_fail:single_handwheel,roll_direction_matches_geometry,roof_contact_timing"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 26,
+          "late_orange_peak_frame": 71,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 8,
+            "71": 26,
+            "72": 11,
+            "73": 8,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 0,
+            "89": 0,
+            "90": 2,
+            "91": 1,
+            "92": 0,
+            "93": 0,
+            "94": 0,
+            "95": 0
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": null,
+      "failures": [
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "single_handwheel"
+      ],
+      "unknowns": []
+    },
+    "g2-correct-s1": {
+      "task": {
+        "name": "g2-correct-s1",
+        "gen": "g2",
+        "arm": "correct",
+        "mode": "correct",
+        "seed": 9653171,
+        "plan": "artifacts/warp-correct.npz",
+        "warp_steps": 5
+      },
+      "blind_id": "g2-v03",
+      "media": "media/g2-correct-s1-96.mp4",
+      "media_sha256": "ee1a02785e9000596c0d0e68d79d73ee4a3193dff5f855377428a9f18d7d1764",
+      "review_record_sha256": "90b8c41776389a8197c1d2e966769c30b9c3a8f5d7889530dd31d6271eb94ad2",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "low",
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "uncertain",
+      "signed_roll_confidence": "low",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "signed_roll_evidence_file": "review_evidence/g2-v03.json",
+      "signed_roll_evidence_sha256": "07cc23973059b25db9d29c4235ab3a9bd463e46db734b4aec43b5008d1195ed2",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "low_or_missing_confidence",
+          "review_fail:single_vehicle_single_vault,roof_contact_timing",
+          "review_unknown:single_handwheel,roll_direction_matches_geometry"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 12,
+          "late_orange_peak_frame": 88,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 0,
+            "71": 4,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 8,
+            "85": 9,
+            "86": 9,
+            "87": 9,
+            "88": 12,
+            "89": 11,
+            "90": 9,
+            "91": 10,
+            "92": 10,
+            "93": 10,
+            "94": 10,
+            "95": 10
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": false,
+      "failures": [
+        "condition_direction_not_pass",
+        "direction_not_clockwise",
+        "photographic_appearance_failed",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "signed_roll_low_confidence",
+        "single_vehicle_single_vault"
+      ],
+      "unknowns": [
+        "roll_direction_matches_geometry",
+        "single_handwheel"
+      ]
+    },
+    "g2-reversed-s1": {
+      "task": {
+        "name": "g2-reversed-s1",
+        "gen": "g2",
+        "arm": "reversed",
+        "mode": "reversed",
+        "seed": 9653171,
+        "plan": "artifacts/warp-reversed.npz",
+        "warp_steps": 5
+      },
+      "blind_id": "g2-v07",
+      "media": "media/g2-reversed-s1-96.mp4",
+      "media_sha256": "591d4ac7f7026888f2f5791edd8f48add37d430d5c554be1518f3167e4971417",
+      "review_record_sha256": "4458d7a1a01fab552c3921cee409d06c38f9b7b8d6db61b681895bfe9833d85e",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "low",
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "uncertain",
+      "signed_roll_confidence": "low",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "signed_roll_evidence_file": "review_evidence/g2-v07.json",
+      "signed_roll_evidence_sha256": "5de6012585085fbc51db3c0b22429fb10b4e3dce12202dfb4383ab818cb37b9b",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "low_or_missing_confidence",
+          "review_fail:single_vehicle_single_vault,roof_contact_timing",
+          "review_unknown:single_handwheel,roll_direction_matches_geometry"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 3,
+          "late_orange_peak_frame": 93,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 0,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 1,
+            "79": 2,
+            "80": 1,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 1,
+            "89": 1,
+            "90": 1,
+            "91": 1,
+            "92": 1,
+            "93": 3,
+            "94": 3,
+            "95": 3
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": false,
+      "failures": [
+        "condition_direction_matches",
+        "condition_direction_not_pass",
+        "direction_not_counterclockwise",
+        "photographic_appearance_failed",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "signed_roll_evidence_low_or_unbound",
+        "signed_roll_low_confidence",
+        "signed_roll_visual",
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ],
+      "unknowns": [
+        "single_handwheel"
+      ]
+    },
+    "g2-zero-s2": {
+      "task": {
+        "name": "g2-zero-s2",
+        "gen": "g2",
+        "arm": "zero",
+        "mode": "zero",
+        "seed": 9653172,
+        "plan": null,
+        "warp_steps": 0
+      },
+      "blind_id": "g2-v01",
+      "media": "media/g2-zero-s2-96.mp4",
+      "media_sha256": "9e53ea4a4add36496049b2c684a900ef5895d66c4ef5b98fbbc7a1f715d1367b",
+      "review_record_sha256": "ee2b82c345e711dd293c418f0fe9cfca019cb9fd33e1c4f1514aa5defffdcbf2",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "medium",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "counterclockwise",
+      "signed_roll_confidence": "medium",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "pass",
+      "signed_roll_evidence_file": "review_evidence/g2-v01.json",
+      "signed_roll_evidence_sha256": "9453f367702996f30109d3d52dda7d5f30066d5c2e0a724dda8e39f863b4061f",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "orange_candidate_px=385>=120",
+          "review_fail:single_handwheel,roll_direction_matches_geometry,roof_contact_timing"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 385,
+          "late_orange_peak_frame": 85,
+          "late_orange_candidate": true,
+          "late_orange_rows": {
+            "70": 32,
+            "71": 45,
+            "72": 17,
+            "73": 20,
+            "74": 31,
+            "75": 33,
+            "76": 38,
+            "77": 45,
+            "78": 41,
+            "79": 37,
+            "80": 39,
+            "81": 35,
+            "82": 29,
+            "83": 30,
+            "84": 11,
+            "85": 385,
+            "86": 24,
+            "87": 40,
+            "88": 60,
+            "89": 5,
+            "90": 6,
+            "91": 1,
+            "92": 2,
+            "93": 2,
+            "94": 0,
+            "95": 2
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": null,
+      "failures": [
+        "late_orange_candidate",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "single_handwheel"
+      ],
+      "unknowns": []
+    },
+    "g2-correct-s2": {
+      "task": {
+        "name": "g2-correct-s2",
+        "gen": "g2",
+        "arm": "correct",
+        "mode": "correct",
+        "seed": 9653172,
+        "plan": "artifacts/warp-correct.npz",
+        "warp_steps": 5
+      },
+      "blind_id": "g2-v08",
+      "media": "media/g2-correct-s2-96.mp4",
+      "media_sha256": "f9b937ae153588591b400ae944bc8cc3a17a5ccbaea273b8e46875985749c4bc",
+      "review_record_sha256": "d4590527bc1bbb41847df501f98e6910171c74d9abcff25d284fec8b07786cae",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "medium",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "fail",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "counterclockwise",
+      "signed_roll_confidence": "medium",
+      "condition_direction_matches": "fail",
+      "photographic_appearance_preserved": "fail",
+      "signed_roll_evidence_file": "review_evidence/g2-v08.json",
+      "signed_roll_evidence_sha256": "6ca9b94aa4ca1499eeea09b77b06b03ec11bffcba53ea08a4a02cffc2f968076",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "orange_candidate_px=193>=120",
+          "review_fail:single_handwheel,roll_direction_matches_geometry,roof_contact_timing"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 193,
+          "late_orange_peak_frame": 70,
+          "late_orange_candidate": true,
+          "late_orange_rows": {
+            "70": 193,
+            "71": 74,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 19,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 21,
+            "85": 53,
+            "86": 4,
+            "87": 60,
+            "88": 58,
+            "89": 59,
+            "90": 71,
+            "91": 23,
+            "92": 0,
+            "93": 1,
+            "94": 0,
+            "95": 4
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": false,
+      "failures": [
+        "condition_direction_not_pass",
+        "direction_not_clockwise",
+        "late_orange_candidate",
+        "photographic_appearance_failed",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "single_handwheel"
+      ],
+      "unknowns": []
+    },
+    "g2-reversed-s2": {
+      "task": {
+        "name": "g2-reversed-s2",
+        "gen": "g2",
+        "arm": "reversed",
+        "mode": "reversed",
+        "seed": 9653172,
+        "plan": "artifacts/warp-reversed.npz",
+        "warp_steps": 5
+      },
+      "blind_id": "g2-v04",
+      "media": "media/g2-reversed-s2-96.mp4",
+      "media_sha256": "758c76086fb633a7a3bc92b28e967c5459cd2f9d3560acf4922b9d5dcb2d9cb0",
+      "review_record_sha256": "0eb4a51cec664b28b934af33d3be24afbdfde1a22bfad0a4ca51d17fda8a5083",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "medium",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "counterclockwise",
+      "signed_roll_confidence": "medium",
+      "condition_direction_matches": "pass",
+      "photographic_appearance_preserved": "fail",
+      "signed_roll_evidence_file": "review_evidence/g2-v04.json",
+      "signed_roll_evidence_sha256": "66765c73a9eff44fe8e3e4904c87460b0ca1ef561eaddad452e9616ac34a754e",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "review_fail:roll_direction_matches_geometry,roof_contact_timing"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 89,
+          "late_orange_peak_frame": 90,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 80,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 14,
+            "77": 34,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 2,
+            "85": 25,
+            "86": 0,
+            "87": 39,
+            "88": 20,
+            "89": 59,
+            "90": 89,
+            "91": 6,
+            "92": 0,
+            "93": 0,
+            "94": 0,
+            "95": 0
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": false,
+      "failures": [
+        "photographic_appearance_failed",
+        "photographic_appearance_preserved",
+        "roof_contact_timing"
+      ],
+      "unknowns": []
+    },
+    "g2-zero-s3": {
+      "task": {
+        "name": "g2-zero-s3",
+        "gen": "g2",
+        "arm": "zero",
+        "mode": "zero",
+        "seed": 9653173,
+        "plan": null,
+        "warp_steps": 0
+      },
+      "blind_id": "g2-v02",
+      "media": "media/g2-zero-s3-96.mp4",
+      "media_sha256": "5d4308e173dc6d6b3df929be94bce109dd0168017b85912af639056849cc0b12",
+      "review_record_sha256": "90d95edc74e49d098a7ea359061b21a670b9c4a06a3c8b7fcf7a79c7f0ccfaac",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "medium",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "fail",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "counterclockwise",
+      "signed_roll_confidence": "medium",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "pass",
+      "signed_roll_evidence_file": "review_evidence/g2-v02.json",
+      "signed_roll_evidence_sha256": "42719207f8dd34eb711a398e30bb75bf269efe482a47dee6419da3b73c9f7f20",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "orange_candidate_px=147>=120",
+          "review_fail:roll_direction_matches_geometry,roof_contact_timing"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 147,
+          "late_orange_peak_frame": 78,
+          "late_orange_candidate": true,
+          "late_orange_rows": {
+            "70": 0,
+            "71": 0,
+            "72": 0,
+            "73": 31,
+            "74": 128,
+            "75": 93,
+            "76": 137,
+            "77": 104,
+            "78": 147,
+            "79": 103,
+            "80": 127,
+            "81": 65,
+            "82": 83,
+            "83": 53,
+            "84": 65,
+            "85": 57,
+            "86": 48,
+            "87": 64,
+            "88": 35,
+            "89": 21,
+            "90": 37,
+            "91": 39,
+            "92": 25,
+            "93": 74,
+            "94": 26,
+            "95": 0
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": null,
+      "failures": [
+        "late_orange_candidate",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing"
+      ],
+      "unknowns": []
+    },
+    "g2-correct-s3": {
+      "task": {
+        "name": "g2-correct-s3",
+        "gen": "g2",
+        "arm": "correct",
+        "mode": "correct",
+        "seed": 9653173,
+        "plan": "artifacts/warp-correct.npz",
+        "warp_steps": 5
+      },
+      "blind_id": "g2-v05",
+      "media": "media/g2-correct-s3-96.mp4",
+      "media_sha256": "cec23066f1081999ff1fbf882a540e9b519080de790e19da83fb656a99083fa1",
+      "review_record_sha256": "f789d8ad20ea7d86922042cf45090d98db685c51204287dd606cea9266de85df",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "low",
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "uncertain",
+      "signed_roll_confidence": "low",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "signed_roll_evidence_file": "review_evidence/g2-v05.json",
+      "signed_roll_evidence_sha256": "31ef15587ff2e5432c69b20a8fc2504f72a974e179e11e7576831144c99b9cc6",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "low_or_missing_confidence",
+          "review_fail:single_vehicle_single_vault,roof_contact_timing",
+          "review_unknown:single_handwheel,roll_direction_matches_geometry"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 14,
+          "late_orange_peak_frame": 70,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 14,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 0,
+            "89": 0,
+            "90": 0,
+            "91": 0,
+            "92": 0,
+            "93": 0,
+            "94": 0,
+            "95": 0
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": false,
+      "failures": [
+        "condition_direction_not_pass",
+        "direction_not_clockwise",
+        "photographic_appearance_failed",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "signed_roll_low_confidence",
+        "single_vehicle_single_vault"
+      ],
+      "unknowns": [
+        "roll_direction_matches_geometry",
+        "single_handwheel"
+      ]
+    },
+    "g2-reversed-s3": {
+      "task": {
+        "name": "g2-reversed-s3",
+        "gen": "g2",
+        "arm": "reversed",
+        "mode": "reversed",
+        "seed": 9653173,
+        "plan": "artifacts/warp-reversed.npz",
+        "warp_steps": 5
+      },
+      "blind_id": "g2-v06",
+      "media": "media/g2-reversed-s3-96.mp4",
+      "media_sha256": "8f9ffbed1b1ad396c7dbfecaa6f35d9e9d9fc1a196b5a5bfd9d5634d33b5742e",
+      "review_record_sha256": "c9f893972a847bb183c56736faab42c1be41ba59ac1c2be0467ec977b173b4fe",
+      "reviewer_type": "agent",
+      "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+      "confidence": "low",
+      "fields": {
+        "single_vehicle_single_vault": "fail",
+        "single_handwheel": "unknown",
+        "roll_direction_matches_geometry": "unknown",
+        "roof_contact_timing": "fail"
+      },
+      "signed_roll_visual": "uncertain",
+      "signed_roll_confidence": "low",
+      "condition_direction_matches": "unknown",
+      "photographic_appearance_preserved": "fail",
+      "signed_roll_evidence_file": "review_evidence/g2-v06.json",
+      "signed_roll_evidence_sha256": "8b850b7e966f9adbe7612359b72fa1549ad1fc26965130ccdee786c84cd26da4",
+      "g48_frozen_gate": {
+        "verdict": "FAIL",
+        "reasons": [
+          "low_or_missing_confidence",
+          "review_fail:single_vehicle_single_vault,roof_contact_timing",
+          "review_unknown:single_handwheel,roll_direction_matches_geometry"
+        ],
+        "machine": {
+          "decoded": true,
+          "decoded_frames": 96,
+          "late_orange_max_px": 1,
+          "late_orange_peak_frame": 94,
+          "late_orange_candidate": false,
+          "late_orange_rows": {
+            "70": 0,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 0,
+            "89": 0,
+            "90": 0,
+            "91": 0,
+            "92": 0,
+            "93": 0,
+            "94": 1,
+            "95": 0
+          }
+        },
+        "evaluator": {
+          "version": "g48-eval-1",
+          "review_frames": 96,
+          "orange_frames": [
+            70,
+            95
+          ],
+          "orange_threshold_px": 120,
+          "orange_roi": {
+            "x0": 0.3,
+            "x1": 0.92,
+            "y0": 0.18,
+            "y1": 1.0
+          },
+          "review_fields": [
+            "single_vehicle_single_vault",
+            "single_handwheel",
+            "roll_direction_matches_geometry",
+            "roof_contact_timing"
+          ]
+        }
+      },
+      "task_pass": false,
+      "failures": [
+        "condition_direction_matches",
+        "condition_direction_not_pass",
+        "direction_not_counterclockwise",
+        "photographic_appearance_failed",
+        "photographic_appearance_preserved",
+        "roof_contact_timing",
+        "signed_roll_evidence_low_or_unbound",
+        "signed_roll_low_confidence",
+        "signed_roll_visual",
+        "single_handwheel",
+        "single_vehicle_single_vault"
+      ],
+      "unknowns": [
+        "single_handwheel"
+      ]
+    }
+  },
+  "per_seed": {
+    "9653171": {
+      "correct_pass": false,
+      "reversed_diagnostic_pass": false,
+      "both": false
+    },
+    "9653172": {
+      "correct_pass": false,
+      "reversed_diagnostic_pass": false,
+      "both": false
+    },
+    "9653173": {
+      "correct_pass": false,
+      "reversed_diagnostic_pass": false,
+      "both": false
+    }
+  },
+  "failure_keys": [
+    "condition_direction_matches",
+    "condition_direction_not_pass",
+    "direction_not_clockwise",
+    "direction_not_counterclockwise",
+    "late_orange_candidate",
+    "photographic_appearance_failed",
+    "photographic_appearance_preserved",
+    "roll_direction_matches_geometry",
+    "roof_contact_timing",
+    "signed_roll_evidence_low_or_unbound",
+    "signed_roll_low_confidence",
+    "signed_roll_visual",
+    "single_handwheel",
+    "single_vehicle_single_vault"
+  ],
+  "any_low_confidence": true,
+  "control_claim_supported": false,
+  "verdict": "FAIL_OR_NOT_SUPPORTED",
+  "note": "Reversed arm is diagnostic only; its physical roll_direction_matches_geometry fail is expected for a successful counterfactual and is judged separately via signed_roll_visual + condition_direction_matches + other structure/appearance gates."
+}

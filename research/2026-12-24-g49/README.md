@@ -1,6 +1,6 @@
 # G49：显式带符号翻滚条件能否把同一四秒镜头翻向另一侧
 
-**状态：预注册（2026-12-24，生成前冻结）；g1 已实跑 FAIL_OR_NOT_SUPPORTED，g2 结果待填。** 本文件先冻结问题、输入、三臂、评价协议与决策规则，再启动生成；后续只追加实测结果，不改写下列预注册条款。所有人员/模型归属如实记录：研究代理（DeepSeek 无界面会话）负责实现、执行与代理目检；独立导演审片由协调端按盲名另做；均不是真人验收或用户签字。
+**状态：预注册（2026-12-24，生成前冻结）；g1、g2 均已实跑并判 FAIL_OR_NOT_SUPPORTED（最终 0/9、0/3 种子）；该机制族按预注册停止，保留负结果，跨模板待验证。** 本文件先冻结问题、输入、三臂、评价协议与决策规则，再启动生成；后续只追加实测结果，不改写下列预注册条款。所有人员/模型归属如实记录：研究代理（DeepSeek 无界面会话）负责实现、执行与代理目检；独立导演审片由协调端按盲名另做；均不是真人验收或用户签字。
 
 ## 0. G48 勘误（先于本轮）
 
@@ -84,8 +84,8 @@ G48 表内“翻滚方向 PASS/正确”是**错判**，已在[首页](../../REA
 - 若 SSH/沙箱权限被拒：立即把具体错误写入 `.runtime/g49/blocked`，先完成本地独立代码、渲染、测试与文档，再有序退出，交由协调端恢复同一会话；不反复卡在无法执行的命令上。
 - 每代新片就绪后把原速文件（可用盲名）列出到 `.runtime/g49/ready-<round>` 供独立导演审片；代理继续下一项工作，不等导演停住。导演勘误不写成用户确认。
 
-## 7. 预注册后结果（待填）
+## 7. 预注册后实测结果（最终）
 
-- **第 1 代（g1，v1.0.1，QWERTY 风格 query warping，前 5 步）：待实跑 → 已实跑 FAIL_OR_NOT_SUPPORTED（0/3 种子、0 条合格）。** 9/9 任务可解码回收、哈希核对；6 个 active take 的 qlog 确认前 5 步每步 `warped_layers=50`，但 `semantic_channel_fraction` 实测 **0.9941–0.9993**（几乎全通道被替换），6 条摄影/结构崩坏（重叠黑车板、重影、撕裂）3 个零控较稳但均逆时针且落顶晚。独立导演代理盲审 `reviewer_type=agent`，非人工验收。详见 **[第一代方法报告 g1-method-report.md](g1-method-report.md)**、[三臂三列总表](review/compare-g1-grid.mp4)、[4×慢放](review/compare-g1-grid-slow4x.mp4)、`evidence/g1-round.json`、`controller/rounds/g1-plan.json`。g1 全部记 FAIL，不重标。
-- **RSI 第 2 代（g2，v2.0.0）：依据真实失败的机制修订为每头 top-25% 相对语义通道（32/128）+ 重投影距离门 `map_dist_tok≤1.0 token`；保留种子/输入/步数/验收标准不变。** 正在实跑，结果待回收与盲评后追加到 [g2-method-report.md](g2-method-report.md)。
-- 结论、证据路径、耗时、限制与本轮是否跨模板：待实跑后填写；未做跨模板一律标“跨模板待验证”。
+- **第 1 代（g1，v1.0.1，QWERTY 风格 query warping，前 5 步）：FAIL_OR_NOT_SUPPORTED（0/3 种子、0 条合格）。** 9/9 可解码回收、哈希核对；6 个 active take 的 qlog 确认前 5 步每步 `warped_layers=50`，但 `semantic_channel_fraction` 实测 **0.9941–0.9993**（几乎全通道被替换），6 条摄影/结构崩坏（重叠黑车板、重影、撕裂）；3 个零控较稳但均逆时针且落顶晚。独立导演代理盲审 `reviewer_type=agent`，非人工验收。技术口径：提交 9 / 可解码 9 / 技术失败 0 / **内容失败 9**（6 active + 3 zero 均未达门）/ 合格 0。详见 **[第一代方法报告 g1-method-report.md](g1-method-report.md)**、[三臂三列总表](review/compare-g1-grid.mp4)、[4×慢放](review/compare-g1-grid-slow4x.mp4)、`evidence/g1-round.json`、`controller/rounds/g1-plan.json`。g1 全部记 FAIL，不重标。**证据绑定更正**：原始 `g1-round.json` 在审片复核时因公开树尚未归档逐盲名证据而多标 `signed_roll_evidence_unbound_or_mismatch`（归档路径故障非模型失败）；现已归档 `review_evidence/g1-v01…v09.json` 与 `review_evidence/INDEX.json`（媒体/评审记录/证据哈希），原 `g1-round.json` 和 0/9 不改写。
+- **第 2 代（g2，v2.0.0，qwerty-query-warp-v2.0.0-sel25-visconf）：据真实失败重做算法后再实跑 → FAIL_OR_NOT_SUPPORTED（0/3 种子、0 条合格）。** 将每头选择改为 top-25% 相对语义通道（32/128）+ 前向重投影距离门 `map_dist_tok≤1.0`（correct 保留 2460/3355 车体格、跳 895；reversed 保留 2645/3479、跳 834），同种子/输入/步数/验收不变。9/9 可解码回收，技术失败 0、内容失败 9、合格 0；墙钟 858 s。qlog 实测 6 条 active 每步 `semantic_channel_fraction=0.25`、前 5/14 步每步 50 层、0 回退（不是未注入）；但 `kind=3` 首帧背景填空仍保留 285/305 格。独立协调端导演代理逐盲名看帧：全体 0/9；**无一条在 F47–50 完全倒扣承重或形成 F56–84 倒扣长滑**；3 条 zero 仍全部逆时针（且与 g1 zero 字节级相同，是控制复现）并有手轮重复/门异常/橙光；correct 的 v03/v05 方向弃判、v08 逆时针 medium；reversed 的 v04 逆时针 medium 但外观/时序失败，v06/v07 低置信弃判；active 仍有重复车体/拉丝/门尾灯架形变/多手轮/抛轮/异常橙光。机制改善（通道替换 99%→25%、部分片可辨同一翻滚车体）未转化为合格方向切换或合格成片。详见 **[第二代方法报告 g2-method-report.md](g2-method-report.md)**、[g2 三臂三列原速](review/compare-g2-grid.mp4)、[4×慢放](review/compare-g2-grid-slow4x.mp4)、`evidence/g2-round.json`、`review/g2-review.json`、`review_evidence/g2-v01…v09.json`、`evidence/qlog-stats.json`。
+- **决定与限制**：满足预注册“失败→改算法→再实跑→再判仍等价失败”的停止条件；**停止该 query-warp 首帧 token 替换机制族**，不扩片、不盲调系数、不改验收、不再做第三代同族参数。两代都是代理盲评/程序验证，**不是真人验收或用户签字**；仅单场景单模板，**跨模板待验证**。

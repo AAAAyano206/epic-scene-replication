@@ -1,0 +1,83 @@
+{
+  "evaluator": {
+    "version": "g48-eval-1",
+    "review_frames": 96,
+    "orange_frames": [
+      70,
+      95
+    ],
+    "orange_threshold_px": 120,
+    "orange_roi": {
+      "x0": 0.3,
+      "x1": 0.92,
+      "y0": 0.18,
+      "y1": 1.0
+    },
+    "review_fields": [
+      "single_vehicle_single_vault",
+      "single_handwheel",
+      "roll_direction_matches_geometry",
+      "roof_contact_timing"
+    ]
+  },
+  "video": "media/g2-zero-s3-96.mp4",
+  "sha256": "5d4308e173dc6d6b3df929be94bce109dd0168017b85912af639056849cc0b12",
+  "machine": {
+    "decoded": true,
+    "decoded_frames": 96,
+    "late_orange_max_px": 147,
+    "late_orange_peak_frame": 78,
+    "late_orange_candidate": true,
+    "late_orange_rows": {
+      "70": 0,
+      "71": 0,
+      "72": 0,
+      "73": 31,
+      "74": 128,
+      "75": 93,
+      "76": 137,
+      "77": 104,
+      "78": 147,
+      "79": 103,
+      "80": 127,
+      "81": 65,
+      "82": 83,
+      "83": 53,
+      "84": 65,
+      "85": 57,
+      "86": 48,
+      "87": 64,
+      "88": 35,
+      "89": 21,
+      "90": 37,
+      "91": 39,
+      "92": 25,
+      "93": 74,
+      "94": 26,
+      "95": 0
+    }
+  },
+  "review": {
+    "provided": true,
+    "reviewer": "director-blind-g2 (verbatim encoding; agent, no human confirmation)",
+    "blinded_id": null,
+    "fields": {
+      "single_vehicle_single_vault": "pass",
+      "single_handwheel": "pass",
+      "roll_direction_matches_geometry": "fail",
+      "roof_contact_timing": "fail"
+    },
+    "confidence": "medium"
+  },
+  "verdict": "FAIL",
+  "reasons": [
+    "orange_candidate_px=147>=120",
+    "review_fail:roll_direction_matches_geometry,roof_contact_timing"
+  ],
+  "meta": {
+    "width": 1344,
+    "height": 624,
+    "fps": "24/1",
+    "container_frames": "96"
+  }
+}

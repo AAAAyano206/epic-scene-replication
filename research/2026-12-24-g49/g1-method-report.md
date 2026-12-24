@@ -12,7 +12,7 @@
 
 ## 2. 第一版实现（g1 实跑版本）
 
-- `h3/qwerty_guidance.py`，`GUIDANCE_VERSION="g49-qwerty-query-warp/1.0.1"`，sha256 `5bc0f28c…`（g1 plan 绑定哈希见 `controller/rounds/g1-plan.json`；归档副本 `h3/qwerty_guidance.g1.py.txt`）。经只匹配 `runtime.models.dits.minimax_h3` 与 `...stages.visual_encoding` 的精确导入钩子加载进 H3 服务进程。
+- `h3/qwerty_guidance.py`，`GUIDANCE_VERSION="g49-qwerty-query-warp/1.0.1"`，sha256 `fa4a9e92…4af54ae`（完整 `fa4a9e92f01c13e63dcb9251f878d2a4394213a42b63671827d4bebad4af54ae`）（g1 plan 绑定哈希见 `controller/rounds/g1-plan.json`；归档副本 `h3/qwerty_guidance.g1.py.txt`）。经只匹配 `runtime.models.dits.minimax_h3` 与 `...stages.visual_encoding` 的精确导入钩子加载进 H3 服务进程。
 - 仅在去噪步 0–4（前 5/14 步）对 50 层 DiT 的每个 attention 调用施加；先对 pre-RoPE query 做逐头 STCD（Semantic–Temporal Channel Decomposition，语义–时间通道分解）显著性比较，选出被视作语义的通道；仅这些通道加空间 RoPE，再按 warp 的 `dst_local ← src_local` 从首帧车辆 token 取 query 写入后续帧目标位置；源域空洞用首帧最近背景格 `kind=3` 填补；之后恢复时间 RoPE 进入原 attention。
 - v1 选择规则为每头比较语义锚点能量与时间锚点能量并取其显著者，未设比例预算；实测几乎全选（见 §3）。`kind=0` 对每个后续帧车辆可见格取最近的前向重投影源格，包含新露出/远重投影格。这是自研近似，非论文原码。论文 QWERTY（查询扭曲，query warping）原方法在 Wan 2.2 上验证，本项目没有实现 self-guided latent optimization、全帧锚点、相机光流或手绘多边形等完整组件；H3 适配及近似属于本项目实现。
 - `zero` 臂不加载 plan、不触发任何 warp；`correct`/`reversed` 臂 warp 仅来自对应显式几何，参考 RGB 不入 warp 文件。
@@ -23,14 +23,14 @@
 
 ## 4. 执行与成本
 
-- 提交 9 / 可解码成功 9 / 技术失败 0 / 内容失败 8（6 active 全失败 + 3 zero 未达结构门槛，zero 不计方向控制样本）/ 合格 0。
+- 提交 9 / 可解码成功 9 / 技术失败 0 / 内容失败 9（6 条 active 全失败 + 3 条 zero 未达预注册结构门槛；zero 不计方向控制样本）/ 合格 0。
 - 生成主过程 9 条耗时（clock 记录）：correct 250/243/243 s，reversed 246/247/247 s，zero 243/240/239 s。另加冷启动、排队、审片；合计运行窗口 02:04–02:14 UTC 收集完成。
 - 两条并行节点共 4 张空闲 GPU（A 1 张、B 3 张），按对应 GPU 每卡串行、节点并行；仅自有 scratch 与自有进程。单条 first-pass 输出 1344×768×107f 原始 MP4 约 1.1–2 MB 编码后（审片前）；最终媒体清单见 `evidence/media.json`。
 - 执行中断/失败记录：初次 collect 因包装脚本参数/路径错误被控制器拒绝，不登记为成功或失败样本；修正包装脚本后按 `.done/.code/.sha` + 实物 sha256 严格核对，无重试生成。
 
 ## 5. 盲评结果（独立导演代理；先看片后解盲）
 
-流程：先冻结 `tools/evaluate.py`（G48 `g48-eval-1` 只读副本，sha `6070f866…`）和 `evidence/reviewer-calibration.json`、`evidence/geometry-roll-evidence`；`tools/blind_prepare.py --gen g1` 生成随机盲名 `g1-v01…v09`（私有映射 `.runtime/g49/blind-g1.json`，公开记录仅最终绑定 `evidence/g1-round.json` 及 `review_evidence/g1-v01…v09.json`）；导演逐条看原速/4×慢放，给出有符号方向、四结构字段（`single_vehicle_single_vault`/`single_handwheel`/`roll_direction_matches_geometry`/`roof_contact_timing`）、摄影外观、置信度；`loop.py review-check --gen g1` 重算冻结机器门并绑定哈希后入账。
+流程：先冻结 `tools/evaluate.py`（G48 `g48-eval-1` 只读副本，sha `6070f866…`）和 `evidence/reviewer-calibration.json`、`evidence/geometry-roll-evidence.jpg`；`tools/blind_prepare.py --gen g1` 生成随机盲名 `g1-v01…v09`（私有映射 `.runtime/g49/blind-g1.json`，公开记录仅最终绑定 `evidence/g1-round.json` 及 `review_evidence/g1-v01…v09.json`）；导演逐条看原速/4×慢放，给出有符号方向、四结构字段（`single_vehicle_single_vault`/`single_handwheel`/`roll_direction_matches_geometry`/`roof_contact_timing`）、摄影外观、置信度；`loop.py review-check --gen g1` 重算冻结机器门并绑定哈希后入账。
 
 | take | 臂 | 有符号方向 | 方向条件 | 摄影外观 | 四结构字段（仅列 fail/unknown） | 结论 |
 |---|---|---|---|---|---|---|
@@ -40,6 +40,7 @@
 | g1-correct-s1/s2/s3 | correct | 三条均 uncertain/low（车体撕裂、重影、遮挡使尾灯线无法连续跟踪） | unknown，非顺时针 | fail×3 | 单车单金库、落顶时序及大多数诊断 fail/unknown | FAIL |
 | g1-reversed-s1/s2/s3 | reversed | 三条均 uncertain/low | unknown，非逆时针 | fail×3 | 单车单金库、单手轮、落顶时序等 fail/unknown | FAIL |
 
+- **证据绑定更正（保留原始记录）**：原始 `evidence/g1-round.json` 在审片复核时因公开树尚未归档逐盲名证据而额外标了 `signed_roll_evidence_unbound_or_mismatch`；这是路径/归档故障，不是模型测量失败。本次归档了逐盲名 `review_evidence/g1-v01…v09.json`（来自 `.runtime/g49/review_evidence`），并在 `review_evidence/INDEX.json` 记录每条的媒体 sha256、review_record_sha256、证据文件 sha256 和方向；原始 `g1-round.json` 的字段与 0/9 结论不改写、不重算，历史哈希链保留。g2 起在 `review-check` 前先把 blind evidence 复制到公开路径。
 - 汇总：`verdict=FAIL_OR_NOT_SUPPORTED`，`control_claim_supported=false`；三 seeds `correct_pass=false`、`reversed_diagnostic_pass=false`、`both=false`；`failure_keys` 共 14 个（见 `evidence/g1-round.json`），包括 `photographic_appearance_failed`、`direction_not_clockwise`、`direction_not_counterclockwise`、`single_vehicle_single_vault`、`single_handwheel`、`roof_contact_timing`、`signed_roll_low_confidence` 等。
 - 典型失败样例（解码视频观察）：六个控制臂出现重叠黑车板、车体撕裂、重影轮/车门、额外车辆与金库被遮挡或消失；许多帧车尾灯线因重影无法识别左右连续身份，不能判为任何方向，也不计作方向切换成功。三个零控较稳定但方向均为逆时针/无正向，且落顶时序不满足预注册；它们验证的是 H3 原生先验，不是正确臂的正向证据。
 - 公开对照：[g1 三臂×三种子总表（原速）](review/compare-g1-grid.mp4) · [4× 慢放](review/compare-g1-grid-slow4x.mp4) · 每种子三列 [s1](review/compare-g1-seed1.mp4)/[s2](review/compare-g1-seed2.mp4)/[s3](review/compare-g1-seed3.mp4)；每条审片原速 `media/g1-<arm>-s<k>-96.mp4`、慢放 `media/g1-<arm>-s<k>-slow4x.mp4`、原始 `takes/g1-<arm>-s<k>.mp4`（LFS）。列顺序 zero｜correct｜reversed。
