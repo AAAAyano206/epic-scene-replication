@@ -1,0 +1,53 @@
+{
+  "schema": "g53-research-controller-v1",
+  "stage": "g2-task",
+  "utc": "2026-12-24T09:41:34+00:00",
+  "from_round": "g1",
+  "frozen_visual_gates_unchanged": true,
+  "failure_codes_for_algorithm_work": [
+    "CONTACT_REGISTRATION_UNPROVEN",
+    "NON_TARGET_UNDERBODY_LIGHT_EDIT",
+    "NO_LOCALIZED_RESPONSE_VISIBLE",
+    "OLD_DAMAGE_UNOBSERVABLE",
+    "PREFIX_F0_24_SPILL",
+    "PREFIX_F25_38_SPILL"
+  ],
+  "required_changes": [
+    "remove post-step unconstrained substitution; couple at packed input before OWN forward; lock non-selected rows each step to baseline",
+    "report residual registration/visibility unproven and accept negative result if visible localized response absent",
+    "trial v5: keep only causal encoder weights >=0.8 (84 core rows), gain 2.5, preserve full complement lock and native selected update at every step",
+    "v4.1.1 alone is insufficient: add/justify a mechanism for visible localized coupling; do not launch it as if it addressed invisibility"
+  ],
+  "forbidden": [
+    "do not change frozen acceptance thresholds",
+    "zero-force/zero-selected/zero-native-update run must be rejected",
+    "do not call static toy tests real H3 evidence",
+    "do not reuse v4.1.1 without real force/native logs"
+  ],
+  "trial_ready": false,
+  "accepted": false,
+  "controller_allowance": "allow_v5_core_as_trial_only",
+  "v411_unchanged_denied": true,
+  "selected_candidate": "g2-v5.0.0-core-coupled",
+  "v5_provenance": {
+    "created_after_g1_blind": true,
+    "proposal_provenance": "revision after reading .runtime/g53/director-g1.md (sha256 fae40038…): G1 failed visible localization and showed high amplitude on broad low-response support; v5 keeps only causal encoder weights >=0.8 and tests whether a smaller, stronger roof-support core gives a visible response. This is an honest trial, not a guaranteed fix.",
+    "family": "v4.1.1 coupled native update + hard high-response core (threshold 0.8, 84 of 386 positive rows) + gain 2.5; identical full complement lock and frozen old-damage exclusion",
+    "addresses": [
+      "PREFIX_F0_24_SPILL",
+      "PREFIX_F25_38_SPILL",
+      "NON_TARGET_UNDERBODY_LIGHT_EDIT (targeted, unproven)",
+      "NO_LOCALIZED_RESPONSE_VISIBLE (trial hypothesis only)"
+    ],
+    "does_not_by_itself_address": [
+      "CONTACT_REGISTRATION_UNPROVEN: registration still uses A-projected geometry, not a verified per-frame pose of the generated video",
+      "OLD_DAMAGE_UNOBSERVABLE: camera occlusion remains"
+    ],
+    "implementation_sha256": "12496f65f527324eb11e270d0b2f15a8b072a5fcbc275334befd016adac2237b",
+    "trial_ready": true,
+    "zero_valid_rows_policy": "runtime raises if effective rows==0"
+  },
+  "reasons": [
+    "blind evidence says not visibly localized: pre-blind v4.1.1 is weaker in amplitude and cannot be counted as the fix"
+  ]
+}

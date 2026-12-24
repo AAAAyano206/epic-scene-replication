@@ -1,0 +1,39 @@
+{
+  "schema": "g53-research-controller-v1",
+  "utc": "2026-12-24T09:41:34+00:00",
+  "g1": {
+    "measured_codes_before_review": [
+      "PREFIX_F0_24_SPILL",
+      "PREFIX_F25_38_SPILL",
+      "EVENT_EFFECT_PRESENT",
+      "SELECTED_LATE_WINDOW_EFFECT_PRESENT"
+    ],
+    "measured_failure_codes": [
+      "PREFIX_F0_24_SPILL",
+      "PREFIX_F25_38_SPILL"
+    ],
+    "blind": {
+      "verdict": "fail",
+      "failure_codes": [
+        "NO_LOCALIZED_RESPONSE_VISIBLE",
+        "NON_TARGET_UNDERBODY_LIGHT_EDIT",
+        "OLD_DAMAGE_UNOBSERVABLE",
+        "CONTACT_REGISTRATION_UNPROVEN"
+      ],
+      "source": "coordinator independent model visual review, not human acceptance",
+      "verbatim_file": ".runtime/g53/director-g1.md",
+      "sha256": "fae40038e49f22ac4032a50036467d7fd132e423769bca13636237754ab6a95a"
+    }
+  },
+  "g2_trial": {
+    "candidate": "g2-v5.0.0-core-coupled",
+    "v411_unchanged_trial_allowed": false,
+    "trial_allowed": true,
+    "accepted": false,
+    "reasons": [
+      "blind evidence says not visibly localized: pre-blind v4.1.1 is weaker in amplitude and cannot be counted as the fix"
+    ],
+    "pre_review_candidate": true,
+    "claim_of_autonomous_evolution": false
+  }
+}

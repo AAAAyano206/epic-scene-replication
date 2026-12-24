@@ -1,4 +1,6 @@
 # 大场面视频生成研究
+**Forge G53 · 四秒局部因果物理残差注入（G1 已否决，G2 研究中）。**　[G1 报告与预注册](research/2026-12-24-g53/README.md) · [导演盲审原文](research/2026-12-24-g53/review/director-g1.md) · [G1原始成片目录](research/2026-12-24-g53/takes) · [公开证据与控制器决策](research/2026-12-24-g53/evidence/g1-results.json)　**G1：9/9出片、3/3种子顺时针翻滚保住，但独立盲审 fail，合格0条。** 失败码 NO_LOCALIZED_RESPONSE_VISIBLE / NON_TARGET_UNDERBODY_LIGHT_EDIT / OLD_DAMAGE_UNOBSERVABLE / CONTACT_REGISTRATION_UNPROVEN；另有原始解码硬控反例：exp三条最早F25/F17/F21就开始改，未满足事件前保持。注入真实发生但不等于可归因局部响应；G2尚未提交成片。
+
 
 > **G49 勘误（2026-12-24，优先于以下 G48 历史文字；历史原文保留）**：G48 表内 p3-tr / p3-tr-shuf / p4-tr-zero 及 bare 的 `roll_direction_matches_geometry = pass` **判错，全部作废，不得继承**。按解码画面重核：物理参考 `identity.mp4` F24–34 底盘朝镜头、车尾连线按画面坐标**顺时针**立起；F40/41 首次局部触地、F42–46 弹离、F47–50 再次触地并完全倒扣、F56–84 倒扣长滑（F40 不等于已平躺）。G48 p3-tr-s1 F40–56 车顶朝镜头、车尾连线**逆时针**，F49 仍见金库两个手轮，翻滚方向与物理参考相反；故 G48 的 PRS-TR 结论须补上“方向错误”，PRS / PRS-TR 停止线更强。见 [G49 预注册](research/2026-12-24-g49/README.md) 与 [G48 勘误](research/2026-12-24-g48/README.md)。
 
