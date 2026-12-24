@@ -1,5 +1,7 @@
 # 进展账本
 
+**P1 R3 · 材质/法线算子（12-24 22:37 盲包；判词待写）**　[R3 总览](research/2026-12-24-p1/r3-qa-sheet.jpg) · [R3 报告](research/2026-12-24-p1/README.md)　胎皮环向沟槽 bump、玻璃 Transmission、局部黑位、灯 emission、smooth+subsurf；已实测胎皮 Base Color 是 TEX_IMAGE 链接（改默认值不生效，见 evidence/r3-linkcheck.txt），Glass_Parts 与灯罩共享。控制器已 DSH 登记 r3 候选并 launch。
+
 **P1 R2 · 场地接地根因修复（12-24 22:30，导演仍判 fail）**　[R2 报告](research/2026-12-24-p1/README.md) · [R2 判词](research/2026-12-24-p1/r2/director-r2.md) · [R2 六角度总览](research/2026-12-24-p1/r2-qa-sheet.jpg) · [控制器](research/2026-12-24-p1/controller/README.md)　**R2 fail：六幅再未见路面横切建筑，接地明显改善；新失败码 `TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE, BODY_FACETING, RIM_FLAT`。** 换 stadium_exterior 8K（CC0）+ HDRI 背景 + Cycles shadow catcher + 线性 EXR 预乘 over；同车同机位 50 mm。R3 锁此场地做材质/几何修复。
 
 

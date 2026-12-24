@@ -1,0 +1,32 @@
+# R3 link check (Blender 4.5.3, after glTF import of huracan.glb)
+LINKED Meshestyremichelind1_diff Base Color <- TEX_IMAGE Image Texture Image_60
+UNLINKED Meshestyremichelind1_diff Roughness 0.5
+UNLINKED Meshestyremichelind1_diff Metallic 0.0
+UNLINKED Meshestyremichelind1_diff Normal [0.0, 0.0, 0.0]
+UNLINKED Meshestyremichelind1_diff Alpha 1.0
+UNLINKED Meshestyremichelind1_diff Transmission Weight 0.0
+UNLINKED Meshestyremichelind1_diff Emission Strength 0.0
+UNLINKED Glass_Parts Base Color [0.21, 0.21, 0.21, 1.0]
+UNLINKED Glass_Parts Roughness 0.0
+UNLINKED Glass_Parts Metallic 1.0
+UNLINKED Glass_Parts Normal [0.0, 0.0, 0.0]
+UNLINKED Glass_Parts Alpha 0.4678109586238861
+UNLINKED Glass_Parts Transmission Weight 0.0
+UNLINKED Glass_Parts Emission Strength 0.0
+UNLINKED Huracan_EVO_Paint Base Color [1.0, 0.0976, 0.0, 1.0]
+UNLINKED Huracan_EVO_Paint Roughness 0.4285696744918823
+UNLINKED Huracan_EVO_Paint Metallic 1.0
+UNLINKED Huracan_EVO_Paint Normal [0.0, 0.0, 0.0]
+UNLINKED Huracan_EVO_Paint Alpha 1.0
+UNLINKED Huracan_EVO_Paint Transmission Weight 0.0
+UNLINKED Huracan_EVO_Paint Emission Strength 0.0
+
+# glass object dims before normalization
+GLASSOBJ Object_115 dims (16.23, 6.724, 1.395) verts 362   -> window-class (windshield)
+GLASSOBJ Object_245 dims (17.409, 8.614, 4.211) verts 74260 -> lamp-cover-class (shared Glass_Parts)
+GLASSOBJ Object_273 dims (4.022, 6.484, 1.272) verts 224   -> window-class
+GLASSOBJ Object_277 dims (7.457, 6.406, 1.26) verts 414    -> window-class
+# tyre object dims
+TYREOBJ Object_183 (2.234, 1.026, 2.238); Object_185 (2.234,1.026,2.238); Object_255 (2.345,1.077,2.35);
+Object_255001 (2.814,1.057,2.814); Object_257 (2.814,1.048,2.814); Object_257002 (2.345,1.077,2.35);
+Object_259001 (2.68,0.998,2.68); Object_261 (2.68,0.998,2.68)

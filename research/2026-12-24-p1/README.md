@@ -45,6 +45,20 @@
 原始单张入口：R1 [01](r1/01.png)·[02](r1/02.png)·[03](r1/03.png)·[04](r1/04.png)·[05](r1/05.png)·[06](r1/06.png)；R2 [01](r2/01.png)·[02](r2/02.png)·[03](r2/03.png)·[04](r2/04.png)·[05](r2/05.png)·[06](r2/06.png)。
 
 
+## R3（2026-12-24 22:37 提交盲包；材质/法线算子）
+
+- 盲包：`.runtime/p1/ready-r3/01.png..06.png`（1920×1080 16-bit），私有 `map-r3.json`；公开 `r3/01..06.png`、`r3/labels.json`、[r3-qa-sheet.jpg](r3-qa-sheet.jpg)。判词待导演写 `director-r3.md`。
+- **锁 R2 场地**：stadium_exterior 8K yaw 0°，HDRI 背景 + shadow catcher 接地（R2 算子），同机位/同 50 mm/exposure 0，线性 EXR 预乘 over。
+- R3 算子（DSH）：`code/render_stage_r3.py --rework 1`
+  - 胎皮 `Meshestyremichelind1_diff`：程序化环向沟槽 Wave(RINGS,Y) + Noise grain → Bump；base 0.030 / roughness 0.50（**但 Base Color 原贴图是 LINKED**，见下）；
+  - 玻璃 `Glass_Parts`：α 1.0 + Transmission 0.94 IOR 1.45 rough 0.02 + coat 0.25；
+  - 极暗非金属局部 ×2.5 / +0.006–0.008 的黑位抬升（非整体曝光）；`led/red_glass/orange_glass/darkred/light` 材质 Emission Strength 0.4；
+  - 全部 mesh shade-smooth；`Huracan_EVO_Paint` 的 22 个物体加 Catmull-Clark Subsurf 1（轮拱/钣金折线试验；**事后看门缝变形风险**）。
+- **实测链接状态**（[evidence/r3-linkcheck.txt](evidence/r3-linkcheck.txt)，Blender 4.5.3 glTF 导入后）：
+  `Meshestyremichelind1_diff Base Color <- TEX_IMAGE Image Texture Image_60`（**is_linked = True**）→ R3 改的 `Base Color.default_value` 会被贴图链接覆盖、**不生效**；Roughness/Metallic/Normal/Alpha/Transmission/Emission 均 UNLINKED，改动生效。`Glass_Parts` Base Color UNLINKED。`Glass_Parts` 4 个物体中 Object_245（74260 verts，17.4×8.6×4.2）是灯罩类，与 115/273/277 窗类共享材质 → R3 的玻璃一刀切影响灯罩（R4 必须分物体材质）。
+- 实测（[controller/state/r3-measurements.json](controller/state/r3-measurements.json) 按 angle 对 R2）：seam .4378→.4378；dark .0725→.0697；clip .02308→.02303。
+- 控制器：新候选 `r3-material-normal-v1`（DSH 登记，8 codes 中同列 TYRE_DETAIL_LOST/BLACK_CRUSH_REAR/GLASS_HAZE/BODY_FACETING/RIM_FLAT）；`task-r3`由 r2-observation 生成 → `launch-r3-20261224-223653.json/log` rc 0。
+
 ## 1 冻结问题、否决项、停止条件
 
 - **问题**：同一辆静止的黑色封闭硬顶高性能公路车，六个独立真实方位（正前、前斜、侧、后斜、正后、对侧）能否**同时**令人信服是电影外景摄影，并保持车辆身份？

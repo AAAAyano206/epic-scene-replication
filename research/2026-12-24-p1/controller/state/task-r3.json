@@ -1,7 +1,7 @@
 {
   "schema": "p1-feedback-controller-v2",
   "round": "r3",
-  "generated_at": "2026-12-24 22:31:34 CST",
+  "generated_at": "2026-12-24 22:36:53 CST",
   "generated_by": "program: p1_controller.task from r2-observation.json",
   "from_round": "r2",
   "from_verdict": "fail",
@@ -12,13 +12,81 @@
     "BODY_FACETING",
     "RIM_FLAT"
   ],
-  "veto": true,
-  "veto_reason": "no UNTRIED DSH-registered candidate addresses the current failure codes; a new operator must be researched and registered by DSH before another run",
-  "tried_candidates_by_code": {
-    "BLACK_CRUSH_REAR": [],
-    "TYRE_DETAIL_LOST": [],
-    "GLASS_HAZE": [],
-    "BODY_FACETING": [],
-    "RIM_FLAT": []
-  }
+  "target_code": "BLACK_CRUSH_REAR",
+  "in_scope_codes": [
+    "BLACK_CRUSH_REAR",
+    "TYRE_DETAIL_LOST",
+    "GLASS_HAZE",
+    "BODY_FACETING",
+    "RIM_FLAT"
+  ],
+  "deferred_codes": [],
+  "directions": {
+    "BLACK_CRUSH_REAR": "Raise black-paint/black-plastic separation (lamp housing, rear valance, diffuser) without lifting the whole exposure; preserve highlight layering.",
+    "TYRE_DETAIL_LOST": "Recover tyre shoulder/tread/brake-disc detail and a readable contact line.",
+    "GLASS_HAZE": "Glass needs reflection + visible cockpit depth (thin transparent + Fresnel)."
+  },
+  "candidate": {
+    "id": "r3-material-normal-v1",
+    "created_local": "2026-12-24 22:39 CST",
+    "author": "DSH web session (agent)",
+    "provenance": "agent-written from director-r2 failure codes; controller only schedules it",
+    "version": 1,
+    "addresses": [
+      "TYRE_DETAIL_LOST",
+      "BLACK_CRUSH_REAR",
+      "GLASS_HAZE",
+      "BODY_FACETING",
+      "RIM_FLAT"
+    ],
+    "operator": {
+      "name": "R3 material/normal rework on locked R2 scene (stadium yaw0, same cameras/ground)",
+      "what_changed": [
+        "tyre: procedural circumferential groove rings + noise grain bump on Meshestyremichelind1_diff; base 0.030 roughness .50 (the GLB texture is 0..9/255, no normal)",
+        "glass: alpha 1.0 + Transmission Weight .94 IOR 1.45 roughness .02 coat .25 (R2 was alpha .24, transmission 0 -> grey haze)",
+        "local black lift only for very dark non-metal materials (x2.5 or +0.006..0.008), not a global exposure lift",
+        "lamp/led/red-glass materials get Emission Strength .4 (subtle lens glow)",
+        "all meshes shade-smooth; paint body gets Catmull-Clark subsurf level 1 (arch/panel faceting test)"
+      ],
+      "why_from_failure": [
+        "director-r2: TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE, BODY_FACETING, RIM_FLAT"
+      ],
+      "not_fixed": "RIM_FLAT: wheel hub/spoke detail not truly rebuilt (only shading changes + emission); must be honest if still fail",
+      "frozen": "R2 scene, HDRI stadium_exterior yaw0, ground shadow-catcher + linear EXR premul over, camera rig, 1920x1080 128 samples, exposure 0"
+    },
+    "runner": "controller/candidates/r3_material.sh",
+    "code_sha256": {
+      "render_stage_r3.py": "3c16c38323241dcd371c1144cb1f8adddf630e96c1b8f30d40821fb2876a083d",
+      "compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c"
+    },
+    "frozen": [
+      "stadium_exterior 8K yaw0",
+      "shadow-catcher ground + linear premul over",
+      "six camera rig values = R1/R2",
+      "lens 50mm",
+      "exposure 0",
+      "car GLB sha 7414ca13..."
+    ],
+    "risks": [
+      "BODY_FACETING still visible (subsurf may change silhouette)",
+      "TYRE pattern invisible at side-on",
+      "RIM_FLAT not fixed",
+      "emission may look toy"
+    ],
+    "status": "trial_ready"
+  },
+  "gates": {
+    "evidence_integrity": "labels/director/pack/measurement hashes must bind (hard gate)",
+    "angle_pairing": "exactly six standard angles, paired by angle not by blind code",
+    "non_regression": "seam_frac_min_max must fall vs previous round; dark_lt8_frac_max <= prev+0.02; clip_hi_frac_max <= prev+0.005",
+    "identity": "same car GLB sha + same six camera values (frozen spec digest)",
+    "metric_validity": "finite 16-bit frames, luma mean 30..140, dark <= 0.35 (no forced uniform image)",
+    "director_verdict": "only a real director pass keeps the candidate; conflict => reject / rollback"
+  },
+  "budget": {
+    "formal_packs": 1
+  },
+  "veto": false,
+  "hypothesis_registration": "hypothesis/rsi-task-r3.json (agent-written; not controller output)",
+  "preview_note": "previews do not ship; only the formal six-view pack becomes ready-r3"
 }
