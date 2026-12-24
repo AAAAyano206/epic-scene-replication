@@ -1,0 +1,213 @@
+{
+ "schema": "g53-g4-pregular-gate-v3-strict",
+ "utc": "2026-12-24T11:41:51Z",
+ "admitted_for_generation": true,
+ "reasons": [],
+ "decision": "admit_candidate_to_preregistered_three_seed_run",
+ "candidate_id": "jflux-v21-multicover-cover-normalized",
+ "builder_source": "research/2026-12-24-g53/code/g4/build_g4_disp_flux.py",
+ "builder_sha256": "2105fb029b913604073aae946b842384857f5747714e6e3c949c95c996c002c7",
+ "tests": {
+  "1": {
+   "rms_nonzero": 0.20664964616298676,
+   "max_row_norm": 3.165081739425659,
+   "l2_total": 7.575901031494141,
+   "rows_nonzero": 14,
+   "per_corner_ablation": {
+    "c0": {
+     "rows_l2_change_when_removed": 9,
+     "delta_l2": 2.0643911361694336,
+     "max_row_norm": 1.7433847188949585,
+     "coefficient_sum": 0.4328880310058594
+    },
+    "c1": {
+     "rows_l2_change_when_removed": 13,
+     "delta_l2": 3.7790491580963135,
+     "max_row_norm": 1.8103660345077515,
+     "coefficient_sum": -1.1444932222366333
+    },
+    "c2": {
+     "rows_l2_change_when_removed": 8,
+     "delta_l2": 1.8271132707595825,
+     "max_row_norm": 0.7985945343971252,
+     "coefficient_sum": 1.2369680404663086
+    },
+    "c3": {
+     "rows_l2_change_when_removed": 13,
+     "delta_l2": 2.899024724960327,
+     "max_row_norm": 1.3547157049179077,
+     "coefficient_sum": -0.40990644693374634
+    }
+   },
+   "suffix_rows_nonzero": 0,
+   "prefix_rows_nonzero": 0,
+   "invalid_position_l2": 0.0,
+   "constant_field_l2": 0.0,
+   "physical_force_sign_flip_changed_rows": 14,
+   "physical_force_sign_flip_residual_l2": 0.0,
+   "physical_force_sign_flip_l2": 7.575901508331299,
+   "contact_event_cut_changed_rows": 14,
+   "contact_event_cut_residual_l2": 0.0,
+   "contact_event_cut_remaining_rows": 0,
+   "olddamage_support_rows_overlap": 0,
+   "olddamage_ablation_delta_l2": 0.0,
+   "gate_off_delta_rows": 0,
+   "gate_off_delta_l2": 0.0,
+   "placement": "R[c]&Wreg direct multi-corner coverage sum / geometric cover multiplicity; zero coverage rejected",
+   "registered_support_cells": 80,
+   "covered_cells": 31,
+   "rejected_zero_coverage_Wreg_cells": 49,
+   "rawR_Wreg_overlap_cells": {
+    "c0": 16,
+    "c1": 30,
+    "c2": 15,
+    "c3": 30
+   },
+   "protected_overlap_cells": 0,
+   "cells_with_multiple_real_corners": 30,
+   "rawR_vs_registered_overlap_rows": 14,
+   "rawR_rows_nonzero": 60,
+   "rawR_vs_registered_cosine": 0.453926682472229,
+   "per_corner_support_cells": {
+    "c0": 16,
+    "c1": 30,
+    "c2": 15,
+    "c3": 30
+   }
+  },
+  "2": {
+   "rms_nonzero": 0.1887790709733963,
+   "max_row_norm": 3.0012292861938477,
+   "l2_total": 6.66900634765625,
+   "rows_nonzero": 13,
+   "per_corner_ablation": {
+    "c0": {
+     "rows_l2_change_when_removed": 7,
+     "delta_l2": 1.0003151893615723,
+     "max_row_norm": 0.45293015241622925,
+     "coefficient_sum": 0.4328880310058594
+    },
+    "c1": {
+     "rows_l2_change_when_removed": 13,
+     "delta_l2": 3.4182136058807373,
+     "max_row_norm": 1.7166454792022705,
+     "coefficient_sum": -1.1444932222366333
+    },
+    "c2": {
+     "rows_l2_change_when_removed": 7,
+     "delta_l2": 1.653140664100647,
+     "max_row_norm": 0.7485213279724121,
+     "coefficient_sum": 1.2369680404663086
+    },
+    "c3": {
+     "rows_l2_change_when_removed": 13,
+     "delta_l2": 2.6222541332244873,
+     "max_row_norm": 1.2845838069915771,
+     "coefficient_sum": -0.40990644693374634
+    }
+   },
+   "suffix_rows_nonzero": 0,
+   "prefix_rows_nonzero": 0,
+   "invalid_position_l2": 0.0,
+   "constant_field_l2": 0.0,
+   "physical_force_sign_flip_changed_rows": 13,
+   "physical_force_sign_flip_residual_l2": 0.0,
+   "physical_force_sign_flip_l2": 6.66900634765625,
+   "contact_event_cut_changed_rows": 13,
+   "contact_event_cut_residual_l2": 0.0,
+   "contact_event_cut_remaining_rows": 0,
+   "olddamage_support_rows_overlap": 0,
+   "olddamage_ablation_delta_l2": 0.0,
+   "gate_off_delta_rows": 0,
+   "gate_off_delta_l2": 0.0,
+   "placement": "R[c]&Wreg direct multi-corner coverage sum / geometric cover multiplicity; zero coverage rejected",
+   "registered_support_cells": 94,
+   "covered_cells": 30,
+   "rejected_zero_coverage_Wreg_cells": 64,
+   "rawR_Wreg_overlap_cells": {
+    "c0": 13,
+    "c1": 30,
+    "c2": 13,
+    "c3": 30
+   },
+   "protected_overlap_cells": 0,
+   "cells_with_multiple_real_corners": 30,
+   "rawR_vs_registered_overlap_rows": 13,
+   "rawR_rows_nonzero": 60,
+   "rawR_vs_registered_cosine": 0.42111408710479736,
+   "per_corner_support_cells": {
+    "c0": 13,
+    "c1": 30,
+    "c2": 13,
+    "c3": 30
+   }
+  },
+  "3": {
+   "rms_nonzero": 0.17385618388652802,
+   "max_row_norm": 2.7116711139678955,
+   "l2_total": 4.8180437088012695,
+   "rows_nonzero": 8,
+   "per_corner_ablation": {
+    "c0": {
+     "rows_l2_change_when_removed": 5,
+     "delta_l2": 0.8803201913833618,
+     "max_row_norm": 0.4803244471549988,
+     "coefficient_sum": 0.4328880310058594
+    },
+    "c1": {
+     "rows_l2_change_when_removed": 8,
+     "delta_l2": 2.3182992935180664,
+     "max_row_norm": 1.5510239601135254,
+     "coefficient_sum": -1.1444932222366333
+    },
+    "c2": {
+     "rows_l2_change_when_removed": 5,
+     "delta_l2": 1.4548345804214478,
+     "max_row_norm": 0.7937936782836914,
+     "coefficient_sum": 1.2369680404663086
+    },
+    "c3": {
+     "rows_l2_change_when_removed": 8,
+     "delta_l2": 1.8077056407928467,
+     "max_row_norm": 1.1606472730636597,
+     "coefficient_sum": -0.40990644693374634
+    }
+   },
+   "suffix_rows_nonzero": 0,
+   "prefix_rows_nonzero": 0,
+   "invalid_position_l2": 0.0,
+   "constant_field_l2": 0.0,
+   "physical_force_sign_flip_changed_rows": 8,
+   "physical_force_sign_flip_residual_l2": 0.0,
+   "physical_force_sign_flip_l2": 4.8180437088012695,
+   "contact_event_cut_changed_rows": 8,
+   "contact_event_cut_residual_l2": 0.0,
+   "contact_event_cut_remaining_rows": 0,
+   "olddamage_support_rows_overlap": 0,
+   "olddamage_ablation_delta_l2": 0.0,
+   "gate_off_delta_rows": 0,
+   "gate_off_delta_l2": 0.0,
+   "placement": "R[c]&Wreg direct multi-corner coverage sum / geometric cover multiplicity; zero coverage rejected",
+   "registered_support_cells": 94,
+   "covered_cells": 19,
+   "rejected_zero_coverage_Wreg_cells": 75,
+   "rawR_Wreg_overlap_cells": {
+    "c0": 10,
+    "c1": 19,
+    "c2": 10,
+    "c3": 19
+   },
+   "protected_overlap_cells": 0,
+   "cells_with_multiple_real_corners": 19,
+   "rawR_vs_registered_overlap_rows": 8,
+   "rawR_rows_nonzero": 60,
+   "rawR_vs_registered_cosine": 0.338443785905838,
+   "per_corner_support_cells": {
+    "c0": 10,
+    "c1": 19,
+    "c2": 10,
+    "c3": 19
+   }
+  }
+ }
+}
