@@ -1,0 +1,328 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r1",
+  "observed_at": "2026-12-24 22:28:49 CST",
+  "actors": {
+    "verdict_author": "director (external blind review; not the executing agent)",
+    "executor": "DSH web session (agent) - candidate code, render, report",
+    "program": "p1_controller.py deterministic parse/measure/gate (this file)"
+  },
+  "inputs": {
+    "director": {
+      "path": "research/2026-12-24-p1/r1/director-r1.md",
+      "sha256": "759b7d1c69f05b2df0ebec40c769d655ef145f848d9db2ff0a5de7606e617e87"
+    },
+    "labels_path": "r1/labels.json",
+    "labels_sha256": "233a122bb6fad6a13dd4d54ae5b8453dac46601258934f471f690775c9a5b23c",
+    "pack": "r1",
+    "pack_digest_sha256": "c14267ea9735d5f34994b8ca66ee80bc4c6ba16ec5b4ec3617da9c27ec40e4f7"
+  },
+  "verdict": "fail",
+  "failure_codes": [
+    "GROUND_HORIZON_CUT",
+    "BLACK_CRUSH_REAR",
+    "TYRE_DETAIL_LOST",
+    "GLASS_HAZE",
+    "CONTACT_SHADOW_AMBIGUOUS"
+  ],
+  "quotes": [
+    "- 01 正后。车顶两侧通风口和双出排气能对应，整块后保险杠、下格栅和扩散器陷入黑色。树篱和门柱下端被水平直线截断，像车停在高台上。",
+    "- 02 车头朝左的侧面。硬顶与小窗、进气、门把手、轮辐相互吻合。前轮胎肩和刹车盘几乎全黑，只有轮圈的亮线浮出来。窗台和绿篱下方再次出现硬切。",
+    "- 03 车头朝右的侧面。门线及小窗与 02 为同款，侧玻璃可见前后层次，后轮附近地面偏黄，轮胎胎壁与接地线缺少细节。",
+    "- 04 后斜。轮组、侧裙标和排气形状可追，正后方路面像镜面展台，右后阴影与轮胎连在一起，背景中景消失。",
+    "- 05 前斜。六张中漆面和楼房反射较有说服力，前挡下部有横向灰色条带，轮胎缺质感，左前下唇贴近画面底边。仍有截断。",
+    "- 06 正前。灯形和机盖线成立，双座可见但前窗像灰雾，进气腔缺乏层次，背景房屋下部消失。"
+  ],
+  "measurements": {
+    "06.png": {
+      "seam_boundary_zero_based": 440,
+      "seam_boundary_onebased": [
+        441,
+        442
+      ],
+      "seam_frac_left": 0.0746,
+      "seam_frac_right": 0.2239,
+      "seam_frac_min": 0.0746,
+      "seam_mean_abs_luma": 5.07,
+      "dark_lt8_frac": 0.0727,
+      "luma_mean": 70.6,
+      "luma_p1": 0,
+      "luma_p50": 75,
+      "luma_p99": 186,
+      "luma_max": 227,
+      "clip_hi_frac": 0.0,
+      "angle": "front",
+      "sha256": "f76ff3fe7b697761f7a2d20688ae9f8757639a9f9f50d5ab45bb2c9e151c416f",
+      "pixel_digest_sha256": "a178865e37c7f0b33f574941dc71a2030852b0372dcaf73d5cb0b751ae5739a3",
+      "hash_matches_labels": true
+    },
+    "05.png": {
+      "seam_boundary_zero_based": 620,
+      "seam_boundary_onebased": [
+        621,
+        622
+      ],
+      "seam_frac_left": 0.01,
+      "seam_frac_right": 0.1294,
+      "seam_frac_min": 0.01,
+      "seam_mean_abs_luma": 4.59,
+      "dark_lt8_frac": 0.0849,
+      "luma_mean": 69.57,
+      "luma_p1": 0,
+      "luma_p50": 72,
+      "luma_p99": 185,
+      "luma_max": 227,
+      "clip_hi_frac": 0.0,
+      "angle": "f34",
+      "sha256": "97bd1aaa1a6dacc8100007ce848222fdbbdd23682ca2315404a02cb6ec6054d8",
+      "pixel_digest_sha256": "88c92af0492e2fbe133f38197a878586b393df105b5a7bc6f8c9adfbf160fed2",
+      "hash_matches_labels": true
+    },
+    "02.png": {
+      "seam_boundary_zero_based": 614,
+      "seam_boundary_onebased": [
+        615,
+        616
+      ],
+      "seam_frac_left": 0.8657,
+      "seam_frac_right": 0.5224,
+      "seam_frac_min": 0.5224,
+      "seam_mean_abs_luma": 15.93,
+      "dark_lt8_frac": 0.0876,
+      "luma_mean": 69.2,
+      "luma_p1": 0,
+      "luma_p50": 73,
+      "luma_p99": 186,
+      "luma_max": 228,
+      "clip_hi_frac": 0.0,
+      "angle": "side",
+      "sha256": "598ed15cb00cbf439867007d2da1f1e52cab3aeea04c5adac3ca6ba908e20363",
+      "pixel_digest_sha256": "1e3a18aadcad1fe61eca633645b34984bd89d0fcd6dacd5661f7f5ab182988a9",
+      "hash_matches_labels": true
+    },
+    "04.png": {
+      "seam_boundary_zero_based": 609,
+      "seam_boundary_onebased": [
+        610,
+        611
+      ],
+      "seam_frac_left": 0.209,
+      "seam_frac_right": 0.6866,
+      "seam_frac_min": 0.209,
+      "seam_mean_abs_luma": 18.67,
+      "dark_lt8_frac": 0.1397,
+      "luma_mean": 88.28,
+      "luma_p1": 0,
+      "luma_p50": 70,
+      "luma_p99": 231,
+      "luma_max": 241,
+      "clip_hi_frac": 0.0,
+      "angle": "r34",
+      "sha256": "e10d1cfe012acaf53a589aa9ee15fbc8c62212612ed75dac509a76bb94cc1bea",
+      "pixel_digest_sha256": "124ecc3564fc7a084069fc98955eb6a24cee4d2c3e7f9d0f317fa3b37c6a985d",
+      "hash_matches_labels": true
+    },
+    "01.png": {
+      "seam_boundary_zero_based": 637,
+      "seam_boundary_onebased": [
+        638,
+        639
+      ],
+      "seam_frac_left": 0.9154,
+      "seam_frac_right": 1.0,
+      "seam_frac_min": 0.9154,
+      "seam_mean_abs_luma": 23.84,
+      "dark_lt8_frac": 0.176,
+      "luma_mean": 77.26,
+      "luma_p1": 0,
+      "luma_p50": 68,
+      "luma_p99": 231,
+      "luma_max": 239,
+      "clip_hi_frac": 0.0,
+      "angle": "rear",
+      "sha256": "c77f48940edff2791ddd7575006f98bf2b134faa5ef544f2b7aed52dc1c35d73",
+      "pixel_digest_sha256": "2ce769f8896baf6d7a0b41a6be155106129b167c870b11126c0ca519bd801008",
+      "hash_matches_labels": true
+    },
+    "03.png": {
+      "seam_boundary_zero_based": 608,
+      "seam_boundary_onebased": [
+        609,
+        610
+      ],
+      "seam_frac_left": 0.2438,
+      "seam_frac_right": 1.0,
+      "seam_frac_min": 0.2438,
+      "seam_mean_abs_luma": 18.27,
+      "dark_lt8_frac": 0.1023,
+      "luma_mean": 74.11,
+      "luma_p1": 0,
+      "luma_p50": 73,
+      "luma_p99": 184,
+      "luma_max": 233,
+      "clip_hi_frac": 0.0,
+      "angle": "oside",
+      "sha256": "4d38ef7b8b95c3231333393f14f23e804f8a9bfa1ad3604d2d39b42cf6ba4940",
+      "pixel_digest_sha256": "15a8463075f4a0e8438d1c737de4a4a59d125f9cf2a58384de0d4604359046d2",
+      "hash_matches_labels": true
+    }
+  },
+  "measurements_by_angle": {
+    "front": {
+      "seam_boundary_zero_based": 440,
+      "seam_boundary_onebased": [
+        441,
+        442
+      ],
+      "seam_frac_left": 0.0746,
+      "seam_frac_right": 0.2239,
+      "seam_frac_min": 0.0746,
+      "seam_mean_abs_luma": 5.07,
+      "dark_lt8_frac": 0.0727,
+      "luma_mean": 70.6,
+      "luma_p1": 0,
+      "luma_p50": 75,
+      "luma_p99": 186,
+      "luma_max": 227,
+      "clip_hi_frac": 0.0,
+      "angle": "front",
+      "sha256": "f76ff3fe7b697761f7a2d20688ae9f8757639a9f9f50d5ab45bb2c9e151c416f",
+      "pixel_digest_sha256": "a178865e37c7f0b33f574941dc71a2030852b0372dcaf73d5cb0b751ae5739a3",
+      "hash_matches_labels": true
+    },
+    "f34": {
+      "seam_boundary_zero_based": 620,
+      "seam_boundary_onebased": [
+        621,
+        622
+      ],
+      "seam_frac_left": 0.01,
+      "seam_frac_right": 0.1294,
+      "seam_frac_min": 0.01,
+      "seam_mean_abs_luma": 4.59,
+      "dark_lt8_frac": 0.0849,
+      "luma_mean": 69.57,
+      "luma_p1": 0,
+      "luma_p50": 72,
+      "luma_p99": 185,
+      "luma_max": 227,
+      "clip_hi_frac": 0.0,
+      "angle": "f34",
+      "sha256": "97bd1aaa1a6dacc8100007ce848222fdbbdd23682ca2315404a02cb6ec6054d8",
+      "pixel_digest_sha256": "88c92af0492e2fbe133f38197a878586b393df105b5a7bc6f8c9adfbf160fed2",
+      "hash_matches_labels": true
+    },
+    "side": {
+      "seam_boundary_zero_based": 614,
+      "seam_boundary_onebased": [
+        615,
+        616
+      ],
+      "seam_frac_left": 0.8657,
+      "seam_frac_right": 0.5224,
+      "seam_frac_min": 0.5224,
+      "seam_mean_abs_luma": 15.93,
+      "dark_lt8_frac": 0.0876,
+      "luma_mean": 69.2,
+      "luma_p1": 0,
+      "luma_p50": 73,
+      "luma_p99": 186,
+      "luma_max": 228,
+      "clip_hi_frac": 0.0,
+      "angle": "side",
+      "sha256": "598ed15cb00cbf439867007d2da1f1e52cab3aeea04c5adac3ca6ba908e20363",
+      "pixel_digest_sha256": "1e3a18aadcad1fe61eca633645b34984bd89d0fcd6dacd5661f7f5ab182988a9",
+      "hash_matches_labels": true
+    },
+    "r34": {
+      "seam_boundary_zero_based": 609,
+      "seam_boundary_onebased": [
+        610,
+        611
+      ],
+      "seam_frac_left": 0.209,
+      "seam_frac_right": 0.6866,
+      "seam_frac_min": 0.209,
+      "seam_mean_abs_luma": 18.67,
+      "dark_lt8_frac": 0.1397,
+      "luma_mean": 88.28,
+      "luma_p1": 0,
+      "luma_p50": 70,
+      "luma_p99": 231,
+      "luma_max": 241,
+      "clip_hi_frac": 0.0,
+      "angle": "r34",
+      "sha256": "e10d1cfe012acaf53a589aa9ee15fbc8c62212612ed75dac509a76bb94cc1bea",
+      "pixel_digest_sha256": "124ecc3564fc7a084069fc98955eb6a24cee4d2c3e7f9d0f317fa3b37c6a985d",
+      "hash_matches_labels": true
+    },
+    "rear": {
+      "seam_boundary_zero_based": 637,
+      "seam_boundary_onebased": [
+        638,
+        639
+      ],
+      "seam_frac_left": 0.9154,
+      "seam_frac_right": 1.0,
+      "seam_frac_min": 0.9154,
+      "seam_mean_abs_luma": 23.84,
+      "dark_lt8_frac": 0.176,
+      "luma_mean": 77.26,
+      "luma_p1": 0,
+      "luma_p50": 68,
+      "luma_p99": 231,
+      "luma_max": 239,
+      "clip_hi_frac": 0.0,
+      "angle": "rear",
+      "sha256": "c77f48940edff2791ddd7575006f98bf2b134faa5ef544f2b7aed52dc1c35d73",
+      "pixel_digest_sha256": "2ce769f8896baf6d7a0b41a6be155106129b167c870b11126c0ca519bd801008",
+      "hash_matches_labels": true
+    },
+    "oside": {
+      "seam_boundary_zero_based": 608,
+      "seam_boundary_onebased": [
+        609,
+        610
+      ],
+      "seam_frac_left": 0.2438,
+      "seam_frac_right": 1.0,
+      "seam_frac_min": 0.2438,
+      "seam_mean_abs_luma": 18.27,
+      "dark_lt8_frac": 0.1023,
+      "luma_mean": 74.11,
+      "luma_p1": 0,
+      "luma_p50": 73,
+      "luma_p99": 184,
+      "luma_max": 233,
+      "clip_hi_frac": 0.0,
+      "angle": "oside",
+      "sha256": "4d38ef7b8b95c3231333393f14f23e804f8a9bfa1ad3604d2d39b42cf6ba4940",
+      "pixel_digest_sha256": "15a8463075f4a0e8438d1c737de4a4a59d125f9cf2a58384de0d4604359046d2",
+      "hash_matches_labels": true
+    }
+  },
+  "signals": {
+    "seam_frac_min_max": 0.9154,
+    "dark_lt8_frac_max": 0.176,
+    "seam_frac_min_min": 0.01,
+    "angle_set": [
+      "f34",
+      "front",
+      "oside",
+      "r34",
+      "rear",
+      "side"
+    ],
+    "seam_flag": true
+  },
+  "program_checks": {
+    "all_hashes_match_labels": true,
+    "angles_exactly_six_standard": true,
+    "director_quoted_rows": [
+      637,
+      638
+    ],
+    "auto_row_zero_based": 637,
+    "seam_confirms_director_row": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "p1-feedback-controller-v1",
+  "probe": "straight-vs-premultiplied alpha",
+  "at": "2026-12-24 22:19:59 CST",
+  "shadow": "research/2026-12-24-p1/evidence/alpha/shadow_f34.png",
+  "bg": "research/2026-12-24-p1/evidence/alpha/bg_f34.png",
+  "band_0.01_0.1_pixels": 18546,
+  "band_maxrgb_gt_alpha_plus_0.015": 359,
+  "conclusion": "STRAIGHT alpha (unassociated)",
+  "additive_formula_bright_edge_px": 355,
+  "over_formula_bright_edge_px": 0,
+  "therefore": "use out = fg*a + bg*(1-a) for straight alpha; additive formula would white-fringe"
+}

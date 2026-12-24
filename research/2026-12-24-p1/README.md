@@ -19,6 +19,21 @@
 
 映射在导演写完 `director-r1.md` 之后才揭示（[r1/labels.json](r1/labels.json)）。匿名包里只有 `01.png..06.png` 六张图；每张是 Blender/Cycles 原生渲染的 **16-bit RGB PNG**，文字/EXIF 元数据已被 cv2 重写剥除，像素与源文件逐一 `np.array_equal`（见 §8）。
 
+## R2（2026-12-24 22:30，导演判 **fail**；场地/接地保留为 R3 基础）
+
+- 正式判词：[r2/director-r2.md](r2/director-r2.md)（sha256 `89570b519062cdc1779b4069033e35d6e8e97c504ea1ec6bf0a0abca38306015`，22:30:31）
+- 六角度总览：[r2-qa-sheet.jpg](r2-qa-sheet.jpg)；匿名原图 `r2/01.png..06.png`（1920×1080 16-bit）；映射 `r2/labels.json`
+- 判词：**fail**，同车六角度成立；**"六幅都未再见 R1 路面拦腰切断建筑"**，接地明显改善；但"接地改善与换光、换景同时发生，不能当作单变量证明"。
+- `failure_codes = TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE, BODY_FACETING, RIM_FLAT`
+- 导演意见（原文摘要）：前挡整片奶灰、机盖反射丢黑漆底色；胎肩近光面、无胎纹；轮圈亮边像白描、轮毂中心实心圆、制动盘黑灰圆板；后斜高光分成三角块、轮拱多边形（钣金折线）；正后排气口与饰条仍黑硬块、尾灯无透镜深度。建议锁 R2 场地，R3 分材质修胎皮/轮圈反射/制动盘/灯内结构/玻璃，材质不治本则做保边几何+顶点法线试验。
+- R2 唯一改的算子：**移除 500 m 不透明沥青平面** → HDRI 作为相机可见背景（自有地平线）+ Cycles shadow-catcher 透明 pass（车体+"接地影"）+ **线性 EXR 预乘 over** 合成，再施加与 R1 相同的 AgX Medium High Contrast。**场景也换了**：`stadium_exterior` 8K（Poly Haven，CC0，sha256 `0ebe386c…`，md5 `2e79ce8db8cf3dc667a49fc52ea9522e`），yaw 0°，exposure 0，其它相机/车/材质冻结同 R1。不得把收益归功单一材质算法。
+- **Alpha 实测**（[evidence/alpha-probe.json](evidence/alpha-probe.json)，[evidence/alpha/](evidence/alpha/)）：PNG16 shadow（`proj_test/shadow_f34.png`）0.01<α≤0.1 共 18546 px，其中 359 px `maxRGB>α+0.015` → **直通道 STRAIGHT**；加法公式 `fg+bg(1−α)` 会出 355 个亮边像素，over 公式 0 → PNG 用 `fg·α+bg·(1−α)`。**EXR 不同**：Blender 读回同一 shadow EXR，`img.alpha_mode=PREMUL`，同带宽内 `maxRGB>α+0.015` 计数 =0 → `out = fg + bg·(1−α)`（[code/compose_linear.py](code/compose_linear.py) 已按实测修正；曾无条件再乘 α 的写法会黑边，只在预览用过，正式图用修正式）。合成在 Blender 内以 scene-linear float 做，再用同一 AgX 视图变换写 PNG16。
+- 程序实测（[controller/state/r2-measurements.json](controller/state/r2-measurements.json)）：接缝弱侧最大 frac 0.915→**0.438**；但残差最大点 f34 行 256 是**围栏/屋顶的真实建筑横线**（已看原尺寸裁片），不是地面硬切——指标只作定位，判词才算。`dark<8` 0.176→**0.0725**；`clip(≥250)` r34 2.3%（天空/云高光），故 **non_regression 门 = false**。曝光 −0.25 EV 的合成小样**另行单列、未替换已审包**，clip 仍 1.68%，不采用（[r2-exposure-minus025-sheet.jpg](r2-exposure-minus025-sheet.jpg)）。
+- **反馈控制器**（[controller/README.md](controller/README.md)）：`observe → task → launch → measure → decide → task(r3)` 已真实跑通。R1 observe → task-r2（GROUND_HORIZON_CUT→ground 算子）；`launch` 真跑（22:29:06–22:29:47，rc 0）；measure 按 **angle** 配对（不按盲码）；`decide` 看了真实 `director-r2.md` → `rollback_candidate_then_continue`；`task-r3` 因为 R2 候选已 tried 且没有新的 DSH 算子登记 → **VETO**（必须先由 DSH 研究并登记新算子）。见 [controller/state/](controller/state/)。
+- 角色：判词作者=外部导演（非执行代理）；DSH=写候选代码/渲染/报告；程序=`p1_controller.py` 做解析/量测/门控/状态。手写 [hypothesis/rsi-task-r2.json](hypothesis/rsi-task-r2.json) 只是假设登记，不是程序生成。
+- **R2 产物**：`r2/`（6 原图+labels+director）、`r2-qa-sheet.jpg`、`controller/`、`code/render_stage_r2.py`、`code/compose_linear.py`、`code/alpha_exr_probe.py`、`evidence/alpha*`、`evidence/tyre-texture-probe.json`、`code/glb_probe.py`。
+- **R3 待办（锁 R2 场地）**：`TYRE_DETAIL_LOST`（GLB 胎皮纹理 1024² 灰度 min/中位/max=0/5/9，p90=5，无胎纹法线——[evidence/tyre-texture-probe.json](evidence/tyre-texture-probe.json) 已复核实测）；`BLACK_CRUSH_REAR`（排气/饰条/灯腔）；`GLASS_HAZE`；`BODY_FACETING`（轮拱/翼子板折线）；`RIM_FLAT`（轮毂心实心、轮辐白描、制动盘）。
+
 ## 1 冻结问题、否决项、停止条件
 
 - **问题**：同一辆静止的黑色封闭硬顶高性能公路车，六个独立真实方位（正前、前斜、侧、后斜、正后、对侧）能否**同时**令人信服是电影外景摄影，并保持车辆身份？

@@ -1,0 +1,43 @@
+{
+  "id": "r2-ground-shadowcatcher-v1",
+  "created_local": "2026-12-24 22:20 CST",
+  "author": "DSH web session (agent)",
+  "provenance": "agent-written after R1 director fail; the controller only schedules it",
+  "version": 1,
+  "addresses": [
+    "GROUND_HORIZON_CUT",
+    "CONTACT_SHADOW_AMBIGUOUS"
+  ],
+  "operator": {
+    "name": "ground operator: opaque plane -> HDRI background + Cycles shadow catcher + linear straight-alpha over",
+    "what_changed": [
+      "remove 500 m opaque asphalt plane",
+      "world HDRI is camera-visible background (own horizon)",
+      "Cycles shadow-catcher plane renders a transparent pass for car + contact shadow",
+      "linear EXR over composite fg*a+bg*(1-a), then same AgX view transform"
+    ],
+    "why_from_failure": [
+      "R1 GROUND_HORIZON_CUT measured seam_frac_min_max=0.915 (01 rear), director row 637/638",
+      "director note: single narrow street cannot ground six angles -> open-lot CC0 HDRI"
+    ],
+    "not_claimed": "scene/light also changed (stadium_exterior 8K); gain is not attributed to one material"
+  },
+  "runner": "controller/candidates/r2_ground.sh",
+  "code_sha256": {
+    "code/render_stage_r2.py": "7f87c8e3b2978e4fc0235ed027917a10c562d4b601ffb455517b092f16b36a00",
+    "code/compose_linear.py": "945aeef830ba813dd2400349c66752cd5b45f1adc18bf191c3a9954a0f5df63c",
+    "code/compose_shadow.py": "9cc40bef8af4d1c006b6609ac09447d33e5211c3c8dc57c43b3ab1d8f032f77b"
+  },
+  "frozen": [
+    "car GLB sha256 7414ca13...",
+    "paint/glass parameter values = R1",
+    "six camera azimuth/dist/height values = R1",
+    "lens 50 mm, 1920x1080, PNG 16-bit, AgX Medium High Contrast"
+  ],
+  "risks": [
+    "ALPHA_FRINGE_WHITE_EDGE",
+    "SCENE_PERSPECTIVE_MISMATCH",
+    "WEED_OR_GROOVE_CROSSES_WHEEL"
+  ],
+  "status": "trial_ready"
+}

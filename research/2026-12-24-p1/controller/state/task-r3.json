@@ -1,0 +1,24 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r3",
+  "generated_at": "2026-12-24 22:31:34 CST",
+  "generated_by": "program: p1_controller.task from r2-observation.json",
+  "from_round": "r2",
+  "from_verdict": "fail",
+  "failure_codes": [
+    "TYRE_DETAIL_LOST",
+    "BLACK_CRUSH_REAR",
+    "GLASS_HAZE",
+    "BODY_FACETING",
+    "RIM_FLAT"
+  ],
+  "veto": true,
+  "veto_reason": "no UNTRIED DSH-registered candidate addresses the current failure codes; a new operator must be researched and registered by DSH before another run",
+  "tried_candidates_by_code": {
+    "BLACK_CRUSH_REAR": [],
+    "TYRE_DETAIL_LOST": [],
+    "GLASS_HAZE": [],
+    "BODY_FACETING": [],
+    "RIM_FLAT": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "stage": "R2",
+  "created_local": "2026-12-24 22:19 CST",
+  "derived_from": [".runtime/p1/director-r1.md", ".runtime/p1/director.md (tail, 22:15-22:16)", "evidence/r1-measurements.json"],
+  "r1_failure_codes": ["GROUND_HORIZON_CUT", "BLACK_CRUSH_REAR", "TYRE_DETAIL_LOST", "GLASS_HAZE", "CONTACT_SHADOW_AMBIGUOUS"],
+  "r2_scope": "ground root cause only. DO NOT change car, paint, glass, camera rig or lens; do not claim black/tire/glass fixes in R2.",
+  "scene_change_disclosure": "The narrow urban_street_03 cannot ground all six angles (director.md). Per director direction, R2 switches the environment to a wide open Poly Haven CC0 HDRI (main candidate stadium_exterior 8K; abandoned_parking 8K reserved as alternate-light check). This is a scene/light change as well: any gain is NOT attributed to one material algorithm.",
+  "hypothesis_H2": "Replacing the 500 m opaque asphalt plane with (a) the HDRI as camera-visible background and (b) a Cycles shadow-catcher plane rendered to a transparent pass, then compositing with correct straight-alpha handling (out = fg*a + bg*(1-a), linear if feasible, else display-domain and explicitly labelled), removes the horizontal ground cut in all six views and keeps a readable contact shadow.",
+  "independent_variables": ["ground visibility structure: opaque plane -> background pass + shadow catcher", "environment HDRI (disclosed, not a single-variable claim)"],
+  "frozen": ["car GLB and normalization 4.520 m", "paint/glass values = R1", "six camera azimuths/distances/heights/lens 50 mm = R1", "1920x1080 16-bit, AgX Medium High Contrast", "no retouch, no mask painting, no sharpening"],
+  "alpha_gate": {
+    "observation": "proj_test/shadow_f34.png (RGBA16, display PNG): 0.01<alpha<=0.1 band has 18546 px, 359 px with maxRGB>alpha+0.015 -> STRAIGHT (unassociated) alpha, not premultiplied.",
+    "decision": "Do NOT use fg + bg*(1-a) with this PNG. Use out = fg*a + bg*(1-a). On the old pair the additive formula produced 355 edge pixels brighter than bg+0.05, the over formula 0.",
+    "preferred": "linear EXR passes + linear compositing (Blender image pixels) then AgX view transform; if display PNG is used, label it 'display-referred' in report."
+  },
+  "checklist_before_sampling": [
+    "bg-only preview sheet 960x540 for candidate yaw(s): ground visible in all 6 directions, no hidden hard line, car footprint sits on ground plane not on wall/hedge/other car",
+    "shadow pass preview: alpha straight, wheel contact shadow readable, no white fringe after over-composite",
+    "scene self-consistency: one camera must read light direction, horizon and contact point consistently"
+  ],
+  "preregistered_failure_codes": ["GROUND_HORIZON_CUT", "ALPHA_FRINGE_WHITE_EDGE", "SCENE_PERSPECTIVE_MISMATCH", "SHADOW_DETACHED", "WEED_OR_GROOVE_CROSSES_WHEEL", "CONTACT_SHADOW_AMBIGUOUS", "BLACK_CRUSH_REAR", "TYRE_DETAIL_LOST", "GLASS_HAZE"],
+  "acceptance": {
+    "ground_horizon_cut": "6/6 views: no straight horizontal cut; HDRI ground continues to bottom of frame under/around the car",
+    "contact": "shadow is attached to all four tyre contacts, not a mirror stage",
+    "identity": "same six-angle car identity as R1 still readable",
+    "alpha": "no white-edge pixel count increase in 0.01<a<=0.5 band after composite vs bg"
+  },
+  "budget": {"preview": "960x540, 24 samples, 2 passes x 6 views", "formal": "1920x1080, 128 samples, bg + shadow passes, one pack", "max_sets": 1},
+  "stop_condition": "One formal R2 six-view pack if previews pass the alpha/ground checklist; write ready-r2 + map + status, wait for director-r2.md, then derive R3 task. No same-type parameter tuning; no video.",
+  "unresolved_from_r1": ["BLACK_CRUSH_REAR", "TYRE_DETAIL_LOST", "GLASS_HAZE", "CONTACT_SHADOW_AMBIGUOUS (shadow part attempted here, material part left to R3)"]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "p1-feedback-controller-v2",
+  "round": "r2",
+  "generated_at": "2026-12-24 22:28:49 CST",
+  "generated_by": "program: p1_controller.task from r1-observation.json",
+  "from_round": "r1",
+  "from_verdict": "fail",
+  "failure_codes": [
+    "GROUND_HORIZON_CUT",
+    "BLACK_CRUSH_REAR",
+    "TYRE_DETAIL_LOST",
+    "GLASS_HAZE",
+    "CONTACT_SHADOW_AMBIGUOUS"
+  ],
+  "target_code": "GROUND_HORIZON_CUT",
+  "in_scope_codes": [
+    "GROUND_HORIZON_CUT",
+    "CONTACT_SHADOW_AMBIGUOUS"
+  ],
+  "deferred_codes": [
+    "BLACK_CRUSH_REAR",
+    "TYRE_DETAIL_LOST",
+    "GLASS_HAZE"
+  ],
+  "directions": {
+    "GROUND_HORIZON_CUT": "Remove the 500 m opaque asphalt plane. Camera-visible ground must come from the HDRI (or a projected ground) to its own horizon; a Cycles shadow-catcher pass takes contact shadow only. Switch to an open-lot CC0 HDRI because the narrow street cannot ground all six angles (director note) - disclose that the scene and light also changed; do not attribute the gain to one material.",
+    "CONTACT_SHADOW_AMBIGUOUS": "Tie the contact shadow to the tyre contact points; no mirror-stage ground.",
+    "BLACK_CRUSH_REAR": "Raise black-paint/black-plastic separation (lamp housing, rear valance, diffuser) without lifting the whole exposure; preserve highlight layering.",
+    "TYRE_DETAIL_LOST": "Recover tyre shoulder/tread/brake-disc detail and a readable contact line.",
+    "GLASS_HAZE": "Glass needs reflection + visible cockpit depth (thin transparent + Fresnel)."
+  },
+  "candidate": {
+    "id": "r2-ground-shadowcatcher-v1",
+    "created_local": "2026-12-24 22:20 CST",
+    "author": "DSH web session (agent)",
+    "provenance": "agent-written after R1 director fail; the controller only schedules it",
+    "version": 1,
+    "addresses": [
+      "GROUND_HORIZON_CUT",
+      "CONTACT_SHADOW_AMBIGUOUS"
+    ],
+    "operator": {
+      "name": "ground operator: opaque plane -> HDRI background + Cycles shadow catcher + linear straight-alpha over",
+      "what_changed": [
+        "remove 500 m opaque asphalt plane",
+        "world HDRI is camera-visible background (own horizon)",
+        "Cycles shadow-catcher plane renders a transparent pass for car + contact shadow",
+        "linear EXR over composite fg*a+bg*(1-a), then same AgX view transform"
+      ],
+      "why_from_failure": [
+        "R1 GROUND_HORIZON_CUT measured seam_frac_min_max=0.915 (01 rear), director row 637/638",
+        "director note: single narrow street cannot ground six angles -> open-lot CC0 HDRI"
+      ],
+      "not_claimed": "scene/light also changed (stadium_exterior 8K); gain is not attributed to one material"
+    },
+    "runner": "controller/candidates/r2_ground.sh",
+    "code_sha256": {
+      "code/render_stage_r2.py": "7f87c8e3b2978e4fc0235ed027917a10c562d4b601ffb455517b092f16b36a00",
+      "code/compose_linear.py": "2881612728d94e4d752b95437605d677e32e989a2af8f5200e04ce94c0df6623",
+      "code/compose_shadow.py": "9cc40bef8af4d1c006b6609ac09447d33e5211c3c8dc57c43b3ab1d8f032f77b"
+    },
+    "frozen": [
+      "car GLB sha256 7414ca13...",
+      "paint/glass parameter values = R1",
+      "six camera azimuth/dist/height values = R1",
+      "lens 50 mm, 1920x1080, PNG 16-bit, AgX Medium High Contrast"
+    ],
+    "risks": [
+      "ALPHA_FRINGE_WHITE_EDGE",
+      "SCENE_PERSPECTIVE_MISMATCH",
+      "WEED_OR_GROOVE_CROSSES_WHEEL"
+    ],
+    "status": "trial_ready"
+  },
+  "gates": {
+    "evidence_integrity": "labels/director/pack/measurement hashes must bind (hard gate)",
+    "angle_pairing": "exactly six standard angles, paired by angle not by blind code",
+    "non_regression": "seam_frac_min_max must fall vs previous round; dark_lt8_frac_max <= prev+0.02; clip_hi_frac_max <= prev+0.005",
+    "identity": "same car GLB sha + same six camera values (frozen spec digest)",
+    "metric_validity": "finite 16-bit frames, luma mean 30..140, dark <= 0.35 (no forced uniform image)",
+    "director_verdict": "only a real director pass keeps the candidate; conflict => reject / rollback"
+  },
+  "budget": {
+    "formal_packs": 1
+  },
+  "veto": false,
+  "hypothesis_registration": "hypothesis/rsi-task-r2.json (agent-written; not controller output)",
+  "preview_note": "previews do not ship; only the formal six-view pack becomes ready-r2"
+}

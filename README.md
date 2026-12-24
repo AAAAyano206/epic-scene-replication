@@ -1,6 +1,9 @@
 # 大场面视频生成研究
 
-**P1 · 静止黑色高性能车六角度电影外景（12-24 晚；R1 导演判 fail，R2 进行中，不进视频）**　[R1 报告](research/2026-12-24-p1/README.md) · [冻结约定](research/2026-12-24-p1/director-test.md) · [正式判词](research/2026-12-24-p1/r1/director-r1.md) · [六角度原图总览](research/2026-12-24-p1/r1/qa-sheet.jpg) · [首套 r1-raw](research/2026-12-24-p1/r1/raw-first-six/sheet.jpg)　**R1：六张同车外观可读，电影级外景 0/6，不进入 P2。** failure_codes = `GROUND_HORIZON_CUT, BLACK_CRUSH_REAR, TYRE_DETAIL_LOST, GLASS_HAZE, CONTACT_SHADOW_AMBIGUOUS`。根因是 500 m 不透明地面把 HDRI 街景从下方硬切；R2 只改地面结构（有限近地 + HDRI 地面投影/距离透明过渡，换有真实地面净空的 CC0 外景），R3 再动黑位/灯壳/胎壁/玻璃。
+**P1 R2 · 场地接地根因修复（12-24 22:30，导演仍判 fail）**　[R2 报告](research/2026-12-24-p1/README.md) · [R2 判词](research/2026-12-24-p1/r2/director-r2.md) · [R2 六角度总览](research/2026-12-24-p1/r2-qa-sheet.jpg) · [控制器](research/2026-12-24-p1/controller/README.md)　**R2 fail：六幅再未见路面横切建筑，接地明显改善；新失败码 `TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE, BODY_FACETING, RIM_FLAT`。** 换 stadium_exterior 8K（CC0）+ HDRI 背景 + Cycles shadow catcher + 线性 EXR 预乘 over；同车同机位 50 mm。R3 锁此场地做材质/几何修复。
+
+
+**P1 · 静止黑色高性能车六角度电影外景（12-24 晚；R1 导演判 fail，R2 进行中，不进视频）**　[R1 报告](research/2026-12-24-p1/README.md) · [冻结约定](research/2026-12-24-p1/director-test.md) · [正式判词](research/2026-12-24-p1/r1/director-r1.md) · [六角度原图总览](research/2026-12-24-p1/r1-qa-sheet.jpg) · [首套 r1-raw](research/2026-12-24-p1/r1/raw-first-six/sheet.jpg)　**R1：六张同车外观可读，电影级外景 0/6，不进入 P2。** failure_codes = `GROUND_HORIZON_CUT, BLACK_CRUSH_REAR, TYRE_DETAIL_LOST, GLASS_HAZE, CONTACT_SHADOW_AMBIGUOUS`。根因是 500 m 不透明地面把 HDRI 街景从下方硬切；R2 只改地面结构（有限近地 + HDRI 地面投影/距离透明过渡，换有真实地面净空的 CC0 外景），R3 再动黑位/灯壳/胎壁/玻璃。
 
 [G53 四代导演复核与看片入口](research/2026-12-24-g53/review/director-summary.md) · [第四代 4 秒原速](research/2026-12-24-g53/media/g4-jflux-correct-s2-96.mp4) · [4 倍慢放](research/2026-12-24-g53/media/g4-jflux-correct-s2-slow4x.mp4) · [同屏对比](research/2026-12-24-g53/compare-g4/g4-seed2-base-vs-jflux-slow4x.mp4)
 
