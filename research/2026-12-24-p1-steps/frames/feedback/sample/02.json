@@ -1,0 +1,21 @@
+{
+  "job": "feedback",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 2,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "fbrake",
+  "strength": 0.95,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25441,
+  "seconds": 31.099,
+  "elapsed": 41.957,
+  "probe_sha256": "9abf73932f637035cc3e37bc463accbe8337dc59734302470a647809e73fa4e9",
+  "sha256": "4eb515a274540dc627e19ba6bd61bf6be0fa791fe67c01b36fbedf9b7defc99c"
+}

@@ -1,0 +1,20 @@
+{
+  "job": "combined",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 4,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "both",
+  "strength": 0.85,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25648,
+  "seconds": 3.408,
+  "elapsed": 37.194,
+  "sha256": "61c0d6ce69ab943c72e547fba03142072be5859d2936dffbf876901e64447bb2"
+}

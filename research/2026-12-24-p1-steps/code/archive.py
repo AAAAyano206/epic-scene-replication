@@ -12,10 +12,13 @@ for name in sys.argv[2:]:
         f.parent.mkdir(exist_ok=True,parents=True)
         if f.exists():assert digest(f)==digest(p)
         else:shutil.copyfile(p,f)
-        fields='job condition cue view width height seed op strength steps depth_passes base adapter encoder peak_mib seconds elapsed peak_allocated_mib'.split()
+        fields='job condition cue view width height seed op strength steps depth_passes base adapter encoder peak_mib seconds elapsed peak_allocated_mib probe_sha256'.split()
         meta={k:a[k] for k in fields if k in a}
         if 'op' not in a:
             meta.update(cue='fixed',op='base',view=int(f.stem),condition='k3')
+        if 'regions' in a:
+            meta.update(cue='yard',condition='yard',op='region',
+                regions=[dict(kind=Path(t['mask']).stem,weight=t['weight']) for t in a['regions']])
         meta.update(sha256=digest(f))
         if 'sha256' in a: assert a['sha256']==meta['sha256']
         f.with_suffix('.json').write_text(json.dumps(meta,indent=2)+'\n')

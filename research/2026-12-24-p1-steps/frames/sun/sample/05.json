@@ -1,0 +1,20 @@
+{
+  "job": "sun",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 5,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "light",
+  "strength": 0.52,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25645,
+  "seconds": 5.521,
+  "elapsed": 56.945,
+  "sha256": "aac7b314d00afd99893800adfa8ad04ee0689e8740e94a2589574fea3a4671c8"
+}

@@ -1,0 +1,21 @@
+{
+  "job": "desk",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 2,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "fboth",
+  "strength": 0.95,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25644,
+  "seconds": 3.48,
+  "elapsed": 34.866,
+  "probe_sha256": "9abf73932f637035cc3e37bc463accbe8337dc59734302470a647809e73fa4e9",
+  "sha256": "e77adde704b8e5450684536fe4b3c8256011dd577c44f04eeea72f19c4016440"
+}

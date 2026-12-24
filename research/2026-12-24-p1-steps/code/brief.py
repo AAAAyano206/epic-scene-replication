@@ -22,6 +22,13 @@ place = ('Real automotive editorial photograph, completely unoccupied concrete s
 def prompt(i, variant):
     if variant=='legacy':
         return json.loads((original/'k3'/('%02d.json'%i)).read_text())['prompt']
-    return ' '.join([views[i-1],subject,place])
+    env=place
+    if variant=='yard':
+        env=('A real on-location car photograph from a low tripod in an urban motor pool yard. '
+             'Long low concrete garages on all four sides, pale weathered concrete support pillars, '
+             'recessed dark gray industrial roller shutter doors in each bay, continuous overhanging eaves. '
+             'Dull worn asphalt. Overcast open sky providing diffuse reflected light on black clearcoat, '
+             'detailed black levels, subtle grime on tire shoulders. Natural unretouched daylight photograph, 50 mm lens.')
+    return ' '.join([views[i-1],subject,env])
 if __name__=='__main__':
-    (here/'prompts.json').write_text(json.dumps({k:[prompt(i,k) for i in range(1,7)] for k in ['legacy','fixed']},ensure_ascii=False,indent=2)+'\n')
+    (here/'prompts.json').write_text(json.dumps({k:[prompt(i,k) for i in range(1,7)] for k in ['legacy','fixed','yard']},ensure_ascii=False,indent=2)+'\n')

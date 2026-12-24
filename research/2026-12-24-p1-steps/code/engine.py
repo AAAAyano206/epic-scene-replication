@@ -16,19 +16,28 @@ def experiment(job,mode,cue,views,seed,scale,weight):
     folder=Path('out')/job
     folder.mkdir(parents=True,exist_ok=False)
     w,h=1024*scale,576*scale
+    condition='yard' if cue=='yard' else 'k3'
     prompts=json.loads(Path('prompts.json').read_text())[cue]
     clip=rt.encoder('bf16')
     text={j:rt.conditioning(clip,prompts[j-1]) for j in views}
     del clip
     rt.release()
     vae=rt.sd.VAE(sd=rt.comfy.utils.load_torch_file(str(rt.VAE)))
-    from lighting import latent_delta
+    from lighting import latent_delta,feedback
+    probes={}
     deltas={}
     encoded={}
     for j in views:
+        if mode in ('fbrake','fshade','fboth'):
+            if cue=='yard':
+                f='yard-a' if j<=3 else 'yard-b'
+                src=Path('out')/f/'sample'
+            else:
+                src=Path('out')/('identity' if scale==1 else 'native/solo')
+            deltas['fb',j],probes[j]=feedback(rt,vae,j,w,h,src/f'0{j}.png',mode!='fbrake',mode!='fshade')
         for kind in ('light','brake'):
-            if kind==mode or mode=='both':deltas[kind,j]=latent_delta(rt,vae,j,kind,w,h)
-        for d in (('k1','k3') if mode=='lock' else ('k3',)):
+            if kind==mode or mode in ('both','guided') or (kind=='brake' and mode=='pulse'):deltas[kind,j]=latent_delta(rt,vae,j,kind,w,h)
+        for d in (('k1','k3') if mode=='lock' else (condition,)):
             im=rt.pixels(f'conds/{d}-depth/depth_0{j}.png')
             if scale!=1: im=F.interpolate(im.movedim(-1,1),size=(h,w),mode='bilinear',align_corners=False).movedim(1,-1)
             encoded[d,j]=rt.encode_depth(vae,im)
@@ -59,6 +68,14 @@ def experiment(job,mode,cue,views,seed,scale,weight):
                 pred=pred+deltas['light',j].to(pred)*(.5 if step==2 else 1.)*(weight if op=='light' else .52)
             if op in ('brake','both') and step>=2:
                 pred=pred+deltas['brake',j].to(pred)*weight*(.6 if step==2 else 1.)
+            if op in ('pulse','guided') and 1<=step<=5:
+                delta=deltas['brake',j].to(pred)
+                delta=delta*(3.2/delta.norm(dim=1,keepdim=True).clamp_min(3.2))
+                pred=pred+delta*weight*(.55 if step in (1,5) else 1.)
+            if op=='guided' and 2<=step<=6:
+                pred=pred+.29*deltas['light',j].to(pred)
+            if op in ('fbrake','fshade','fboth') and step>=4:
+                pred=pred+deltas['fb',j].to(pred)*weight*(.35,.52,.53,.47)[step-4]
             if op=='record':
                 memory.append(pred.float().cpu())
             if op=='freeze':
@@ -89,6 +106,7 @@ def experiment(job,mode,cue,views,seed,scale,weight):
             depth_passes=calls[0],base=base.name,adapter=rt.ADAPTER.name,encoder=rt.ENCODERS['bf16'],
             peak_mib=round(torch.cuda.max_memory_allocated()/2**20),seconds=round(time.monotonic()-t,3),
             elapsed=round(time.monotonic()-started,3),sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+        if op.startswith('f') and j in probes:meta['probe_sha256']=probes[j]
         f.with_suffix('.json').write_text(json.dumps(meta,indent=2)+'\n')
         print(f,meta['seconds'],meta['peak_mib'],flush=True)
     if mode=='lock':
@@ -99,8 +117,8 @@ def experiment(job,mode,cue,views,seed,scale,weight):
     elif mode=='share':
         for j in views:generate(j,'k3','solo','record')
         for j in views:generate(j,'k3','joint','share')
-    elif mode in ('light','brake','both'):
-        for j in views:generate(j,'k3','sample',mode)
+    elif mode in ('light','brake','both','pulse','guided','plain','fbrake','fshade','fboth'):
+        for j in views:generate(j,condition,'sample',mode)
     else:raise ValueError(mode)
 if __name__=='__main__':
     job,mode,cue,views,seed,scale,weight=sys.argv[1:]

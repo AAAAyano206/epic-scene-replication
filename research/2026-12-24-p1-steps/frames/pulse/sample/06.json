@@ -1,0 +1,20 @@
+{
+  "job": "pulse",
+  "condition": "k3",
+  "cue": "fixed",
+  "view": 6,
+  "width": 1024,
+  "height": 576,
+  "seed": 1287,
+  "op": "pulse",
+  "strength": 0.42,
+  "steps": 8,
+  "depth_passes": 8,
+  "base": "krea2_turbo_bf16.safetensors",
+  "adapter": "depth-control-lora.safetensors",
+  "encoder": "qwen3vl_4b_bf16.safetensors",
+  "peak_mib": 25642,
+  "seconds": 3.438,
+  "elapsed": 46.848,
+  "sha256": "31a63a008b35cc69543237aee8f077d1bbd36f3de6eb0f348b53a6505e9767f7"
+}
