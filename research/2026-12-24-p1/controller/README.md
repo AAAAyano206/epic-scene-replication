@@ -40,3 +40,8 @@ python3 .../p1_controller.py alpha-probe --shadow ... --bg ... --out ...
 - `r2-observation.json`：真实 director-r2（sha256 `89570b51…`，fail，5 codes）。
 - `decision-r2.json`：`rollback_candidate_then_continue`，gates 中 `non_regression=false`、`director_pass=false` 如实保留；state.tried 记入 r2 候选。
 - `task-r3.json`：`veto:true`（没有新 DSH 算子），等待 DSH 研究并登记。
+
+## 收口（K 分支边界）
+
+- 本控制器的**自动范围仅 R 组**（R1–R7 的 observe→task→launch→measure→decide 与 VETO）。K1/K2/K3 是 Krea 2 独立研究分支，由导演/DSH 组织并记录，**不进入**控制器自动任务循环，也不计入原生 Blender 六角度门槛。
+- 不得把 K 分支说成「自主权重学习」：这里只有 prompt / 深度条件 / 场景代理几何的人工设计与逐轮判词，没有模型权重训练。

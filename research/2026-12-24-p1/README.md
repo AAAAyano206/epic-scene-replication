@@ -83,7 +83,7 @@
 - **R5**（22:49:15 fail，sha `20cbed9f…`）：`TYRE_PATTERN_SPILL, RIM_FLAT, BODY_FACETING, BLACK_CRUSH_REAR, GLASS_HAZE`。胎纹退化成「针织格」；**反例：R5 的 BANDS 斜纹没有乘遮罩**，溢出/过密。停止同类环纹叠加。
 - **R6 首版**（22:52:11 fail，sha `be231b21…`）：`RIM_FLAT, BRAKE_OCCLUDED, BODY_FACETING, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR`。首版 R6 脚本 sha256 `73a462c9eb210194ca3a91942e5ce4a936b551887a53c8a22dbab65b02d98a2c`；正前 01 sha 前缀 `7cecb9ef6c8c`。**初版 bug**：新零件没加进 `meshes` → bg pass 隐藏原车却没隐藏新件，漏进背景；旧盘/旧螺栓与新件重叠。原包/原脚本不覆盖，保留为反例。
 - **R7**（22:54:53 fail，sha `f610a4e0…`）：`BODY_FACETING, RIM_FLAT, TYRE_DETAIL_LOST, BLACK_CRUSH_REAR, GLASS_HAZE`。R6 修正：新件 append 到 meshes（bg 不漏）、用顶点 bbox 核实轮心（x=1.179/−1.454, y=±0.82, z=.357；外侧面 |y| .946–.963）、转子移到 cy+0.055、bmesh 删旧转子/旧螺栓面（159/164/293/… faces）。判词：「**新刹车盘现在明确可见**」，但盘面过亮偏平、缺摩擦带/卡钳材质；轮辐/翼子板折面仍在。
-- **Krea 2 外观上限**（已实测）：B 机 ComfyUI 原生 Krea2 headless 一次成功 → [krea2-appearance/](krea2-appearance/)（1024×576，seed 1287，8 steps，CFG 1.0，21.36 s，peak 25.44 GB）。独立单图，只作外观上限参考；**不替代六角度一致性**。此前「缺权重」判断已更正（模型目录是软链）；证据 [evidence/krea2-blocker.md](evidence/krea2-blocker.md)、[krea2-appearance/README.md](krea2-appearance/README.md)。
+- **Krea 2 外观上限**（已实测，自由样本）：B 机 ComfyUI 原生 Krea2 headless 一次成功 → [krea2-appearance/](krea2-appearance/)（1024×576，seed 1287，8 steps，CFG 1.0，21.36 s，peak 25.44 GB）。独立单图，只作外观上限参考；**不替代六角度一致性**。此前「缺权重」判断已更正（模型目录是软链）；证据 [evidence/krea2-blocker.md](evidence/krea2-blocker.md)、[krea2-appearance/README.md](krea2-appearance/README.md)。
 - 下一步（导演 R7 原文）：对现有低面数资产继续加环纹/调曝光收益有限 → 需可分件细分车身与轮组、配对实车材质灯光观测，或保持同一车身的受控摄影分支；禁止自由出图替代六角度一致性。
 
 
@@ -110,7 +110,6 @@
 - 条件：R7 同六机位导出的 Blender Cycles **Depth（真实相机 Z，1024×576，EXR→逆深度归一 8-bit，非彩色图）**；六个 job prompt 同词同 seed，`strength=1.0`；metadata 六个 `depth_passes=8`（确认控制通路真的执行）。prompt 全文见 k1/01.json：black 2019 Lamborghini Huracán EVO hardtop coupe, five Y-shaped spoke wheels, three-prong LED headlights, wide concrete stadium plaza, overcast soft daylight, 50mm, real car photography.
 - 生成：B 机既有 ComfyUI 原生 Krea2 runtime headless（不改共享文件、不启动服务），**GPU0=01–03 / GPU1=04–06 两进程并发**；第 4–6 组第一次因 shell 作用域 `cd` 失败，显式 subshell 补跑（未重提 01–03）。K0 单独 1 张（GPU0）。每张 metadata 记录 depth_passes/秒数。
 - **限制（如实）**：depth 脚本用**原始 GLB + 地平面**、复用 R7 机位，**未包含 R7 新加的制动盘/中心盖几何**；K1 的 prompt 与自由 Krea 样本（"a black Italian mid-engine supercar … detailed wheels"）**不是同一词**，所以 K0 才是同词对照。K1 是独立研究对照，**不能替代 Blender 原生六角度门槛**、不进 P2。
-- 观察（待导演判词）：front/f34/side 方向对；rear/oside 生成成了前视方向（depth 控制未完全约束朝向）；整体光影/材质较像摄影，车型品牌标记不可全信。
 - **判词 [k1/director-k1.md](k1/director-k1.md)（23:11:19，fail）**：`REAR_AS_FRONT, GHOST_CONTOUR, BACKGROUND_DRIFT, TRIM_DRIFT`。六预期机位仅 **4/6 大方向正确**；04 应后斜却生成右向前斜、车身两侧透明边框；05 应正后却生成左向前斜（无尾灯尾排）；看台像固定在相机后，01/05/06 右侧长阴影与其余机位光源对不上。K0 同词无 depth 得到右向前斜，黑漆/胎侧/地面阴影有摄影感。深度无法稳定区分同轮廓的车头车尾 —— 头灯文字条件可能在后方机位竞争（待 K2 对照）。
 - 深度输入：`k1-depth/depth_01..06.png`（8-bit 逆深度，1024×576，非彩色）；导出 [code/k1_depth.py](code/k1_depth.py) + EXR→PNG [code/k1_depth_to_png.py](code/k1_depth_to_png.py)，方法见 [k1-depth/README.md](k1-depth/README.md)。K1/K2 元数据 `depth` 已改仓内相对路径（`k1-depth/depth_NN.png`），无机器绝对路径。
 
@@ -119,7 +118,23 @@
 - 盲包 `.runtime/p1/ready-k2/04.png`、`05.png`（1024×576）＋同批无 depth 同词对照 `04_nodepth.png`、`05_nodepth.png`。**01/02/03/06 原样继承 K1**（`k1/01.png` 等；[k2-qa-sheet.jpg](k2-qa-sheet.jpg) 与 `k2/labels.json` 的 `inherited_from` 逐张标注）。
 - 唯一改动变量 = 提示词：删去「three-prong LED headlights」等前脸条件；04 开头写 `Rear three-quarter view (rear close to camera at image right, nose receding to image left)`；05 开头写 `Direct rear view, symmetric composition`；强调 twin high-mounted circular exhaust pipes、red Y-shaped taillights、rear engine cover louvers、rear diffuser、fixed small rear wing、hardtop、five Y-shaped spoke wheels。
 - 其余冻结：同 depth（k1-depth/depth_04.png、depth_05.png）、seed **1287**、turbo-bf16、qwen3vl_4b_bf16、8 steps、CFG 1.0、1024×576、strength 1.0；同批 4 jobs（04/05 depth + 04/05 nodepth 同词对照）。metadata 04/05 `depth_passes=8`，nodepth 为 `{}`。
-- 判词：待 `director-k2.md`。
+- 判词 [k2/director-k2.md](k2/director-k2.md)（23:13:42，fail）：`BACKGROUND_DRIFT, TRIM_DRIFT, BADGE_TEXT, LIGHTING_DRIFT`。04/05 方向修复，合并后 6/6 大方向正确；但场地/材质身份/阴影跨视角不一致。无 depth 的 04/05 也给出正确后斜/正后 → 纠正头尾最有说服力的是视角专用描述，不能全归功深度。
+
+## K3 · 场景参照深度条件（2026-12-24 23:18；本轮 K 分支收口验证）
+
+- `/runtime/p1/ready-k3/01..06.png` → 公开 `k3/01..06.png`（1024×576 Krea2 输出）＋ `k3/labels.json`；[k3-qa-sheet.jpg](k3-qa-sheet.jpg) · [k3-depth-sheet.jpg](k3-depth-sheet.jpg) · 位置表 [k3/ObjectPositions.md](k3/ObjectPositions.md)。
+- **唯一变化**：在 depth 场景加入**同一组静止、明显不对称的场景代理几何**（一侧长门廊 3 柱，另一侧两段不同高度看台 + 入口门槛；世界坐标固定，统一六相机）；不改 prompt/seed/模型/步数。深度为真实相机 Z。01/06 的 Z 与 K2 逐字节相同（看不见参照物），02/03/04/05 深度变化像素 39107/114217/109949/198752。
+- 生成：一次进程批量 6 jobs（单 GPU 0，复用已加载模型），元数据 `depth_passes=8`、`depth=k3-depth/depth_NN.png`、seed 1287、1024×576、8 steps、CFG 1.0。
+- 场景代理几何只在深度条件里，**不是生成图里可确认的物体**；是否保留参照由导演判词判定。K1/K2/K3 为独立研究分支，**不计入 Blender 原生六角度门槛**，不进动态。
+- 判词：待 `director-k3.md`。K3 为本轮收口验证；之后停止单帧 depth 路线，重新输入要求见 README 最后节。
+
+## K3 · 场景参照深度条件（2026-12-24 23:18；本轮 K 分支收口验证）
+
+- `.runtime/p1/ready-k3/01..06.png` → 公开 `k3/01..06.png`（1024×576 Krea2 输出）＋ `k3/labels.json`；[k3-qa-sheet.jpg](k3-qa-sheet.jpg) · [k3-depth-sheet.jpg](k3-depth-sheet.jpg) · 位置表 [k3/ObjectPositions.md](k3/ObjectPositions.md)。
+- **唯一变化**：在 depth 场景加入同一组静止、明显不对称的场景代理几何（一侧长门廊 3 柱，另一侧两段不同高度看台 + 入口门槛；世界坐标固定、统一六相机）；不改 prompt/seed/模型/步数。深度为真实相机 Z。01/06 的 Z 与 K2 逐字节相同（看不见参照物），02/03/04/05 深度变化像素 39107/114217/109949/198752。
+- 生成：一次进程批量 6 jobs（单 GPU 0，复用已加载模型），元数据 `depth_passes=8`、`depth=k3-depth/depth_NN.png`、seed 1287、1024×576、8 steps、CFG 1.0。
+- 场景代理几何只在深度条件里，**不是生成图里可确认的物体**；是否保留参照由导演判词判定。K1/K2/K3 为独立研究分支，**不计入 Blender 原生六角度门槛**，不进动态。
+- 判词：待 `director-k3.md`。K3 为本轮收口验证；之后停止单帧 depth 路线，重新输入要求见 README 最后节。
 
 ## 1 冻结问题、否决项、停止条件
 
