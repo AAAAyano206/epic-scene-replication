@@ -161,3 +161,23 @@
 |3|8|4.818|5/8/5/**8**|8 行反号，残差0|8→0 行|0；0|
 
 反号是把真实负力增量重新送入算子；接触事件切断使全部受影响行归零。逐角点边际在**旧伤保护之后**计算。历史门边际和三 seed 旧伤交集/边际实测仍为0，诚实保留；raw-R 单独使用的余弦仅 .339–.454，故只做反例，不替代注册支持。**旧独占赢家版在 v3 被否决是真实的，但已由 v2.1 修正；不能用旧否决代替对新修法的测试。**新修法通过 strict gate 后被真实运行（见下节及审查收据）。
+
+## 11. G4-v2.2 实跑：真实 packed 行修正、条件错参负对照与校正盲包
+
+**机制与层级。** 沿用 §10 的 J-FLUX 多支点真实覆盖修正：在**同一 seed 的 G1-base 真实去噪轨迹**取 `states[13]`（32256×96）的空间中心差分沿向上投影，逐通道去均值；四支点各自在 `R[c] & Wreg` 上计算有符号隐位移导数、按实际几何覆盖数归一，允许同格多支点；幅值为真实带符号力增量（负载正/卸载负）× GRU 预测振幅，旧伤遮罩先排除，只在前向耦合入口对选定目标行加固定一次位移。**v2.2 只修实现**：实际 H3 `x_buffer` 是 `[1, seq_len, 96]`（文本、音频、参考图、目标行都在其中），因此必须用真实 `img_target_seq_idx` 指向 packed 行；v2.1 错把本地目标行当 packed 行，错误候选保留为反例，不计正式。详见[v2.2 预注册补遗](prereg-g4-v22.md)、[构建源码](code/g4/build_g4_disp_flux.py)、[worker 源码](code/g4/g53_jflux_worker.py)（sha256 `b804ab19…`）、[含非目标前缀/音频行与旧版错误索引反例的 toy 测试收据](evidence/g4/worker-v22-tests.json)。数值与离线方向一致、roll 自动读数或像素变化都**不是视觉成功**；委派协调端独立盲审，不能用注入成功代替验收。
+
+### 11.1 正式采样与配对纠错
+
+| seed | 正式 G4 成片 | 状态 | 请求／工位 | 硬控实测 |
+|---|---|---|---|---|
+| s1 | [G4 raw 1344×768](takes/g4-jflux-s1.mp4) · [96f 审片](media/g4-jflux-s1-96.mp4) · [4×慢放](media/g4-jflux-s1-slow4x.mp4) | 20:11–20:23Z，正确条件；保留 | job `791798b2…` / seed 9653171 / 端口58650 | packed 目标行 min/max **36678/68933**；14 forward+14 lock，`ok=true`；每步实改14行、L2 **7.5759015**；原生选中更新保留，未选中maxabs=0、音频回锁 |
+| s2 | [修正 s2 raw](takes/g4-jflux-correct-s2.mp4) · [96f](media/g4-jflux-correct-s2-96.mp4) · [4×](media/g4-jflux-correct-s2-slow4x.mp4) | 20:38:52Z重启校正，20:49Z完成；正式 | job `dfb77640…` / seed 9653172 / 端口58660 | packed min/max **36678/68933**；14+14、`ok=true`；每步13行 L2 **6.6690063**；原生选中保留、未选中maxabs=0、音频回锁 |
+| s3 | [修正 s3 raw](takes/g4-jflux-correct-s3.mp4) · [96f](media/g4-jflux-correct-s3-96.mp4) · [4×](media/g4-jflux-correct-s3-slow4x.mp4) | 20:38:52Z重启校正，20:49Z完成；正式 | job `2a123d47…` / seed 9653173 / 端口58670 | packed min/max **36678/68933**；14+14、`ok=true`；每步8行 L2 **4.8180437**；原生选中保留、未选中maxabs=0、音频回锁 |
+
+- **20:25 错参 s2/s3（不计正式，保留为公开负对照）。** 当时两次调用误把 `end.png` 当第二张 `role=reference`，漏了 `--first-frame hero.png --last-frame end.png`；worker 实际 `packed_target_idx_min/max=36686/68941`，与正确条件 36678/68933 不同，因此即使出片也不能与 s1 合计。两条原件已独立留存、**无声化并公开**，以免只报好结果：[错参 s2 raw](takes/g4-jflux-wrongargs-s2.mp4)（[96f](media/g4-jflux-wrongargs-s2-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s2-slow4x.mp4)）、[错参 s3 raw](takes/g4-jflux-wrongargs-s3.mp4)（[96f](media/g4-jflux-wrongargs-s3-96.mp4)、[slow4x](media/g4-jflux-wrongargs-s3-slow4x.mp4)）。它们仅诊断条件控制失败，不作新算法对照、不进最终盲包、不参与任何成功统计。
+- **已撤回的错误自动判断。** 早先私有状态把 `g4-jflux-s1` 的 crossings 与别的 seed 的基线比，宣称“翻滚提早”；这是跨 seed 误比，**已撤回**。同种子比较 s1 与 `g1-base-s1` 的八个节点 **20/26/36/41/45/46/49/50 逐项相同**；F17 的解码像素差可能含编码/VAE 等影响，不能单独归因于转向或证明提前。最终校正 s2/s3 的自动读数同样只与各自同种子 base 对照。
+- **真实运行及负对照收据。** [脱敏实跑收据](evidence/g4/run-receipts.json)记录3条正式+2条错参的 job、每步强制L2、行数、packed索引和 `ok`。s1 原生选中行更新L2累计31.973，末次原生选中回锁后 post-selected L2=6.241；修正 s2/s3 分别28.699/5.583、20.799/4.095。三者 L2 总和与逐支点离线实测一致（s1 106.063、s2 93.366、s3 67.453），这是**修改确实发生**的证据，不是画面局部性或物理学习证据。
+- **公开媒体完整性。** 原始生成私藏带 AAC；公开 takes 用 `-map 0:v:0 -c:v copy -an -map_metadata -1`，逐条 ffprobe 仅1条视频流、0音频、H264 1344×768 24fps 107f，video-stream SHA 与私藏原片一致。96f/slow4x 为1344×624 审片辅助，4×慢放384f/16s无音轨；全部流参数、原私藏与公开 SHA 见 [run-receipts.json](evidence/g4/run-receipts.json)、[media.json](evidence/media.json)。自动 roll 仅作方向核对（非独立视觉门）：三正式成片高置信单次顺时针约+190°，八个 crossings 各自与同种子 base 相同；未由此推断局部顶梁可见性。
+
+### 11.2 独立盲审与代际结论
+待协调端读 `ready-g4-final` 后写入正式意见；未获独立意见前本节不作通过宣称，也不修改冻结验收门槛。

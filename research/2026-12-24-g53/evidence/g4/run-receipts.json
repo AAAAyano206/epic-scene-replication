@@ -1,0 +1,938 @@
+{
+  "schema": "g53-g4-run-receipts/1",
+  "note": "G4 v2.2 actual H3 runs. Numeric forcing and automatic orientation metrics are not visual success. s2/s3 at 12:25Z were mis-conditioned: two role=reference images, missing explicit first/last-frame bindings; excluded from formal six, retained as published negative controls. Corrected s2 (job=submitted corrected request) and s3 were sampled 12:38:52Z with exact s1 command flags only seed/port changed. Public silent raw retains video stream bit-exact, zero audio; original private AAC removed.",
+  "model": "MiniMaxAI/MiniMax-H3",
+  "mechanism": "g53-jflux-v2.1-multicover signed hidden displacement flux; worker v2.2 real packed-index fix",
+  "formal_takes": [
+    "g1-base-s1",
+    "g1-base-s2",
+    "g1-base-s3",
+    "g4-jflux-s1",
+    "g4-jflux-correct-s2",
+    "g4-jflux-correct-s3"
+  ],
+  "pairs": {
+    "g4-jflux-s1": {
+      "run": {
+        "request_id": "g53-g4-jflux-s1",
+        "seed": 9653171,
+        "arm": "g4-jflux-v21-multicover-exp-s1",
+        "version": "g53-jflux-v2.2-multicover-packed-idx-lock-v4.2.0",
+        "mode": "jflux",
+        "initial_slice_sha256": "ae107d898886ec725a286d35fb5e5d9d253c09c61e460c17f3cc31b7b235cd7c",
+        "base_trace_request_id": "g53-g1-base-s1",
+        "base_trace_seed": 9653171,
+        "base_trace_initial_hash": "ae107d898886ec725a286d35fb5e5d9d253c09c61e460c17f3cc31b7b235cd7c",
+        "packed_target_idx_numel": 32256,
+        "packed_target_idx_min": 36678,
+        "packed_target_idx_max": 68933,
+        "packed_target_idx_unique": 32256,
+        "packed_target_idx_is_range": false,
+        "packed_target_idx_is_identity": false,
+        "jflux_sha256": "b18f11c868fcf8ab34e7d7132f0c6706fb88beab2138959815d083a6a3ce3811",
+        "jflux_rows": 14,
+        "jflux_gain": 1.0,
+        "jflux_direction_l2": 7.575901508331299,
+        "ok": true,
+        "jflux_force_nonzero_steps": 14,
+        "jflux_force_l2_sum": 106.06262111663818,
+        "jflux_native_sel_l2_sum": 31.973132207989693,
+        "jflux_post_sel_l2_last": 6.241412162780762,
+        "jflux_post_unselected_maxabs": 0.0,
+        "forward_steps": 14,
+        "lock_steps": 14,
+        "force_l2_by_step": [
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299,
+          7.575901508331299
+        ],
+        "force_rows_by_step": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "applied_all": true,
+        "packed_ix_ranges_by_step": [
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ],
+          [
+            50438,
+            52503
+          ]
+        ],
+        "lock_target_rows": [
+          32256
+        ],
+        "lock_selected_rows": [
+          14
+        ],
+        "lock_raw_forced_rows_counts": [
+          32256
+        ],
+        "lock_unselected_maxabs_all_zero": true,
+        "lock_unselected_changed_all_zero": false,
+        "lock_audio_locked_exact_all": true,
+        "lock_native_preserved_all": true,
+        "post_selected_l2_by_step": [
+          0.15857042372226715,
+          0.32946836948394775,
+          0.528759777545929,
+          0.7412703037261963,
+          0.9798089265823364,
+          1.2537803649902344,
+          1.5651177167892456,
+          1.926344633102417,
+          2.3670427799224854,
+          2.8962934017181396,
+          3.519608974456787,
+          4.276081562042236,
+          5.189572811126709,
+          6.241412162780762
+        ]
+      },
+      "raw_private_sha256": "2e2eb7704086ec598b11f94f9b6460f65836f6b48b5e0d5f5a489ef79f6a828b",
+      "public_silent_raw": "takes/g4-jflux-s1.mp4",
+      "public_silent_raw_sha256": "085d11c6e10a15ac1e436317eb47628326d1b36bdfee3eb1f46f8a4ee9afd326",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_audio_streams": 0,
+      "video_stream_sha256_original_equals_public": true,
+      "review_96": {
+        "media": "media/g4-jflux-s1-96.mp4",
+        "media_sha256": "06314110622b9d8e9bd73925ed3656b05dc4a8de523562f420b60211607426ef",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0
+      },
+      "slow4x": {
+        "slow4x": "media/g4-jflux-s1-slow4x.mp4",
+        "slow4x_sha256": "54ba0e945f21f41475e0603832f48fd84db7527b7842220c6ea4062618fb6e8c",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        }
+      }
+    },
+    "g4-jflux-correct-s2": {
+      "run": {
+        "request_id": "g53-g4-jflux-correct-s2",
+        "seed": 9653172,
+        "arm": "g4-jflux-v22-correct-exp-s2",
+        "version": "g53-jflux-v2.2-multicover-packed-idx-lock-v4.2.0",
+        "mode": "jflux",
+        "initial_slice_sha256": "32a393df0372e4af9e3951753896f1b587e68fa15b6a75651c019a122de7273c",
+        "base_trace_request_id": "g53-g1-base-s2",
+        "base_trace_seed": 9653172,
+        "base_trace_initial_hash": "32a393df0372e4af9e3951753896f1b587e68fa15b6a75651c019a122de7273c",
+        "packed_target_idx_numel": 32256,
+        "packed_target_idx_min": 36678,
+        "packed_target_idx_max": 68933,
+        "packed_target_idx_unique": 32256,
+        "packed_target_idx_is_range": false,
+        "packed_target_idx_is_identity": false,
+        "jflux_sha256": "f9164102413b12f50b6b7a0d58fa3a690886d7d7e743f28e2e23a357662b8d4f",
+        "jflux_rows": 13,
+        "jflux_gain": 1.0,
+        "jflux_direction_l2": 6.66900634765625,
+        "ok": true,
+        "jflux_force_nonzero_steps": 14,
+        "jflux_force_l2_sum": 93.3660888671875,
+        "jflux_native_sel_l2_sum": 28.698783233761787,
+        "jflux_post_sel_l2_last": 5.583111763000488,
+        "jflux_post_unselected_maxabs": 0.0,
+        "forward_steps": 14,
+        "lock_steps": 14,
+        "force_l2_by_step": [
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625
+        ],
+        "force_rows_by_step": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "applied_all": true,
+        "packed_ix_ranges_by_step": [
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ],
+          [
+            50437,
+            52501
+          ]
+        ],
+        "lock_target_rows": [
+          32256
+        ],
+        "lock_selected_rows": [
+          13
+        ],
+        "lock_raw_forced_rows_counts": [
+          32256
+        ],
+        "lock_unselected_maxabs_all_zero": true,
+        "lock_unselected_changed_all_zero": false,
+        "lock_audio_locked_exact_all": true,
+        "lock_native_preserved_all": true,
+        "post_selected_l2_by_step": [
+          0.14536218345165253,
+          0.3198775053024292,
+          0.4963146150112152,
+          0.6802664399147034,
+          0.8968296051025391,
+          1.1399917602539062,
+          1.4214836359024048,
+          1.7403069734573364,
+          2.1229279041290283,
+          2.5746819972991943,
+          3.138928174972534,
+          3.8162713050842285,
+          4.622429370880127,
+          5.583111763000488
+        ]
+      },
+      "raw_private_sha256": "37eb1bb0354b0d252a5d24b76c869ce0685581cb0b80d562af724590e1b777d5",
+      "public_silent_raw": "takes/g4-jflux-correct-s2.mp4",
+      "public_silent_raw_sha256": "ec2a82727100df309d3395c1507a74ad2d5975e8e2ee7c9b6732b448b927f595",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_audio_streams": 0,
+      "video_stream_sha256_original_equals_public": true,
+      "review_96": {
+        "media": "media/g4-jflux-correct-s2-96.mp4",
+        "media_sha256": "23f272974941ee53857fda16126b47b6400869d481f9d63bf95a5429e260a852",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0
+      },
+      "slow4x": {
+        "slow4x": "media/g4-jflux-correct-s2-slow4x.mp4",
+        "slow4x_sha256": "fc8ef24ec85e51c53b1075a8850e4444cf602cd929c80fd2fef01bfdc3977fa3",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        }
+      }
+    },
+    "g4-jflux-correct-s3": {
+      "run": {
+        "request_id": "g53-g4-jflux-correct-s3",
+        "seed": 9653173,
+        "arm": "g4-jflux-v22-correct-exp-s3",
+        "version": "g53-jflux-v2.2-multicover-packed-idx-lock-v4.2.0",
+        "mode": "jflux",
+        "initial_slice_sha256": "f3ac5c5e9e8f6f57f75822fed89a6a9224feb15deb8830b3c2e885ec69fb4499",
+        "base_trace_request_id": "g53-g1-base-s3",
+        "base_trace_seed": 9653173,
+        "base_trace_initial_hash": "f3ac5c5e9e8f6f57f75822fed89a6a9224feb15deb8830b3c2e885ec69fb4499",
+        "packed_target_idx_numel": 32256,
+        "packed_target_idx_min": 36678,
+        "packed_target_idx_max": 68933,
+        "packed_target_idx_unique": 32256,
+        "packed_target_idx_is_range": false,
+        "packed_target_idx_is_identity": false,
+        "jflux_sha256": "0007340b8116f90b501e3aa877024298725993532047d33469ce53276ac35d75",
+        "jflux_rows": 8,
+        "jflux_gain": 1.0,
+        "jflux_direction_l2": 4.8180437088012695,
+        "ok": true,
+        "jflux_force_nonzero_steps": 14,
+        "jflux_force_l2_sum": 67.45261192321777,
+        "jflux_native_sel_l2_sum": 20.798747092485428,
+        "jflux_post_sel_l2_last": 4.094878673553467,
+        "jflux_post_unselected_maxabs": 0.0,
+        "forward_steps": 14,
+        "lock_steps": 14,
+        "force_l2_by_step": [
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695
+        ],
+        "force_rows_by_step": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "applied_all": true,
+        "packed_ix_ranges_by_step": [
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ],
+          [
+            50480,
+            52499
+          ]
+        ],
+        "lock_target_rows": [
+          32256
+        ],
+        "lock_selected_rows": [
+          8
+        ],
+        "lock_raw_forced_rows_counts": [
+          32256
+        ],
+        "lock_unselected_maxabs_all_zero": true,
+        "lock_unselected_changed_all_zero": false,
+        "lock_audio_locked_exact_all": true,
+        "lock_native_preserved_all": true,
+        "post_selected_l2_by_step": [
+          0.10917913913726807,
+          0.22227248549461365,
+          0.34633776545524597,
+          0.48686274886131287,
+          0.6504826545715332,
+          0.8200159072875977,
+          1.0210880041122437,
+          1.258223533630371,
+          1.5347763299942017,
+          1.8619520664215088,
+          2.2671127319335938,
+          2.758943557739258,
+          3.366621494293213,
+          4.094878673553467
+        ]
+      },
+      "raw_private_sha256": "4b7beb9f8b23c0d2d288e429c2d71df80761f1daa6025940ff593e9f663e44a9",
+      "public_silent_raw": "takes/g4-jflux-correct-s3.mp4",
+      "public_silent_raw_sha256": "2326f9adf43bf0bb416b47be9b95ac2db6cd021c32ec03316dc9794bad0b099e",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_audio_streams": 0,
+      "video_stream_sha256_original_equals_public": true,
+      "review_96": {
+        "media": "media/g4-jflux-correct-s3-96.mp4",
+        "media_sha256": "9f0800bdc4c620bddf75d203305ea6946d2cc715a2b3cba1aadef29c3c546a75",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0
+      },
+      "slow4x": {
+        "slow4x": "media/g4-jflux-correct-s3-slow4x.mp4",
+        "slow4x_sha256": "d984850b0014cd7ef844bd43529ba59c575f6f0707b8eb24d87880e03da56d6a",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        }
+      }
+    },
+    "g4-jflux-wrongargs-s2": {
+      "run": {
+        "request_id": "g53-g4-jflux-s2",
+        "seed": 9653172,
+        "arm": "g4-jflux-v22-multicover-exp-s2",
+        "version": "g53-jflux-v2.2-multicover-packed-idx-lock-v4.2.0",
+        "mode": "jflux",
+        "initial_slice_sha256": "32a393df0372e4af9e3951753896f1b587e68fa15b6a75651c019a122de7273c",
+        "base_trace_request_id": "g53-g1-base-s2",
+        "base_trace_seed": 9653172,
+        "base_trace_initial_hash": "32a393df0372e4af9e3951753896f1b587e68fa15b6a75651c019a122de7273c",
+        "packed_target_idx_numel": 32256,
+        "packed_target_idx_min": 36686,
+        "packed_target_idx_max": 68941,
+        "packed_target_idx_unique": 32256,
+        "packed_target_idx_is_range": false,
+        "packed_target_idx_is_identity": false,
+        "jflux_sha256": "f9164102413b12f50b6b7a0d58fa3a690886d7d7e743f28e2e23a357662b8d4f",
+        "jflux_rows": 13,
+        "jflux_gain": 1.0,
+        "jflux_direction_l2": 6.66900634765625,
+        "ok": true,
+        "jflux_force_nonzero_steps": 14,
+        "jflux_force_l2_sum": 93.3660888671875,
+        "jflux_native_sel_l2_sum": 31.11484581232071,
+        "jflux_post_sel_l2_last": 5.648193836212158,
+        "jflux_post_unselected_maxabs": 0.0,
+        "forward_steps": 14,
+        "lock_steps": 14,
+        "force_l2_by_step": [
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625,
+          6.66900634765625
+        ],
+        "force_rows_by_step": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "applied_all": true,
+        "packed_ix_ranges_by_step": [
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ],
+          [
+            50445,
+            52509
+          ]
+        ],
+        "lock_target_rows": [
+          32256
+        ],
+        "lock_selected_rows": [
+          13
+        ],
+        "lock_raw_forced_rows_counts": [
+          32256
+        ],
+        "lock_unselected_maxabs_all_zero": true,
+        "lock_unselected_changed_all_zero": false,
+        "lock_audio_locked_exact_all": true,
+        "lock_native_preserved_all": true,
+        "post_selected_l2_by_step": [
+          0.36327022314071655,
+          0.5142505168914795,
+          0.7451479434967041,
+          1.008055567741394,
+          1.1784611940383911,
+          1.3823343515396118,
+          1.6500972509384155,
+          1.939135193824768,
+          2.288574457168579,
+          2.6763126850128174,
+          3.200016975402832,
+          3.8605504035949707,
+          4.660445213317871,
+          5.648193836212158
+        ]
+      },
+      "raw_private_sha256": "593c4d835d87484fd4c7a73b61764a85c725fe2d890ce6ee517e2026bc467589",
+      "public_silent_raw": "takes/g4-jflux-wrongargs-s2.mp4",
+      "public_silent_raw_sha256": "248fc34fa207a6f5a048faad2b0b5e13b6d2758dd4aa4c604b1eea9733fdd2e2",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_audio_streams": 0,
+      "video_stream_sha256_original_equals_public": true,
+      "review_96": {
+        "media": "media/g4-jflux-wrongargs-s2-96.mp4",
+        "media_sha256": "1785ee46d0c58c10931716b7ff1222aa2aaa110e39c264f56f7291c7300acbc9",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0
+      },
+      "slow4x": {
+        "slow4x": "media/g4-jflux-wrongargs-s2-slow4x.mp4",
+        "slow4x_sha256": "3ba69536d75fddabd31965414da840bb35750bc943a2c29f643571d429b97b7b",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        }
+      }
+    },
+    "g4-jflux-wrongargs-s3": {
+      "run": {
+        "request_id": "g53-g4-jflux-s3",
+        "seed": 9653173,
+        "arm": "g4-jflux-v22-multicover-exp-s3",
+        "version": "g53-jflux-v2.2-multicover-packed-idx-lock-v4.2.0",
+        "mode": "jflux",
+        "initial_slice_sha256": "f3ac5c5e9e8f6f57f75822fed89a6a9224feb15deb8830b3c2e885ec69fb4499",
+        "base_trace_request_id": "g53-g1-base-s3",
+        "base_trace_seed": 9653173,
+        "base_trace_initial_hash": "f3ac5c5e9e8f6f57f75822fed89a6a9224feb15deb8830b3c2e885ec69fb4499",
+        "packed_target_idx_numel": 32256,
+        "packed_target_idx_min": 36686,
+        "packed_target_idx_max": 68941,
+        "packed_target_idx_unique": 32256,
+        "packed_target_idx_is_range": false,
+        "packed_target_idx_is_identity": false,
+        "jflux_sha256": "0007340b8116f90b501e3aa877024298725993532047d33469ce53276ac35d75",
+        "jflux_rows": 8,
+        "jflux_gain": 1.0,
+        "jflux_direction_l2": 4.8180437088012695,
+        "ok": true,
+        "jflux_force_nonzero_steps": 14,
+        "jflux_force_l2_sum": 67.45261192321777,
+        "jflux_native_sel_l2_sum": 22.121660709381104,
+        "jflux_post_sel_l2_last": 4.0702595710754395,
+        "jflux_post_unselected_maxabs": 0.0,
+        "forward_steps": 14,
+        "lock_steps": 14,
+        "force_l2_by_step": [
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695,
+          4.8180437088012695
+        ],
+        "force_rows_by_step": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "applied_all": true,
+        "packed_ix_ranges_by_step": [
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ],
+          [
+            50488,
+            52507
+          ]
+        ],
+        "lock_target_rows": [
+          32256
+        ],
+        "lock_selected_rows": [
+          8
+        ],
+        "lock_raw_forced_rows_counts": [
+          32256
+        ],
+        "lock_unselected_maxabs_all_zero": true,
+        "lock_unselected_changed_all_zero": false,
+        "lock_audio_locked_exact_all": true,
+        "lock_native_preserved_all": true,
+        "post_selected_l2_by_step": [
+          0.46662402153015137,
+          0.467337965965271,
+          0.5257253646850586,
+          0.6460006833076477,
+          0.7926088571548462,
+          0.9399517178535461,
+          1.0895203351974487,
+          1.2887508869171143,
+          1.5792750120162964,
+          1.9000147581100464,
+          2.268543243408203,
+          2.7416555881500244,
+          3.3453927040100098,
+          4.0702595710754395
+        ]
+      },
+      "raw_private_sha256": "bed84271628ea710386fdc7a97ce41a2bfbdd06697414897b99b26b54d6ea367",
+      "public_silent_raw": "takes/g4-jflux-wrongargs-s3.mp4",
+      "public_silent_raw_sha256": "b3d6dfe75d9cb6c1bbc8e1f2c48b21eb96302305ac6863e83276ec312baf4e9c",
+      "original_audio": {
+        "codec": "aac",
+        "duration": "4.450000",
+        "nb_frames": "141"
+      },
+      "public_audio_streams": 0,
+      "video_stream_sha256_original_equals_public": true,
+      "review_96": {
+        "media": "media/g4-jflux-wrongargs-s3-96.mp4",
+        "media_sha256": "ac0fc1e299c70856d0df47e798618c9ae693865561d85bb85230e7514087eabf",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0
+      },
+      "slow4x": {
+        "slow4x": "media/g4-jflux-wrongargs-s3-slow4x.mp4",
+        "slow4x_sha256": "6b93165d30640015a2a40eef9bbc3be357739b6cb47f7eee35bbceaa926ff65a",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        }
+      }
+    }
+  },
+  "mis_conditioning": {
+    "cause": "s2/s3 at 12:25Z passed --reference hero.png --reference end.png instead of --reference hero.png --video-reference support.mp4 --first-frame hero.png --last-frame end.png",
+    "packed_target_idx_min_expected": "36678 (s1 correct)",
+    "packed_target_idx_min_wrong": "36686 (s2/s3 wrong)",
+    "treatment": "retained as published negative controls, excluded from formal six-take blind packet",
+    "director_record": "director-g4.md"
+  }
+}
