@@ -1,0 +1,133 @@
+{
+  "schema": "g51-plan-v1",
+  "gen": "g2",
+  "created_utc": "2026-12-24T06:11:39Z",
+  "model": "MiniMax-H3 fl2va+ref2va dual; Ref2VA profile both arms",
+  "algorithm": "g51-reference-first-rfvw-v2.0.0 + reference-first de-enumerated prompt",
+  "prereg": "G2 supplementary prereg g2-prereg.md; frozen original README.md gates unchanged",
+  "prereg_sha256_declared": "43797851916e192d9ee517e71b1c1dd78fe0970dabf6ebd34636b620b77d83eb",
+  "g2_prereg": "g2-prereg.md",
+  "g2_prereg_sha256": "3734266f0ea554e8721c901151e0066ec05f827968d82c1630eed7b80c682118",
+  "hypothesis": "Removing enumerative spark words and robustly winsorizing per-token video velocity norms reduce text-prior invented upward flames and late fire, preserving photographic structure; tested as a package with two arms and three paired seeds.",
+  "hypothesis_failure_keys": [
+    "ground_spark_readout",
+    "nospark_control_toggle_not_confirmed",
+    "photographic_appearance_preserved"
+  ],
+  "requires_algorithm_change": true,
+  "parameter_only": false,
+  "g3_authorized": false,
+  "compile_or_no_change": "No-op avoidance: executable numpy/torch winsorization and runtime guard; not weight/seed tuning.",
+  "code_changes": [
+    {
+      "before_path": "evidence/g2/before/reference_first_sampling.py",
+      "after_path": "evidence/g2/after/reference_first_sampling.py",
+      "before_sha256": "847d67925b0122fc698a45e2097790c5d8ce2022e2dbe5fb4c817f270680fb23",
+      "after_sha256": "b83936213c2052bf4cd74ca793f3e7d6c30fcf52dc690e1fdd100b80467129a9",
+      "change": "legacy no-guard / old launcher -> G2 RFVW guard + env boot logging"
+    },
+    {
+      "before_path": "evidence/g2/before/launch.sh",
+      "after_path": "evidence/g2/after/launch.sh",
+      "before_sha256": "f1c06b4d393582e5b50d5409691807735c2d70fc16b70a932c876583814417e8",
+      "after_sha256": "0d00d64623d3e6492b2d393a904fe158a5a7e60a2f3e33a104eaf8c2cb82b87f",
+      "change": "G1 launch without guard -> G2 launch with G51_RFVW=1 cap3/log paths"
+    }
+  ],
+  "inputs_sha256": {
+    "hero.png": "f391b0ffa2c1c22512cff1e225e94b3fed16bbd9169d540348831b65a2f69352",
+    "end.png": "041f81018cbfe379c68966189f9e3be94aa1008021130124df4178db1443c971",
+    "timing-rfvw-g2.txt": "11bd30acbde3171fa13382bf5d0ba602aa7f6d6d3f7ea7c7579227ea58257930",
+    "support-rebound/support.mp4": "ee346072cf7370aa785ec2359a120badbda493c93832c3d695fbe970c3201c1d",
+    "support-nospark/support.mp4": "56b1c0bac259d0c0f62562086e980e812b312f18805c896b26e6f385c3319192"
+  },
+  "test_command": [
+    "python3",
+    "tools/test_reference_first_sampling.py"
+  ],
+  "counterexample_command": [
+    "python3",
+    "tools/test_legacy_no_winsorization.py"
+  ],
+  "internal_rejected_ablation": {
+    "arm": "norebound",
+    "reason": "G1 rendered physical rebound amplitude not reliably readable in main view; private evidence retained, not resubmitted",
+    "submitted": false
+  },
+  "seconds": 4,
+  "steps": 14,
+  "flow_shift": 3.8,
+  "audio_flow_shift": 3.0,
+  "short_edge": 768,
+  "delivery": "first 96 frames @24fps; 1344x624 crop; muted; slow4x 384f",
+  "seed_machine": {
+    "9653171": {
+      "machine": "fixed-worker",
+      "card_slot": 1
+    },
+    "9653172": {
+      "machine": "fixed-worker",
+      "card_slot": 2
+    },
+    "9653173": {
+      "machine": "fixed-worker",
+      "card_slot": 3
+    }
+  },
+  "tasks": [
+    {
+      "name": "g2-rebound-s1",
+      "arm": "rebound",
+      "seed": 9653171,
+      "gen": "g2",
+      "card_slot": 1,
+      "machine": "fixed-worker",
+      "reference": "1 hero image + 1 native 96f/24fps support-rebound video role=reference; inputs/timing-rfvw-g2.txt"
+    },
+    {
+      "name": "g2-rebound-s2",
+      "arm": "rebound",
+      "seed": 9653172,
+      "gen": "g2",
+      "card_slot": 2,
+      "machine": "fixed-worker",
+      "reference": "1 hero image + 1 native 96f/24fps support-rebound video role=reference; inputs/timing-rfvw-g2.txt"
+    },
+    {
+      "name": "g2-rebound-s3",
+      "arm": "rebound",
+      "seed": 9653173,
+      "gen": "g2",
+      "card_slot": 3,
+      "machine": "fixed-worker",
+      "reference": "1 hero image + 1 native 96f/24fps support-rebound video role=reference; inputs/timing-rfvw-g2.txt"
+    },
+    {
+      "name": "g2-nospark-s1",
+      "arm": "nospark",
+      "seed": 9653171,
+      "gen": "g2",
+      "card_slot": 1,
+      "machine": "fixed-worker",
+      "reference": "1 hero image + 1 native 96f/24fps support-nospark video role=reference; inputs/timing-rfvw-g2.txt"
+    },
+    {
+      "name": "g2-nospark-s2",
+      "arm": "nospark",
+      "seed": 9653172,
+      "gen": "g2",
+      "card_slot": 2,
+      "machine": "fixed-worker",
+      "reference": "1 hero image + 1 native 96f/24fps support-nospark video role=reference; inputs/timing-rfvw-g2.txt"
+    },
+    {
+      "name": "g2-nospark-s3",
+      "arm": "nospark",
+      "seed": 9653173,
+      "gen": "g2",
+      "card_slot": 3,
+      "machine": "fixed-worker",
+      "reference": "1 hero image + 1 native 96f/24fps support-nospark video role=reference; inputs/timing-rfvw-g2.txt"
+    }
+  ]
+}

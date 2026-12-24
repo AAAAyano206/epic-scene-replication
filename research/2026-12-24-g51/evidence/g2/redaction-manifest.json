@@ -1,0 +1,49 @@
+{
+  "schema": "g51-public-redaction-v1",
+  "note": "Frozen originals retained in private project runtime archive only. Public copies differ only by listed redactions; plan decision hashes refer to frozen originals.",
+  "files": {
+    "evidence/g2/before/launch.sh": {
+      "frozen_sha256": "f1c06b4d393582e5b50d5409691807735c2d70fc16b70a932c876583814417e8",
+      "public_sha256": "f1c06b4d393582e5b50d5409691807735c2d70fc16b70a932c876583814417e8",
+      "public_differs": false
+    },
+    "evidence/g2/before/reference_first_sampling.py": {
+      "frozen_sha256": "847d67925b0122fc698a45e2097790c5d8ce2022e2dbe5fb4c817f270680fb23",
+      "public_sha256": "847d67925b0122fc698a45e2097790c5d8ce2022e2dbe5fb4c817f270680fb23",
+      "public_differs": false
+    },
+    "evidence/g2/after/launch.sh": {
+      "frozen_sha256": "0d00d64623d3e6492b2d393a904fe158a5a7e60a2f3e33a104eaf8c2cb82b87f",
+      "public_sha256": "0d00d64623d3e6492b2d393a904fe158a5a7e60a2f3e33a104eaf8c2cb82b87f",
+      "public_differs": false
+    },
+    "evidence/g2/after/reference_first_sampling.py": {
+      "frozen_sha256": "b83936213c2052bf4cd74ca793f3e7d6c30fcf52dc690e1fdd100b80467129a9",
+      "public_sha256": "b83936213c2052bf4cd74ca793f3e7d6c30fcf52dc690e1fdd100b80467129a9",
+      "public_differs": false
+    },
+    "evidence/g2/after/run52.sh": {
+      "frozen_sha256": "ada239463af5902f5fc883beb67c05493c82e1fa25482d649e9c992f114c55fa",
+      "redaction": "replaced machine-specific H3_BASE assignment with required environment variable template; launch logic unchanged",
+      "public_sha256": "f3e9158403d11a95d702ab150183dc79a33a2dea69a2a801d12dee3ee0214ba1",
+      "public_differs": true
+    },
+    "evidence/g2/after/sitecustomize.py": {
+      "frozen_sha256": "8d51c353df49f9a883ffe231d2dd4eca6dcc8385603e96f9734362f06302e6ff",
+      "public_sha256": "8d51c353df49f9a883ffe231d2dd4eca6dcc8385603e96f9734362f06302e6ff",
+      "public_differs": false
+    },
+    "evidence/g2-test-executed.json": {
+      "frozen_sha256": "f1cad75f2d3fd8910fa51499ca84bad2aa4c80cd46239e02afafdfc82c65e432",
+      "redaction": "local absolute paths in captured stderr replaced by <PROJECT_ROOT>; stdout_sha256 fields continue to identify the original captured output retained privately",
+      "public_sha256": "8d991697f9cc46ba1891e5875eb6155ce88bc1f1aa1cde6aee4dd3a66c6f2ff3",
+      "public_differs": true
+    },
+    "evidence/g2-submit-authorized.json": {
+      "frozen_sha256": "f1cad75f2d3fd8910fa51499ca84bad2aa4c80cd46239e02afafdfc82c65e432",
+      "redaction": "local absolute paths in captured stderr replaced by <PROJECT_ROOT>; stdout_sha256 fields continue to identify the original captured output retained privately",
+      "public_sha256": "8d991697f9cc46ba1891e5875eb6155ce88bc1f1aa1cde6aee4dd3a66c6f2ff3",
+      "public_differs": true
+    }
+  }
+}

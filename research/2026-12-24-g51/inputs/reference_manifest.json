@@ -1,0 +1,33 @@
+{
+  "schema": "g51-reference-manifest-v1",
+  "sha256": {
+    "inputs/hero.png": "f391b0ffa2c1c22512cff1e225e94b3fed16bbd9169d540348831b65a2f69352",
+    "inputs/end.png": "041f81018cbfe379c68966189f9e3be94aa1008021130124df4178db1443c971",
+    "inputs/timing.txt": "b149ebde10f0284cb78bef7839b36e29437be415b116f6295c15e75745402de3",
+    "inputs/support-rebound/support.mp4": "ee346072cf7370aa785ec2359a120badbda493c93832c3d695fbe970c3201c1d",
+    "inputs/support-nospark/support.mp4": "56b1c0bac259d0c0f62562086e980e812b312f18805c896b26e6f385c3319192",
+    "inputs/support-norebound/support.mp4": "85236dc174089b099688995648b59e63f5d20c20a124970ca9342dea9f0fe0f5",
+    "inputs/witness-low-rebound/witness-low.mp4": "5e03a2c0dfbcbf4591e7d120f5f789afa4f715fc5bffa9e9d76739a02b1fdb58",
+    "inputs/witness-low-nospark/witness-low.mp4": "366cc423382f1b98296a4be8fb8a4b82ee93f07d2cd465fb53e088e5edf77b06"
+  },
+  "size": {
+    "inputs/hero.png": 1216633,
+    "inputs/end.png": 1172088,
+    "inputs/timing.txt": 898,
+    "inputs/support-rebound/support.mp4": 4565429,
+    "inputs/support-nospark/support.mp4": 4522872,
+    "inputs/support-norebound/support.mp4": 4564732,
+    "inputs/witness-low-rebound/witness-low.mp4": 16265680,
+    "inputs/witness-low-nospark/witness-low.mp4": 15930116
+  },
+  "model_input_arms": {
+    "rebound": "inputs/support-rebound/support.mp4",
+    "nospark": "inputs/support-nospark/support.mp4"
+  },
+  "norebound_status": "internal rejected roof-only ablation; never submitted to H3",
+  "witness_status": "low diagnostic camera only; never submitted to H3 / never used as generated-film evidence",
+  "reuse_g2-correct-s1_mp4": "367d581f39881c07d4e75a1569ce3adf8225f7a015b7392d36f379b990eb10e9",
+  "reuse_g2-correct-s2_mp4": "6f2616a357f51be4bbdddec4f136b99b84bb93d36e2063d92a318f288d0985da",
+  "reuse_g2-correct-s3_mp4": "f965e877966e639ed5424409dbfb939b053088d5e91717ee51e8be8a752835ec",
+  "reuse_statement": "Baseline reuses the already-audited G50 G2 correct takes byte-for-byte; no new baseline generation and no relabeling."
+}

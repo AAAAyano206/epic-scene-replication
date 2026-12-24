@@ -1,0 +1,122 @@
+{
+  "algorithm": "physical-contact-rebound-v1.0.0-vs-nospark ablation",
+  "audio_flow_shift": 3.0,
+  "baseline_reuse": [
+    {
+      "name": "g2-correct-s1",
+      "reuse": "unmodified G50 G2 verified correct baseline",
+      "seed": 9653171,
+      "sha256": "367d581f39881c07d4e75a1569ce3adf8225f7a015b7392d36f379b990eb10e9",
+      "source": "research/2026-12-24-g50/takes/g2-correct-s1.mp4"
+    },
+    {
+      "name": "g2-correct-s2",
+      "reuse": "unmodified G50 G2 verified correct baseline",
+      "seed": 9653172,
+      "sha256": "6f2616a357f51be4bbdddec4f136b99b84bb93d36e2063d92a318f288d0985da",
+      "source": "research/2026-12-24-g50/takes/g2-correct-s2.mp4"
+    },
+    {
+      "name": "g2-correct-s3",
+      "reuse": "unmodified G50 G2 verified correct baseline",
+      "seed": 9653173,
+      "sha256": "f965e877966e639ed5424409dbfb939b053088d5e91717ee51e8be8a752835ec",
+      "source": "research/2026-12-24-g50/takes/g2-correct-s3.mp4"
+    }
+  ],
+  "created_utc": "2026-12-24T05:37:55Z",
+  "delivery": "first 96 frames @24fps; 1344x624 crop; muted; slow4x 384f",
+  "flow_shift": 3.8,
+  "gen": "g1",
+  "inputs_sha256": {
+    "end.png": "041f81018cbfe379c68966189f9e3be94aa1008021130124df4178db1443c971",
+    "hero.png": "f391b0ffa2c1c22512cff1e225e94b3fed16bbd9169d540348831b65a2f69352",
+    "source_view_metrics.json": "9c4c9010512d92c0b5020872968ecbbc0ec3163ab22a7921ddc784851a97276e",
+    "support-nospark/support.mp4": "56b1c0bac259d0c0f62562086e980e812b312f18805c896b26e6f385c3319192",
+    "support-rebound/support.mp4": "ee346072cf7370aa785ec2359a120badbda493c93832c3d695fbe970c3201c1d",
+    "timing.txt": "b149ebde10f0284cb78bef7839b36e29437be415b116f6295c15e75745402de3"
+  },
+  "internal_rejected_ablation": {
+    "arm": "norebound",
+    "reason": "roof crown pixel difference not reliably visible at model input; retained private evidence only",
+    "submitted": false
+  },
+  "model": "MiniMax-H3 fl2va+ref2va dual; Ref2VA profile both arms",
+  "prereg": "README.md preregistration frozen before first submission",
+  "prereg_sha256_declared": "43797851916e192d9ee517e71b1c1dd78fe0970dabf6ebd34636b620b77d83eb",
+  "primary_counterfactual": "only ground friction-spark particle layer toggled; geometry identical",
+  "schema": "g51-plan-v1",
+  "seconds": 4,
+  "seed_machine": {
+    "9653171": {
+      "card_slot": 1,
+      "machine": "fixed-worker"
+    },
+    "9653172": {
+      "card_slot": 2,
+      "machine": "fixed-worker"
+    },
+    "9653173": {
+      "card_slot": 3,
+      "machine": "fixed-worker"
+    }
+  },
+  "short_edge": 768,
+  "steps": 14,
+  "tasks": [
+    {
+      "arm": "rebound",
+      "card_slot": 1,
+      "gen": "g1",
+      "machine": "fixed-worker",
+      "name": "g1-rebound-s1",
+      "reference": "1 hero image + 1 native support-rebound video role=reference",
+      "seed": 9653171
+    },
+    {
+      "arm": "rebound",
+      "card_slot": 2,
+      "gen": "g1",
+      "machine": "fixed-worker",
+      "name": "g1-rebound-s2",
+      "reference": "1 hero image + 1 native support-rebound video role=reference",
+      "seed": 9653172
+    },
+    {
+      "arm": "rebound",
+      "card_slot": 3,
+      "gen": "g1",
+      "machine": "fixed-worker",
+      "name": "g1-rebound-s3",
+      "reference": "1 hero image + 1 native support-rebound video role=reference",
+      "seed": 9653173
+    },
+    {
+      "arm": "nospark",
+      "card_slot": 1,
+      "gen": "g1",
+      "machine": "fixed-worker",
+      "name": "g1-nospark-s1",
+      "reference": "1 hero image + 1 native support-nospark video role=reference",
+      "seed": 9653171
+    },
+    {
+      "arm": "nospark",
+      "card_slot": 2,
+      "gen": "g1",
+      "machine": "fixed-worker",
+      "name": "g1-nospark-s2",
+      "reference": "1 hero image + 1 native support-nospark video role=reference",
+      "seed": 9653172
+    },
+    {
+      "arm": "nospark",
+      "card_slot": 3,
+      "gen": "g1",
+      "machine": "fixed-worker",
+      "name": "g1-nospark-s3",
+      "reference": "1 hero image + 1 native support-nospark video role=reference",
+      "seed": 9653173
+    }
+  ]
+}

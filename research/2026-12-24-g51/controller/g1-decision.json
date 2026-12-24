@@ -1,0 +1,1023 @@
+{
+  "schema": "g51-controller-round/1",
+  "generated_utc": "2026-12-24T06:03:48Z",
+  "gen": "g1",
+  "plan_check": {
+    "gen": "g1",
+    "ok": true,
+    "plan_sha256_actual": "61695f2a5001cca409f0a2ddbec3155bf675882fc6b87479919ec1a189a46d42",
+    "plan_sha256_declared": "61695f2a5001cca409f0a2ddbec3155bf675882fc6b87479919ec1a189a46d42",
+    "plan_hash_matches": true,
+    "all_six_arm_seed_pairs_present": true,
+    "prereg_sha_actual": "43797851916e192d9ee517e71b1c1dd78fe0970dabf6ebd34636b620b77d83eb",
+    "prereg_sha_declared": "43797851916e192d9ee517e71b1c1dd78fe0970dabf6ebd34636b620b77d83eb",
+    "prereg_hash_matches": true,
+    "inputs_hash_bad": []
+  },
+  "plan_file": "research/2026-12-24-g51/controller/g1-plan.json",
+  "ok": true,
+  "plan_sha256_actual": "61695f2a5001cca409f0a2ddbec3155bf675882fc6b87479919ec1a189a46d42",
+  "plan_sha256_declared": "61695f2a5001cca409f0a2ddbec3155bf675882fc6b87479919ec1a189a46d42",
+  "plan_hash_matches": true,
+  "review_table_sha256": "91a46db260ac61568cd0e1e56bd7e258bafc4ae248c2c66aa0d185a62cc44e1e",
+  "review_source_sha256": "c1aeadad01fac16d6e44cafbabc87661252a1c06b6662aa4090b1c7e56beb8b0",
+  "blind_mapping_sha256": "86a3e432a9eacb49748b219b7d08339dd88322bd9db8228ccd534738852e9be3",
+  "role": "executable hash/decode/review gate; agent-authored algorithm outside controller; not a visual reviewer",
+  "per_task": {
+    "g1-rebound-s1": {
+      "task": "g1-rebound-s1",
+      "arm": "rebound",
+      "seed": 9653171,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "fps_cv": 24.0,
+        "width_height": [
+          1344,
+          624
+        ],
+        "sha256": "b878253d04d6e7a95464425367036f6de24f4b074979a7468e3156f9f134945e"
+      },
+      "bindings": {
+        "name": "g1-rebound-s1",
+        "raw_public_silent": "takes/g1-rebound-s1.mp4",
+        "raw_public_silent_sha256": "332aa7177ba869c381e9aed245c59b09dc06195445634a4ed869c97b4bf8740e",
+        "media": "media/g1-rebound-s1-96.mp4",
+        "media_sha256": "b878253d04d6e7a95464425367036f6de24f4b074979a7468e3156f9f134945e",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "slow4x": "media/g1-rebound-s1-slow4x.mp4",
+        "slow4x_sha256": "3f108b24b8c1fb5db90a69fffc116245f51384030cee8e0fa8116aa2e8323e1c",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        },
+        "private_raw_present": true,
+        "public_raw_present": true,
+        "private_raw_hash_ok": true,
+        "public_raw_hash_ok": true,
+        "manifest_raw_binding_ok": true,
+        "blind_id": "g1-v01",
+        "review_had_blind_confidence": true
+      },
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "unknown",
+      "failures": [
+        "coordinator_not_pass",
+        "ground_spark_readout"
+      ],
+      "unknown": [
+        "left_door_old_injury_local_preserved",
+        "roof_contact_timing",
+        "roof_plastic_residual_persists_after_rebound"
+      ],
+      "director_reason": "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown.",
+      "failure_evidence": [
+        {
+          "key": "roof_contact_timing",
+          "window": "F40–46",
+          "observation": "F40–46 most clips still side-leaning/tilted; cannot separately confirm first roof touch, F42–46 separation and recontact; contact timing in prescribed window unknown."
+        },
+        {
+          "key": "left_door_old_injury_local_preserved",
+          "window": "F0–95",
+          "observation": "Old left-door injury mostly covered by vault during first crush; same old dent points not found after roll: old injury freeze unknown."
+        },
+        {
+          "key": "roof_plastic_residual_persists_after_rebound",
+          "window": "F0–95",
+          "observation": "Inverted lower edge occluded; same-point permanent crush and rebound residual not verifiable: roof plastic residual unknown."
+        },
+        {
+          "key": "ground_spark_readout",
+          "window": "F46–76",
+          "observation": "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown."
+        }
+      ],
+      "blind_reason": "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown."
+    },
+    "g1-rebound-s2": {
+      "task": "g1-rebound-s2",
+      "arm": "rebound",
+      "seed": 9653172,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "fps_cv": 24.0,
+        "width_height": [
+          1344,
+          624
+        ],
+        "sha256": "73e28575f1d278716935f5773f9f92d78a0f094819a4350aa871fc6f1b156dc8"
+      },
+      "bindings": {
+        "name": "g1-rebound-s2",
+        "raw_public_silent": "takes/g1-rebound-s2.mp4",
+        "raw_public_silent_sha256": "e5be9db471380c20a7fd3bb77188dbd88189915635b106f0bf7a883de62a16bd",
+        "media": "media/g1-rebound-s2-96.mp4",
+        "media_sha256": "73e28575f1d278716935f5773f9f92d78a0f094819a4350aa871fc6f1b156dc8",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "slow4x": "media/g1-rebound-s2-slow4x.mp4",
+        "slow4x_sha256": "460a5bc7be46da474fd99f0884e76981e740acf130821d164795ab83f332da45",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        },
+        "private_raw_present": true,
+        "public_raw_present": true,
+        "private_raw_hash_ok": true,
+        "public_raw_hash_ok": true,
+        "manifest_raw_binding_ok": true,
+        "blind_id": "g1-v04",
+        "review_had_blind_confidence": true
+      },
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "unknown",
+      "failures": [
+        "coordinator_not_pass",
+        "ground_spark_readout"
+      ],
+      "unknown": [
+        "left_door_old_injury_local_preserved",
+        "roof_contact_timing",
+        "roof_plastic_residual_persists_after_rebound"
+      ],
+      "director_reason": "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown.",
+      "failure_evidence": [
+        {
+          "key": "roof_contact_timing",
+          "window": "F40–46",
+          "observation": "F40–46 most clips still side-leaning/tilted; cannot separately confirm first roof touch, F42–46 separation and recontact; contact timing in prescribed window unknown."
+        },
+        {
+          "key": "left_door_old_injury_local_preserved",
+          "window": "F0–95",
+          "observation": "Old left-door injury mostly covered by vault during first crush; same old dent points not found after roll: old injury freeze unknown."
+        },
+        {
+          "key": "roof_plastic_residual_persists_after_rebound",
+          "window": "F0–95",
+          "observation": "Inverted lower edge occluded; same-point permanent crush and rebound residual not verifiable: roof plastic residual unknown."
+        },
+        {
+          "key": "ground_spark_readout",
+          "window": "F46–72",
+          "observation": "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown."
+        }
+      ],
+      "blind_reason": "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown."
+    },
+    "g1-rebound-s3": {
+      "task": "g1-rebound-s3",
+      "arm": "rebound",
+      "seed": 9653173,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "fps_cv": 24.0,
+        "width_height": [
+          1344,
+          624
+        ],
+        "sha256": "6e246fe5f15a195e9c9b9e2a7303c16e6470ce3261b1e5888944d05a90070a9f"
+      },
+      "bindings": {
+        "name": "g1-rebound-s3",
+        "raw_public_silent": "takes/g1-rebound-s3.mp4",
+        "raw_public_silent_sha256": "31b2fd949f9fe7a725504731fc8fb06c86da739b5be456b6d2f13cab0b0550c5",
+        "media": "media/g1-rebound-s3-96.mp4",
+        "media_sha256": "6e246fe5f15a195e9c9b9e2a7303c16e6470ce3261b1e5888944d05a90070a9f",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "slow4x": "media/g1-rebound-s3-slow4x.mp4",
+        "slow4x_sha256": "adc57f7803e3631a036a93839c27a78a0e96cad913cebcf4887e51acac81a213",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        },
+        "private_raw_present": true,
+        "public_raw_present": true,
+        "private_raw_hash_ok": true,
+        "public_raw_hash_ok": true,
+        "manifest_raw_binding_ok": true,
+        "blind_id": "g1-v02",
+        "review_had_blind_confidence": true
+      },
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "pass",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "unknown",
+      "failures": [
+        "coordinator_not_pass",
+        "ground_spark_readout"
+      ],
+      "unknown": [
+        "left_door_old_injury_local_preserved",
+        "roof_contact_timing",
+        "roof_plastic_residual_persists_after_rebound"
+      ],
+      "director_reason": "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown.",
+      "failure_evidence": [
+        {
+          "key": "roof_contact_timing",
+          "window": "F40–46",
+          "observation": "F40–46 most clips still side-leaning/tilted; cannot separately confirm first roof touch, F42–46 separation and recontact; contact timing in prescribed window unknown."
+        },
+        {
+          "key": "left_door_old_injury_local_preserved",
+          "window": "F0–95",
+          "observation": "Old left-door injury mostly covered by vault during first crush; same old dent points not found after roll: old injury freeze unknown."
+        },
+        {
+          "key": "roof_plastic_residual_persists_after_rebound",
+          "window": "F0–95",
+          "observation": "Inverted lower edge occluded; same-point permanent crush and rebound residual not verifiable: roof plastic residual unknown."
+        },
+        {
+          "key": "ground_spark_readout",
+          "window": "F49–75",
+          "observation": "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown."
+        }
+      ],
+      "blind_reason": "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown."
+    },
+    "g1-nospark-s1": {
+      "task": "g1-nospark-s1",
+      "arm": "nospark",
+      "seed": 9653171,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "fps_cv": 24.0,
+        "width_height": [
+          1344,
+          624
+        ],
+        "sha256": "033ff2380718cbfd510a452a45158982a067f918fe47e35295300e9904005acd"
+      },
+      "bindings": {
+        "name": "g1-nospark-s1",
+        "raw_public_silent": "takes/g1-nospark-s1.mp4",
+        "raw_public_silent_sha256": "28fb642ab6b9b56ee9644508243c77b560ce1e75a2f42a92e0fec96cdea8e197",
+        "media": "media/g1-nospark-s1-96.mp4",
+        "media_sha256": "033ff2380718cbfd510a452a45158982a067f918fe47e35295300e9904005acd",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "slow4x": "media/g1-nospark-s1-slow4x.mp4",
+        "slow4x_sha256": "cfed61f7733793e9e6c236931fac8caa529071545855aa1d43840e257fad08cd",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        },
+        "private_raw_present": true,
+        "public_raw_present": true,
+        "private_raw_hash_ok": true,
+        "public_raw_hash_ok": true,
+        "manifest_raw_binding_ok": true,
+        "blind_id": "g1-v06",
+        "review_had_blind_confidence": true
+      },
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "fail",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "fail",
+      "failures": [
+        "coordinator_not_pass",
+        "ground_spark_readout",
+        "nospark_control_toggle_not_confirmed",
+        "photographic_appearance_preserved"
+      ],
+      "unknown": [
+        "left_door_old_injury_local_preserved",
+        "roof_contact_timing",
+        "roof_plastic_residual_persists_after_rebound"
+      ],
+      "director_reason": "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+      "failure_evidence": [
+        {
+          "key": "roof_contact_timing",
+          "window": "F40–46",
+          "observation": "F40–46 most clips still side-leaning/tilted; cannot separately confirm first roof touch, F42–46 separation and recontact; contact timing in prescribed window unknown."
+        },
+        {
+          "key": "left_door_old_injury_local_preserved",
+          "window": "F0–95",
+          "observation": "Old left-door injury mostly covered by vault during first crush; same old dent points not found after roll: old injury freeze unknown."
+        },
+        {
+          "key": "roof_plastic_residual_persists_after_rebound",
+          "window": "F0–95",
+          "observation": "Inverted lower edge occluded; same-point permanent crush and rebound residual not verifiable: roof plastic residual unknown."
+        },
+        {
+          "key": "ground_spark_readout",
+          "window": "F49–80",
+          "observation": "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail."
+        },
+        {
+          "key": "photographic_appearance_preserved",
+          "window": "F49–80",
+          "observation": "Photography/appearance fail per director table: F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail."
+        },
+        {
+          "key": "nospark_control_toggle_not_confirmed",
+          "window": "F49–80",
+          "observation": "Coordinator: all clips show visible fire; no supposed no-fire control can be scored switched off. Group inference by private unblinding would only be a distribution clue, not toggle/point-binding success."
+        }
+      ],
+      "blind_reason": "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail."
+    },
+    "g1-nospark-s2": {
+      "task": "g1-nospark-s2",
+      "arm": "nospark",
+      "seed": 9653172,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "fps_cv": 24.0,
+        "width_height": [
+          1344,
+          624
+        ],
+        "sha256": "f8104e3dc2ea99744fa4467e14183f76ac768763f3333c350511554b353b0e12"
+      },
+      "bindings": {
+        "name": "g1-nospark-s2",
+        "raw_public_silent": "takes/g1-nospark-s2.mp4",
+        "raw_public_silent_sha256": "a5ab77cb9c8bae32f7117677eae027ee8c3cd06209b50ebeab7b52752e6fd9d4",
+        "media": "media/g1-nospark-s2-96.mp4",
+        "media_sha256": "f8104e3dc2ea99744fa4467e14183f76ac768763f3333c350511554b353b0e12",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "slow4x": "media/g1-nospark-s2-slow4x.mp4",
+        "slow4x_sha256": "2f803be36bc707cc198f86bc8d2882bf31ef6a84a1e88b1e63d2dc96de5fb07f",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        },
+        "private_raw_present": true,
+        "public_raw_present": true,
+        "private_raw_hash_ok": true,
+        "public_raw_hash_ok": true,
+        "manifest_raw_binding_ok": true,
+        "blind_id": "g1-v03",
+        "review_had_blind_confidence": true
+      },
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "fail",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "fail",
+      "failures": [
+        "coordinator_not_pass",
+        "ground_spark_readout",
+        "nospark_control_toggle_not_confirmed",
+        "photographic_appearance_preserved"
+      ],
+      "unknown": [
+        "left_door_old_injury_local_preserved",
+        "roof_contact_timing",
+        "roof_plastic_residual_persists_after_rebound"
+      ],
+      "director_reason": "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+      "failure_evidence": [
+        {
+          "key": "roof_contact_timing",
+          "window": "F40–46",
+          "observation": "F40–46 most clips still side-leaning/tilted; cannot separately confirm first roof touch, F42–46 separation and recontact; contact timing in prescribed window unknown."
+        },
+        {
+          "key": "left_door_old_injury_local_preserved",
+          "window": "F0–95",
+          "observation": "Old left-door injury mostly covered by vault during first crush; same old dent points not found after roll: old injury freeze unknown."
+        },
+        {
+          "key": "roof_plastic_residual_persists_after_rebound",
+          "window": "F0–95",
+          "observation": "Inverted lower edge occluded; same-point permanent crush and rebound residual not verifiable: roof plastic residual unknown."
+        },
+        {
+          "key": "ground_spark_readout",
+          "window": "F52–63",
+          "observation": "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail."
+        },
+        {
+          "key": "photographic_appearance_preserved",
+          "window": "F52–63",
+          "observation": "Photography/appearance fail per director table: F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail."
+        },
+        {
+          "key": "nospark_control_toggle_not_confirmed",
+          "window": "F52–63",
+          "observation": "Coordinator: all clips show visible fire; no supposed no-fire control can be scored switched off. Group inference by private unblinding would only be a distribution clue, not toggle/point-binding success."
+        }
+      ],
+      "blind_reason": "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail."
+    },
+    "g1-nospark-s3": {
+      "task": "g1-nospark-s3",
+      "arm": "nospark",
+      "seed": 9653173,
+      "decode": {
+        "decoded": true,
+        "readable_frames": 96,
+        "fps_cv": 24.0,
+        "width_height": [
+          1344,
+          624
+        ],
+        "sha256": "1b2be202cd08022576e34c40731a370c96b6c8065b0f448b9292f27aeccce0fa"
+      },
+      "bindings": {
+        "name": "g1-nospark-s3",
+        "raw_public_silent": "takes/g1-nospark-s3.mp4",
+        "raw_public_silent_sha256": "a1d0f0f739e240ac51217a1b271cfafa30081b042fb0b0bc3e63923a1e6dd270",
+        "media": "media/g1-nospark-s3-96.mp4",
+        "media_sha256": "1b2be202cd08022576e34c40731a370c96b6c8065b0f448b9292f27aeccce0fa",
+        "width": 1344,
+        "height": 624,
+        "fps": "24/1",
+        "frames": 96,
+        "duration": 4.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "slow4x": "media/g1-nospark-s3-slow4x.mp4",
+        "slow4x_sha256": "a6a6687e0d4cab86b54ed3f59461828b5ec468b2fa3f8046c73cadd58e09574b",
+        "slow4x_meta": {
+          "width": 1344,
+          "height": 624,
+          "fps": "24/1",
+          "frames": 384,
+          "duration": 16.0,
+          "codec": "h264",
+          "pix_fmt": "yuv420p"
+        },
+        "private_raw_present": true,
+        "public_raw_present": true,
+        "private_raw_hash_ok": true,
+        "public_raw_hash_ok": true,
+        "manifest_raw_binding_ok": true,
+        "blind_id": "g1-v05",
+        "review_had_blind_confidence": true
+      },
+      "verdict": "fail",
+      "confidence": "high",
+      "signed_roll_visual": "clockwise",
+      "fields": {
+        "single_vehicle_single_vault": "pass",
+        "single_handwheel": "pass",
+        "roll_direction_matches_geometry": "pass",
+        "photographic_appearance_preserved": "fail",
+        "inverted_long_slide_present": "pass",
+        "roof_contact_timing": "unknown",
+        "left_door_old_injury_local_preserved": "unknown",
+        "roof_plastic_residual_persists_after_rebound": "unknown"
+      },
+      "ground_spark_readout": "fail",
+      "failures": [
+        "coordinator_not_pass",
+        "ground_spark_readout",
+        "nospark_control_toggle_not_confirmed",
+        "photographic_appearance_preserved"
+      ],
+      "unknown": [
+        "left_door_old_injury_local_preserved",
+        "roof_contact_timing",
+        "roof_plastic_residual_persists_after_rebound"
+      ],
+      "director_reason": "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail.",
+      "failure_evidence": [
+        {
+          "key": "roof_contact_timing",
+          "window": "F40–46",
+          "observation": "F40–46 most clips still side-leaning/tilted; cannot separately confirm first roof touch, F42–46 separation and recontact; contact timing in prescribed window unknown."
+        },
+        {
+          "key": "left_door_old_injury_local_preserved",
+          "window": "F0–95",
+          "observation": "Old left-door injury mostly covered by vault during first crush; same old dent points not found after roll: old injury freeze unknown."
+        },
+        {
+          "key": "roof_plastic_residual_persists_after_rebound",
+          "window": "F0–95",
+          "observation": "Inverted lower edge occluded; same-point permanent crush and rebound residual not verifiable: roof plastic residual unknown."
+        },
+        {
+          "key": "ground_spark_readout",
+          "window": "F52–64",
+          "observation": "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+        },
+        {
+          "key": "photographic_appearance_preserved",
+          "window": "F52–64",
+          "observation": "Photography/appearance fail per director table: F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+        },
+        {
+          "key": "nospark_control_toggle_not_confirmed",
+          "window": "F52–64",
+          "observation": "Coordinator: all clips show visible fire; no supposed no-fire control can be scored switched off. Group inference by private unblinding would only be a distribution clue, not toggle/point-binding success."
+        }
+      ],
+      "blind_reason": "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+    }
+  },
+  "failure_keys": [
+    "coordinator_not_pass",
+    "ground_spark_readout",
+    "nospark_control_toggle_not_confirmed",
+    "photographic_appearance_preserved"
+  ],
+  "unknown_keys": [
+    "left_door_old_injury_local_preserved",
+    "roof_contact_timing",
+    "roof_plastic_residual_persists_after_rebound"
+  ],
+  "decision": "ALLOW_G2_FROM_ACTUAL_FAILURE",
+  "decision_detail": {
+    "per_seed": {
+      "9653171": {
+        "rebound_hard_pass": false,
+        "nospark_control_hard_pass": false
+      },
+      "9653172": {
+        "rebound_hard_pass": false,
+        "nospark_control_hard_pass": false
+      },
+      "9653173": {
+        "rebound_hard_pass": false,
+        "nospark_control_hard_pass": false
+      }
+    },
+    "all_three_rebound_hard_pass": false,
+    "all_three_nospark_controls_hard_pass": false,
+    "primary_supported": false,
+    "counterfactual_attribution_supported": false,
+    "review_denials": {
+      "primary_verdict_denied": true,
+      "attribution_denied": true
+    },
+    "decision_rule": "coordinator blind review alone decides visual pass; controller only applies frozen gates",
+    "actual_failure_keys": [
+      "coordinator_not_pass",
+      "ground_spark_readout",
+      "left_door_old_injury_local_preserved",
+      "nospark_control_toggle_not_confirmed",
+      "photographic_appearance_preserved",
+      "roof_contact_timing",
+      "roof_plastic_residual_persists_after_rebound"
+    ],
+    "next_step": "write g2-method-report.md + new algorithm/code/tests; declare only actual keys above; gate with --allow-g2"
+  },
+  "note": "Visual pass is transcribed only from coordinator blind review. Auto metrics are advisory and absent from gating.",
+  "auto_research_tasks": [
+    {
+      "id": "g1-R01",
+      "target_failure_key": "coordinator_not_pass",
+      "title": "协调端盲评整体否决",
+      "failure_count": 6,
+      "observed_fail_tasks": 6,
+      "unreadable_or_unknown_tasks": 0,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3",
+        "g1-rebound-s1",
+        "g1-rebound-s2",
+        "g1-rebound-s3"
+      ],
+      "observed_windows": {},
+      "blind_reasons": [
+        "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown.",
+        "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown.",
+        "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown.",
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "按协调端原文逐条归并到更小的可证伪 failure_keys；不得把泛化否决改写成自己宣称通过"
+      ],
+      "required_evidence": "verbatim coordinator blind review, itemized frames/fields, transcript hash",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g1-R02",
+      "target_failure_key": "ground_spark_readout",
+      "title": "④ 接地摩擦火花的归属、时窗与可读性",
+      "failure_count": 6,
+      "observed_fail_tasks": 6,
+      "unreadable_or_unknown_tasks": 0,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3",
+        "g1-rebound-s1",
+        "g1-rebound-s2",
+        "g1-rebound-s3"
+      ],
+      "observed_windows": {
+        "F46–76": 1,
+        "F46–72": 1,
+        "F49–75": 1,
+        "F49–80": 1,
+        "F52–63": 1,
+        "F52–64": 1
+      },
+      "blind_reasons": [
+        "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown.",
+        "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown.",
+        "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown.",
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "逐接触事件对齐 contacts.csv 的 ticks/世界接触点/速度/切向功与生成帧；检验 G1 文本先验是否在无火反事实中仍造火",
+        "比较原始主视与低位见证的 F40/41、F42-46、F47-50、F54-84 火花出现时刻和接地支撑；禁止车轴漂火",
+        "G2 必须先做可证伪的算法探针（例如时间-事件条件保真是否被文本先验覆盖），再决定改编码/参考调度，不以增强亮度当结论"
+      ],
+      "required_evidence": "input/effective-condition audit + per-contact aligned frame table (generated vs witness vs physical reference), false-fire examples in nospark",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g1-R03",
+      "target_failure_key": "left_door_old_injury_local_preserved",
+      "title": "② 左门旧伤局部坐标、首次写入后冻结与遮挡诚实性",
+      "failure_count": 6,
+      "observed_fail_tasks": 0,
+      "unreadable_or_unknown_tasks": 6,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3",
+        "g1-rebound-s1",
+        "g1-rebound-s2",
+        "g1-rebound-s3"
+      ],
+      "observed_windows": {
+        "F0–95": 6
+      },
+      "blind_reasons": [
+        "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown.",
+        "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown.",
+        "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown.",
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "逐帧重投影旧伤区域到主视/低位见证，报告可见面积/遮挡比，不以全局相似性替代局部",
+        "检查旧伤是否从首撞到后段被抹平、迁移或随门框新载荷一起变化；不可判帧 abstain 并列入证据"
+      ],
+      "required_evidence": "local-coordinate old-injury vertex maps, visibility/occlusion ratios per frame, failure samples",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g1-R04",
+      "target_failure_key": "roof_contact_timing",
+      "title": "①/时间轴：车顶首次触地/弹离/再触与参考相位",
+      "failure_count": 6,
+      "observed_fail_tasks": 0,
+      "unreadable_or_unknown_tasks": 6,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3",
+        "g1-rebound-s1",
+        "g1-rebound-s2",
+        "g1-rebound-s3"
+      ],
+      "observed_windows": {
+        "F40–46": 6
+      },
+      "blind_reasons": [
+        "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown.",
+        "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown.",
+        "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown.",
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "对照连续参考的原生帧索引与物理接触阶段 F40/41、F42-46、F47-50、F56-84",
+        "查模型实际时间步/参考帧对应和视觉编码是否丢失顺序；提出算法级时域保真实验，禁止靠后期切镜调整"
+      ],
+      "required_evidence": "native reference frame-time binding audit + same-tick generated comparison",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g1-R05",
+      "target_failure_key": "roof_plastic_residual_persists_after_rebound",
+      "title": "① 车顶首触屈服、弹性回弹后的不可逆残余",
+      "failure_count": 6,
+      "observed_fail_tasks": 0,
+      "unreadable_or_unknown_tasks": 6,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3",
+        "g1-rebound-s1",
+        "g1-rebound-s2",
+        "g1-rebound-s3"
+      ],
+      "observed_windows": {
+        "F0–95": 6
+      },
+      "blind_reasons": [
+        "F46–47 lights already lit, F49 still visibly leaning sideways; ~F54 onward short bright chain under lower edge, F62–76 two fire lines. F50–55 objects thrown upward, origin unknown. Ground sparks visible, but first touch and specific rail correspondence unknown.",
+        "F46 lower-edge faint glow, F49–52 transition to inverted, F52–72 intermittent thin short bright marks mostly below; no conspicuous upward eruption; sliding easiest to read. Ground visible, point-by-point correspondence unknown.",
+        "F49–52 still falling obliquely, F54–55 orange scraping under rear, F62–75 along slide direction. Recontact late, ground sparks visible, individual contact points unknown.",
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "分开审计弹性g(t)衰减回零与不可逆塑性q_res(t)继续存在；保留tick级别量",
+        "检验主视/低位/模型实际采样尺度是否真能分辨残余与回弹；若源视不可证伪，换单变量并记录被筛掉的负例"
+      ],
+      "required_evidence": "physical residual vs elastic witness curves near F47/F50/F84/F95 and generated silhouette/appearance evidence where visible; no physical-curve-as-pass",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g1-R06",
+      "target_failure_key": "nospark_control_toggle_not_confirmed",
+      "title": "反事实开关未在成片中确认分离",
+      "failure_count": 3,
+      "observed_fail_tasks": 3,
+      "unreadable_or_unknown_tasks": 0,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3"
+      ],
+      "observed_windows": {
+        "F49–80": 1,
+        "F52–63": 1,
+        "F52–64": 1
+      },
+      "blind_reasons": [
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "检验无火 nospark 原生视频是否确被编码且 role=reference（核对 hash/conditions/log timeout），排除控制端未生效",
+        "对同一位置/时窗做物理有火 vs 无火源视图及两臂输出对照，区分模型先验合成与条件读取"
+      ],
+      "required_evidence": "video-condition effective token/time audit + paired fire evidence at same seed/frame",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    },
+    {
+      "id": "g1-R07",
+      "target_failure_key": "photographic_appearance_preserved",
+      "title": "摄影感/结构硬门槛回归",
+      "failure_count": 3,
+      "observed_fail_tasks": 3,
+      "unreadable_or_unknown_tasks": 0,
+      "affected_private_tasks": [
+        "g1-nospark-s1",
+        "g1-nospark-s2",
+        "g1-nospark-s3"
+      ],
+      "observed_windows": {
+        "F49–80": 1,
+        "F52–63": 1,
+        "F52–64": 1
+      },
+      "blind_reasons": [
+        "F49–53 unsupported erupting bright ball above chassis, worst F56–63, orange at lower edge again F80; contact correspondence fail.",
+        "F52–53 strong bright patch lower left; F56/58/60/63 large bright ball between wheels above axle; ground also bright simultaneously; contact correspondence fail.",
+        "F52 still oblique; F58–64 orange light between wheels above; F62–64 large overbright patch under road; correspondence fail."
+      ],
+      "protected_gates_all_still_hard": [
+        "single_vehicle_single_vault",
+        "single_handwheel",
+        "roll_direction_matches_geometry",
+        "roof_contact_timing",
+        "photographic_appearance_preserved",
+        "left_door_old_injury_local_preserved",
+        "roof_plastic_residual_persists_after_rebound",
+        "inverted_long_slide_present"
+      ],
+      "protected_timing_F": [
+        "40-41 local first touch",
+        "42-46 rebound/gap",
+        "47-50 recontact",
+        "56-84 long inverted slide"
+      ],
+      "probe_experiments_required_before_algorithm": [
+        "分项定位形变、复制、穿模、摄影风格掉落的帧窗及条件，保持既有硬门槛",
+        "反事实不足通过也必须保留，不能只挑成功样本；如确认为取舍，应拒绝升版或多目标阻塞"
+      ],
+      "required_evidence": "appearance failure frame windows, confounds, and protected-gate impact table",
+      "acceptance": "target failure must be independently blind readable and all protected hard gates remain pass/high; source-view-only curves never grant generated pass",
+      "budget": "G2 only; no G3, no threshold/window/duration relaxation, no retries for luck"
+    }
+  ]
+}

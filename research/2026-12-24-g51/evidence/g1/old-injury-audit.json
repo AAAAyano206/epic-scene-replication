@@ -1,0 +1,470 @@
+{
+  "schema": "g51-old-injury-audit/2-actual-coupled-path",
+  "generated_utc": "2026-12-24T06:06:15Z",
+  "purpose": "Actual support-scene old left-door local-coordinate audit, separated from generated-film visibility and new right-door roof-rail load",
+  "actual_path": "body.deform_tick(coupled=True) -> G51 rebound wrapper (structure roof g + rightdoor residual/g) -> surface.Support.resolve(m,r,xyz,t); all 480 ticks in order",
+  "correction_disclosure": {
+    "earlier_audit": "v1 in this repo used _deform_local(...,False) directly and skipped G51 wrapper and Support.resolve; it was not the delivered support path",
+    "what_changed": "now uses coupled=True and the actual wrapper+Support.resolve; expanded coupled zone and per-part post-freeze changes are reported alongside the frozen old_damage mask",
+    "observed_discrepancy_not_silently_hidden": {
+      "0": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.0,
+        "old_mask_mean_abs_delta_m": 0.0,
+        "old_mask_vertices_differing_gt_0_1um": 0
+      },
+      "20": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.0,
+        "old_mask_mean_abs_delta_m": 0.0,
+        "old_mask_vertices_differing_gt_0_1um": 0
+      },
+      "40": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.0,
+        "old_mask_mean_abs_delta_m": 0.0,
+        "old_mask_vertices_differing_gt_0_1um": 0
+      },
+      "60": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.0,
+        "old_mask_mean_abs_delta_m": 0.0,
+        "old_mask_vertices_differing_gt_0_1um": 0
+      },
+      "61": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.003274679183959961,
+        "old_mask_mean_abs_delta_m": 0.0001090225209127421,
+        "old_mask_vertices_differing_gt_0_1um": 1558
+      },
+      "63": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.013380467891693115,
+        "old_mask_mean_abs_delta_m": 0.0004454666079565646,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "65": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.020294010639190674,
+        "old_mask_mean_abs_delta_m": 0.0006756349509195226,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "66": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.02296757698059082,
+        "old_mask_mean_abs_delta_m": 0.0007646457234159302,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "67": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "68": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "100": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "120": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "160": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "180": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "210": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "240": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "300": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      },
+      "479": {
+        "old_mask_max_abs_delta_coupled_vs_wrong_uncoupled_m": 0.023794353008270264,
+        "old_mask_mean_abs_delta_m": 0.0007921708140448169,
+        "old_mask_vertices_differing_gt_0_1um": 1560
+      }
+    }
+  },
+  "mesh_vertices": 110437,
+  "old_mask_vertices": 3839,
+  "old_mask_parts": {
+    "door_FL_body": 2385,
+    "door_RL_body": 1454
+  },
+  "expanded_coupled_zone_vertices": 25986,
+  "door_driver": {
+    "final_m": 0.19860763735726641,
+    "change_ticks": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "frozen_from_tick": 67,
+    "constant_after": true
+  },
+  "post_resolve_old_mask_after_freeze": {
+    "ticks_checked": 413,
+    "max_abs_delta_m": 0.0,
+    "unique_local_geometry_hashes": 1
+  },
+  "post_resolve_expanded_coupled_zone_after_freeze": {
+    "ticks_checked": 413,
+    "max_abs_delta_m": 0.12806659936904907,
+    "unique_local_geometry_hashes": 369,
+    "note": "Expanded zone includes newly roof-rail-loaded structure/trim and other coupled parts; changes here are not automatically old-injury creep. Old frozen set is body.old_damage_mask and is asserted fixed by Support.resolve per tick."
+  },
+  "parts_in_expanded_zone_with_post_freeze_raw_local_change_not_old_mask": {
+    "body": {
+      "vertices_in_zone": 14990,
+      "max_abs_local_change_after_freeze_m": 0.11018168926239014
+    },
+    "door_FL_glass_side_L": {
+      "vertices_in_zone": 280,
+      "max_abs_local_change_after_freeze_m": 0.08554786443710327
+    },
+    "door_RL_glass_side_L": {
+      "vertices_in_zone": 206,
+      "max_abs_local_change_after_freeze_m": 0.08637851476669312
+    },
+    "glass_side_L": {
+      "vertices_in_zone": 102,
+      "max_abs_local_change_after_freeze_m": 0.02485901117324829
+    },
+    "pillar_lining": {
+      "vertices_in_zone": 1603,
+      "max_abs_local_change_after_freeze_m": 0.11014658212661743
+    },
+    "window_trim_L": {
+      "vertices_in_zone": 590,
+      "max_abs_local_change_after_freeze_m": 0.08409750461578369
+    }
+  },
+  "support_runtime_asserts_default_audit_entries": 480,
+  "sampled_ticks": [
+    {
+      "tick": 0,
+      "frame": 0.0,
+      "door_driver_m": 0.0,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "cc11d8f02c32fb0e4fb44d07d7bf58a88c8dc55bbd54953dfcf26c744b67d6b6",
+      "expanded_zone_local_sha256": "65d0d0ede6166b3ce44c7622c3f3e0ec53985db72a669939d96a6747cf8b4289",
+      "support_audit_last": [
+        0,
+        0.0008347034454345703,
+        0.0008347034454345703,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 20,
+      "frame": 4.0,
+      "door_driver_m": 0.0,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "cc11d8f02c32fb0e4fb44d07d7bf58a88c8dc55bbd54953dfcf26c744b67d6b6",
+      "expanded_zone_local_sha256": "dba70b39b2afa3c3b26fa8a624b20827fc57b473867c666bb05216f97e781cf4",
+      "support_audit_last": [
+        20,
+        0.00037676095962524414,
+        0.000500023365020752,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 40,
+      "frame": 8.0,
+      "door_driver_m": 0.0,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "cc11d8f02c32fb0e4fb44d07d7bf58a88c8dc55bbd54953dfcf26c744b67d6b6",
+      "expanded_zone_local_sha256": "58d62a70fdae0b720e44c98ed343b5ec27bc28003b918f551f8de18581a2d0da",
+      "support_audit_last": [
+        40,
+        0.001046597957611084,
+        0.001046597957611084,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 60,
+      "frame": 12.0,
+      "door_driver_m": 0.0,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "cc11d8f02c32fb0e4fb44d07d7bf58a88c8dc55bbd54953dfcf26c744b67d6b6",
+      "expanded_zone_local_sha256": "2155934d757e16e0c7c4bd4583d2d2c22876d68bdcbbe4f1c5f11141e484851a",
+      "support_audit_last": [
+        60,
+        0.0017514824867248535,
+        0.0017514824867248535,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 61,
+      "frame": 12.2,
+      "door_driver_m": 0.027333422121166823,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "380ad6e5ec56522cb7d3a9fa5954288a938c682eeab00b10ba95454eb851410a",
+      "expanded_zone_local_sha256": "7932a6484ae2a935012e2990acd2d84c3ffa5281ed64de348390e5949239e809",
+      "support_audit_last": [
+        61,
+        0.001110851764678955,
+        0.001110851764678955,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 63,
+      "frame": 12.6,
+      "door_driver_m": 0.1116843240410964,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "ab459374010e758297f0c446294694ea9a34c56abf3b84924c3f928d7b5f30a2",
+      "expanded_zone_local_sha256": "01a69293fbabebb34f19beca2959585aa18db0ecde0e2d0038f1d3bcc344eb9c",
+      "support_audit_last": [
+        63,
+        0.013370811939239502,
+        0.013370811939239502,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 65,
+      "frame": 13.0,
+      "door_driver_m": 0.1693905523038975,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "654ef178b599f418ad265fa743c5e961a6677b27c4890d807daa7802bc92eb2c",
+      "expanded_zone_local_sha256": "90ddde224698e831dc24832711d04e2fe71edff350cd480b782d06adbc5aec4e",
+      "support_audit_last": [
+        65,
+        0.009366214275360107,
+        0.009366214275360107,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 66,
+      "frame": 13.2,
+      "door_driver_m": 0.19170668093777835,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "9610305279f75a1fd34ac93902be5c9d990037f49fe87a0943285adae52f1712",
+      "expanded_zone_local_sha256": "d80241be7ed756e032b826089892a6b5ad5bc08b47420e91b18f6a9da927acfd",
+      "support_audit_last": [
+        66,
+        0.00449979305267334,
+        0.00449979305267334,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 67,
+      "frame": 13.4,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "a47567efc80012236d19cd822162f70985091c1da8285b1089419eb35dc67885",
+      "support_audit_last": [
+        67,
+        0.012338101863861084,
+        0.012338101863861084,
+        0.0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "tick": 68,
+      "frame": 13.6,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "fa362e07ebdab1b874b3a7821c5fe4930785805939006c230be1dce0537128fc",
+      "support_audit_last": [
+        68,
+        -0.0015541315078735352,
+        0.0004999637603759766,
+        0.0,
+        0,
+        0.0015541315078735352
+      ]
+    },
+    {
+      "tick": 100,
+      "frame": 20.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "49fc88c6256e605356e9a9ab400100bf7a3e4774e08ae85bff73349a1b89a301",
+      "support_audit_last": [
+        100,
+        -0.08054602146148682,
+        0.0004998445510864258,
+        0.0,
+        0,
+        0.08054602146148682
+      ]
+    },
+    {
+      "tick": 120,
+      "frame": 24.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "45cb326ecd7ddcde89fb51822d2fa8bfb8cdd67d561e3ced512b07fde8216c0b",
+      "support_audit_last": [
+        120,
+        -0.07735884189605713,
+        0.0004998445510864258,
+        0.0,
+        0,
+        0.07735884189605713
+      ]
+    },
+    {
+      "tick": 160,
+      "frame": 32.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "77977a7eec710a2b83276f22fbaf2d6c5a49a24e3593f88122b6d9e9d4d92f0b",
+      "support_audit_last": [
+        160,
+        -0.012986302375793457,
+        0.0004999637603759766,
+        0.01358821801841259,
+        41,
+        0.0
+      ]
+    },
+    {
+      "tick": 180,
+      "frame": 36.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "77977a7eec710a2b83276f22fbaf2d6c5a49a24e3593f88122b6d9e9d4d92f0b",
+      "support_audit_last": [
+        180,
+        -0.2685311436653137,
+        0.0004999041557312012,
+        0.27521705627441406,
+        7637,
+        0.011021554470062256
+      ]
+    },
+    {
+      "tick": 210,
+      "frame": 42.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "1f9639414d1277d5601b876971415af97153cf16fdb35cbfd6b27f758567629c",
+      "support_audit_last": [
+        210,
+        -0.013883650302886963,
+        0.014155864715576172,
+        0.2917895019054413,
+        8646,
+        0.0
+      ]
+    },
+    {
+      "tick": 240,
+      "frame": 48.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "92dfdc82f0f0f9b1eb99d3416e0c54347048d9c1d11383fa97cbd876c30bad65",
+      "support_audit_last": [
+        240,
+        0.0025271177291870117,
+        0.0025271177291870117,
+        0.2917895019054413,
+        8646,
+        0.0
+      ]
+    },
+    {
+      "tick": 300,
+      "frame": 60.0,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "4f256f222688506db282e4c3961ed39729cc3247963e9452c190dc2bdefc3c97",
+      "support_audit_last": [
+        300,
+        -0.011354207992553711,
+        0.0004999637603759766,
+        0.2917895019054413,
+        8646,
+        0.0
+      ]
+    },
+    {
+      "tick": 479,
+      "frame": 95.8,
+      "door_driver_m": 0.19860763735726641,
+      "old_mask_vertices": 3839,
+      "expanded_coupled_zone_vertices": 25986,
+      "old_mask_local_sha256": "e1e92264cf4cc211a4273aa11b182913b4079fde7d286038c13729561657f6ad",
+      "expanded_zone_local_sha256": "d8e639da59f63dfd3c0b53024964531dc6e17345d228d6155968aeb80570bd37",
+      "support_audit_last": [
+        479,
+        0.0007475018501281738,
+        0.0007475018501281738,
+        0.2917895019054413,
+        8646,
+        0.0
+      ]
+    }
+  ],
+  "left_injury_world_visibility": "NOT a generated-film pass claim. Main-view old dent may be covered by vault during crush and not re-recognized after roll; coordinator blind G1 review returned unknown for all six. This audit establishes only what the support geometry does in local coordinates."
+}

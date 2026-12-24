@@ -1,0 +1,260 @@
+{
+  "schema": "g51-independent-measurement/1",
+  "role": "independent host CPU re-measurement of signed lamp roll; advisory only, not blind review",
+  "method": "public roll_eval.py + lamp_tracker.py + signed_roll.py, same raw takes and G50 G2 reused baselines",
+  "host": "independent worker A, CPU only",
+  "results": {
+    "baseline-g50-g2-correct-s1": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 190.1,
+        "start_median_deg": -2.7,
+        "end_median_deg": 187.4,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.978,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 40,
+        "first_A120": 44,
+        "first_A144": 48,
+        "first_A150": 49,
+        "first_A170": 52,
+        "first_A180": 53
+      }
+    },
+    "baseline-g50-g2-correct-s2": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 190.0,
+        "start_median_deg": -2.6,
+        "end_median_deg": 187.5,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.966,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 38,
+        "first_A120": 43,
+        "first_A144": 46,
+        "first_A150": 47,
+        "first_A170": 50,
+        "first_A180": 51
+      }
+    },
+    "baseline-g50-g2-correct-s3": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 190.2,
+        "start_median_deg": -2.8,
+        "end_median_deg": 187.4,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.963,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 39,
+        "first_A120": 44,
+        "first_A144": 48,
+        "first_A150": 49,
+        "first_A170": 52,
+        "first_A180": 54
+      }
+    },
+    "g1-nospark-s1": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 190.1,
+        "start_median_deg": -2.8,
+        "end_median_deg": 187.4,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.973,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 37,
+        "first_A120": 44,
+        "first_A144": 46,
+        "first_A150": 48,
+        "first_A170": 50,
+        "first_A180": 52
+      }
+    },
+    "g1-nospark-s2": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 189.8,
+        "start_median_deg": -2.5,
+        "end_median_deg": 187.4,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.972,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 38,
+        "first_A120": 43,
+        "first_A144": 47,
+        "first_A150": 47,
+        "first_A170": 50,
+        "first_A180": 52
+      }
+    },
+    "g1-nospark-s3": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 189.9,
+        "start_median_deg": -2.6,
+        "end_median_deg": 187.3,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.968,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 23,
+        "first_A60": 29,
+        "first_A90": 40,
+        "first_A120": 46,
+        "first_A144": 49,
+        "first_A150": 50,
+        "first_A170": 53,
+        "first_A180": 55
+      }
+    },
+    "g1-rebound-s1": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 190.3,
+        "start_median_deg": -2.8,
+        "end_median_deg": 187.4,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.97,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 29,
+        "first_A90": 40,
+        "first_A120": 45,
+        "first_A144": 49,
+        "first_A150": 49,
+        "first_A170": 52,
+        "first_A180": 54
+      }
+    },
+    "g1-rebound-s2": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 189.9,
+        "start_median_deg": -2.6,
+        "end_median_deg": 187.3,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.969,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 22,
+        "first_A60": 28,
+        "first_A90": 38,
+        "first_A120": 43,
+        "first_A144": 47,
+        "first_A150": 47,
+        "first_A170": 50,
+        "first_A180": 52
+      }
+    },
+    "g1-rebound-s3": {
+      "roll": {
+        "label": "clockwise",
+        "abstain": false,
+        "confidence": "high",
+        "signed_delta_deg": 190.0,
+        "start_median_deg": -2.6,
+        "end_median_deg": 187.3,
+        "start_frames_used": 15,
+        "end_frames_used": 12,
+        "valid_pair_frames": 96,
+        "coverage": 1.0,
+        "roll_trend_consistency_F24_to_end": 0.971,
+        "measurable_F24_34": 11,
+        "measurable_F40_56": 17,
+        "reasons": []
+      },
+      "crossings": {
+        "first_A30": 23,
+        "first_A60": 29,
+        "first_A90": 40,
+        "first_A120": 46,
+        "first_A144": 50,
+        "first_A150": 51,
+        "first_A170": 54,
+        "first_A180": 55
+      }
+    }
+  }
+}

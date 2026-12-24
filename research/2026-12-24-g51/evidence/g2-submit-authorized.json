@@ -1,0 +1,36 @@
+{
+  "schema": "g51-g2-release-gate/1",
+  "generated_utc": "2026-12-24T06:11:39Z",
+  "allowed": true,
+  "reasons": [],
+  "g1_decision": "ALLOW_G2_FROM_ACTUAL_FAILURE",
+  "g2_plan_sha256": "e693b53a240a9b24a95f5ef65bec35ed2d7a425d0d929b3ee179d178da5cc09b",
+  "command_runs": {
+    "after_fix": {
+      "argv_relative": [
+        "python3",
+        "tools/test_reference_first_sampling.py"
+      ],
+      "script_sha256": "13c950d2c1342e622ab4367d6b91e393ecddfe2ff0dfe361ba7b353ce110c1b8",
+      "returncode": 0,
+      "expected_zero": true,
+      "stdout": "{\"version\": \"g51-reference-first-rfvw-v2.0.0\", \"old_median_norm\": 2.6959290504455566, \"old_max_norm\": 214.20872497558594, \"new_max_norm\": 8.087787628173828, \"cap\": 8.08778715133667, \"clipped_rows\": 1, \"direction_cosine_of_outlier_rows_before_after\": 0.9999999403953552, \"ordinary_rows_bitwise_numerically_unchanged\": 0.0, \"test\": \"PASS\"}\n",
+      "stderr": "",
+      "stdout_sha256": "d71eedccbf81ba0259dd32bd42890fd922f0ae0f4d044a903c2942c2c37658b0"
+    },
+    "before_fix_counterexample": {
+      "argv_relative": [
+        "python3",
+        "tools/test_legacy_no_winsorization.py"
+      ],
+      "script_sha256": "e98ac0b3cdcd0d21ec7bc19e385d2127110cd191410568d37dc94b5dce05b806",
+      "returncode": 1,
+      "expected_zero": false,
+      "stdout": "OLD identity output max norm 214.209 vs robust cap 8.088\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<PROJECT_ROOT>/research/2026-12-24-g51/tools/test_legacy_no_winsorization.py\", line 9, in <module>\n    assert np.linalg.norm(old,axis=-1).max() <= cap, 'FAIL old behavior: unsuppressed 60x transient velocity outlier'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: FAIL old behavior: unsuppressed 60x transient velocity outlier\n",
+      "stdout_sha256": "c4192582da6dc248f867bf9dc568e2f2fc3fcdc8f80840f82d336f6378602b95"
+    }
+  },
+  "python": "3.15.2",
+  "agent_vs_controller": "agent writes algorithm/tests; controller executes the real passing test and expecting-nonzero old-behavior counterexample, hashes scripts/outputs; not visual reviewer"
+}
