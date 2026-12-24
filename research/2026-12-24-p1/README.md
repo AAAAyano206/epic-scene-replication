@@ -1,0 +1,141 @@
+# P1 · 静止黑色高性能车 · 六角度电影外景（R1）
+
+**状态（2026-12-24 晚）**：正式导演复核 R1 判定 **fail**。六张同车外观可读，电影级外景摄影 **0/6**，不进入 P2。R1 原图、判词、映射（审后揭示）、复跑代码与实测证据在本目录。R2（地面根因）进行中，见下文 §8。
+
+- 冻结验收约定：[director-test.md](director-test.md)
+- R1 正式判词：[r1/director-r1.md](r1/director-r1.md)（`fail`，`failure_codes = GROUND_HORIZON_CUT, BLACK_CRUSH_REAR, TYRE_DETAIL_LOST, GLASS_HAZE, CONTACT_SHADOW_AMBIGUOUS`）
+- R1 六张原图总览（带标签，仅审后 QA）：[r1/qa-sheet.jpg](r1/qa-sheet.jpg)
+- R1 首套试拍（被导演先否的 `r1-raw`）：[r1/director-first-six.md](r1/director-first-six.md) · [raw-first-six/sheet.jpg](r1/raw-first-six/sheet.jpg)
+- 本轮没有视频；不扩片，不进入动态阶段。
+
+| 匿名编号 | 视角 | 1920×1080 16-bit 原图 | sha256（前 12） |
+|---|---|---|---|
+| 01 | 正后 rear | [01.png](r1/01.png) | c77f48940edf |
+| 02 | 侧 side | [02.png](r1/02.png) | 598ed15cb00c |
+| 03 | 对侧 oside | [03.png](r1/03.png) | 4d38ef7b8b95 |
+| 04 | 后斜 r34 | [04.png](r1/04.png) | e10d1cfe012a |
+| 05 | 前斜 f34 | [05.png](r1/05.png) | 97bd1aaa1a6d |
+| 06 | 正前 front | [06.png](r1/06.png) | f76ff3fe7b69 |
+
+映射在导演写完 `director-r1.md` 之后才揭示（[r1/labels.json](r1/labels.json)）。匿名包里只有 `01.png..06.png` 六张图；每张是 Blender/Cycles 原生渲染的 **16-bit RGB PNG**，文字/EXIF 元数据已被 cv2 重写剥除，像素与源文件逐一 `np.array_equal`（见 §8）。
+
+## 1 冻结问题、否决项、停止条件
+
+- **问题**：同一辆静止的黑色封闭硬顶高性能公路车，六个独立真实方位（正前、前斜、侧、后斜、正后、对侧）能否**同时**令人信服是电影外景摄影，并保持车辆身份？
+- **保持**：硬顶/小窗、门线、灯腔、轮辐、侧进气、后视镜、尾部排气与扩散器在相邻角度可追踪；同一台车、同一场景光照、连续摄影机。
+- **否决**（任一成立即本轮 fail）：主体裁切；外观部件跳变；黑色大面积死黑；轮胎/胎壁/接地线不可读；玻璃只剩灰雾；背景被直线硬切或车压在人行道/别的车上；明显廉价模型感。见 [director-test.md](director-test.md)。
+- **停止条件**：每轮只看一轮正式包；出现任一否决码即按根因返工，不做同型调参；未通过前不进入 P2、不生成视频。
+
+## 2 输入、授权、哈希
+
+| 输入 | 来源 / 作者 | 许可 | sha256 |
+|---|---|---|---|
+| 2019 Huracán EVO，`huracan.glb` | Sketchfab · Galaxy Car Showroom · https://skfb.ly/pBZKS | CC BY 4.0 | `7414ca134f854086f91d829f1b96bdf01d16f6d5b06d8ad0382989b862871f68` |
+| `urban_street_03_8k.hdr` | Poly Haven · https://polyhaven.com/a/urban_street_03 | CC0 | `310f024954b3dcc0a646861635b1fea857eb40297029776fd9f48dd262d98791` |
+| `aerial_asphalt_01_diff_2k.jpg` | Poly Haven · https://polyhaven.com/a/aerial_asphalt_01 | CC0 | `a85ce28b8e6ed90acb0234832969b27f5b73fe055a0d5b94f34fc2943d319fb5` |
+| `aerial_asphalt_01_rough_2k.jpg` | 同上 | CC0 | `20fdcdc9fc2a3efef83fd8a3453d2bc0a8543ee3ebb2badf148e4c142704eeff` |
+| `aerial_asphalt_01_disp_2k.jpg` | 同上 | CC0 | `33b633f9325fd444f00caeaa8755873f7d0e1013f04b719e8b25f32c36749ea6` |
+
+只使用明确开放的授权资产；未用收费/受限素材、未用电影参考画面、未用任何付费外部 API。资产本体不入库，只记来源与哈希。
+
+## 3 配置（真实参数）
+
+- **渲染器**：Blender **4.5.3 LTS**，Cycles，CUDA，单张 RTX 5090（设备 0 启用，其余关闭）；1 个 Blender 进程连续出 6 个机位，`use_persistent_data=True`。
+- **采样**：128 samples/视角，自适应阈值 0.025，denoise 开；max bounces 8（diffuse 4 / glossy 5 / transmission 6 / transparent 8）。
+- **画幅**：1920×1080，PNG **16-bit RGB**；视图变换 AgX，look `AgX - Medium High Contrast`，exposure **+0.30 EV**，gamma 1.0；无景深（DOF 关）。
+- **镜头**：50 mm / 36 mm sensor，clip 0.05–600 m。机位（方位角从车头 +X 向 +Y 计；距离、机位高度、注视点高度）：
+
+| 视角 | 方位角 | 距离 m | 机位高 m | 注视点高 m |
+|---|---|---|---|---|
+| 正前 front | 0° | 7.0 | 0.82 | 1.045 |
+| 前斜 f34 | 38° | 7.2 | 0.86 | 1.055 |
+| 侧 side | 90° | 8.6 | 0.82 | 1.035 |
+| 后斜 r34 | 142° | 7.3 | 0.88 | 1.050 |
+| 正后 rear | 180° | 7.0 | 0.80 | 1.035 |
+| 对侧 oside | 270° | 8.6 | 0.84 | 1.035 |
+
+- **车**：导入 GLB 后整车归一到轴距方向长 **4.520 m**（缩放 0.2537179），刚体绕 Z −90° 使车头朝 +X，底面 z=0，包围盒 x ±2.26 m、y ±1.109 m、z 0–1.1388 m。
+- **车漆**（`Huracan_EVO_Paint`）：base (0.0015, 0.0018, 0.0024)，metallic 0.38，roughness 0.18，coat weight 1.0 / coat roughness 0.028 / coat IOR 1.50。
+- **玻璃**（`Glass_Parts`）：base (0.018, 0.024, 0.028)，roughness 0.04，alpha 0.24，transmission 0，IOR 1.45，coat 0.65 / 0.025。
+- **世界**：`urban_street_03_8k.hdr`，Z 旋转 **+20°**；照明背景 strength 0.55，camera ray 背景 strength 1.0（Light Path 混合）。
+- **地面**：500 m 见方不透明沥青平面 z=−0.004，`aerial_asphalt_01` 2K diff/rough/disp，UV scale 0.32，roughness 映射 0.17–0.39，bump strength 0.42 / distance 0.024，coat 0.34 / roughness 0.065。**这块平面就是 R1 的根因**（§7）。
+- **种子**：Cycles 默认（seed 0）；没有 prompt、没有生成模型（Blender 路径渲染，不适用提示词）。模型复核为代理目检，正式判词为独立导演盲审（非真人双盲、非用户人工验收）。
+
+## 4 执行
+
+- 2026-12-24 21:57 一台远程 RTX 5090 工位、本轮专属目录内，单进程连续渲染 6 个视角，**总耗时 15.98 s**（日志 [evidence/r1-run-excerpt.txt](evidence/r1-run-excerpt.txt)：front 2.52 / f34 1.52 / side 1.47 / r34 1.49 / rear 1.48 / oside 1.50 s）。
+- 成功 6/6，技术失败 0，重试 0。渲染后做 16-bit 原图 → 去元数据匿名包 → 哈希登记。
+- 时间线（以 mtime 为准）：ready-r1 文件 21:58:27 → `director-r1.md` 21:58:47 → 交接 handoff 22:08:27 → 本网页会话 web-ack 22:08:31 → R1 公开打包 22:12。
+- 早于正式包的首套 `r1-raw`（另一批 HDRI 朝向）已被导演先判 fail，[director-first-six.md](r1/director-first-six.md) 保留；`r1-raw` 原件只放缩略图入口（[raw-first-six/](r1/raw-first-six/)），不改动。
+
+## 5 结果：导演判词（原文摘要，全文见链接）
+
+正式 `director-r1.md`：**fail**，外观可读，**电影级外景摄影 0/6**，不进入 P2。
+
+- 01 正后：车顶通风口与双出排气对得上，但后杠/下格栅/扩散器陷入黑色；树篱和门柱下端被水平直线截断。
+- 02 侧：硬顶、小窗、进气、门把手、轮辐吻合；前轮胎肩和刹车盘几乎全黑，窗台和绿篱下方再次硬切。
+- 03 对侧：门线/小窗同款、侧玻璃有前后层次；后轮附近地面偏黄，胎壁与接地线缺细节。
+- 04 后斜：轮组/侧裙/排气可追；正后方路面像镜面展台，右后阴影与轮胎连在一起，背景中景消失。
+- 05 前斜：漆面与楼房反射较有说服力；前挡下部有横向灰条带，轮胎缺质感，左前下唇贴边；仍有截断。
+- 06 正前：灯形和机盖线成立；前窗像灰雾，进气腔缺层次，背景房屋下部消失。
+
+复核信号（导演）：01 原图转 8 位灰度，第 637 与 638 行之间左右各 10.5% 边带内，灰度跳变 >13 的比例较低一侧约 93%。仅作接缝定位。
+
+## 6 程序实测（不替代导演判词）
+
+`code/measure_r1.py` 复算（[evidence/r1-measurements.json](evidence/r1-measurements.json)）：8 位灰度 = `uint16 // 257`；在左右各 10.5% 边带找**最强水平不连续行**；`frac = |Δluma| > 13` 的列占比。
+
+| 图 | 方位 | 自动定位边界（0-based 行→下一行） | 左/右边带 frac | 较弱侧 | 全图 luma<8 占比 |
+|---|---|---|---|---|---|
+| 01 | 正后 | 637→638 | 0.915 / 1.000 | **0.915** | 0.176 |
+| 02 | 侧 | 614→615 | 0.866 / 0.522 | 0.522 | 0.088 |
+| 03 | 对侧 | 608→609 | 0.244 / 1.000 | 0.244 | 0.102 |
+| 04 | 后斜 | 609→610 | 0.209 / 0.687 | 0.209 | 0.140 |
+| 05 | 前斜 | 620→621 | 0.010 / 0.129 | 0.010 | 0.085 |
+| 06 | 正前 | 440→441 | 0.075 / 0.224 | 0.075 | 0.073 |
+
+01 的复算（0-based 637/638，即 1-based 第 638/639 行）较弱侧 **0.915**，与导演所记约 93% 相符（行号计数起点差 1）。`luma<8` 只是黑色压死的候选信号，不是判词：导演的视觉否决更严格。
+其它自动统计（整帧均值 69–88、p99 184–231，无高光溢出 ≥250）说明 R1 并不是整体曝光过曝，而是**地面接缝 + 局部死黑/胎壁细节/玻璃**的问题。
+
+## 7 根因（R1 为何 fail）与 R2 方向
+
+1. **GROUND_HORIZON_CUT（根因）**：世界 HDRI 在相机高度上被一块 500 m 不透明平面整片遮住；CSM 意义上的"地平线"是平面边缘，HDRI 街景/门柱/停放车的下半部被直线切掉。只换 HDRI 朝向没消除成因。R2 必须改地面结构：不再用无限不透明板，改有限近地 + 以相机射线距离透明过渡 / 以 HDRI 做地面投影，并按导演建议换用有真实地面净空的 Poly Haven CC0 外景（候选 `abandoned_parking` / `mall_parking_lot` 等，8K/16K）。
+2. **BLACK_CRUSH_REAR**：后视尾灯/后杠/扩散器死黑，R3 处理黑位与灯壳。
+3. **TYRE_DETAIL_LOST**：胎肩/胎壁/刹车盘细节被压掉，轮圈只剩亮线；R3 处理。
+4. **GLASS_HAZE**：前窗灰雾、座舱层次不足；R3 处理。
+5. **CONTACT_SHADOW_AMBIGUOUS**：后斜路面像镜面展台、阴影和轮胎连成块。R2 地面根因修复时同时用真实的接地影过渡，R3 再动阴影/材质。
+
+## 8 文件与复跑
+
+```
+README.md                      本报告
+director-test.md               冻结验收约定
+r1/01.png .. 06.png            匿名 16-bit 原图（盲包原样）
+r1/qa-sheet.jpg               带标签总览（审后）
+r1/labels.json                审后揭示的角度/哈希
+r1/director-r1.md             正式判词
+r1/director-first-six.md      首套 r1-raw 判词
+r1/raw-first-six/             r1-raw 全图缩略图（角度名）
+code/render_stage_r1.py       R1 渲染器（脱敏、默认值= R1）
+code/make_ready_pack.py       去元数据匿名包 + 像素相等校验
+code/measure_r1.py            接缝/黑位/亮度实测
+evidence/r1-measurements.json 实测 JSON
+evidence/r1-run-excerpt.txt   去敏运行日志节选
+```
+
+复跑（需本地 Blender 4.5.3 与上述资产；脚本内不写主机/路径）：
+
+```bash
+blender -b -P code/render_stage_r1.py -- --root <assets> --out out/r1-final \
+  --samples 128 --views front,f34,side,r34,rear,oside --yaw 20 --exposure 0.30 --gpu 0
+python3 code/make_ready_pack.py --src out/r1-final --out out/ready-r1 --labels out/labels.json
+python3 code/measure_r1.py --pack out/ready-r1 --labels out/labels.json --out evidence/r1-measurements.json
+```
+
+- 匿名包重新生成时像素与 `r1/01..06.png` 逐一相等；PNG 字节哈希可能因压缩参数不同而不同。
+- 没有使用视频；没有其他任务资产；未使用需要授权/付费的材料。
+
+## 9 结论与下一步
+
+- **结论**：R1 失败，保留为对照基线。可复用的部分：同车/同光照/连续六方位 rig、16-bit 原生渲染、匿名盲包/哈希/审后揭示闭环。**不可复用**：500 m 不透明地面。
+- **下一轮 R2**：先只改地面根因（真实地面净空 + 有限地面 / HDRI 地面投影 / 接地影衔接），再按新判词处理 R3 黑位、灯壳、胎壁、玻璃。每轮单独匿名包、判词、报告、公开 main。
