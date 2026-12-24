@@ -1,10 +1,9 @@
-# Krea 2 外观上限小样：环境阻断证据（2026-12-24 22:56 CST）
+# Krea 2 外观上限：更正与实测记录（2026-12-24 23:05 CST）
 
-**结论**：本轮没有产出 Krea 2 小样；阻断在**缺权重文件 + 无完整入口**，不是"没试"。
+**更正**：此前本文写「缺权重」是错的 —— B 机的模型目录是软链接，权重实际存在（Krea2 Turbo BF16、Qwen3VL 4B、Qwen Image VAE）。已改正并在 B 机实际加载生成。
 
-- 仅有 config 快照 `.runtime/p1/third_party/krea2cfg/`（11 MB）：`model_index.json` 写 `_class_name = Krea2Pipeline`（`is_distilled: true`）、`transformer/config.json`、`text_encoder/config.json`、`vae/config.json`、`scheduler`、`tokenizer`、权重 `...safetensors.index.json`。
-- 该目录内**没有任何 `*.safetensors` 权重分片（0 个）** —— 只有 index 清单，没有真正张量。
-- 远端模型根（模型盘）实际只有：`MiniMax-H3-Image`、`Qwen4-35B-A3B-Basalt`、`DeepSeek-V4.1-Flash-1017-Basalt`、`Gemma-4-Basalt`、`MiniMax-H3`、`MiniMax-H3-Diffusers`、`deepseek-0909-antirez-gguf` 等；**无 Krea2 权重目录**。
-- 唯一现成 image 实验入口 `/opt/explorations/h3-image-experiment/run.py` 用的是 `MiniMax-H3-Image` 的 `ModularPipeline`，不是 Krea 2。
-- 环境有 `diffusers 0.41.0`（含 `Krea2Pipeline` 支持）——有代码框架，但缺权重，无法加载。
-- 需要的新增输入：Krea 2 权重（Krea2 Turbo BF16 全套分片 + Qwen3-VL text encoder + Qwen Image VAE）与可用的本地 pipeline 入口/许可确认；或改走已经可跑的 MiniMax-H3-Image 路线并明确其非 Krea2。
+- **走通**：B 机既有 ComfyUI 原生 Krea2 支持（`comfy/model_detection.py:1060`、`supported_models.py:2034`，`txtfusion.projector.weight`），在自有目录写 job，单次调用 headless 渲染入口；不启动服务、不改共享依赖。
+- **输出**：[krea2-appearance/krea2_appearance_s00001.png](../krea2-appearance/krea2_appearance_s00001.png)（1024×576，seed 1287，8 steps，CFG 1.0，21.36 s，单卡 RTX 5090，peak allocated 25.44 GB）。这是**独立单图外观上限**，不是六角度一致性证据。
+- **失败路保留**：diffusers `from_pretrained` 时 transformer/VAE 报 `newly initialized`（meta tensor）→ 随机层，不作实测；该无效输出未采用。
+- 许可已核对：Krea 2 Community License（5.3 Outputs 归生成者所有；公开使用需遵守协议与 AI 披露）。生成图公开展示权成立。
+- 权重、私有路径不入库；只写哈希/参数/许可摘要。
