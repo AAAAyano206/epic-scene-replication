@@ -26,7 +26,7 @@ for f in sorted(F.glob('*/??.png')):
 (D/'inventory.json').write_text(json.dumps(index,indent=1)+'\n')
 for key in ['r6','r7','r8','holdout']:
     if (F/key/'06.png').exists():
-        six(key); crops(['optics',{'r6':'pxload','r7':'pxbody','r8':'pxbody','holdout':'pxbody'}[key],key],key+'-details')
+        six(key); crops(['optics',{'r6':'pxload','r7':'pxbody','r8':'pxfull','holdout':'pxfull'}[key],key],key+'-details')
 if (F/'r7').exists():crops(['optics','r6','r7'],'all')
 if (F/'r8').exists():crops(['optics','r6','r7','r8'],'all')
 print(len(index),'images',round(sum(k['seconds'] for k in index),2),'task seconds')

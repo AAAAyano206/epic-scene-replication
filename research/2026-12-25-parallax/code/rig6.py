@@ -16,7 +16,12 @@ inject("world=sc.world=",'''if a.edition>=3:
 if a.edition>=4:
     exec(compile((here/'materials.py').read_text(),'materials.py','exec'))
 if a.edition>=5:
-    exec(compile((here/'cabin.py').read_text(),'cabin.py','exec'))''')
+    exec(compile((here/'cabin.py').read_text(),'cabin.py','exec'))
+    if 'errors=0' not in sc.get('p1r7_cabin_summary',''):raise RuntimeError('check cabin material log')
+if a.edition in (6,7,8):
+    exec(compile((here/'trim.py').read_text(),'trim.py','exec'))
+if a.edition in (7,8):
+    exec(compile((here/'sidewall.py').read_text(),'sidewall.py','exec'))''')
 inject('    sc.frame_set(i);', '''    if a.edition==9:
         from mathutils import Matrix
         entry=json.loads((here.parent/'cameras.json').read_text())['fit'][str([0,1,2,7,8,11][i-1])]
