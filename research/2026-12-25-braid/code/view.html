@@ -18,7 +18,7 @@
 </main>
 <script>
 const sets=/*DATA*/, $=id=>document.getElementById(id), angles=[0,38,90,142,180,270,318,221];
-const tasks=[['六角度总览','r10',sets.r14?'r14':sets.r13?'r13':'r12',2],['修正轮轴','ablation','r11',3],['排气对齐','ablation','r11',5],['轮胎底图','brbase','brfix',3],['驾驶舱','r11','r12',1],['车尾结构','r11','r12',5],['玻璃','brfix','brmix',4],['光源转向','r12','turn12',2],['更换种子','r12','verify',6],['物理与生成','brmix','r12',6],['前挡返工','r12','r13',1],['轮胎加密','brmix','brref',3],['重复性','r13','seed13',3],['右前补测','r10','r13',7],['外观复核','r13','r14',3]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
+const tasks=[['六角度总览','r10',sets.r15?'r15':sets.r13?'r13':'r12',2],['修正轮轴','ablation','r11',3],['排气对齐','ablation','r11',5],['轮胎底图','brbase','brfix',3],['驾驶舱','r11','r12',1],['车尾结构','r11','r12',5],['玻璃','brfix','brmix',4],['光源转向','r12','turn12',2],['更换种子','r12','verify',6],['物理与生成','brmix','r12',6],['前挡返工','r12','r13',1],['轮胎加密','brmix','brref',3],['重复性','r13','seed13',3],['右前补测','r10','r13',7],['外观复核','r13','r14',3],['漆面退步','r13','r14',2],['胎侧字模','r13','stamp',3],['橡胶处理','stamp','r15',3],['试车标识','r13','r15',5]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
 const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650]],[[708,645]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653]]];
 let pos=tasks[0][3],part=0,active=0;
 function button(node,t,fn,on=false,off=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.disabled=off;b.setAttribute('aria-pressed',on);$(node).append(b)}
