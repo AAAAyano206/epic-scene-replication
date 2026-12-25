@@ -1,6 +1,6 @@
 # 进展账本
 
-**P1 · 第十九轮拟合实车轮组与反射场，右侧明暗比例误差下降，仍未通过**　[研究记录](research/2026-12-25-prism17/README.md) · [六角原图对照](research/2026-12-25-prism17/proof/pr19.jpg) · [局部细节](research/2026-12-25-prism17/proof/pr19-details.jpg) · [生成清单](research/2026-12-25-prism17/inventory.json)
+**P1 · 第二十轮生成八机位并换种子复核四张，车轮结构保留，舱内与尾部仍假**　[研究记录](research/2026-12-25-prism17/README.md) · [六角原图对照](research/2026-12-25-prism17/proof/r20.jpg) · [局部细节](research/2026-12-25-prism17/proof/r20-details.jpg) · [生成清单](research/2026-12-25-prism17/inventory.json)
 
 **P1 · 第十六轮修复斜角车尾底板，公开六轮原图和对照。驾驶舱、胎壁与实车材质仍未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r16.jpg) · [局部细节](research/2026-12-25-braid/proof/r16-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
 
