@@ -33,5 +33,5 @@ for k in sorted(f.name for f in F.iterdir() if f.is_dir()):
     if ready(k):
         whole(k)
         m=json.loads((F/k/'03.json').read_text())
-        other={'pr17':['brstamp'],'pr17fit':['brstamp','pr17'],'uncleared':['pr17'],'pr18':['pr17fit'],'pr19':['pr18'],'pr24':['pr19']}
+        other={'pr17':['brstamp'],'pr17fit':['brstamp','pr17'],'uncleared':['pr17'],'pr18':['pr17fit'],'pr19':['pr18'],'pr24':['pr19'],'pr26':['pr24']}
         detail(other.get(k,['prev',m.get('source','pr18')])+[k],k+'-details')

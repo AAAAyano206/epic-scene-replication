@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib
 root=Path(__file__).resolve().parents[1]
 data=json.loads((root/'inventory.json').read_text())
-labels=dict(pr24='24　双色座舱',r24='24　双色座舱神经基线',r25='25　物理反射约束',pr17='17　轮距调整，有相交',pr17fit='17　间隙修正',uncleared='17　试光，有相交',pr18='18　玻璃与座舱',pr19='19　实拍反演轮组',r20='20　装配保护',seed20='20　第二种子',r21='21　部件生成',seed21='21　第二种子',r22='22　放开表面生成',r23='23　抑制低频偏移')
+labels=dict(seed26='26　第二种子',pr26='26　轮辋与胎壁',r26='26　轮辋调整后生成',pr24='24　双色座舱',r24='24　双色座舱神经基线',r25='25　物理反射约束',pr17='17　轮距调整，有相交',pr17fit='17　间隙修正',uncleared='17　试光，有相交',pr18='18　玻璃与座舱',pr19='19　实拍反演轮组',r20='20　装配保护',seed20='20　第二种子',r21='21　部件生成',seed21='21　第二种子',r22='22　放开表面生成',r23='23　抑制低频偏移')
 keys={}; angles=[0,38,90,142,180,270,318,221]
 for d in data:
     img=root/d['file'];meta=json.loads(img.with_suffix('.json').read_text())

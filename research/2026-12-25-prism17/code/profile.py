@@ -36,9 +36,9 @@ for i,j,centers in [(3,3,[(225,400,68),(855,403,68)]),(6,4,[(818,417,68),(173,40
     x,y,z,_=(wheels@np.linalg.inv(m['cam_to_world']).T).T
     f=-2048*50/36/z
     guess=list(zip(1024+f*x,576-f*y,f*np.array([.274,.285])))
-    for k in ['pr24','r24','r25','pr26','r26']:
+    for k in ['pr24','r24','r25','pr26','r26','seed26']:
         p=d/f'frames/{k}/0{i}.png'
-        if p.exists():row[k]=profile(im(p),[(x,y,r*g) for (x,y,r),g in zip(guess,[.9458,.9154])]) if k in ['pr26','r26'] else profile(im(p),guess)
+        if p.exists():row[k]=profile(im(p),[(x,y,r*g) for (x,y,r),g in zip(guess,[.9458,.9154])]) if k in ['pr26','r26','seed26'] else profile(im(p),guess)
     result[str(i)]=row
     for k,value in row.items():print(i,k,value['ratio'],[a['inliers'] for a in value['ellipses']])
 (d/'log/profile.json').write_text(json.dumps(result,indent=1)+'\n')

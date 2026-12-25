@@ -22,3 +22,7 @@ def details(keys,tag):
     save(rows,tag)
 details(order,'contact')
 if (frames/'seed21').exists():details(['r20','r21','seed20','seed21'],'recheck') if (frames/'seed21/02.png').exists() else save([[cap(read(k,i)[y:y+287,x:x+428],k) for k in ('r20','r21','seed20','seed21')] for i,x,y in [(1,788,451),(3,388,680),(4,298,691),(8,695,681)]],'recheck')
+if (frames/'r26').is_dir():
+    details(['r21','r22','r25','r26'],'rounds')
+    save([[cap(read(k,i)[y:y+305,x:x+410],k) for k in ['r25','pr26','r26']] for i,x,y in [(3,385,675),(3,1365,675),(6,1269,670),(6,280,676)]],'lips')
+    save([[cap(cv2.resize(read('r26',i),(842,474),interpolation=cv2.INTER_AREA),str(i)) for i in [7,8]]],'extra')
