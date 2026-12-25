@@ -53,6 +53,20 @@ def run(batch,src,i,modes,seed):
         x,y,dx,dy=roi
         emblem=((1.3-((X*8-x)/dx)**2-((Y*8-y)/dy)**2)*2).clamp(0,1)[None,None,None]
     rim=grid(band(spread(mask(ids(src,i,'material')==21),15),17))
+    # Occlusion-aware glass: protect the projected rim and the A-pillar together.
+    ma=ids(src,i,'material')
+    tyre=grid(band(mask(ma==7),9))
+    steering=torch.zeros_like(obj)
+    sy,sx=np.where(ma==21)
+    if sx.size:
+        x=(sx.max()+sx.min())/2;y=(sy.max()+sy.min())/2
+        steering=((1.4-((X*8-x)/143)**2-((Y*8-y)/89)**2)*2).clamp(0,1)[None,None,None]
+    info=json.loads((src/f'{i:02}.json').read_text())
+    mirror=torch.zeros_like(obj)
+    if i not in [1,5]:
+        q=np.array([.425,(1 if i in [2,3,4] else -1)*1.017,.85,1])@np.linalg.inv(info['cam_to_world']).T
+        x=w/2-w*50/36*q[0]/q[2];y=h/2+w*50/36*q[1]/q[2]
+        mirror=((1.3-((X*8-x)/123)**2-((Y*8-y)/82)**2)*2.5).clamp(0,1)[None,None,None]
     for mode in modes.split(','):
         start=time.monotonic();torch.cuda.reset_peak_memory_stats();count=0
         def wrap(apply,args):
@@ -60,14 +74,14 @@ def run(batch,src,i,modes,seed):
             pred=apply(args['input'],args['timestep'],**args['c'])
             step=count;count+=1
             ref=physical.to(pred)
-            if mode in ('trace','loose','cast','cast2','guard','fidelity'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
+            if mode in ('trace','loose','cast','cast2','guard','fidelity','optics'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
             elif mode=='tight':factor=(.61,.65,.69,.67,.6,.50,.38,.23)[step]
             elif mode=='null':return pred
             else:raise ValueError(mode)
             retain=1-obj*(1-factor)
             retain=torch.maximum(retain,paint*(factor+.095))
             retain=torch.maximum(retain,glass*(factor+.04))
-            if mode in ('trace','cast','cast2','guard','fidelity'):
+            if mode in ('trace','cast','cast2','guard','fidelity','optics'):
                 # Freeze hard features in latent space, leave room for tyre and leather microstructure.
                 strength=(.82,.84,.84,.8,.74,.68,.58,.49)[step]
                 retain=torch.maximum(retain,wheel*strength)
@@ -75,9 +89,9 @@ def run(batch,src,i,modes,seed):
                 retain=torch.maximum(retain,slot*.7)
                 retain=torch.maximum(retain,parts*.92)
                 retain=torch.maximum(retain,emblem*.995)
-                if mode in ('cast','cast2','guard','fidelity'):
+                if mode in ('cast','cast2','guard','fidelity','optics'):
                     retain=torch.maximum(retain,paint*(strength-.05))
-            if mode=='fidelity':
+            if mode in ('fidelity','optics'):
                 # No high-band injection on the rim, glass, trim, lamps, mirror or brakes.
                 # Keep a soft boundary round each part. The response may vary on the clearcoat.
                 raised=spread(wheel.squeeze(2),5).unsqueeze(2)
@@ -85,6 +99,14 @@ def run(batch,src,i,modes,seed):
                 retain=torch.maximum(retain,raised*(.955-.018*step))
                 retain=torch.maximum(retain,glass*.93)
                 retain=torch.maximum(retain,rim*.992)
+                if mode=='optics':
+                    keep=torch.maximum(steering,mirror)
+                    # The tire may gain detail. Avoid any changes to wheel metal, valve and brake.
+                    rim_metal=spread((wheel-tyre).clamp(0,1).squeeze(2),3).unsqueeze(2)
+                    rubber=tyre*(1-rim_metal)
+                    retain=retain*(1-.69*rubber)
+                    retain=torch.maximum(retain,keep*.999)
+                    over=torch.maximum(over,keep)
                 delta=(pred-ref).float()
                 low=F.avg_pool2d(delta.reshape(-1,1,*delta.shape[-2:]),5,1,2,count_include_pad=False).reshape_as(delta)
                 room=(paint*(1-over)*(1-slot)*(1-emblem)).clamp(0,1).to(delta)

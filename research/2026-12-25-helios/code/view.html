@@ -18,13 +18,13 @@
 </main>
 <script>
 const sets=/*DATA*/, $=id=>document.getElementById(id), angles=[0,38,90,142,180,270,318,221];
-const tasks=[['四轮回看','loose','fidelity',2],['轮组','guard','fidelity',3],['驾驶舱','cast','fidelity',1],['尾管','sky','fidelity',5],['投影','sky','film',3],['环境转向','fidelity','turn-fidelity',4],['重采测试','fidelity','confirm',2],['生成与底图','film','fidelity',4]];
+const tasks=[['五轮回看','loose','optics',2],['镜面与轮胎','fidelity','optics',4],['轮组','guard','optics',3],['驾驶舱','cast','optics',1],['尾管','sky','optics',5],['投影','sky','film',3],['环境转向','optics','turn-optics',4],['重采测试','optics','verify',2],['生成与底图','film','optics',4]];
 const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650]],[[708,563]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653]]];
 let pos=2,part=0,active=0;
 function button(node,t,fn,on=false,off=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.disabled=off;b.setAttribute('aria-pressed',on);$(node).append(b)}
 function media(a,side,caption){let x=sets[$(a).value],m=x.views[pos],el=$('i'+side),ln=$(side+'l');el.src=m.path;ln.href=m.path;ln.textContent=caption+'　'+x.label+'　↗ '+angles[pos-1]+'° · '+m.seed}
 function show(){let allowed=Object.keys(sets[$('left').value].views).map(Number).filter(k=>sets[$('right').value].views[k]);if(!allowed.includes(pos))pos=allowed[0];
-$('tasks').replaceChildren();tasks.forEach(([t,l,r,i],k)=>button('tasks',t,()=>{active=k;$('left').value=l;$('right').value=r;pos=i;part=k===1?2:0;show()},active===k));
+$('tasks').replaceChildren();tasks.forEach(([t,l,r,i],k)=>button('tasks',t,()=>{active=k;$('left').value=l;$('right').value=r;pos=i;part=k===2?2:0;show()},active===k));
 $('angles').replaceChildren();angles.forEach((d,j)=>button('angles',d+'°'+(j>5?' 补测':''),()=>{pos=j+1;part=0;show()},j+1===pos,!allowed.includes(j+1)));
 media('left','a','左');media('right','b','右');draw()}
 function draw(){let loc=crops[pos-1];if(!loc[part])part=0;$('parts').replaceChildren();loc.forEach((_,k)=>button('parts',k?['','轮组 A','轮组 B'][k]:(pos===5?'尾标和排气':'驾驶舱'),()=>{part=k;draw()},part===k));

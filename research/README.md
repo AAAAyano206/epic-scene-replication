@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 六机位实拍光照复验 · 第 4 轮 104 张，轮圈复测稳定，座舱遮挡与镜面未过**　[实测与复跑](2026-12-25-helios/README.md) · [六视角](2026-12-25-helios/proof/fidelity.jpg) · [原尺寸局部对照](2026-12-25-helios/proof/fidelity-compare.jpg) · [先审后揭示](2026-12-25-helios/blind.md) · [全量审片页](2026-12-25-helios/review.html)
+**P1 六机位实拍光照复验 · 第 5 轮共 122 张，轮圈和镜面稳定，整组未通过**　[实测与复跑](2026-12-25-helios/README.md) · [六视角](2026-12-25-helios/proof/optics-six.jpg) · [原尺寸局部对照](2026-12-25-helios/proof/optics-compare.jpg) · [先审后揭示](2026-12-25-helios/blind.md) · [全量审片页](2026-12-25-helios/review.html)
 
 **P1 单项复验 · 六视角候选与 167 次采样可复核，换景和车窗隔离通过，整组未通过**　[研究报告](2026-12-24-p1-steps/README.md) · [六个机位](2026-12-24-p1-steps/candidate.jpg) · [先审后揭盲](2026-12-24-p1-steps/blind.md) · [离线交互审片页](2026-12-24-p1-steps/review.html)
 

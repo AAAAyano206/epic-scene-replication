@@ -9,9 +9,10 @@ def compare(a,b):
     a=a.astype('float64');b=b.astype('float64')
     return dict(mean_abs_error=round(np.abs(a-b).mean(),3),pearson=round(float(np.corrcoef(a,b)[0,1]),4),mae_signal=round(np.abs(a).mean(),3),response=round(np.abs(b).mean(),3))
 import sys
-fourth='--final' in sys.argv
+fifth='--optics' in sys.argv
+fourth='--final' in sys.argv or fifth
 third='--film' in sys.argv or fourth
-suffix='-final' if fourth else '-film' if third else ''
+suffix='-optics' if fifth else '-final' if fourth else '-film' if third else ''
 out={};rows=[]
 for j in [2,4]:
     def material(k):return cv2.imread(str(K/k/f'material{j}.png'),0)
@@ -19,6 +20,7 @@ for j in [2,4]:
     if third:
         base='film';rot='sweep';pairs=[(base,rot),('cast2','turn-cast2'),('guard','turn-guard')]
     if fourth:pairs[-1]=('fidelity','turn-fidelity')
+    if fifth:pairs[1:]=[('fidelity','turn-fidelity'),('optics','turn-optics')]
     assert (material(base)==material(rot)).all()
     mask=cv2.erode((material(base)==2).astype('uint8'),np.ones((13,13),'uint8')).astype(bool)
     focus=[]

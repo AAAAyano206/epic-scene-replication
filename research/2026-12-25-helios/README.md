@@ -1,6 +1,51 @@
 # P1 · 黑色硬顶车的六个机位
 
-**第四轮共 104 张物理和生成原图。** [离线对照页](review.html) · [六个主机位加两个补测](proof/fidelity.jpg) · [四轮对照](proof/fidelity-compare.jpg) · [核验清单](inventory.json)
+**先看[第五轮六个角度](proof/optics-six.jpg)和[第四轮到第五轮的原尺寸细节](proof/optical.jpg)。P1 整组仍未通过，没有进入 P2。** 五轮共 26 张物理渲染、96 张模型生成，共 122 张 2048 × 1152 原图，按文件逐张校验，含对照与失败样本。主候选统一用第五轮种子 1287，六个角度没有混选。
+
+[离线拖动比较](review.html) · [第二种子六角](proof/verify-six.jpg) · [轮组投影](proof/wheels-optics.jpg) · [座舱对照](proof/seats-optics.jpg) · [环境转向](proof/response-optics.jpg) · [五轮同位置局部](proof/optics-compare.jpg) · [图像清单](inventory.json)
+
+![第五轮六机位，正前、前斜、左侧、后斜、正后、右侧](proof/optics-six.jpg)
+
+| 主机位原图 | 能核实的内容 | 还不能通过的部分 |
+| --- | --- | --- |
+| [01 正前](frames/optics/01.png) | 两张椅背、内后视镜、画面右边的左舵上缘 | 风挡和皮革层次仍偏平，不能从这一角度验轮组 |
+| [02 左前 38°](frames/optics/02.png) | 前后两轮五组分叉保持，远轮没有多生轮心 | A 柱遮到轮缘，三角窗附近无法独立识别完整方向盘 |
+| [03 左侧 90°](frames/optics/03.png) | 同侧主钳相对轮心的位置与盘片孔列稳定 | 侧壁过于干净，胎肩接地细节不足 |
+| [04 左后 142°](frames/optics/04.png) | 镜片中的车身亮边回归，车内有方向盘上弧，尾管有内壁 | 黑漆面板的反射在侧裙附近有硬折线 |
+| [05 正后 180°](frames/optics/05.png) | 左右两只管口、内壁、尾灯和格栅保持位置 | 小字和牌照框上沿缺少清晰细节 |
+| [06 右侧 270°](frames/optics/06.png) | 硬顶、轮辐和红钳与左侧对应 | 侧窗过透，远侧仪表台与环境容易混读 |
+
+## 第五轮 · 分开镜片、轮圈和橡胶后，换种子是否仍然稳定
+
+沿用 film、sweep 和此前的 8 步模型，新增 optics 模式。把后视镜车身坐标投到相机，并从可见轮缘材料 21 计算支撑范围，保护镜片、轮缘以及相邻遮挡关系。车轮区域按金属与橡胶分开，只有标为胎面的非金属区域放松约束。原图直接由模型解码。镜片保护发生在解码之前。组合改动未做三项独立消融，不给单个变化分配全部增益。
+
+[原始两列与两次生成并排](proof/optical.jpg)从左到右为第三轮物理底图、第四轮、第五轮、第五轮换种子。前两行能看到镜片从均匀青色恢复了车身和草地。第四行为远轮，最末行为仍有问题的尾标。
+
+![对照镜面、轮胎、远轮、前柱和尾管](proof/optical.jpg)
+
+- [镜片局部记录](local.json)按 0–255 三通道绝对误差平均。142° 及补测 221° 两个固定小窗口相对物理底图从 26.07、20.82 降至 1.91、2.00。窗口含边框，说明模型保留了渲染信息，不足以证明反射符合真实外景的全部视差。
+- [种子 1287](audit-optics.json)和[种子 2039](audit-verify.json)的 12 个轮圈平面边缘相关中位数同为 0.992，最低为 0.986 和 0.987。此数值是同角度对底图，不能换算为实拍百分比。38° 的方向盘可见小区域也贴近底图，但前柱后的部件没有独立观测。第二个种子的[轮圈](proof/wheels-verify.jpg)和[座舱](proof/seats-verify.jpg)可对照。
+- [环境转向试验](response-optics.json)中，38° 和 142° 分别为 0.931、0.927。保住了大部分受控响应。真实环境输入仍是单点高动态范围图，只对一个种子做了光照复验。无法据此证明完整场地的多点反射与实拍一致。
+- [匿名审片](blind.md)先覆盖 12 张主图和 2 张已完成补测，[整图](proof/optics-blind.jpg)与[编号](proof/optics-blind.json)均保留。其后两张补测单独复核。两组[八个角度](proof/optics.jpg)与[换种子结果](proof/verify.jpg)均已保留。没有请用户补图、画遮罩或复核。全部由当前 Codex 会话直接执行和判断，未使用 DSH。没有独立人审或自动模型自我进化结论。
+- 网上另核对了[同年款外观与座舱照片集](https://www.caricos.com/cars/l/lamborghini/2019_lamborghini_huracan_evo/)。实拍资料可作外观参考，没有查到能同时提供同车同轮圈、六个相机外参及现场光照标定的可用套件。未买入或发布第三方扫描。新图基于原车网格的适配，工程网格增量不能替代真实扫描精度。没有在第三方图上直接修图。
+
+### 复验和停止条件
+
+本轮提交 18 次采样，18 次成功，累计 597.38 秒。两种子各八张加种子 1287 的两张转光对照。五轮分别保留 18、30、38、18、18 张。物理渲染累计 708.83 秒，推理累计 2865.48 秒，均按单次任务日志相加，不能当成墙钟耗时。少数任务等待共享资源，不占用已有进程的卡。未生成任何动态内容，跨模板待验证。
+
+沿用第三轮场景，第四轮采样命令的 fidelity 改成 optics。film 的两个种子分别归档在 optics 和 verify，sweep 的光照对照归档在 turn-optics。用下列命令整理公开证据。审片页可在保留同级 frames 目录的情况下直接打开。
+
+```bash
+python3 code/contact.py loose cast guard fidelity optics verify
+python3 code/inspect-parts.py optics verify
+python3 code/response.py --optics
+python3 code/final-check.py
+python3 code/catalog.py
+```
+
+**下一次重开**优先替换可核验的轮胎、尾标实体及玻璃资产，配合同一部车、同一场地、相机标定和多点曝光包围的环拍。把反射位置与车身实测高光对齐，保留这次的六个固定机位、补测角度和两种子。先验外观，再谈动态。当前强约束已经能复制底图的错误，继续提高相关系数无法替代这个验证。
+
+**截至第四轮共 104 张物理和生成原图。** [离线对照页](review.html) · [六个主机位加两个补测](proof/fidelity.jpg) · [四轮对照](proof/fidelity-compare.jpg) · [核验清单](inventory.json)
 
 ## 第四轮 · 限定重绘部位能否救回远轮
 
@@ -77,7 +122,7 @@
 
 - 同款 [2022 Huracán EVO Nero Noctis 实拍相册](https://www.flickr.com/photos/79753790%40N07/albums/72177720302155642) 24 张，含两侧、前后斜角、轮圈和左舵内舱。仅在本地目视比对，[校验值](references.json)按读取次序排列。没有外参或辐照标定，年款和轮圈配置可能不同。未用作训练数据、像素贴图或生成首帧，未转载。无原片、时码或音轨。
 - 本次使用 [Galaxy Car Showroom 的 2019 Huracán EVO](https://skfb.ly/pBZKS)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原始 GLB SHA-256 为 `7414ca134f854086f91d829f1b96bdf01d16f6d5b06d8ad0382989b862871f68`。适配 4.52 米车长，前轴轮组下移 17 毫米，重设材料，使用原网格中的座椅及方向盘。未上传原模型。[另一款 22.29 万面模型](https://sketchfab.com/3d-models/2019-lamborghini-huracan-evo-1e01bcc6aac94b6194979a542f7acd05) 标有非商业和相同方式共享条款，未引入。现有车身仍有低多边形局限。
-- [Poly Haven 实拍机库全景 Hanger Exterior Cloudy](https://polyhaven.com/a/hanger_exterior_cloudy)，CC0，16K HDR，MD5 为 `1d2777c4c882ab58757dded45e4ab4fc`。单点高动态范围环境图控制天空、路面和漆面反射。假设采集高度 1.58 米，不是完整街区扫描或多点光场。机位与场地都跟上轮不同，不把场地变化当成同条件增益。
+- [Poly Haven 实拍机库全景 Hanger Exterior Cloudy](https://polyhaven.com/a/hanger_exterior_cloudy)，CC0，16K HDR，MD5 为 `1d2777c4c882ab58757dded45e4ab4fc`。单点高动态范围环境图控制天空、路面和漆面反射。假设采集高度 1.58 米，不是完整街区扫描或多点光场。场地跟上轮不同，不把场地变化当成同条件增益。
 - Blender 4.5.3 Cycles，CUDA，20 样本，5 次反弹，AgX，固定 50 毫米，曝光补偿 0.45，天空偏航 −18°。着色轨迹导出深度、实例、材质。8 步 Euler、simple、种子 1287、Krea 2 Turbo BF16、Qwen3-VL 4B、图像变分自编码器和深度适配器。每步对预测干净潜变量按可见区域施加同角度物理引导。两组的强度序列见 [photo.py](code/photo.py)，使用[相同的全文提示词](cues.json)，没有拼贴或修图。权重未更新。
 - 6 次完整渲染加 12 次采样，分别累计 289.21、327.49 秒，按各任务记录相加，不含加载与传输。3 次脚本参数错误在首帧前退出，内存压力下停止 3 个未完成探针，不计入出图。两个诊断调用因分支判断顺序没有打印视线，修复后再测。调度避让其他作业。执行和自审由当前 Codex 会话直接完成，无 DSH、无用户补图或真人验收。跨模板待验证。留在 P1。
 
