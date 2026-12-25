@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 · 第二十四轮按实际座椅面片重做双色驾驶舱，拒绝过强补光**　[研究记录](2026-12-25-prism17/README.md) · [六角原图对照](2026-12-25-prism17/proof/pr24.jpg) · [局部细节](2026-12-25-prism17/proof/pr24-details.jpg) · [生成清单](2026-12-25-prism17/inventory.json) · [拖动看变化](2026-12-25-prism17/review.html)
+**P1 · 第二十五轮约束低频反射，暖色穿帮消退，漆面仍显平**　[研究记录](2026-12-25-prism17/README.md) · [六角原图对照](2026-12-25-prism17/proof/r25.jpg) · [局部细节](2026-12-25-prism17/proof/r25-details.jpg) · [生成清单](2026-12-25-prism17/inventory.json) · [拖动看变化](2026-12-25-prism17/review.html)
 
 **P1 · 第十六轮修复斜角车尾底板，公开六轮原图和对照。驾驶舱、胎壁与实车材质仍未通过**　[研究记录](2026-12-25-braid/README.md) · [六角原图对照](2026-12-25-braid/proof/r16.jpg) · [局部细节](2026-12-25-braid/proof/r16-details.jpg) · [生成清单](2026-12-25-braid/inventory.json) · [拖动看变化](2026-12-25-braid/review.html)
 
