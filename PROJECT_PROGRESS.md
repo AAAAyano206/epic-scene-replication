@@ -1,6 +1,6 @@
 # 进展账本
 
-**P1 · 第十五轮轮胎局部生成抑制车漆伪影，斜后牌照底板仍然穿帮，未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r15.jpg) · [局部细节](research/2026-12-25-braid/proof/r15-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
+**P1 · 第十六轮修复斜角车尾底板，公开六轮原图和对照。驾驶舱、胎壁与实车材质仍未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r16.jpg) · [局部细节](research/2026-12-25-braid/proof/r16-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
 
 **P1 · 第六至十轮 · 同车六角度与实拍标定，卡钳已修正，座舱和车尾仍未通过**　[研究记录](research/2026-12-25-parallax/README.md) · [六角原图对照](research/2026-12-25-parallax/proof/r10.jpg) · [局部细节](research/2026-12-25-parallax/proof/r10-details.jpg) · [生成清单](research/2026-12-25-parallax/inventory.json) · [拖动看变化](research/2026-12-25-parallax/review.html)
 

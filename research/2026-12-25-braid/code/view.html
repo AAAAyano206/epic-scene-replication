@@ -6,7 +6,7 @@
 <main>
 <div class="tag">P1　/　静态外景　　/*COUNT*/ 张原图</div>
 <h1>同一辆车的六个角度</h1>
-<div class="secondary">拖动白线对照。含第十轮基准、物理底图和神经采样。主机位固定，318°、221°只作补测。对照图没有替换任何原图像素。</div>
+<div class="secondary">拖动白线对照。含第十轮基准、物理底图和神经采样。当前组合仅对能看到车尾组件的机位使用第十六轮，其余沿用第十五轮。主机位固定，318°、221°只作补测。对照图没有替换任何原图像素。</div>
 <nav id="tasks"></nav>
 <div class="flex"><label>左屏<select id="left"></select></label><label>右屏<select id="right"></select></label><button id="swap">左右互换</button><button id="middle">居中</button></div>
 <div class="flex" id="angles"></div>
@@ -18,17 +18,17 @@
 </main>
 <script>
 const sets=/*DATA*/, $=id=>document.getElementById(id), angles=[0,38,90,142,180,270,318,221];
-const tasks=[['六角度总览','r10',sets.r15?'r15':sets.r13?'r13':'r12',2],['修正轮轴','ablation','r11',3],['排气对齐','ablation','r11',5],['轮胎底图','brbase','brfix',3],['驾驶舱','r11','r12',1],['车尾结构','r11','r12',5],['玻璃','brfix','brmix',4],['光源转向','r12','turn12',2],['更换种子','r12','verify',6],['物理与生成','brmix','r12',6],['前挡返工','r12','r13',1],['轮胎加密','brmix','brref',3],['重复性','r13','seed13',3],['右前补测','r10','r13',7],['外观复核','r13','r14',3],['漆面退步','r13','r14',2],['胎侧字模','r13','stamp',3],['橡胶处理','stamp','r15',3],['试车标识','r13','r15',5]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
-const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650]],[[708,645]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653]]];
+const tasks=[['六角度总览','r10',sets.current?'current':sets.r15?'r15':sets.r13?'r13':'r12',2],['斜后穿帮返工','r15','r16',4],['右后复查','r15','r16',8],['底板换种子','seed15','seed16',4],['物理车尾','brstamp','r16',5],['修正轮轴','ablation','r11',3],['排气对齐','ablation','r11',5],['轮胎底图','brbase','brfix',3],['驾驶舱','r11','r12',1],['车尾结构','r11','r12',5],['玻璃','brfix','brmix',4],['光源转向','r12','turn12',2],['更换种子','r12','verify',6],['物理与生成','brmix','r12',6],['前挡返工','r12','r13',1],['轮胎加密','brmix','brref',3],['重复性','r13','seed13',3],['右前补测','r10','r13',7],['外观复核','r13','r14',3],['漆面退步','r13','r14',2],['胎侧字模','r13','stamp',3],['橡胶处理','stamp','r15',3],['试车标识','r13','r15',5]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
+const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650],[1418,660]],[[708,645]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653],[25,656]]];
 let pos=tasks[0][3],part=0,active=0;
 function button(node,t,fn,on=false,off=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.disabled=off;b.setAttribute('aria-pressed',on);$(node).append(b)}
-function media(a,side,caption){let x=sets[$(a).value],m=x.views[pos],el=$('i'+side),ln=$(side+'l');el.src=m.path;ln.href=m.path;ln.textContent=caption+'　'+x.label+'　↗ '+angles[pos-1]+'° · '+m.seed}
+function media(a,side,caption){let x=sets[$(a).value],m=x.views[pos],el=$('i'+side),ln=$(side+'l');el.src=m.path;ln.href=m.path;ln.textContent=caption+'　'+($(a).value==='current'?(m.path.includes('/r16/')?'16　车尾返工':'15　原机位'):x.label)+'　↗ '+angles[pos-1]+'° · '+m.seed}
 function show(){let allowed=Object.keys(sets[$('left').value].views).map(Number).filter(k=>sets[$('right').value].views[k]);if(!allowed.length){$('right').value=$('left').value;allowed=Object.keys(sets[$('left').value].views).map(Number)}
 if(!allowed.includes(pos))pos=allowed[0];
-$('tasks').replaceChildren();tasks.forEach(([t,l,r,i],k)=>button('tasks',t,()=>{active=k;$('left').value=l;$('right').value=r;pos=i;part=i===3?1:0;show()},active===k));
+$('tasks').replaceChildren();tasks.forEach(([t,l,r,i],k)=>button('tasks',t,()=>{active=k;$('left').value=l;$('right').value=r;pos=i;part=i===3?1:((i===4||i===8)&&r.includes("16")?3:0);show()},active===k));
 $('angles').replaceChildren();angles.forEach((d,j)=>button('angles',d+'°'+(j>5?' 补测':''),()=>{pos=j+1;part=0;show()},j+1===pos,!allowed.includes(j+1)));
 media('left','a','左');media('right','b','右');draw()}
-function draw(){let loc=crops[pos-1];if(!loc[part])part=0;$('parts').replaceChildren();loc.forEach((_,k)=>button('parts',k?['','轮组 A','轮组 B'][k]:(pos===5?'尾标和排气':'驾驶舱'),()=>{part=k;draw()},part===k));
+function draw(){let loc=crops[pos-1];if(!loc[part])part=0;$('parts').replaceChildren();loc.forEach((_,k)=>button('parts',k?['','轮组 A','轮组 B','试车牌'][k]:(pos===5?'尾标和排气':'驾驶舱'),()=>{part=k;draw()},part===k));
 for(const id of ['a','b']){let im=$('i'+id);if(!im.complete||!im.naturalWidth)continue;let [x,y]=loc[part];$('c'+id).getContext('2d').drawImage(im,x,y,620,312,0,0,620,312)}}
 for(const key of ['left','right']){for(const [k,v] of Object.entries(sets))$(key).add(new Option(v.label,k));$(key).onchange=()=>{let other=key==='left'?'right':'left';if(!Object.keys(sets[$(key).value].views).some(i=>sets[$(other).value].views[i]))$(other).value='r10';active=-1;show()}}
 for(const [k,v] of Object.entries(sets))for(const [j,m] of Object.entries(v.views)){let div=document.createElement('div');for(let [txt,url] of [[v.label+' · '+angles[j-1]+'°',m.path],['参数',m.path.replace('.png','.json')]]){let a=document.createElement('a');a.textContent=txt;a.href=url;a.target='_blank';a.rel='noopener';div.append(a)}$('links').append(div)}
