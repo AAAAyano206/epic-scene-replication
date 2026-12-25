@@ -3,11 +3,11 @@ from pathlib import Path
 import os
 root17=Path(__file__).resolve().parent
 group17=os.environ['PRISM_GROUP']
-changes17={'ride':['geometry.py','clearance.py'],'lens':['geometry.py','light.py'],'fit':['geometry.py','light.py','field.py'],'audit':['geometry.py','clearance.py'],'check':['clearance.py'],'control':[],'geometry':['geometry.py'],'glass':['light.py'],'joint':['geometry.py','light.py'],
+changes17={'trim':['geometry.py','light.py','field.py','lounge.py'],'bounce':['geometry.py','light.py','field.py','lounge.py'],'ride':['geometry.py','clearance.py'],'lens':['geometry.py','light.py'],'fit':['geometry.py','light.py','field.py'],'audit':['geometry.py','clearance.py'],'check':['clearance.py'],'control':[],'geometry':['geometry.py'],'glass':['light.py'],'joint':['geometry.py','light.py'],
            'rig':['geometry.py','light.py','field.py'],'finish':['geometry.py','light.py','field.py','finish17.py']}
 stage17,_,glass17=group17.partition('-')
 chain17=changes17[stage17].copy()
-if stage17 in ['ride','lens','fit']:
+if stage17 in ['ride','lens','fit','trim','bounce']:
     chain17.insert(1,'ride.py')
 source17=(root17/'scene11.py').read_text()
 where17="if mode11 in ('joint','inside','detail','leather','mould'):"
