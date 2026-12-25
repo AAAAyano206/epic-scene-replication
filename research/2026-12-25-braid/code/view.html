@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 / 同一辆车的六个角度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101314;color:#eaece9;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(1500px,96%);margin:auto;padding:24px 0 50px}h1{font-size:clamp(23px,3vw,35px);letter-spacing:.04em;margin:4px 0 10px}small,.secondary{color:#b3bebf}b,a{color:#9de2ca}button,select{font:inherit;color:inherit;background:#1a2224;border:1px solid #425052;border-radius:6px;padding:7px 11px;cursor:pointer}button:disabled{opacity:.36;cursor:default}button[aria-pressed=true]{color:#121716;background:#95e5c9;border-color:#95e5c9}nav,.flex{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:12px 0}nav{padding:13px 0;border-top:1px solid #343c3e;border-bottom:1px solid #343c3e}#scene{position:relative;background:#222;aspect-ratio:16/9;isolation:isolate;overflow:hidden}#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#ia{clip-path:inset(0 50% 0 0)}#edge{position:absolute;top:0;bottom:0;border-right:2px solid white;left:50%;opacity:.75;pointer-events:none}#handle{position:absolute;width:100%;height:100%;inset:0;margin:0;opacity:0;cursor:ew-resize}#scene:focus-within{outline:2px solid #87ecda}#readouts{justify-content:space-between}label{display:flex;align-items:center;gap:9px}.tag{color:#83dfc2;letter-spacing:.14em;font-size:12px}#left,#right{max-width:calc(100vw - 90px)}#links a{display:inline-block;margin:3px 14px 4px 0}details{border-top:1px solid #384444;margin-top:16px;padding-top:10px}summary{cursor:pointer}.note{padding:12px 0;color:#bdc7c7;max-width:900px}#photos{display:grid;grid-template-columns:1fr 1fr;gap:4px}canvas{width:100%;height:auto;display:block}#links{column-count:3}a{text-underline-offset:3px}a:hover{color:white}a:focus-visible,button:focus-visible{outline:2px solid #87ecda}@media(max-width:680px){main{padding-top:12px}body{font-size:14px}#photos{grid-template-columns:1fr}#links{column-count:1}button,select{padding:6px 9px}nav{gap:6px}}
+</style>
+<main>
+<div class="tag">P1　/　静态外景　　/*COUNT*/ 张原图</div>
+<h1>同一辆车的六个角度</h1>
+<div class="secondary">拖动白线对照。含第十轮基准、物理底图和神经采样。主机位固定，318°、221°只作补测。对照图没有替换任何原图像素。</div>
+<nav id="tasks"></nav>
+<div class="flex"><label>左屏<select id="left"></select></label><label>右屏<select id="right"></select></label><button id="swap">左右互换</button><button id="middle">居中</button></div>
+<div class="flex" id="angles"></div>
+<div id="scene"><img id="ib" alt="右屏原图"><img id="ia" alt="左屏原图"><div id="edge"></div><input aria-label="左右画面分界" type="range" id="handle" min="0" max="1000" value="500"></div>
+<div id="readouts" class="flex"><a id="al" target="_blank" rel="noopener">左屏</a><a id="bl" target="_blank" rel="noopener">右屏</a></div>
+<div id="parts" class="flex"></div><div id="photos"><canvas id="ca" width="620" height="312"></canvas><canvas id="cb" width="620" height="312"></canvas></div>
+<div class="note">局部从两张原图同一位置各取 620 × 312 像素。点击原图链接可放大到原始尺寸。前斜机位的方向盘会被前柱挡住，单张图中看不见的部件无法判定。高相关只表示接近渲染控制。</div>
+<details><summary>展开全部 /*COUNT*/ 张原图与参数</summary><div id="links"></div></details>
+</main>
+<script>
+const sets=/*DATA*/, $=id=>document.getElementById(id), angles=[0,38,90,142,180,270,318,221];
+const tasks=[['六角度总览','r10',sets.r14?'r14':sets.r13?'r13':'r12',2],['修正轮轴','ablation','r11',3],['排气对齐','ablation','r11',5],['轮胎底图','brbase','brfix',3],['驾驶舱','r11','r12',1],['车尾结构','r11','r12',5],['玻璃','brfix','brmix',4],['光源转向','r12','turn12',2],['更换种子','r12','verify',6],['物理与生成','brmix','r12',6],['前挡返工','r12','r13',1],['轮胎加密','brmix','brref',3],['重复性','r13','seed13',3],['右前补测','r10','r13',7],['外观复核','r13','r14',3]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
+const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650]],[[708,645]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653]]];
+let pos=tasks[0][3],part=0,active=0;
+function button(node,t,fn,on=false,off=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.disabled=off;b.setAttribute('aria-pressed',on);$(node).append(b)}
+function media(a,side,caption){let x=sets[$(a).value],m=x.views[pos],el=$('i'+side),ln=$(side+'l');el.src=m.path;ln.href=m.path;ln.textContent=caption+'　'+x.label+'　↗ '+angles[pos-1]+'° · '+m.seed}
+function show(){let allowed=Object.keys(sets[$('left').value].views).map(Number).filter(k=>sets[$('right').value].views[k]);if(!allowed.length){$('right').value=$('left').value;allowed=Object.keys(sets[$('left').value].views).map(Number)}
+if(!allowed.includes(pos))pos=allowed[0];
+$('tasks').replaceChildren();tasks.forEach(([t,l,r,i],k)=>button('tasks',t,()=>{active=k;$('left').value=l;$('right').value=r;pos=i;part=i===3?1:0;show()},active===k));
+$('angles').replaceChildren();angles.forEach((d,j)=>button('angles',d+'°'+(j>5?' 补测':''),()=>{pos=j+1;part=0;show()},j+1===pos,!allowed.includes(j+1)));
+media('left','a','左');media('right','b','右');draw()}
+function draw(){let loc=crops[pos-1];if(!loc[part])part=0;$('parts').replaceChildren();loc.forEach((_,k)=>button('parts',k?['','轮组 A','轮组 B'][k]:(pos===5?'尾标和排气':'驾驶舱'),()=>{part=k;draw()},part===k));
+for(const id of ['a','b']){let im=$('i'+id);if(!im.complete||!im.naturalWidth)continue;let [x,y]=loc[part];$('c'+id).getContext('2d').drawImage(im,x,y,620,312,0,0,620,312)}}
+for(const key of ['left','right']){for(const [k,v] of Object.entries(sets))$(key).add(new Option(v.label,k));$(key).onchange=()=>{let other=key==='left'?'right':'left';if(!Object.keys(sets[$(key).value].views).some(i=>sets[$(other).value].views[i]))$(other).value='r10';active=-1;show()}}
+for(const [k,v] of Object.entries(sets))for(const [j,m] of Object.entries(v.views)){let div=document.createElement('div');for(let [txt,url] of [[v.label+' · '+angles[j-1]+'°',m.path],['参数',m.path.replace('.png','.json')]]){let a=document.createElement('a');a.textContent=txt;a.href=url;a.target='_blank';a.rel='noopener';div.append(a)}$('links').append(div)}
+$('handle').oninput=()=>{let n=$('handle').value/10;$('ia').style.clipPath='inset(0 '+(100-n)+'% 0 0)';$('edge').style.left=n+'%'};
+$('swap').onclick=()=>{let a=$('left').value;$('left').value=$('right').value;$('right').value=a;active=-1;show()};
+$('middle').onclick=()=>{$('handle').value=500;$('handle').oninput()};
+$('ia').onload=$('ib').onload=draw;$('left').value=tasks[0][1];$('right').value=tasks[0][2];show()
+</script></html>

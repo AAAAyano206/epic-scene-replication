@@ -1,0 +1,19 @@
+"""Package standalone A/B review. No server, web dependencies or cross-origin requests."""
+from pathlib import Path
+import json,hashlib
+root=Path(__file__).resolve().parents[1]
+data=json.loads((root/'inventory.json').read_text())
+labels=dict(r10='10　上轮基准',brbase='11　原装配底图',brfix='11　轴线修复底图',ablation='11　原装配采样',r11='11　受力与装配',brmix='12　车舱与表面底图',brturn='12　换光底图',r12='12　联合生成',turn12='12　换光生成',verify='12　第二种子',brref='13　密胎与座椅底图',r13='13　六角度返工',seed13='13　换种子',bropt='14　独立材质底图',r14='14　材质验证')
+keys={}; angles=[0,38,90,142,180,270,318,221]
+for d in data:
+    img=root/d['file'];meta=json.loads(img.with_suffix('.json').read_text())
+    assert d['sha256']==hashlib.sha256(img.read_bytes()).hexdigest()
+    k=img.parent.name
+    keys.setdefault(k,dict(label=labels[k],views={} ))['views'][str(meta['view'])]=dict(path=d['file'],seed=meta.get('seed','物理'),seconds=d['seconds'])
+assert len(data)==sum(len(z['views']) for z in keys.values())
+prev=Path('../2026-12-25-parallax/frames/r10')
+for img in sorted((root/prev).glob('??.png')):
+    m=json.loads(img.with_suffix('.json').read_text())
+    keys.setdefault('r10',dict(label=labels['r10'],views={}))['views'][str(m['view'])]=dict(path=str(prev/img.name),seed=m['seed'],seconds=m['seconds'])
+source=(root/'code/view.html').read_text()
+(root/'review.html').write_text(source.replace('/*DATA*/',json.dumps(keys,ensure_ascii=False)).replace('/*COUNT*/',str(sum(len(s["views"]) for s in keys.values()))))

@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 · 第十一轮发现并修正轮组与排气错位。同车型 18 个视角仅恢复 53 个稀疏候选点，整车未通过**　[研究记录](2026-12-25-braid/README.md) · [六角原图对照](2026-12-25-braid/proof/r11.jpg) · [局部细节](2026-12-25-braid/proof/r11-details.jpg) · [生成清单](2026-12-25-braid/inventory.json)
+**P1 · 第十二轮实测座椅、透射、清漆与排气。车尾改善，前挡颗粒仍明显，未通过**　[研究记录](2026-12-25-braid/README.md) · [六角原图对照](2026-12-25-braid/proof/r12.jpg) · [局部细节](2026-12-25-braid/proof/r12-details.jpg) · [生成清单](2026-12-25-braid/inventory.json) · [拖动看变化](2026-12-25-braid/review.html)
 
 **P1 · 第六至十轮 · 同车六角度与实拍标定，卡钳已修正，座舱和车尾仍未通过**　[研究记录](2026-12-25-parallax/README.md) · [六角原图对照](2026-12-25-parallax/proof/r10.jpg) · [局部细节](2026-12-25-parallax/proof/r10-details.jpg) · [生成清单](2026-12-25-parallax/inventory.json) · [拖动看变化](2026-12-25-parallax/review.html)
 
