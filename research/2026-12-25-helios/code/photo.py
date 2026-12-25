@@ -59,14 +59,14 @@ def run(batch,src,i,modes,seed):
             pred=apply(args['input'],args['timestep'],**args['c'])
             step=count;count+=1
             ref=physical.to(pred)
-            if mode in ('trace','loose','cast'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
+            if mode in ('trace','loose','cast','cast2','guard'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
             elif mode=='tight':factor=(.61,.65,.69,.67,.6,.50,.38,.23)[step]
             elif mode=='null':return pred
             else:raise ValueError(mode)
             retain=1-obj*(1-factor)
             retain=torch.maximum(retain,paint*(factor+.095))
             retain=torch.maximum(retain,glass*(factor+.04))
-            if mode in ('trace','cast'):
+            if mode in ('trace','cast','cast2','guard'):
                 # Freeze hard features in latent space, leave room for tyre and leather microstructure.
                 strength=(.82,.84,.84,.8,.74,.68,.58,.49)[step]
                 retain=torch.maximum(retain,wheel*strength)
@@ -74,8 +74,18 @@ def run(batch,src,i,modes,seed):
                 retain=torch.maximum(retain,slot*.7)
                 retain=torch.maximum(retain,parts*.92)
                 retain=torch.maximum(retain,emblem*.995)
-                if mode=='cast':
+                if mode in ('cast','cast2','guard'):
                     retain=torch.maximum(retain,paint*(strength-.05))
+            if mode=='guard':
+                # Keep broad irradiance fields, but let the denoiser describe the small-scale residual.
+                # Filtering along the two spatial axes only. No blending of decoded pixels.
+                delta=(pred-ref).float()
+                low=F.avg_pool2d(delta.reshape(-1,1,*delta.shape[-2:]),7,1,3,count_include_pad=False).reshape_as(delta)
+                lock=torch.maximum(parts,emblem)
+                room=(obj*(1-lock)*torch.maximum(wheel*.65,torch.maximum(paint,glass*.72))).to(delta)
+                allowance=(.14,.16,.19,.225,.265,.30,.33,.36)[step]
+                blend=(1-retain.clamp(0,1)).to(delta)*delta
+                return (ref.float()+blend+room*(allowance*(delta-low)-.12*low)).to(pred)
             return torch.lerp(pred,ref,retain.clamp(0,1).to(pred))
         clone=model.clone();clone.model_options['model_function_wrapper']=wrap
         with adapter.active(clone,depth,1.) as calls:

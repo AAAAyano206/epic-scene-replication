@@ -8,11 +8,15 @@ def scalar(im):
 def compare(a,b):
     a=a.astype('float64');b=b.astype('float64')
     return dict(mean_abs_error=round(np.abs(a-b).mean(),3),pearson=round(float(np.corrcoef(a,b)[0,1]),4),mae_signal=round(np.abs(a).mean(),3),response=round(np.abs(b).mean(),3))
+import sys
+third='--film' in sys.argv
+suffix='-film' if third else ''
 out={};rows=[]
 for j in [2,4]:
     def material(k):return cv2.imread(str(K/k/f'material{j}.png'),0)
     base='lens';rot='rotate'; pairs=[(base,rot),('trace','turn-trace'),('cast','turn-cast')]
-    if (K/'turn-guard'/f'{j:02}.png').exists():pairs+=[('guard','turn-guard')]
+    if third:
+        base='film';rot='sweep';pairs=[(base,rot),('cast2','turn-cast2'),('guard','turn-guard')]
     assert (material(base)==material(rot)).all()
     mask=cv2.erode((material(base)==2).astype('uint8'),np.ones((13,13),'uint8')).astype(bool)
     focus=[]
@@ -25,6 +29,6 @@ for j in [2,4]:
         if k==base:ref=change
         else:out[f'{j}-{k}']=dict(pixels=int(mask.sum()),**compare(ref,change))
     rows.extend([np.hstack(focus[x:x+2]) for x in range(0,len(focus),2)])
-cv2.imwrite(str(root/'proof/response.jpg'),np.vstack(rows),[cv2.IMWRITE_JPEG_QUALITY,95])
-(root/'response.json').write_text(json.dumps(out,indent=1)+'\n')
+cv2.imwrite(str(root/f'proof/response{suffix}.jpg'),np.vstack(rows),[cv2.IMWRITE_JPEG_QUALITY,95])
+(root/f'response{suffix}.json').write_text(json.dumps(out,indent=1)+'\n')
 print(out)

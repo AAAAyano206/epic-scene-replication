@@ -1,5 +1,27 @@
 # P1 · 黑色硬顶车的六个机位
 
+**第三轮优先保留整组 cast2。** 轮组和前挡改善，仍有前斜遮挡、尾标糊和金属表面太干净的问题。没有进入 P2。
+
+## 第三轮 · 提高清晰度会损伤车轮身份吗
+
+[三维与摄影底图](proof/film.jpg) · [延续分区控制](proof/cast2.jpg) · [分频重采](proof/guard.jpg) · [换种复测](proof/repeat.jpg) · [匿名图](proof/third.jpg) · [细节](proof/third-detail.jpg) · [揭示编号](proof/third.json)
+
+[车轮平面正视](proof/wheels-cast2.jpg) · [前挡与车窗](proof/seats-cast2.jpg) · [转向复测](proof/response-film.jpg) · [分频失败图](proof/wheels-guard.jpg) · [第二个种子](proof/wheels-repeat.jpg)
+
+这次把原车后钳向轮毂外侧移 28 毫米，解决盘片压住钳面的错误。新建轮胎肩块、缓和中心盖金色面积，撤掉会扯坏前盖的整壳细分，减小风挡眩光的近似系数，增加 50 毫米 f/8 景深。相机位置不动。前后轮胎细节是程序建模，未按出厂规格做工程标定。底图 48 样本，直前由第一台完成，其他角度、旋转与采样由第二台执行。
+
+同一批底图上，cast2 复用第二轮 cast 的算法。guard 在预测潜变量上用 7 × 7 平均池化分离低频，限制宽范围的光照偏移，让模型补局部细节。完整重跑 guard，种子从 1287 换到 2039，记作 repeat。各组原图和参数都在 frames 的同名子目录。后轮红钳能见度提高，前挡可辨双座、后视镜和左舵上缘。38° 主要能看到前柱和三角窗，不能保证方向盘轮缘；不把补测角度算通过。分频重采导致远轮中心出现多余亮块，轮辐熔合。两次均退回。正后双尾管有壁厚，字标像一团暗纹。近看仍有建模感。
+
+| 同批条件 | 12 个轮圈的边缘相关中位数 | 最低值 | 环境转向响应 38°／142° |
+| --- | ---: | ---: | --- |
+| [cast2](audit-cast2.json) | 0.841 | 0.756 | 0.955／0.926 |
+| [guard](audit-guard.json) | 0.475 | 0.353 | 0.851／0.856 |
+| [repeat](audit-repeat.json) | 0.433 | 0.387 | 未做 |
+
+[检查脚本](code/inspect-parts.py)将车轮平面采样点投到各相机，取局部梯度与同角度底图作比较。包含四个主机位、两个补测机位，每个两只外侧轮。只校正轮面透视，刹车盘、钳、内侧和立体辐条有自身视差。表中不是跨角度特征匹配率。方向盘仅量材料编号 21 周边可见边缘，遮挡后不足 50 像素留空，统计不能证明舵位。用[相同光照响应定义](response-film.json)对比本轮自身底图。不同轮的几何、材质和采样数均有变化，不作单变量因果解释。
+
+按第二轮复跑，场景用 edition 2、48 样本，两个缓冲目录为 film 和 sweep，模式为 cast2,guard。只有 film 再用 guard 和种子 2039 复验。归档后运行 python3 code/contact.py film cast2 guard repeat 及 python3 code/response.py --film 和 python3 code/inspect-parts.py cast2 guard repeat。10/10 物理图用时合计 286.98 秒，28/28 生成用时合计 886.98 秒。无用户额外操作，当前会话自审，跨模板待验证。
+
 **第二轮 10 张物理图和 20 张生成图。** [对照六角与两角补测](proof/cast.jpg) · [四部件原尺寸](proof/cast-compare.jpg) · [旋转环境 90°](proof/response.jpg) · [响应数据](response.json)
 
 ## 第二轮 · 在锁住轮组和座舱后，漆面是否还需要独立控制

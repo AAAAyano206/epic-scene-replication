@@ -93,6 +93,8 @@ if a.edition==-2:
     exec(compile(Path(__file__).with_name('measure.py').read_text(),'measure.py','exec'))
 if a.edition>0:
     exec(compile(Path(__file__).with_name('parts.py').read_text(),'parts.py','exec'))
+if a.edition>=2:
+    exec(compile(Path(__file__).with_name('finish.py').read_text(),'finish.py','exec'))
 world=sc.world=bpy.data.worlds.new('Airfield')
 world.use_nodes=True
 tex=bpy.data.images.load(os.path.abspath(a.env))
@@ -143,6 +145,9 @@ views=[(0,7,.82,1.045),(38,7.2,.86,1.055),(90,8.6,.82,1.035),(142,7.3,.88,1.05),
 for i in map(int,a.views):
     ang,dist,h,tz=views[i-1];rad=radians(ang)
     cam.location=(dist*cos(rad),dist*sin(rad),h);cam.rotation_euler=(Vector((0,0,tz))-cam.location).to_track_quat('-Z','Y').to_euler()
+    if a.edition>=2:
+        camd.dof.use_dof=True;camd.dof.aperture_fstop=8;camd.dof.aperture_blades=9
+        camd.dof.focus_distance=dist-(1.05*abs(cos(rad))+.5)
     sc.frame_set(i);sc.render.filepath=str(dest/f'{i:02}.png')
     start=time.monotonic();bpy.ops.render.render(write_still=True)
     meta=dict(view=i,angle=ang,distance=dist,camera_height=h,target=tz,world_yaw=a.yaw,sky=Path(a.env).name,edition=a.edition,
