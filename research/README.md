@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 六机位实拍光照复验 · 第 1 轮 6 张物理底图、12 张生成图，背景投影和零件未过**　[实测与复跑](2026-12-25-helios/README.md) · [六视角](2026-12-25-helios/proof/tight.jpg) · [原尺寸局部对照](2026-12-25-helios/proof/tight-compare.jpg) · [先审后揭示](2026-12-25-helios/blind.md)
+**P1 六机位实拍光照复验 · 第 2 轮轮组和车漆分开控制，两次旋转复验，整组未过**　[实测与复跑](2026-12-25-helios/README.md) · [六视角](2026-12-25-helios/proof/cast.jpg) · [原尺寸局部对照](2026-12-25-helios/proof/cast-compare.jpg) · [先审后揭示](2026-12-25-helios/blind.md)
 
 **P1 单项复验 · 六视角候选与 167 次采样可复核，换景和车窗隔离通过，整组未通过**　[研究报告](2026-12-24-p1-steps/README.md) · [六个机位](2026-12-24-p1-steps/candidate.jpg) · [先审后揭盲](2026-12-24-p1-steps/blind.md) · [离线交互审片页](2026-12-24-p1-steps/review.html)
 

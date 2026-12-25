@@ -22,7 +22,10 @@ def regions(source,i):
     glass=mask((ob==60)|np.isin(ma,[10,11]))
     paint=mask(ma==2)
     slot=mask(np.isin(ma,[8,16,17,18]))
-    return [grid(band(spread(m,9),11)) for m in (obj,wheel,glass,paint,slot)]
+    parts=mask(np.isin(ma,[6,13,14,15,16,17,21]))
+    glass=torch.maximum(glass,mask((ma==21)|((ma==3)&(np.indices(ma.shape)[0]<708))))
+    wheel=torch.maximum(wheel,mask((ob>=71)&(ob<=74)))
+    return [grid(band(spread(m,9),11)) for m in (obj,wheel,glass,paint,slot,parts)]
 @torch.inference_mode()
 def run(batch,src,i,modes,seed):
     src=Path('inputs')/src
@@ -41,7 +44,14 @@ def run(batch,src,i,modes,seed):
     adapter=rt.KreaControl(model,rt.ADAPTER)
     physical=model.model.process_latent_in(z)
     init=torch.zeros_like(z)
-    obj,wheel,glass,paint,slot=regions(src,i)
+    obj,wheel,glass,paint,slot,parts=regions(src,i)
+    Y,X=torch.meshgrid(torch.arange(h//8),torch.arange(w//8),indexing='ij')
+    # A rear mark is too small for the material ID. Calibrate a guard area per camera.
+    roi={4:(1700,733,138,56),5:(1024,770,242,88),8:(370,723,133,59)}.get(i)
+    emblem=0*obj
+    if roi:
+        x,y,dx,dy=roi
+        emblem=((1.3-((X*8-x)/dx)**2-((Y*8-y)/dy)**2)*2).clamp(0,1)[None,None,None]
     for mode in modes.split(','):
         start=time.monotonic();torch.cuda.reset_peak_memory_stats();count=0
         def wrap(apply,args):
@@ -49,13 +59,23 @@ def run(batch,src,i,modes,seed):
             pred=apply(args['input'],args['timestep'],**args['c'])
             step=count;count+=1
             ref=physical.to(pred)
-            if mode=='loose':factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
+            if mode in ('trace','loose','cast'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
             elif mode=='tight':factor=(.61,.65,.69,.67,.6,.50,.38,.23)[step]
             elif mode=='null':return pred
             else:raise ValueError(mode)
             retain=1-obj*(1-factor)
             retain=torch.maximum(retain,paint*(factor+.095))
             retain=torch.maximum(retain,glass*(factor+.04))
+            if mode in ('trace','cast'):
+                # Freeze hard features in latent space, leave room for tyre and leather microstructure.
+                strength=(.82,.84,.84,.8,.74,.68,.58,.49)[step]
+                retain=torch.maximum(retain,wheel*strength)
+                retain=torch.maximum(retain,glass*(strength+.06))
+                retain=torch.maximum(retain,slot*.7)
+                retain=torch.maximum(retain,parts*.92)
+                retain=torch.maximum(retain,emblem*.995)
+                if mode=='cast':
+                    retain=torch.maximum(retain,paint*(strength-.05))
             return torch.lerp(pred,ref,retain.clamp(0,1).to(pred))
         clone=model.clone();clone.model_options['model_function_wrapper']=wrap
         with adapter.active(clone,depth,1.) as calls:
