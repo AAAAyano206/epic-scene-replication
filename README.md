@@ -1,5 +1,7 @@
 # 大场面视频生成研究
 
+**P1 · 第六轮四轮接地几何已实跑，材质待复验**　[研究记录](research/2026-12-25-parallax/README.md) · [六角原图对照](research/2026-12-25-parallax/proof/r6.jpg) · [局部细节](research/2026-12-25-parallax/proof/r6-details.jpg) · [生成清单](research/2026-12-25-parallax/inventory.json)
+
 **P1 六机位实拍光照复验 · 第 5 轮共 122 张，轮圈和镜面稳定，整组未通过**　[实测与复跑](research/2026-12-25-helios/README.md) · [六视角](research/2026-12-25-helios/proof/optics-six.jpg) · [原尺寸局部对照](research/2026-12-25-helios/proof/optics-compare.jpg) · [先审后揭示](research/2026-12-25-helios/blind.md) · [全量审片页](research/2026-12-25-helios/review.html)
 
 **P1 单项复验 · 六视角候选与 167 次采样可复核，换景和车窗隔离通过，整组未通过**　[研究报告](research/2026-12-24-p1-steps/README.md) · [六个机位](research/2026-12-24-p1-steps/candidate.jpg) · [先审后揭盲](research/2026-12-24-p1-steps/blind.md) · [离线交互审片页](research/2026-12-24-p1-steps/review.html)
