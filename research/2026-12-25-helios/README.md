@@ -31,16 +31,21 @@
 
 ### 复验和停止条件
 
+最终离线审片页核过 9 组对照、244 个原图与参数链接，桌面和 375 像素宽度均能操作。核查补出了第三轮、第五轮的局部对照，校验代码在 [check.py](code/check.py)。
+
 本轮提交 18 次采样，18 次成功，累计 597.38 秒。两种子各八张加种子 1287 的两张转光对照。五轮分别保留 18、30、38、18、18 张。物理渲染累计 708.83 秒，推理累计 2865.48 秒，均按单次任务日志相加，不能当成墙钟耗时。少数任务等待共享资源，不占用已有进程的卡。未生成任何动态内容，跨模板待验证。
 
 沿用第三轮场景，第四轮采样命令的 fidelity 改成 optics。film 的两个种子分别归档在 optics 和 verify，sweep 的光照对照归档在 turn-optics。用下列命令整理公开证据。审片页可在保留同级 frames 目录的情况下直接打开。
 
 ```bash
+python3 code/contact.py film cast2
 python3 code/contact.py loose cast guard fidelity optics verify
+python3 code/contact.py loose cast guard fidelity optics
 python3 code/inspect-parts.py optics verify
 python3 code/response.py --optics
 python3 code/final-check.py
 python3 code/catalog.py
+python3 code/check.py
 ```
 
 **下一次重开**优先替换可核验的轮胎、尾标实体及玻璃资产，配合同一部车、同一场地、相机标定和多点曝光包围的环拍。把反射位置与车身实测高光对齐，保留这次的六个固定机位、补测角度和两种子。先验外观，再谈动态。当前强约束已经能复制底图的错误，继续提高相关系数无法替代这个验证。
