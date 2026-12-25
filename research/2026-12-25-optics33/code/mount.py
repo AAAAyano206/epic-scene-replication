@@ -6,9 +6,19 @@ sys.path.insert(0,str(root33))
 group33=os.environ.get('OPTICS_GROUP','r33')
 os.environ['PRISM_GROUP']='section-fit'
 s17=(root33/'rig17.py').read_text()
-s17=s17.replace('exec(compile(source17,',"""source17=source17.replace("exec(compile(base,str(up),'exec'))\\n", "exec(compile(base,str(up),'exec'))\\n")
-source17=source17.replace("exec(compile(base,str(up),'exec'))"+chr(10), "base=integrate(base)"+chr(10)+"exec(compile(base,str(up),'exec'))"+chr(10))
-exec(compile(source17,""")
+def inject33(src):
+    if group33 in ('r35','low','check','cabin','r36','r36b','hold','loadtest','clear'):
+        token="drop11=.5*(fd11+rd11)"
+        if src.count(token)!=1:raise RuntimeError("load hook")
+        src=src.replace(token,"""from wheelstate import solve
+    front33=solve(.340,.245,state11['front_single_wheel_load_N'],params11['front_kpa'])
+    rear33=solve(.357,.305,state11['rear_single_wheel_load_N'],params11['rear_kpa'])
+    fd11,rd11=front33['deflection'],rear33['deflection']
+    (dest/'load33.json').write_text(json.dumps(dict(front=front33,rear=rear33),indent=1))
+    drop11=.5*(fd11+rd11)""")
+    hook="exec(compile(base,str(up),'exec'))"+chr(10)
+    return src.replace(hook,"base=integrate(base)"+chr(10)+hook)
+s17=s17.replace("exec(compile(source17,","source17=inject33(source17)"+chr(10)+"exec(compile(source17,")
 def integrate(s):
  def change(a,b):
   nonlocal s

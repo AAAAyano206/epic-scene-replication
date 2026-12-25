@@ -61,3 +61,37 @@ if group33 in ('pane','salon','r35','r36','warm','haze','hold','check','low','cl
     (dest/'pane-fit.json').write_text(json.dumps(data33,indent=1))
     if group33!='pane':
         exec(compile((root33/'upholstery.py').read_text(),'upholstery.py','exec'))
+if group33 in ('r35','polar','r36','r36b','hold','low','cabin','check','loadtest','clear'):
+    # The filter angle is fixed for the full series. A scalar reflection attenuation
+    # approximates a polarizer; this is not a Stokes/Mueller light transport simulation.
+    for obj,gain33 in [('Object_273',.235),('Object_277',.082)]:
+        m33=bpy.data.objects[obj].material_slots[0].material
+        m33.node_tree.nodes['Glass33 Single Reflection'].inputs['Color'].default_value=(gain33,gain33,gain33,1.)
+    if group33!='polar':
+        from undertray import build
+        ut33=build()
+        (dest/'tray.json').write_text(json.dumps(ut33,indent=1,default=str))
+        print('TRAY',str(ut33)[:175],flush=True)
+        if not ut33['ok']:raise ValueError(ut33.get('error'))
+        for k in ['tyre-wall','shoulder-contact']:
+            mat=bpy.data.materials.get(k)
+            if not mat:continue
+            tree=mat.node_tree;shader=principled(mat)
+            socket=shader.inputs['Base Color']
+            if socket.is_linked:
+                src=socket.links[0].from_socket
+                scale=tree.nodes.new('ShaderNodeVectorMath');scale.operation='SCALE';scale.inputs['Scale'].default_value=1.34
+                tree.links.new(src,scale.inputs[0]);tree.links.new(scale.outputs[0],socket)
+if group33 in ('low','cabin','check'):
+    def configure33(idx):
+        table=[((3.12,.31,1.405),(.0,0,.79),65),((.57,2.15,1.26),(-.28,.18,.78),48),((-.74,-.20,1.035),(.49,.35,.63),25),((1.43,2.07,.36),(1.30,.86,.30),29),((0,0,-5.1),(0.,0.,.1),35),((-3.87,-.17,.39),(-1.98,0,.37),48)]
+        loc,aim,mm=table[idx-1];cam.location=loc;cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler()
+        camd.lens=mm;camd.dof.use_dof=False
+        if idx==5:cam.rotation_euler=(math.pi,0,0)
+        if idx in [5,6]:
+            floor.hide_render=True;shell.hide_render=True
+            for lx,ly,lz,energy in [(-1.6,-.8,-2.23,230),(1.2,.41,-1.97,220),(-3.4,1.6,.8,135)]:
+                bpy.ops.object.light_add(type='AREA',location=(lx,ly,lz))
+                l=bpy.context.object;l.data.energy=energy;l.data.shape='DISK';l.data.size=2.35
+                l.rotation_euler=(Vector((lx*.54,0.,.1))-l.location).to_track_quat('-Z','Y').to_euler()
+        (dest/'diagnostic.json').write_text(json.dumps(dict(eye=loc,point=aim,lens=mm,floor_removed=idx>=5)))
