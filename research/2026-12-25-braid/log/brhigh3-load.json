@@ -1,0 +1,271 @@
+{
+ "schema": "parallax.contact-load.v1",
+ "applied": true,
+ "units": "metres",
+ "entry": "after finish.py, before world creation; same exec globals",
+ "parameters": {
+  "front_drop": 0.007514204,
+  "rear_drop": 0.008244371,
+  "body_drop_mean": 0.007879288
+ },
+ "model": {
+  "clearance_m": 3e-06,
+  "bulge_ratio_of_drop": 0.32,
+  "bulge_top_fraction_of_radius": 0.35,
+  "z_top_cap_m": 0.032,
+  "guard_margin_m": 0.012,
+  "radial_full_inset_m": 0.01,
+  "z_guard_margin_m": 0.003,
+  "vertical_map": "z<=0 -> clearance; 0<z<z_top -> C1 cubic Hermite; z>=z_top -> z",
+  "lateral_map": "y' = cy + (y-cy)*(1 + ratio*drop/half_width*w_low*w_radial); w_low fades from 1 at z<=0 to 0 at 0.35*radius; only rho>rim_guard"
+ },
+ "assumptions": [
+  "Wheel centres and radii are the Helios finish.py constants: front (1.1792, +-0.816, 0.340) r=0.340; rear (-1.4535, +-0.823, 0.357) r=0.357; axes are world Y.",
+  "The supplied front/rear drops are prescribed static axle loads (metres), not a contact-force solve. No inflation, elasticity or mass model is used.",
+  "Rigid vehicle rig/body children drop by mean(front_drop, rear_drop). Original wheel assemblies are rig children and receive only the extra (mean-drop) world-Z translation; program-generated world-space wheel parts receive the full axle drop. Each part is moved once.",
+  "Protected tyre vertices inside the rim guard (computed from the actual rigid wheel geometry) are left exactly at their wheel-centre-translated position; rim, brake and hub meshes are never vertex-deformed or scaled.",
+  "The vertical squash maps z<=0 to 0.5 mm clearance, then blends with a C1 cubic Hermite band to identity at z_top. The radial guard and z_top are placed below rigid/protected geometry.",
+  "Sidewall bulge is a smooth lateral y scaling of the lower tyre sidewall only (zero at the rim guard and fading out by 0.35*radius above ground). It conserves neither volume nor sidewall thickness and is not calibrated against measured tyre data.",
+  "Geometry checks below are based on vertices of the deformed meshes, plus an evaluated (modifier-applied) minimum-z check. No render/visual check or real Blender 4.5 execution was available while authoring this file."
+ ],
+ "hierarchy": {
+  "rig_drop_z_m": 0.007879288,
+  "original_wheel_extra_world_z_m": {
+   "front_left": 0.000365083,
+   "front_right": 0.000365083,
+   "rear_left": -0.000365083,
+   "rear_right": -0.000365083
+  },
+  "world_generated_wheel_drop_z_m": {
+   "front_left": 0.007514204,
+   "front_right": 0.007514204,
+   "rear_left": 0.008244371,
+   "rear_right": 0.008244371
+  },
+  "world_generated_body_drop_z_m": 0.007879288,
+  "world_generated_body_objects": [
+   "Exhaust rolled rim",
+   "Sleeve",
+   "Collector",
+   "Exhaust rolled rim.001",
+   "Sleeve.001",
+   "Collector.001",
+   "Enamel",
+   "Enamel.001",
+   "Enamel.002",
+   "Enamel.003"
+  ],
+  "rig_linear_transform_max_deviation": 0.0
+ },
+ "wheels": {
+  "front_left": {
+   "label": "Front L",
+   "rest_center_world_m": [
+    1.1792,
+    0.816,
+    0.34
+   ],
+   "loaded_center_world_m": [
+    1.1792,
+    0.816,
+    0.332485796
+   ],
+   "drop_m": 0.007514204,
+   "tyre_radius_m": 0.34,
+   "tyre_mesh": "Object_261",
+   "shoulder_block_objects": [
+    "Tyre shoulder blocks.002"
+   ],
+   "sidewall_bead_objects": [
+    "Front L sidewall bead",
+    "Front L sidewall bead.001"
+   ],
+   "deform_vertex_count": 8790,
+   "deform_min_z_before_deform_m": -0.007517261,
+   "deform_min_z_after_m": 3e-06,
+   "vertices_below_ground_after": 0,
+   "contact_vertex_count": 7,
+   "contact_patch_extent_x_m": 0.084629777,
+   "contact_patch_extent_y_m": 0.22587266,
+   "contact_patch_center_x_m": 1.179198641,
+   "max_half_width_before_m": 0.132499978,
+   "max_half_width_after_m": 0.132501224,
+   "max_lateral_bulge_increase_m": 0.002111274,
+   "rim_max_radius_m": 0.284262695,
+   "rim_guard_radius_m": 0.296262695,
+   "radial_ramp_outer_radius_m": 0.33,
+   "vertical_squash_top_z_m": 0.032,
+   "sidewall_bulge_top_z_m": 0.119,
+   "protected_vertex_count": 342,
+   "protected_min_z_loaded_m": 0.036714205,
+   "protected_max_displacement_from_rigid_translation_m": 0.0,
+   "rigid_object_count": 9,
+   "rigid_vertex_count": 10025,
+   "rigid_rest_min_z_m": 0.056050912,
+   "rigid_loaded_min_z_m": 0.048536614
+  },
+  "front_right": {
+   "label": "Front R",
+   "rest_center_world_m": [
+    1.1792,
+    -0.816,
+    0.34
+   ],
+   "loaded_center_world_m": [
+    1.1792,
+    -0.816,
+    0.332485796
+   ],
+   "drop_m": 0.007514204,
+   "tyre_radius_m": 0.34,
+   "tyre_mesh": "Object_259001",
+   "shoulder_block_objects": [
+    "Tyre shoulder blocks"
+   ],
+   "sidewall_bead_objects": [
+    "Front R sidewall bead",
+    "Front R sidewall bead.001"
+   ],
+   "deform_vertex_count": 8765,
+   "deform_min_z_before_deform_m": -0.007517757,
+   "deform_min_z_after_m": 3e-06,
+   "vertices_below_ground_after": 0,
+   "contact_vertex_count": 7,
+   "contact_patch_extent_x_m": 0.084629414,
+   "contact_patch_extent_y_m": 0.226020589,
+   "contact_patch_center_x_m": 1.17926517,
+   "max_half_width_before_m": 0.127779467,
+   "max_half_width_after_m": 0.127779467,
+   "max_lateral_bulge_increase_m": 0.002109307,
+   "rim_max_radius_m": 0.284252762,
+   "rim_guard_radius_m": 0.296252762,
+   "radial_ramp_outer_radius_m": 0.33,
+   "vertical_squash_top_z_m": 0.032,
+   "sidewall_bulge_top_z_m": 0.119,
+   "protected_vertex_count": 319,
+   "protected_min_z_loaded_m": 0.036714205,
+   "protected_max_displacement_from_rigid_translation_m": 0.0,
+   "rigid_object_count": 9,
+   "rigid_vertex_count": 9935,
+   "rigid_rest_min_z_m": 0.056050494,
+   "rigid_loaded_min_z_m": 0.048536196
+  },
+  "rear_left": {
+   "label": "Rear L",
+   "rest_center_world_m": [
+    -1.4535,
+    0.823,
+    0.357
+   ],
+   "loaded_center_world_m": [
+    -1.4535,
+    0.823,
+    0.348755629
+   ],
+   "drop_m": 0.008244371,
+   "tyre_radius_m": 0.357,
+   "tyre_mesh": "Object_257",
+   "shoulder_block_objects": [
+    "Tyre shoulder blocks.003"
+   ],
+   "sidewall_bead_objects": [
+    "Rear L sidewall bead",
+    "Rear L sidewall bead.001"
+   ],
+   "deform_vertex_count": 8765,
+   "deform_min_z_before_deform_m": -0.008243932,
+   "deform_min_z_after_m": 3e-06,
+   "vertices_below_ground_after": 0,
+   "contact_vertex_count": 7,
+   "contact_patch_extent_x_m": 0.088861006,
+   "contact_patch_extent_y_m": 0.23753043,
+   "contact_patch_center_x_m": -1.453466581,
+   "max_half_width_before_m": 0.133838003,
+   "max_half_width_after_m": 0.133838003,
+   "max_lateral_bulge_increase_m": 0.002313479,
+   "rim_max_radius_m": 0.298457237,
+   "rim_guard_radius_m": 0.310457237,
+   "radial_ramp_outer_radius_m": 0.347,
+   "vertical_squash_top_z_m": 0.032,
+   "sidewall_bulge_top_z_m": 0.12495,
+   "protected_vertex_count": 270,
+   "protected_min_z_loaded_m": 0.038444372,
+   "protected_max_displacement_from_rigid_translation_m": 0.0,
+   "rigid_object_count": 9,
+   "rigid_vertex_count": 10267,
+   "rigid_rest_min_z_m": 0.058852833,
+   "rigid_loaded_min_z_m": 0.050608379
+  },
+  "rear_right": {
+   "label": "Rear R",
+   "rest_center_world_m": [
+    -1.4535,
+    -0.823,
+    0.357
+   ],
+   "loaded_center_world_m": [
+    -1.4535,
+    -0.823,
+    0.348755629
+   ],
+   "drop_m": 0.008244371,
+   "tyre_radius_m": 0.357,
+   "tyre_mesh": "Object_255001",
+   "shoulder_block_objects": [
+    "Tyre shoulder blocks.001"
+   ],
+   "sidewall_bead_objects": [
+    "Rear R sidewall bead",
+    "Rear R sidewall bead.001"
+   ],
+   "deform_vertex_count": 8825,
+   "deform_min_z_before_deform_m": -0.008244431,
+   "deform_min_z_after_m": 3e-06,
+   "vertices_below_ground_after": 0,
+   "contact_vertex_count": 7,
+   "contact_patch_extent_x_m": 0.088861006,
+   "contact_patch_extent_y_m": 0.237464192,
+   "contact_patch_center_x_m": -1.453397209,
+   "max_half_width_before_m": 0.135796977,
+   "max_half_width_after_m": 0.135796977,
+   "max_lateral_bulge_increase_m": 0.002275179,
+   "rim_max_radius_m": 0.298513318,
+   "rim_guard_radius_m": 0.310513318,
+   "radial_ramp_outer_radius_m": 0.347,
+   "vertical_squash_top_z_m": 0.032,
+   "sidewall_bulge_top_z_m": 0.12495,
+   "protected_vertex_count": 334,
+   "protected_min_z_loaded_m": 0.038444372,
+   "protected_max_displacement_from_rigid_translation_m": 0.0,
+   "rigid_object_count": 9,
+   "rigid_vertex_count": 10211,
+   "rigid_rest_min_z_m": 0.058852537,
+   "rigid_loaded_min_z_m": 0.050608082
+  }
+ },
+ "checks": {
+  "min_deform_z_after_m": 3e-06,
+  "min_deform_z_before_deform_m": -0.008244431,
+  "min_deform_z_at_or_above_clearance": true,
+  "no_deform_vertex_below_ground": true,
+  "all_contact_vertex_counts_positive": true,
+  "max_protected_displacement_m": 0.0,
+  "protected_vertices_rigid": true,
+  "min_rigid_wheel_z_loaded_m": 0.048536196,
+  "rigid_wheels_above_ground": true,
+  "rigid_vertex_data_unchanged": true,
+  "rigid_linear_transform_max_deviation": 0.0,
+  "rigid_wheels_translation_only": true,
+  "rig_body_translation_only": true,
+  "evaluated_min_z_after_m": 2.92e-06,
+  "evaluated_vertices_checked": 73231,
+  "evaluated_min_z_at_or_above_clearance": true
+ },
+ "totals": {
+  "deform_vertex_count": 35145,
+  "contact_vertex_count": 28,
+  "rigid_wheel_vertex_count": 40438
+ },
+ "blender_version": "4.5.3",
+ "elapsed_seconds_in_apply": 0.752
+}

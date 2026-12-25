@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "detail": "default 1620 kg, 43% front, 240 kPa both axles",
+      "front_drop_m": 0.008244553833007812,
+      "name": "default_solver_converged",
+      "passed": true,
+      "rear_drop_m": 0.009019272491455073,
+      "residual_N": 0.0028823201055274694
+    },
+    {
+      "detail": "constant mass and axle split; 150, 240, 360 kPa gauge",
+      "front_drops_m": [
+        0.010105246582031251,
+        0.008244553833007812,
+        0.006876533203125
+      ],
+      "name": "pressure_increase_reduces_both_drops",
+      "passed": true,
+      "pressures_kpa": [
+        150.0,
+        240.0,
+        360.0
+      ],
+      "rear_drops_m": [
+        0.01097596325683594,
+        0.009019272491455073,
+        0.007561480728149415
+      ]
+    },
+    {
+      "detail": "constant load; higher pressure stiffens foundation and reduces footprint",
+      "front_areas_m2": [
+        0.0358273149568688,
+        0.03124279870538521,
+        0.027325161177192508
+      ],
+      "name": "pressure_increase_reduces_or_keeps_contact_area",
+      "passed": true,
+      "rear_areas_m2": [
+        0.046572150720174746,
+        0.04059766175184002,
+        0.03497422510900516
+      ]
+    },
+    {
+      "detail": "1000, 1620, 2400 kg at the default axle split and pressures",
+      "front_single_loads_N": [
+        2108.4278063456095,
+        3415.65524537105,
+        5060.233888993331
+      ],
+      "masses_kg": [
+        1000.0,
+        1620.0,
+        2400.0
+      ],
+      "name": "load_increase_raises_integrated_normal_loads",
+      "passed": true,
+      "rear_single_loads_N": [
+        2794.8944560133214,
+        4527.7274226798945,
+        6707.752535712849
+      ]
+    },
+    {
+      "detail": "monotonic equilibrium response for increasing vertical mass",
+      "front_areas_m2": [
+        0.025895945275217495,
+        0.03124279870538521,
+        0.036016509618923304
+      ],
+      "front_drops_m": [
+        0.0064349938964843745,
+        0.008244553833007812,
+        0.010183585205078127
+      ],
+      "name": "load_increase_raises_drops_and_areas",
+      "passed": true,
+      "rear_areas_m2": [
+        0.032720977525302834,
+        0.04059766175184002,
+        0.04685970312484457
+      ],
+      "rear_drops_m": [
+        0.007071874969482422,
+        0.009019272491455073,
+        0.011080346099853516
+      ]
+    },
+    {
+      "detail": "front fraction 0.35, 0.43, 0.55; rear fraction 1-f",
+      "front_drops_m": [
+        0.007406662597656251,
+        0.008244553833007812,
+        0.00940087341308594
+      ],
+      "front_fractions": [
+        0.35,
+        0.43,
+        0.55
+      ],
+      "front_single_loads_N": [
+        2780.1868051757397,
+        3415.65524537105,
+        4368.8655604215055
+      ],
+      "name": "axle_split_moves_load_and_drop_to_front",
+      "passed": true,
+      "rear_drops_m": [
+        0.009652335205078123,
+        0.009019272491455073,
+        0.007999554199218748
+      ],
+      "rear_single_loads_N": [
+        5163.19677910333,
+        4527.7274226798945,
+        3574.5205326628266
+      ]
+    },
+    {
+      "detail": "all checked equilibria are positive and close their force balance",
+      "maximum_relative_residual": 9.490318834428519e-07,
+      "name": "residuals_and_positivity",
+      "passed": true
+    }
+  ],
+  "note": "Monotonicity/self-test evidence only; this is not measured tyre validation and not FEM.",
+  "passed": true,
+  "schema": "braid.static-tyre-load.selftest.v1"
+}

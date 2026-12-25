@@ -1,5 +1,7 @@
 # 实验索引
 
+**P1 · 第十一轮发现并修正轮组与排气错位。同车型 18 个视角仅恢复 53 个稀疏候选点，整车未通过**　[研究记录](2026-12-25-braid/README.md) · [六角原图对照](2026-12-25-braid/proof/r11.jpg) · [局部细节](2026-12-25-braid/proof/r11-details.jpg) · [生成清单](2026-12-25-braid/inventory.json)
+
 **P1 · 第六至十轮 · 同车六角度与实拍标定，卡钳已修正，座舱和车尾仍未通过**　[研究记录](2026-12-25-parallax/README.md) · [六角原图对照](2026-12-25-parallax/proof/r10.jpg) · [局部细节](2026-12-25-parallax/proof/r10-details.jpg) · [生成清单](2026-12-25-parallax/inventory.json) · [拖动看变化](2026-12-25-parallax/review.html)
 
 **P1 六机位实拍光照复验 · 第 5 轮共 122 张，轮圈和镜面稳定，整组未通过**　[实测与复跑](2026-12-25-helios/README.md) · [六视角](2026-12-25-helios/proof/optics-six.jpg) · [原尺寸局部对照](2026-12-25-helios/proof/optics-compare.jpg) · [先审后揭示](2026-12-25-helios/blind.md) · [全量审片页](2026-12-25-helios/review.html)
