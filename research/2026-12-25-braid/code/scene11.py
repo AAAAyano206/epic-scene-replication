@@ -31,12 +31,12 @@ audit_axles(legacy11)
 exec(compile((here/'glazing.py').read_text(),'glazing.py','exec'))
 for filename11 in stages11:
     exec(compile((here/filename11).read_text(),filename11,'exec'))""")
-if mode11 in ('dense','detail','leather'):
+if mode11 in ('dense','detail','leather','mould'):
     exec(compile((home11/'tread.py').read_text(),'tread.py','exec'))
     finish_source="Path(__file__).with_name('finish.py').read_text()"
     once11(finish_source,"refined("+finish_source+")")
-stages11={'leather':['rear.py','cabin-detail.py','transmission.py','finish11.py','seat-tone.py'],'dense':[],'detail':['rear.py','cabin-detail.py','transmission.py','finish11.py'],'inside':['rear.py','cabin-detail.py','transmission.py'],'fixed':[],'tail':['rear.py'],'pressure':[],'rear':['rear.py'],'interior':['cabin-detail.py','transmission.py'],'coat':['finish11.py'],'joint':['rear.py','cabin-detail.py','transmission.py','finish11.py']}[mode11]
+stages11={'mould':['rear.py','cabin-detail.py','transmission.py','finish11.py','seat-tone.py','emboss.py'],'leather':['rear.py','cabin-detail.py','transmission.py','finish11.py','seat-tone.py'],'dense':[],'detail':['rear.py','cabin-detail.py','transmission.py','finish11.py'],'inside':['rear.py','cabin-detail.py','transmission.py'],'fixed':[],'tail':['rear.py'],'pressure':[],'rear':['rear.py'],'interior':['cabin-detail.py','transmission.py'],'coat':['finish11.py'],'joint':['rear.py','cabin-detail.py','transmission.py','finish11.py']}[mode11]
 once11('edition=a.edition,','edition=a.edition,variant=mode11,applied=stages11,loads=params11,drops_m=[fd11,rd11],')
-if mode11 in ('joint','inside','detail','leather'):
+if mode11 in ('joint','inside','detail','leather','mould'):
     once11('sc.cycles.seed=42','sc.cycles.seed=42;sc.cycles.min_transparent_bounces=8')
 exec(compile(base,str(up),'exec'))

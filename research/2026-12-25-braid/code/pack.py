@@ -26,7 +26,7 @@ for f in sorted(F.glob('*/??.png')):
     index.append(dict(file=str(f.relative_to(D)),sha256=digest(f),seconds=m['seconds'],category='sample' if 'source' in m else 'cycles'))
 (D/'inventory.json').write_text(json.dumps(index,indent=1)+'\n')
 print(len(index),sum(i['category']=='sample' for i in index),'samples',round(sum(i['seconds'] for i in index),2),'task seconds')
-for k in ['r11','r12','r13','r14','r15','r14','r15','verify','seed13','ablation']:
+for k in ['r11','r12','r13','r14','r15','stamp','verify','seed13','ablation']:
     if ready(k):
         whole(k)
         src=json.loads((F/k/'03.json').read_text())['source']
