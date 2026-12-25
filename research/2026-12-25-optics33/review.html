@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双索 · P1 车辆外观审片台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121617;color:#eeeee8;font:15px/1.58 system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:23px clamp(12px,3vw,48px) 70px}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{border-bottom:1px solid #353d3c;padding-bottom:13px;font-size:13px;color:#b9c7c5;letter-spacing:1px}b,a{color:#b3e4d1}a{text-underline-offset:4px}h1{font-size:clamp(23px,3vw,38px);letter-spacing:.02em;line-height:1.12;margin:23px 0 10px}h2{font-size:19px;margin:26px 0 8px}p{margin:6px 0 16px;color:#bac4c2}.stop{color:#ffc697}button,select{border:1px solid #455050;border-radius:5px;padding:8px 11px;color:#dee5e2;background:#1b2223;font:inherit;cursor:pointer}button:hover,button.active{color:#0b201d;background:#b4e6cc}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffe69a}#stage{position:relative;aspect-ratio:16/9;background:#25292a;overflow:hidden;margin-top:12px;border-radius:6px;--cut:50%}#stage img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#line{position:absolute;left:var(--cut);height:100%;border-left:2px solid #fff9db}#line:before{content:'↔';background:#fff9db;color:#111;position:absolute;top:46%;transform:translateX(-50%);border-radius:50%;width:34px;line-height:34px;text-align:center}#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}#stage:focus-within{outline:1px solid #b3e4d1}.corner{position:absolute;top:9px;left:10px;padding:3px 10px;background:#111b;color:white;border-radius:4px;pointer-events:none}#rb{left:auto;right:10px}nav{margin-bottom:12px;gap:7px}.indexes{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}.indexes img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:5px}.indexes a{text-decoration:none}footer{border-top:1px solid #414944;margin-top:24px;padding-top:16px}#note{color:#dbdfd9}#readout{color:#91aba6;font-size:13px}@media(max-width:660px){main{padding-top:12px}nav button,select{font-size:13px;padding:7px 8px}#readout{width:100%;order:3}.corner{font-size:12px}.indexes{grid-template-columns:1fr 1fr}label span{display:none}select{max-width:43vw}}
+</style>
+<main>
+<header><b>双索　/　车辆外观研究　P1</b><span class="stop">未通过　·　P2 暂停</span></header>
+<h1>同一辆车，换个角度还能成立吗？</h1>
+<p>拖动白线看同一机位的两次渲染。前六个角度为主视图，最后两个为街道检查。可用方向键调节分隔线。</p>
+<nav id="angles" aria-label="选择机位"></nav>
+<div class="row"><label><span>左图　</span><select id="a" aria-label="左图版本"></select></label><span id="readout"></span><label><span>右图　</span><select id="b" aria-label="右图版本"></select></label></div>
+<div id="stage"><img id="right" alt="右侧版本"><img id="left" alt="左侧版本"><div id="line"></div><div class="corner" id="lb"></div><div class="corner" id="rb"></div><input type="range" id="split" aria-label="拖动比较" min="0" max="100" value="50"></div>
+<div class="row" style="margin:11px 0"><a id="la" target="_blank">左图原寸 PNG ↗</a><button id="swap">交换左右</button><a id="ra" target="_blank">右图原寸 PNG ↗</a></div>
+<p id="note"></p><p id="setup"></p>
+<h2>按问题回看</h2>
+<nav id="tests"></nav>
+<h2>部件与失效证据</h2>
+<div class="indexes">
+<a href="proof/transmission.jpg"><img src="proof/transmission.jpg" alt="前后车窗">前挡为何发黑</a>
+<a href="proof/pillar.jpg"><img src="proof/pillar.jpg" alt="立柱检查">三角窗的八次对照</a>
+<a href="proof/underbody.jpg"><img src="proof/underbody.jpg" alt="底盘">护板、胎面和座舱</a>
+<a href="proof/projection.jpg"><img src="proof/projection.jpg" alt="街道投影">街边车辆与路面</a>
+<a href="proof/evolution.jpg"><img src="proof/evolution.jpg" alt="局部变化">车轮、车门与扩散器</a>
+</div><footer><a href="README.md">完整研究记录</a><a href="inventory.json">生成清单与哈希</a><a href="proof/six.jpg">六个主角度</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s)
+const names={r33:'R33 · 结构基线',r34:'R34 · 车漆',r35:'R35 · 低反射',r35b:'R35B · 双面薄窗',r36:'R36A · 外景',r36b:'R36B · 明暗层次',r36c:'R36C · 曲面法线',r36d:'R36D · 内外层',r36e:'R36E · 内饰',r36f:'R36F · 三角窗',r36g:'R36G · 背衬',r36h:'R36H · 街道复测',r36i:'R36I · 路边投影',r36j:'R36J · 顺街拍摄'}
+const angles=['0° 正前','38° 左前','90° 左侧','142° 左后','180° 正后','270° 右侧','318° 街道','221° 街道']
+const notes=['留意机盖云层的反射、前进气口的层次，以及画面右边的方向盘。','轮圈的高光有所收敛。车门和翼子板反射仍有起伏。','有座椅几何，透过侧窗却很难读出完整座舱。','车身比例与投影较稳定。后翼子板反光和尾灯仍显生硬。','扩散器层次有所恢复。底部缺少实测构件，深色区域仍难辨认。','重点看后视镜与立柱之间的三角窗，再看轮胎下沿。','另两机位采用街道光照，不能用来评估同一停车场的环拍连续性。','检查后轮、玻璃与车尾材质对新环境的响应。']
+let i=6
+function makeButton(parent,title,cb){const b=document.createElement('button');b.textContent=title;b.onclick=cb;$(parent).append(b)}
+function apply(j,l,r){i=j;for(const [k,v,def]of [['a',l,'r36'],['b',r,'r36d']]){
+const s=$(k),old=v||s.value;s.replaceChildren()
+for(const [tag,label] of Object.entries(names))if(i<=6 || (tag.startsWith('r36')&&!['r36h','r36i','r36j'].includes(tag)))s.add(new Option(label,tag))
+s.value=old;if(!s.value)s.value=def}
+draw()}
+function kind(x){if(x==='r36j')return 'street-aligned';if(['r36h','r36i'].includes(x))return 'street';return x.startsWith('r36')?'yard':'hangar'}
+function draw(){
+const l=$('a').value,r=$('b').value
+for(const [k,label,link,tag]of [['left','lb','la',l],['right','rb','ra',r]]){
+const dir=tag==='r36'&&i>6?'hold':tag,src='frames/'+dir+'/0'+i+'.png'
+$(link).href=src;$(k).src=src;$(label).textContent=names[tag].split(' ')[0];$(k).alt=names[tag]+' '+angles[i-1]}
+Array.from($('angles').children).forEach((b,n)=>{b.className=i===n+1?'active':'';b.setAttribute('aria-pressed',String(i===n+1))})
+$('readout').textContent=angles[i-1]+'　/　'+(i>6?'街道检查':'主机位')
+$('note').textContent=([l,r].sort().join('/')==='r36h/r36i'?'观察车身以外的停放车辆、路沿和门廊。前后保留相同照明和同一主车材质。':notes[i-1])
+$('setup').textContent=(kind(l)!==kind(r))?'两边的环境、方位或曝光有变化，请勿把差异只归因于某一个材质。':i>6?'1600 × 900　·　同一街道全景　·　96 采样':kind(l).startsWith('street')?'1920 × 1080　·　街道　·　144 采样':l.startsWith('r36')?'1920 × 1080　·　同一停车场　·　144 采样':'1600 × 900　·　同一机库　·　128 采样'
+}
+angles.forEach((n,j)=>makeButton('angles',n,()=>apply(j+1)))
+for(const [txt,v,l,r]of [['车漆反演',2,'r33','r34'],['前挡和头枕',1,'r35','r35b'],['车尾暗部',5,'r36','r36b'],['门板倒影',2,'r36b','r36c'],['前侧三角窗',6,'r36e','r36f'],['换光复测',6,'r36d','r36h'],['排查背景拉伸',4,'r36h','r36i'],['转向街道纵轴',3,'r36i','r36j'],['街道斜后方',8,'r36','r36d']])makeButton('tests',txt,()=>apply(v,l,r))
+$('a').onchange=$('b').onchange=draw
+$('split').oninput=e=>$('stage').style.setProperty('--cut',e.target.value+'%')
+$('swap').onclick=()=>apply(i,$('b').value,$('a').value)
+apply(4,'r36','r36d')
+</script></html>

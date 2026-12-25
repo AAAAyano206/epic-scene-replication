@@ -17,6 +17,10 @@ def copy(path,tag):
  for p in sorted((path/tag).glob('*/*.png')):
   i=int(p.stem);meta=json.loads(p.with_suffix('.json').read_text())
   if (p.parent/'diagnostic.json').is_file():meta['inspection']=json.loads((p.parent/'diagnostic.json').read_text())
+  if (p.parent/'retake.json').is_file():
+   config=json.loads((p.parent/'retake.json').read_text())
+   meta['applied_exposure_ev']=round(config['ev'],4)
+   meta['look']=config['look']
   assert meta['stage']==tag
   shutil.copyfile(p,dst/p.name)
   (dst/(p.stem+'.json')).write_text(json.dumps(meta,indent=1)+'\n')

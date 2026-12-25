@@ -129,3 +129,24 @@ if group33 in ('clear','r36','r36b','hold','cabin','loadtest','warm','haze'):
     (dest/'thin-window.json').write_text(json.dumps(fitted33))
 if os.environ.get('STILL_DEVICE')=='CPU':
     sc.cycles.device='CPU'
+if group33=='r36b':
+    exec(compile((root33/'response.py').read_text(),'response.py','exec'))
+if batch33 in ('r36c','r36d','r36e','r36f','r36g','r36h','r36i','r36j'):
+    exec(compile((root33/'normals.py').read_text(),'normals.py','exec'))
+if batch33 in ('r36d','r36e','r36f','r36g','r36h','r36i','r36j'):
+    exec(compile((root33/'laminate.py').read_text(),'laminate.py','exec'))
+if batch33 in ('r36e','r36f','r36g'):
+    # Ray tests through the glass strike this trim. Give both sides a matte liner.
+    mat=bpy.data.materials['Meshessuedeblack1_diff']
+    sh=principled(mat)
+    previous={}
+    for key,val in [('Base Color',(.010,.0095,.009,1.)),('Metallic',0.),('Specular IOR Level',.14),('Roughness',.815),('Coat Weight',0.),('Sheen Weight',.09),('Emission Strength',0.)]:
+        socket=sh.inputs[key]
+        previous[key]=[list(socket.default_value) if key=='Base Color' else socket.default_value,[lk.from_node.name for lk in socket.links]]
+        for lk in list(socket.links):mat.node_tree.links.remove(lk)
+        socket.default_value=val
+    (dest/'liner.json').write_text(json.dumps(previous,indent=1))
+if batch33 in ('r36f','r36g'):
+    exec(compile((root33/'quarter.py').read_text(),'quarter.py','exec'))
+if batch33 in ('r36i','r36j'):
+    exec(compile((root33/'street.py').read_text(),'street.py','exec'))

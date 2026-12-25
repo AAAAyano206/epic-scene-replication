@@ -4,7 +4,7 @@ from pathlib import Path
 root33=Path(__file__).resolve().parent
 sys.path.insert(0,str(root33))
 batch33=os.environ.get('OPTICS_GROUP','r33')
-group33={'r35b':'clear','initial':'r35','repeat':'audit'}.get(batch33,batch33)
+group33={'r36c':'r36b','r36d':'r36b','r36e':'r36b','r36f':'r36b','r36g':'r36b','r36h':'r36b','r36i':'r36b','r36j':'r36b','r35b':'clear','initial':'r35','repeat':'audit'}.get(batch33,batch33)
 os.environ['PRISM_GROUP']='section-fit'
 s17=(root33/'rig17.py').read_text()
 def inject33(src):

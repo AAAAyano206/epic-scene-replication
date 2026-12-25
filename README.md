@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**P1 · R35 · 前挡能读出左舵与双座，改正六块误入车内的护板，外景仍待复核**　[研究记录](research/2026-12-25-optics33/README.md) · [六角原图对照](research/2026-12-25-optics33/proof/r35b.jpg) · [局部细节](research/2026-12-25-optics33/proof/r35b-details.jpg) · [生成清单](research/2026-12-25-optics33/inventory.json)
+**P1 · R36 · 四轮 139 张原图含 4 张复算，主组六角 0/6，未进 P2**　[研究记录](research/2026-12-25-optics33/README.md) · [六角原图对照](research/2026-12-25-optics33/proof/six.jpg) · [局部细节](research/2026-12-25-optics33/proof/evolution.jpg) · [生成清单](research/2026-12-25-optics33/inventory.json) · [拖动看变化（本地打开）](research/2026-12-25-optics33/review.html)
 
 **P1 · R32 · 六轮共 132 张静帧，右侧轮廓恢复，最终独立复核 0/6，未进入 P2**　[研究记录](research/2026-12-25-iris27/README.md) · [六角原图对照](research/2026-12-25-iris27/proof/consensus.jpg) · [局部细节](research/2026-12-25-iris27/proof/consensus-details.jpg) · [生成清单](research/2026-12-25-iris27/inventory.json) · [拖动看变化](research/2026-12-25-iris27/review.html)
 
