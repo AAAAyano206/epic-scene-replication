@@ -1,0 +1,4377 @@
+{
+ "schema": "prism17.geometry.v1",
+ "round": "2026-12-25-prism17",
+ "applied": true,
+ "units": "metres",
+ "entry": "after scene11.py mould scripts, before world=sc.world=",
+ "input": {
+  "dimensions_path": "dimensions.json",
+  "dimensions_file_found": true,
+  "dimensions_source": "file",
+  "dimensions": {
+   "wheelbase": 2.62,
+   "track_front": 1.668,
+   "track_rear": 1.62
+  },
+  "old_center_source": "compression['wheels'][key]['loaded_center_world_m']"
+ },
+ "basis": {
+  "old_wheelbase_m": 2.6327,
+  "requested_wheelbase_m": 2.62,
+  "old_track_front_m": 1.632,
+  "requested_track_front_m": 1.668,
+  "old_track_rear_m": 1.646,
+  "requested_track_rear_m": 1.62,
+  "old_front_axle_x_m": 1.1792,
+  "old_rear_axle_x_m": -1.4535,
+  "new_front_axle_x_m": 1.1728500000000002,
+  "new_rear_axle_x_m": -1.4471500000000002,
+  "axle_midpoint_x_before_m": -0.13715,
+  "axle_midpoint_x_after_m": -0.1371499994027272,
+  "front_track_midpoint_y_before_m": 0.0,
+  "front_track_midpoint_y_after_m": 2.2066903859752074e-11,
+  "rear_track_midpoint_y_before_m": 0.0,
+  "rear_track_midpoint_y_after_m": -5.578765227554072e-11,
+  "half_wheelbase_change_x_m": -0.006349999999999856,
+  "half_track_front_change_y_m": 0.018000000000000016,
+  "half_track_rear_change_y_m": -0.0129999999999999,
+  "moved_front_x_by_m": -0.006349999999999856,
+  "moved_rear_x_by_m": 0.006349999999999856,
+  "moved_front_left_y_by_m": 0.018000000000000016,
+  "moved_front_right_y_by_m": -0.018000000000000016,
+  "moved_rear_left_y_by_m": -0.0129999999999999,
+  "moved_rear_right_y_by_m": 0.0129999999999999
+ },
+ "identity": {
+  "tyre_meshes_from_compression": {
+   "front_left": "Object_261",
+   "front_right": "Object_259001",
+   "rear_left": "Object_257",
+   "rear_right": "Object_255001"
+  },
+  "source_wheel_assembly_fixed_map": {
+   "front_left": "Object_185",
+   "front_right": "Object_183",
+   "rear_left": "Object_257002",
+   "rear_right": "Object_255"
+  },
+  "assembly_material_marker_by_wheel": {
+   "front_left": "Meshescaliper0031_diff",
+   "front_right": "Meshescaliper0011_diff",
+   "rear_left": "Meshesmeshescaliper1mtlobj0021_diff",
+   "rear_right": "Meshesmeshescaliper0021mtlobj1_diff"
+  },
+  "generated_pass_index_map": {
+   "74": "front_left",
+   "73": "front_right",
+   "72": "rear_left",
+   "71": "rear_right"
+  },
+  "merged_sidewall_relief": {
+   "object": "P1R8 sidewall relief batch",
+   "vertices": 8568,
+   "component_count": 104,
+   "component_size_histogram": {
+    "576": 12,
+    "18": 92
+   },
+   "vertex_partition_by_wheel": {
+    "front_left": {
+     "vertices": 2142,
+     "index_min": 6426,
+     "index_max": 8567,
+     "contiguous": true,
+     "index_sha256": "74637efa12ef83e64fd69cd92166372824ce2a94215775f8c27256ce8db11f09"
+    },
+    "front_right": {
+     "vertices": 2142,
+     "index_min": 4284,
+     "index_max": 6425,
+     "contiguous": true,
+     "index_sha256": "3820adf20537ca4b1261f8815c3448cc99629723fefb971ba8b6d358403c79f8"
+    },
+    "rear_left": {
+     "vertices": 2142,
+     "index_min": 2142,
+     "index_max": 4283,
+     "contiguous": true,
+     "index_sha256": "0eb69273c05ac9e7acb26cefa2399f8750d2fc111cb87ae5f64daf1a7335189d"
+    },
+    "rear_right": {
+     "vertices": 2142,
+     "index_min": 0,
+     "index_max": 2141,
+     "contiguous": true,
+     "index_sha256": "a0272bb2563d285777b6c5bbc52d012bf38ba6609d821b7d7a093e8a0ebf46cf"
+    }
+   },
+   "radius_ratio_bounds": {
+    "front_left": [
+     0.8559743,
+     0.9600006
+    ],
+    "front_right": [
+     0.8559746,
+     0.9600006
+    ],
+    "rear_left": [
+     0.8560715,
+     0.9600005
+    ],
+    "rear_right": [
+     0.8560719,
+     0.9600005
+    ]
+   },
+   "annulus_band": [
+    0.82,
+    1.0
+   ],
+   "all_vertices_covered_disjointly": true,
+   "component_order_matches_sorted_tyre_names": true,
+   "object_pass_index": 7,
+   "summary": "wheels=4 rings=12 sipes=92 verts=8568 faces=6680 min_z=0.019067"
+  },
+  "unselected_objects_sharing_wheel_pass_index": [],
+  "excluded_pass_index_collision_count": 0
+ },
+ "wheels": {
+  "front_left": {
+   "label": "Front L",
+   "before": [
+    1.1792,
+    0.816,
+    0.331699053
+   ],
+   "target": [
+    1.1728500000000002,
+    0.834,
+    0.331699053
+   ],
+   "after": [
+    1.1728499986891423,
+    0.8339999997186606,
+    0.3316990451064704
+   ],
+   "delta_target_minus_before": [
+    -0.006349999999999856,
+    0.018000000000000016,
+    0.0
+   ],
+   "measured_mean_displacement": [
+    -0.0063500013108577225,
+    0.01799999971866062,
+    -7.8935296077276e-09
+   ],
+   "included_parts": [
+    {
+     "name": "Object_261",
+     "role": "tyre",
+     "vertices": 462,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre shoulder blocks.002",
+     "role": "shoulder_blocks",
+     "vertices": 16380,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L sidewall bead",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L sidewall bead.001",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Object_185",
+     "role": "source_assembly",
+     "vertices": 4031,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L disc",
+     "role": "disc",
+     "vertices": 480,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L disc hat",
+     "role": "disc_hat",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L bolt",
+     "role": "bolt",
+     "vertices": 432,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L bolt.001",
+     "role": "bolt",
+     "vertices": 120,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L drill mouths",
+     "role": "drill_mouths",
+     "vertices": 3900,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L boss",
+     "role": "boss",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front L fine gold bevel",
+     "role": "fine_gold_bevel",
+     "vertices": 288,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Center shield.002",
+     "role": "center_shield",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Enamel.002",
+     "role": "enamel",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering front_left 0",
+     "role": "lettering",
+     "vertices": 2208,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering front_left 1",
+     "role": "lettering",
+     "vertices": 736,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering front_left 2",
+     "role": "lettering",
+     "vertices": 1200,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "P1R8 sidewall relief batch",
+     "role": "sidewall_relief_vertices",
+     "vertices": 2142,
+     "subset_of_merged_mesh": true,
+     "index_min": 6426,
+     "index_max": 8567,
+     "contiguous": true
+    }
+   ],
+   "object_count": 18,
+   "vertex_count": 33927,
+   "unresolved": [],
+   "errors": {
+    "center_error_m": 7.8935296077276e-09,
+    "center_error_mm": 7.8935296077276e-06,
+    "max_vertex_displacement_error_m": 5.960467147625437e-08,
+    "max_vertex_displacement_error_mm": 5.960467147625437e-05,
+    "max_z_drift_m": 5.960467147625437e-08,
+    "disc_anchor_error_before_m": 6.389617945856685e-09,
+    "disc_anchor_error_after_m": 6.312877109948545e-09,
+    "assembly_anchor_error_before_m": 0.00020767265156962367,
+    "assembly_anchor_error_after_m": 0.00020767272921995428,
+    "tyre_x_anchor_error_before_m": 4.016790744620913e-05,
+    "tyre_x_anchor_error_after_m": 4.016798509653974e-05
+   }
+  },
+  "front_right": {
+   "label": "Front R",
+   "before": [
+    1.1792,
+    -0.816,
+    0.331699053
+   ],
+   "target": [
+    1.1728500000000002,
+    -0.834,
+    0.331699053
+   ],
+   "after": [
+    1.1728499986844196,
+    -0.8339999996745268,
+    0.33169904528235455
+   ],
+   "delta_target_minus_before": [
+    -0.006349999999999856,
+    -0.018000000000000016,
+    0.0
+   ],
+   "measured_mean_displacement": [
+    -0.006350001315580389,
+    -0.017999999674526812,
+    -7.717645467142376e-09
+   ],
+   "included_parts": [
+    {
+     "name": "Object_259001",
+     "role": "tyre",
+     "vertices": 437,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre shoulder blocks",
+     "role": "shoulder_blocks",
+     "vertices": 16380,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R sidewall bead",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R sidewall bead.001",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Object_183",
+     "role": "source_assembly",
+     "vertices": 3941,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R disc",
+     "role": "disc",
+     "vertices": 480,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R disc hat",
+     "role": "disc_hat",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R bolt",
+     "role": "bolt",
+     "vertices": 432,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R bolt.001",
+     "role": "bolt",
+     "vertices": 120,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R drill mouths",
+     "role": "drill_mouths",
+     "vertices": 3900,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R boss",
+     "role": "boss",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Front R fine gold bevel",
+     "role": "fine_gold_bevel",
+     "vertices": 288,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Center shield",
+     "role": "center_shield",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Enamel",
+     "role": "enamel",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering front_right 0",
+     "role": "lettering",
+     "vertices": 2208,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering front_right 1",
+     "role": "lettering",
+     "vertices": 736,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering front_right 2",
+     "role": "lettering",
+     "vertices": 1200,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "P1R8 sidewall relief batch",
+     "role": "sidewall_relief_vertices",
+     "vertices": 2142,
+     "subset_of_merged_mesh": true,
+     "index_min": 4284,
+     "index_max": 6425,
+     "contiguous": true
+    }
+   ],
+   "object_count": 18,
+   "vertex_count": 33812,
+   "unresolved": [],
+   "errors": {
+    "center_error_m": 7.717645467142376e-09,
+    "center_error_mm": 7.717645467142376e-06,
+    "max_vertex_displacement_error_m": 5.96046255685323e-08,
+    "max_vertex_displacement_error_mm": 5.96046255685323e-05,
+    "max_z_drift_m": 5.96046255685323e-08,
+    "disc_anchor_error_before_m": 6.389617945856685e-09,
+    "disc_anchor_error_after_m": 6.312877109948545e-09,
+    "assembly_anchor_error_before_m": 0.00020725655951658872,
+    "assembly_anchor_error_after_m": 0.0002072564818662581,
+    "tyre_x_anchor_error_before_m": 2.3642816125546418e-05,
+    "tyre_x_anchor_error_after_m": 2.3642893775877027e-05
+   }
+  },
+  "rear_left": {
+   "label": "Rear L",
+   "before": [
+    -1.4535,
+    0.823,
+    0.347920654
+   ],
+   "target": [
+    -1.4471500000000002,
+    0.81,
+    0.347920654
+   ],
+   "after": [
+    -1.4471499974921125,
+    0.8099999989169079,
+    0.34792064584470156
+   ],
+   "delta_target_minus_before": [
+    0.006349999999999856,
+    -0.0129999999999999,
+    0.0
+   ],
+   "measured_mean_displacement": [
+    0.006350002507887531,
+    -0.013000001083092072,
+    -8.15529843656293e-09
+   ],
+   "included_parts": [
+    {
+     "name": "Object_257",
+     "role": "tyre",
+     "vertices": 437,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre shoulder blocks.003",
+     "role": "shoulder_blocks",
+     "vertices": 16380,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L sidewall bead",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L sidewall bead.001",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Object_257002",
+     "role": "source_assembly",
+     "vertices": 4273,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L disc",
+     "role": "disc",
+     "vertices": 480,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L disc hat",
+     "role": "disc_hat",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L bolt",
+     "role": "bolt",
+     "vertices": 432,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L bolt.001",
+     "role": "bolt",
+     "vertices": 120,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L drill mouths",
+     "role": "drill_mouths",
+     "vertices": 3900,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L boss",
+     "role": "boss",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear L fine gold bevel",
+     "role": "fine_gold_bevel",
+     "vertices": 288,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Center shield.003",
+     "role": "center_shield",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Enamel.003",
+     "role": "enamel",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering rear_left 0",
+     "role": "lettering",
+     "vertices": 2488,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering rear_left 1",
+     "role": "lettering",
+     "vertices": 736,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering rear_left 2",
+     "role": "lettering",
+     "vertices": 1200,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "P1R8 sidewall relief batch",
+     "role": "sidewall_relief_vertices",
+     "vertices": 2142,
+     "subset_of_merged_mesh": true,
+     "index_min": 2142,
+     "index_max": 4283,
+     "contiguous": true
+    }
+   ],
+   "object_count": 18,
+   "vertex_count": 34424,
+   "unresolved": [],
+   "errors": {
+    "center_error_m": 8.15529843656293e-09,
+    "center_error_mm": 8.15529843656293e-06,
+    "max_vertex_displacement_error_m": 5.960467175381012e-08,
+    "max_vertex_displacement_error_mm": 5.9604671753810123e-05,
+    "max_z_drift_m": 5.960467175381012e-08,
+    "disc_anchor_error_before_m": 2.717971803178898e-08,
+    "disc_anchor_error_after_m": 2.710297719588084e-08,
+    "assembly_anchor_error_before_m": 0.0002771427035228591,
+    "assembly_anchor_error_after_m": 0.00027714309289805783,
+    "tyre_x_anchor_error_before_m": 7.697253653482505e-05,
+    "tyre_x_anchor_error_after_m": 7.69729259100238e-05
+   }
+  },
+  "rear_right": {
+   "label": "Rear R",
+   "before": [
+    -1.4535,
+    -0.823,
+    0.347920654
+   ],
+   "target": [
+    -1.4471500000000002,
+    -0.81,
+    0.347920654
+   ],
+   "after": [
+    -1.4471499974923587,
+    -0.8099999990284832,
+    0.3479206458387307
+   ],
+   "delta_target_minus_before": [
+    0.006349999999999856,
+    0.0129999999999999,
+    0.0
+   ],
+   "measured_mean_displacement": [
+    0.006350002507641284,
+    0.013000000971516767,
+    -8.161269271500515e-09
+   ],
+   "included_parts": [
+    {
+     "name": "Object_255001",
+     "role": "tyre",
+     "vertices": 497,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre shoulder blocks.001",
+     "role": "shoulder_blocks",
+     "vertices": 16380,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R sidewall bead",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R sidewall bead.001",
+     "role": "sidewall_bead",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Object_255",
+     "role": "source_assembly",
+     "vertices": 4217,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R disc",
+     "role": "disc",
+     "vertices": 480,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R disc hat",
+     "role": "disc_hat",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R bolt",
+     "role": "bolt",
+     "vertices": 432,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R bolt.001",
+     "role": "bolt",
+     "vertices": 120,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R drill mouths",
+     "role": "drill_mouths",
+     "vertices": 3900,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R boss",
+     "role": "boss",
+     "vertices": 384,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Rear R fine gold bevel",
+     "role": "fine_gold_bevel",
+     "vertices": 288,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Center shield.001",
+     "role": "center_shield",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Enamel.001",
+     "role": "enamel",
+     "vertices": 6,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering rear_right 0",
+     "role": "lettering",
+     "vertices": 2488,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering rear_right 1",
+     "role": "lettering",
+     "vertices": 736,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "Tyre lettering rear_right 2",
+     "role": "lettering",
+     "vertices": 1200,
+     "subset_of_merged_mesh": false
+    },
+    {
+     "name": "P1R8 sidewall relief batch",
+     "role": "sidewall_relief_vertices",
+     "vertices": 2142,
+     "subset_of_merged_mesh": true,
+     "index_min": 0,
+     "index_max": 2141,
+     "contiguous": true
+    }
+   ],
+   "object_count": 18,
+   "vertex_count": 34428,
+   "unresolved": [],
+   "errors": {
+    "center_error_m": 8.161269271500515e-09,
+    "center_error_mm": 8.161269271500515e-06,
+    "max_vertex_displacement_error_m": 5.960462551302115e-08,
+    "max_vertex_displacement_error_mm": 5.960462551302115e-05,
+    "max_z_drift_m": 5.960462551302115e-08,
+    "disc_anchor_error_before_m": 2.717971803178898e-08,
+    "disc_anchor_error_after_m": 2.710297719588084e-08,
+    "assembly_anchor_error_before_m": 0.00010947762870761046,
+    "assembly_anchor_error_after_m": 0.00010947723933241171,
+    "tyre_x_anchor_error_before_m": 5.917669561927852e-05,
+    "tyre_x_anchor_error_after_m": 5.917708499447727e-05
+   }
+  }
+ },
+ "part_positions": [
+  {
+   "wheel": "front_left",
+   "name": "Object_261",
+   "role": "tyre",
+   "vertices": 462,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8392480723393396,
+     0.6948039194940618,
+     2.9766355532645505e-06
+    ],
+    [
+     1.519232263475553,
+     0.948028820342396,
+     0.6715971944286393
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8328980724169901,
+     0.7128039188938248,
+     2.9170308886161678e-06
+    ],
+    [
+     1.5128822635532035,
+     0.9660288197421549,
+     0.6715971348239715
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792401679074462,
+    0.8214163699182289,
+    0.3358000855320963
+   ],
+   "bbox_center_after_m": [
+    1.1728901679850967,
+    0.8394163693179899,
+    0.3358000259274301
+   ],
+   "mean_displacement_m": [
+    -0.006349999922349525,
+    0.01799999939975465,
+    -5.960466777563111e-08
+   ],
+   "max_displacement_error_m": 5.960467130972091e-08
+  },
+  {
+   "wheel": "front_left",
+   "name": "Tyre shoulder blocks.002",
+   "role": "shoulder_blocks",
+   "vertices": 16380,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8390583395957947,
+     0.7160353064537048,
+     2.9997900128364563e-06
+    ],
+    [
+     1.5193417072296143,
+     0.9241250157356262,
+     0.6718447934836149
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8327083396725357,
+     0.7340353056788445,
+     2.9997900128364563e-06
+    ],
+    [
+     1.5129917073063552,
+     0.9421250149607658,
+     0.6718447934836149
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792000234127045,
+    0.8200801610946655,
+    0.3359238966368139
+   ],
+   "bbox_center_after_m": [
+    1.1728500234894454,
+    0.8380801603198051,
+    0.3359238966368139
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L sidewall bead",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8754000067710876,
+     0.9445000290870667,
+     0.027440985664725304
+    ],
+    [
+     1.4830000400543213,
+     0.9487218856811523,
+     0.6354990731924772
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8690500068478286,
+     0.9625000283122063,
+     0.027440985664725304
+    ],
+    [
+     1.4766500401310623,
+     0.966721884906292,
+     0.6354990731924772
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792000234127045,
+    0.9466109573841095,
+    0.33147002942860126
+   ],
+   "bbox_center_after_m": [
+    1.1728500234894454,
+    0.9646109566092491,
+    0.33147002942860126
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L sidewall bead.001",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.868399977684021,
+     0.9445000290870667,
+     0.018384836614131927
+    ],
+    [
+     1.4900000095367432,
+     0.9493560194969177,
+     0.6424990426748991
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.862049977760762,
+     0.9625000283122063,
+     0.018384836614131927
+    ],
+    [
+     1.4836500096134841,
+     0.9673560187220573,
+     0.6424990426748991
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.9469280242919922,
+    0.3304419396445155
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9649280235171318,
+    0.3304419396445155
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Object_185",
+   "role": "source_assembly",
+   "vertices": 4031,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8960529345657183,
+     0.6926442186389622,
+     0.04774995230359891
+    ],
+    [
+     1.4627624107374209,
+     0.9529458651586403,
+     0.6155956266583075
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8897029346433688,
+     0.7106442180387239,
+     0.047749892698934704
+    ],
+    [
+     1.4564124108150713,
+     0.9709458645583975,
+     0.6155955670536433
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1794076726515696,
+    0.8227950418988013,
+    0.3316727894809532
+   ],
+   "bbox_center_after_m": [
+    1.1730576727292201,
+    0.8407950412985608,
+    0.331672729876289
+   ],
+   "mean_displacement_m": [
+    -0.006349999922349525,
+    0.01799999939975419,
+    -5.960466957390608e-08
+   ],
+   "max_displacement_error_m": 5.960467147625437e-08
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L disc",
+   "role": "disc",
+   "vertices": 480,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.9811999797821045,
+     0.8784999847412109,
+     0.133699057623744
+    ],
+    [
+     1.3772000074386597,
+     0.8848999738693237,
+     0.5296990405768156
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.9748499798588455,
+     0.8964999839663506,
+     0.133699057623744
+    ],
+    [
+     1.3708500075154006,
+     0.9028999730944633,
+     0.5296990405768156
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.8816999793052673,
+    0.3316990491002798
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.899699978530407,
+    0.3316990491002798
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L disc hat",
+   "role": "disc_hat",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.0872000455856323,
+     0.8845000267028809,
+     0.23969904892146587
+    ],
+    [
+     1.2711999416351318,
+     0.8924999833106995,
+     0.42369906418025494
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.0808500456623733,
+     0.9025000259280205,
+     0.23969904892146587
+    ],
+    [
+     1.2648499417118728,
+     0.9104999825358391,
+     0.42369906418025494
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.8885000050067902,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9065000042319298,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L bolt",
+   "role": "bolt",
+   "vertices": 432,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.0956305265426636,
+     0.890500009059906,
+     0.24740816466510296
+    ],
+    [
+     1.2627694606781006,
+     0.8974999785423279,
+     0.41598994843661785
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.0892805266194046,
+     0.9085000082850456,
+     0.24740816466510296
+    ],
+    [
+     1.2564194607548416,
+     0.9154999777674675,
+     0.41598994843661785
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.8939999938011169,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9119999930262566,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L bolt.001",
+   "role": "bolt",
+   "vertices": 120,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1188429594039917,
+     0.9505000114440918,
+     0.2802178990095854
+    ],
+    [
+     1.2395570278167725,
+     0.9574999809265137,
+     0.393493277952075
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1124929594807327,
+     0.9685000106692314,
+     0.2802178990095854
+    ],
+    [
+     1.2332070278935134,
+     0.9754999801516533,
+     0.393493277952075
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.9539999961853027,
+    0.3368555884808302
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9719999954104424,
+    0.3368555884808302
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L drill mouths",
+   "role": "drill_mouths",
+   "vertices": 3900,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.9921000003814697,
+     0.8851000070571899,
+     0.1460923384875059
+    ],
+    [
+     1.3662999868392944,
+     0.8852999806404114,
+     0.5173057448118925
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.9857500004582107,
+     0.9031000062823296,
+     0.1460923384875059
+    ],
+    [
+     1.3599499869160354,
+     0.903299979865551,
+     0.5173057448118925
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.8851999938488007,
+    0.3316990416496992
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9031999930739403,
+    0.3316990416496992
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L boss",
+   "role": "boss",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1452000141143799,
+     0.9465000033378601,
+     0.2976990472525358
+    ],
+    [
+     1.2131999731063843,
+     0.9574999809265137,
+     0.365699065849185
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1388500141911209,
+     0.9645000025629997,
+     0.2976990472525358
+    ],
+    [
+     1.2068499731831253,
+     0.9754999801516533,
+     0.365699065849185
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.9519999921321869,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9699999913573265,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Front L fine gold bevel",
+   "role": "fine_gold_bevel",
+   "vertices": 288,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1512000560760498,
+     0.9574999809265137,
+     0.30369905941188335
+    ],
+    [
+     1.207200050354004,
+     0.9581000208854675,
+     0.35969905368983746
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1448500561527908,
+     0.9754999801516533,
+     0.30369905941188335
+    ],
+    [
+     1.2008500504307449,
+     0.9761000201106071,
+     0.35969905368983746
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792000532150269,
+    0.9578000009059906,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.1728500532917678,
+    0.9758000001311302,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Center shield.002",
+   "role": "center_shield",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1621999740600586,
+     0.9581000208854675,
+     0.31169904582202435
+    ],
+    [
+     1.1962000131607056,
+     0.9581000208854675,
+     0.3476990591734648
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1558499741367996,
+     0.9761000201106071,
+     0.31169904582202435
+    ],
+    [
+     1.1898500132374465,
+     0.9761000201106071,
+     0.3476990591734648
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.9581000208854675,
+    0.32969905249774456
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9761000201106071,
+    0.32969905249774456
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Enamel.002",
+   "role": "enamel",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1652599573135376,
+     0.9586000442504883,
+     0.31559903733432293
+    ],
+    [
+     1.1931400299072266,
+     0.9586000442504883,
+     0.345119072124362
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1589099573902786,
+     0.9766000434756279,
+     0.31559903733432293
+    ],
+    [
+     1.1867900299839675,
+     0.9766000434756279,
+     0.345119072124362
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    0.9586000442504883,
+    0.33035905472934246
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    0.9766000434756279,
+    0.33035905472934246
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Tyre lettering front_left 0",
+   "role": "lettering",
+   "vertices": 2208,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.216732144355774,
+     0.9406991004943848,
+     0.577673614025116
+    ],
+    [
+     1.3694781064987183,
+     0.9472894072532654,
+     0.6490693688392639
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.210382144432515,
+     0.9586990997195244,
+     0.577673614025116
+    ],
+    [
+     1.3631281065754592,
+     0.965289406478405,
+     0.6490693688392639
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.293105125427246,
+    0.9439942538738251,
+    0.6133714914321899
+   ],
+   "bbox_center_after_m": [
+    1.286755125503987,
+    0.9619942530989647,
+    0.6133714914321899
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Tyre lettering front_left 1",
+   "role": "lettering",
+   "vertices": 736,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.9054732322692871,
+     0.9413145184516907,
+     0.4841795563697815
+    ],
+    [
+     0.9611201286315918,
+     0.9469515681266785,
+     0.5568812489509583
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8991232323460281,
+     0.9593145176768303,
+     0.4841795563697815
+    ],
+    [
+     0.9547701287083328,
+     0.9649515673518181,
+     0.5568812489509583
+    ]
+   ],
+   "bbox_center_before_m": [
+    0.9332966804504395,
+    0.9441330432891846,
+    0.5205304026603699
+   ],
+   "bbox_center_after_m": [
+    0.9269466805271804,
+    0.9621330425143242,
+    0.5205304026603699
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "Tyre lettering front_left 2",
+   "role": "lettering",
+   "vertices": 1200,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.4839653968811035,
+     0.9419229626655579,
+     0.29530057311058044
+    ],
+    [
+     1.497515320777893,
+     0.9468501806259155,
+     0.38160696625709534
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.4776153969578445,
+     0.9599229618906975,
+     0.29530057311058044
+    ],
+    [
+     1.491165320854634,
+     0.9648501798510551,
+     0.38160696625709534
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.4907403588294983,
+    0.9443865716457367,
+    0.3384537696838379
+   ],
+   "bbox_center_after_m": [
+    1.4843903589062393,
+    0.9623865708708763,
+    0.3384537696838379
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Object_259001",
+   "role": "tyre",
+   "vertices": 437,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8392327570692397,
+     -0.9414860445575071,
+     2.9700565703505433e-06
+    ],
+    [
+     1.5192145285630116,
+     -0.6882205335332154,
+     0.6715942790910099
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8328827571468902,
+     -0.9594860436080234,
+     2.9104519454481448e-06
+    ],
+    [
+     1.5128645286406621,
+     -0.7062205325837357,
+     0.671594219486388
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792236428161256,
+    -0.8148532890453613,
+    0.3357986245737901
+   ],
+   "bbox_center_after_m": [
+    1.172873642893776,
+    -0.8328532880958796,
+    0.3357985649691667
+   ],
+   "mean_displacement_m": [
+    -0.006349999922349525,
+    -0.01799999905052449,
+    -5.9604621930582965e-08
+   ],
+   "max_displacement_error_m": 5.96046255685323e-08
+  },
+  {
+   "wheel": "front_right",
+   "name": "Tyre shoulder blocks",
+   "role": "shoulder_blocks",
+   "vertices": 16380,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8390583395957947,
+     -0.9242035150527954,
+     2.9997900128364563e-06
+    ],
+    [
+     1.5193417072296143,
+     -0.7159627676010132,
+     0.6718447934836149
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8327083396725357,
+     -0.942203514277935,
+     2.9997900128364563e-06
+    ],
+    [
+     1.5129917073063552,
+     -0.7339627668261528,
+     0.6718447934836149
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792000234127045,
+    -0.8200831413269043,
+    0.3359238966368139
+   ],
+   "bbox_center_after_m": [
+    1.1728500234894454,
+    -0.8380831405520439,
+    0.3359238966368139
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R sidewall bead",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8754000067710876,
+     -0.9422193169593811,
+     0.027440985664725304
+    ],
+    [
+     1.4830000400543213,
+     -0.9380000233650208,
+     0.6354990731924772
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8690500068478286,
+     -0.9602193161845207,
+     0.027440985664725304
+    ],
+    [
+     1.4766500401310623,
+     -0.9560000225901604,
+     0.6354990731924772
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792000234127045,
+    -0.9401096701622009,
+    0.33147002942860126
+   ],
+   "bbox_center_after_m": [
+    1.1728500234894454,
+    -0.9581096693873405,
+    0.33147002942860126
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R sidewall bead.001",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.868399977684021,
+     -0.9428446888923645,
+     0.018384836614131927
+    ],
+    [
+     1.4900000095367432,
+     -0.9380000233650208,
+     0.6424990426748991
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.862049977760762,
+     -0.9608446881175041,
+     0.018384836614131927
+    ],
+    [
+     1.4836500096134841,
+     -0.9560000225901604,
+     0.6424990426748991
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.9404223561286926,
+    0.3304419396445155
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.9584223553538322,
+    0.3304419396445155
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Object_183",
+   "role": "source_assembly",
+   "vertices": 3941,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8956063080386213,
+     -0.9463940453777429,
+     0.04774953410614713
+    ],
+    [
+     1.4623791788423457,
+     -0.6860917395716715,
+     0.6155952087128685
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8892563081162718,
+     -0.9643940444282649,
+     0.04774947450152167
+    ],
+    [
+     1.4560291789199962,
+     -0.7040917386222031,
+     0.615595149108243
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1789927434404834,
+    -0.8162428924747072,
+    0.33167237140950784
+   ],
+   "bbox_center_after_m": [
+    1.172642743518134,
+    -0.834242891525234,
+    0.3316723118048823
+   ],
+   "mean_displacement_m": [
+    -0.006349999922349525,
+    -0.017999999050524837,
+    -5.960462013065091e-08
+   ],
+   "max_displacement_error_m": 5.96046255685323e-08
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R disc",
+   "role": "disc",
+   "vertices": 480,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.9811999797821045,
+     -0.8784000277519226,
+     0.133699057623744
+    ],
+    [
+     1.3772000074386597,
+     -0.871999979019165,
+     0.5296990405768156
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.9748499798588455,
+     -0.8964000269770622,
+     0.133699057623744
+    ],
+    [
+     1.3708500075154006,
+     -0.8899999782443047,
+     0.5296990405768156
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.8752000033855438,
+    0.3316990491002798
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.8932000026106834,
+    0.3316990491002798
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R disc hat",
+   "role": "disc_hat",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.0872000455856323,
+     -0.8859999775886536,
+     0.23969904892146587
+    ],
+    [
+     1.2711999416351318,
+     -0.878000020980835,
+     0.42369906418025494
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.0808500456623733,
+     -0.9039999768137932,
+     0.23969904892146587
+    ],
+    [
+     1.2648499417118728,
+     -0.8960000202059746,
+     0.42369906418025494
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.8819999992847443,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.8999999985098839,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R bolt",
+   "role": "bolt",
+   "vertices": 432,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.0956305265426636,
+     -0.890999972820282,
+     0.24740816466510296
+    ],
+    [
+     1.2627694606781006,
+     -0.8840000033378601,
+     0.41598994843661785
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.0892805266194046,
+     -0.9089999720454216,
+     0.24740816466510296
+    ],
+    [
+     1.2564194607548416,
+     -0.9020000025629997,
+     0.41598994843661785
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.887499988079071,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.9054999873042107,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R bolt.001",
+   "role": "bolt",
+   "vertices": 120,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1188429594039917,
+     -0.9509999752044678,
+     0.2802178990095854
+    ],
+    [
+     1.2395570278167725,
+     -0.9440000057220459,
+     0.393493277952075
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1124929594807327,
+     -0.9689999744296074,
+     0.2802178990095854
+    ],
+    [
+     1.2332070278935134,
+     -0.9620000049471855,
+     0.393493277952075
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.9474999904632568,
+    0.3368555884808302
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.9654999896883965,
+    0.3368555884808302
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R drill mouths",
+   "role": "drill_mouths",
+   "vertices": 3900,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.9921000003814697,
+     -0.8787999749183655,
+     0.1460923384875059
+    ],
+    [
+     1.3662999868392944,
+     -0.878600001335144,
+     0.5173057448118925
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.9857500004582107,
+     -0.8967999741435051,
+     0.1460923384875059
+    ],
+    [
+     1.3599499869160354,
+     -0.8966000005602837,
+     0.5173057448118925
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.8786999881267548,
+    0.3316990416496992
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.8966999873518944,
+    0.3316990416496992
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R boss",
+   "role": "boss",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1452000141143799,
+     -0.9509999752044678,
+     0.2976990472525358
+    ],
+    [
+     1.2131999731063843,
+     -0.9399999976158142,
+     0.365699065849185
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1388500141911209,
+     -0.9689999744296074,
+     0.2976990472525358
+    ],
+    [
+     1.2068499731831253,
+     -0.9579999968409538,
+     0.365699065849185
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.945499986410141,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.9634999856352806,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Front R fine gold bevel",
+   "role": "fine_gold_bevel",
+   "vertices": 288,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1512000560760498,
+     -0.9516000151634216,
+     0.30369905941188335
+    ],
+    [
+     1.207200050354004,
+     -0.9509999752044678,
+     0.35969905368983746
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1448500561527908,
+     -0.9696000143885612,
+     0.30369905941188335
+    ],
+    [
+     1.2008500504307449,
+     -0.9689999744296074,
+     0.35969905368983746
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1792000532150269,
+    -0.9512999951839447,
+    0.3316990565508604
+   ],
+   "bbox_center_after_m": [
+    1.1728500532917678,
+    -0.9692999944090843,
+    0.3316990565508604
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Center shield",
+   "role": "center_shield",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1621999740600586,
+     -0.9516000151634216,
+     0.31169904582202435
+    ],
+    [
+     1.1962000131607056,
+     -0.9516000151634216,
+     0.3476990591734648
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1558499741367996,
+     -0.9696000143885612,
+     0.31169904582202435
+    ],
+    [
+     1.1898500132374465,
+     -0.9696000143885612,
+     0.3476990591734648
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.9516000151634216,
+    0.32969905249774456
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.9696000143885612,
+    0.32969905249774456
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Enamel",
+   "role": "enamel",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.1652599573135376,
+     -0.9521000385284424,
+     0.31559903733432293
+    ],
+    [
+     1.1931400299072266,
+     -0.9521000385284424,
+     0.345119072124362
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.1589099573902786,
+     -0.970100037753582,
+     0.31559903733432293
+    ],
+    [
+     1.1867900299839675,
+     -0.970100037753582,
+     0.345119072124362
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.179199993610382,
+    -0.9521000385284424,
+    0.33035905472934246
+   ],
+   "bbox_center_after_m": [
+    1.172849993687123,
+    -0.970100037753582,
+    0.33035905472934246
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Tyre lettering front_right 0",
+   "role": "lettering",
+   "vertices": 2208,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.9889219403266907,
+     -0.9407022595405579,
+     0.577673614025116
+    ],
+    [
+     1.1416678428649902,
+     -0.9340897798538208,
+     0.6490693688392639
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.9825719404034317,
+     -0.9587022587656975,
+     0.577673614025116
+    ],
+    [
+     1.1353178429417312,
+     -0.9520897790789604,
+     0.6490693688392639
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.0652948915958405,
+    -0.9373960196971893,
+    0.6133714914321899
+   ],
+   "bbox_center_after_m": [
+    1.0589448916725814,
+    -0.955396018922329,
+    0.6133714914321899
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Tyre lettering front_right 1",
+   "role": "lettering",
+   "vertices": 736,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     1.3972798585891724,
+     -0.9403876066207886,
+     0.4841795563697815
+    ],
+    [
+     1.452926754951477,
+     -0.9347602128982544,
+     0.5568812489509583
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     1.3909298586659133,
+     -0.9583876058459282,
+     0.4841795563697815
+    ],
+    [
+     1.446576755028218,
+     -0.952760212123394,
+     0.5568812489509583
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.4251033067703247,
+    -0.9375739097595215,
+    0.5205304026603699
+   ],
+   "bbox_center_after_m": [
+    1.4187533068470657,
+    -0.9555739089846611,
+    0.5205304026603699
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "front_right",
+   "name": "Tyre lettering front_right 2",
+   "role": "lettering",
+   "vertices": 1200,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     0.8608847260475159,
+     -0.9402716755867004,
+     0.29530057311058044
+    ],
+    [
+     0.8744345307350159,
+     -0.9353392124176025,
+     0.38160696625709534
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8545347261242568,
+     -0.9582716748118401,
+     0.29530057311058044
+    ],
+    [
+     0.8680845308117568,
+     -0.9533392116427422,
+     0.38160696625709534
+    ]
+   ],
+   "bbox_center_before_m": [
+    0.8676596283912659,
+    -0.9378054440021515,
+    0.3384537696838379
+   ],
+   "bbox_center_after_m": [
+    0.8613096284680068,
+    -0.9558054432272911,
+    0.3384537696838379
+   ],
+   "mean_displacement_m": [
+    -0.00634999992325902,
+    -0.017999999225139618,
+    0.0
+   ],
+   "max_displacement_error_m": 7.748603980672897e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Object_257",
+   "role": "tyre",
+   "vertices": 437,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.810414230271,
+     0.6909522018191511,
+     2.9749957726199483e-06
+    ],
+    [
+     -1.0964318246559301,
+     0.9568380029108606,
+     0.7048162802985388
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.804064229881625,
+     0.677952200677816,
+     2.915391108082588e-06
+    ],
+    [
+     -1.090081824266555,
+     0.9438380017695214,
+     0.704816220693871
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4534230274634652,
+    0.8238951023650058,
+    0.3524096276471557
+   ],
+   "bbox_center_after_m": [
+    -1.4470730270740901,
+    0.8108951012236687,
+    0.3524095680424895
+   ],
+   "mean_displacement_m": [
+    0.0063500003893750545,
+    -0.013000001141343675,
+    -5.960466782458602e-08
+   ],
+   "max_displacement_error_m": 5.960467158727667e-08
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Tyre shoulder blocks.003",
+   "role": "shoulder_blocks",
+   "vertices": 16380,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.8106412887573242,
+     0.7228726148605347,
+     2.9997900128364563e-06
+    ],
+    [
+     -1.0963587760925293,
+     0.9313011169433594,
+     0.7050661947578192
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.8042912888340652,
+     0.7098726145923138,
+     2.9997900128364563e-06
+    ],
+    [
+     -1.0900087761692703,
+     0.9183011166751385,
+     0.7050661947578192
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    0.827086865901947,
+    0.352534597273916
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    0.8140868656337261,
+    0.352534597273916
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L sidewall bead",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.7742999792099,
+     0.9294999837875366,
+     0.026490287855267525
+    ],
+    [
+     -1.132699966430664,
+     0.9338397979736328,
+     0.6687206532806158
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7679499792866409,
+     0.9164999835193157,
+     0.026490287855267525
+    ],
+    [
+     -1.126349966507405,
+     0.9208397977054119,
+     0.6687206532806158
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.9316698908805847,
+    0.34760547056794167
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.9186698906123638,
+    0.34760547056794167
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L sidewall bead.001",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.7812999486923218,
+     0.9294999837875366,
+     0.01734873279929161
+    ],
+    [
+     -1.1256999969482422,
+     0.9344333410263062,
+     0.6757206823676825
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7749499487690628,
+     0.9164999835193157,
+     0.01734873279929161
+    ],
+    [
+     -1.1193499970249832,
+     0.9214333407580853,
+     0.6757206823676825
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.9319666624069214,
+    0.34653470758348703
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.9189666621387005,
+    0.34653470758348703
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Object_257002",
+   "role": "source_assembly",
+   "vertices": 4273,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.7507448740650757,
+     0.6886454477735277,
+     0.04977343675951329
+    ],
+    [
+     -1.1557008405278784,
+     0.9620087486820654,
+     0.6460133698648648
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7443948736757007,
+     0.6756454466321914,
+     0.0497733771548492
+    ],
+    [
+     -1.1493508401385033,
+     0.9490087475407243,
+     0.6460133102602008
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4532228572964772,
+    0.8253270982277965,
+    0.34789340331218904
+   ],
+   "bbox_center_after_m": [
+    -1.446872856907102,
+    0.8123270970864578,
+    0.347893343707525
+   ],
+   "mean_displacement_m": [
+    0.0063500003893750545,
+    -0.013000001141343677,
+    -5.960466956255517e-08
+   ],
+   "max_displacement_error_m": 5.960467175381012e-08
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L disc",
+   "role": "disc",
+   "vertices": 480,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.6614999771118164,
+     0.8834999799728394,
+     0.13992065750062466
+    ],
+    [
+     -1.2454999685287476,
+     0.8899000287055969,
+     0.5559206511825323
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.6551499771885574,
+     0.8704999797046185,
+     0.13992065750062466
+    ],
+    [
+     -1.2391499686054885,
+     0.876900028437376,
+     0.5559206511825323
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.8867000043392181,
+    0.3479206543415785
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.8737000040709972,
+    0.3479206543415785
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L disc hat",
+   "role": "disc_hat",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.5455000400543213,
+     0.8895000219345093,
+     0.25592063926160336
+    ],
+    [
+     -1.3615000247955322,
+     0.8974999785423279,
+     0.4399206545203924
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.5391500401310623,
+     0.8765000216662884,
+     0.25592063926160336
+    ],
+    [
+     -1.3551500248722732,
+     0.884499978274107,
+     0.4399206545203924
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    0.8935000002384186,
+    0.3479206468909979
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    0.8804999999701977,
+    0.3479206468909979
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L bolt",
+   "role": "bolt",
+   "vertices": 432,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.5370694398880005,
+     0.8955000042915344,
+     0.26362975500524044
+    ],
+    [
+     -1.369930624961853,
+     0.9024999737739563,
+     0.43221153877675533
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.5307194399647415,
+     0.8825000040233135,
+     0.26362975500524044
+    ],
+    [
+     -1.363580625038594,
+     0.8894999735057354,
+     0.43221153877675533
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    0.8989999890327454,
+    0.3479206468909979
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    0.8859999887645245,
+    0.3479206468909979
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L bolt.001",
+   "role": "bolt",
+   "vertices": 120,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.5138570070266724,
+     0.9355000257492065,
+     0.29643951915204525
+    ],
+    [
+     -1.3931429386138916,
+     0.9424999952316284,
+     0.4097148682922125
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.5075070071034133,
+     0.9225000254809856,
+     0.29643951915204525
+    ],
+    [
+     -1.3867929386906326,
+     0.9294999949634075,
+     0.4097148682922125
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.9390000104904175,
+    0.35307719372212887
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.9260000102221966,
+    0.35307719372212887
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L drill mouths",
+   "role": "drill_mouths",
+   "vertices": 3900,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.6505999565124512,
+     0.8901000022888184,
+     0.15238684974610806
+    ],
+    [
+     -1.2563999891281128,
+     0.8902999758720398,
+     0.5434544589370489
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.6442499565891922,
+     0.8771000020205975,
+     0.15238684974610806
+    ],
+    [
+     -1.2500499892048538,
+     0.8772999756038189,
+     0.5434544589370489
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.8901999890804291,
+    0.3479206543415785
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.8771999888122082,
+    0.3479206543415785
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L boss",
+   "role": "boss",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4874999523162842,
+     0.9315000176429749,
+     0.3139206673949957
+    ],
+    [
+     -1.4194999933242798,
+     0.9424999952316284,
+     0.38192065618932247
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4811499523930252,
+     0.918500017374754,
+     0.3139206673949957
+    ],
+    [
+     -1.4131499934010208,
+     0.9294999949634075,
+     0.38192065618932247
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.9370000064373016,
+    0.3479206617921591
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.9240000061690807,
+    0.3479206617921591
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Rear L fine gold bevel",
+   "role": "fine_gold_bevel",
+   "vertices": 288,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4815000295639038,
+     0.9424999952316284,
+     0.31992064975202084
+    ],
+    [
+     -1.4255000352859497,
+     0.9430999755859375,
+     0.37592064402997494
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4751500296406448,
+     0.9294999949634075,
+     0.31992064975202084
+    ],
+    [
+     -1.4191500353626907,
+     0.9300999753177166,
+     0.37592064402997494
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    0.942799985408783,
+    0.3479206468909979
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    0.9297999851405621,
+    0.3479206468909979
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Center shield.003",
+   "role": "center_shield",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4704999923706055,
+     0.9430999755859375,
+     0.3279206659644842
+    ],
+    [
+     -1.4364999532699585,
+     0.9430999755859375,
+     0.36392064951360226
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4641499924473464,
+     0.9300999753177166,
+     0.3279206659644842
+    ],
+    [
+     -1.4301499533466995,
+     0.9300999753177166,
+     0.36392064951360226
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.9430999755859375,
+    0.34592065773904324
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.9300999753177166,
+    0.34592065773904324
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Enamel.003",
+   "role": "enamel",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4674400091171265,
+     0.9435999989509583,
+     0.3318206574767828
+    ],
+    [
+     -1.4395599365234375,
+     0.9435999989509583,
+     0.3613406624644995
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4610900091938674,
+     0.9305999986827374,
+     0.3318206574767828
+    ],
+    [
+     -1.4332099366001785,
+     0.9305999986827374,
+     0.3613406624644995
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    0.9435999989509583,
+    0.34658065997064114
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    0.9305999986827374,
+    0.34658065997064114
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Tyre lettering rear_left 0",
+   "role": "lettering",
+   "vertices": 2488,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4100487232208252,
+     0.9494004249572754,
+     0.6093417406082153
+    ],
+    [
+     -1.2568480968475342,
+     0.9559488892555237,
+     0.6802512407302856
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4036987232975662,
+     0.9364004246890545,
+     0.6093417406082153
+    ],
+    [
+     -1.2504980969242752,
+     0.9429488889873028,
+     0.6802512407302856
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.3334484100341797,
+    0.9526746571063995,
+    0.6447964906692505
+   ],
+   "bbox_center_after_m": [
+    -1.3270984101109207,
+    0.9396746568381786,
+    0.6447964906692505
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Tyre lettering rear_left 1",
+   "role": "lettering",
+   "vertices": 736,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.739758014678955,
+     0.9499375820159912,
+     0.5099353194236755
+    ],
+    [
+     -1.6841214895248413,
+     0.9555819034576416,
+     0.5826608538627625
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.733408014755696,
+     0.9369375817477703,
+     0.5099353194236755
+    ],
+    [
+     -1.6777714896015823,
+     0.9425819031894207,
+     0.5826608538627625
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.7119397521018982,
+    0.9527597427368164,
+    0.546298086643219
+   ],
+   "bbox_center_after_m": [
+    -1.7055897521786392,
+    0.9397597424685955,
+    0.546298086643219
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_left",
+   "name": "Tyre lettering rear_left 2",
+   "role": "lettering",
+   "vertices": 1200,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.1329293251037598,
+     0.9505798816680908,
+     0.3118385076522827
+    ],
+    [
+     -1.1195043325424194,
+     0.9555056691169739,
+     0.3981384336948395
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.1265793251805007,
+     0.9375798813998699,
+     0.3118385076522827
+    ],
+    [
+     -1.1131543326191604,
+     0.942505668848753,
+     0.3981384336948395
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.1262168288230896,
+    0.9530427753925323,
+    0.3549884706735611
+   ],
+   "bbox_center_after_m": [
+    -1.1198668288998306,
+    0.9400427751243114,
+    0.3549884706735611
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    -0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Object_255001",
+   "role": "tyre",
+   "vertices": 497,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.810432086602977,
+     -0.9553132757844025,
+     2.971793835349068e-06
+    ],
+    [
+     -1.0964495600057846,
+     -0.687203022559284,
+     0.7048159025542866
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.804082086213602,
+     -0.9423132754579907,
+     2.912189210224625e-06
+    ],
+    [
+     -1.0900995596164096,
+     -0.6742030222328709,
+     0.7048158429496648
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4534408233043807,
+    -0.8212581491718433,
+    0.352409437174061
+   ],
+   "bbox_center_after_m": [
+    -1.4470908229150057,
+    -0.8082581488454308,
+    0.3524093775694375
+   ],
+   "mean_displacement_m": [
+    0.0063500003893750545,
+    0.013000000326420694,
+    -5.960462217888961e-08
+   ],
+   "max_displacement_error_m": 5.960462551302115e-08
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Tyre shoulder blocks.001",
+   "role": "shoulder_blocks",
+   "vertices": 16380,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.8106412887573242,
+     -0.9312679171562195,
+     2.9997900128364563e-06
+    ],
+    [
+     -1.0963587760925293,
+     -0.722903311252594,
+     0.7050661947578192
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.8042912888340652,
+     -0.9182679168879986,
+     2.9997900128364563e-06
+    ],
+    [
+     -1.0900087761692703,
+     -0.7099033109843731,
+     0.7050661947578192
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    -0.8270856142044067,
+    0.352534597273916
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    -0.8140856139361858,
+    0.352534597273916
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R sidewall bead",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.7742999792099,
+     -0.9323276877403259,
+     0.026490287855267525
+    ],
+    [
+     -1.132699966430664,
+     -0.9279999732971191,
+     0.6687206532806158
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7679499792866409,
+     -0.919327687472105,
+     0.026490287855267525
+    ],
+    [
+     -1.126349966507405,
+     -0.9149999730288982,
+     0.6687206532806158
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.9301638305187225,
+    0.34760547056794167
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.9171638302505016,
+    0.34760547056794167
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R sidewall bead.001",
+   "role": "sidewall_bead",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.7812999486923218,
+     -0.9329046607017517,
+     0.01734873279929161
+    ],
+    [
+     -1.1256999969482422,
+     -0.9279999732971191,
+     0.6757206823676825
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7749499487690628,
+     -0.9199046604335308,
+     0.01734873279929161
+    ],
+    [
+     -1.1193499970249832,
+     -0.9149999730288982,
+     0.6757206823676825
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.9304523169994354,
+    0.34653470758348703
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.9174523167312145,
+    0.34653470758348703
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Object_255",
+   "role": "source_assembly",
+   "vertices": 4217,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.7511330671669718,
+     -0.9605207098120951,
+     0.04977314039317127
+    ],
+    [
+     -1.1560858880904434,
+     -0.6872030225601725,
+     0.6460130737631253
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7447830667775968,
+     -0.9475207094856718,
+     0.04977308078854581
+    ],
+    [
+     -1.1497358877010684,
+     -0.6742030222337594,
+     0.6460130141584999
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4536094776287076,
+    -0.8238618661861339,
+    0.3478931070781483
+   ],
+   "bbox_center_after_m": [
+    -1.4472594772393326,
+    -0.8108618658597155,
+    0.34789304747352284
+   ],
+   "mean_displacement_m": [
+    0.0063500003893750545,
+    0.013000000326420715,
+    -5.9604619899339155e-08
+   ],
+   "max_displacement_error_m": 5.960462551302115e-08
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R disc",
+   "role": "disc",
+   "vertices": 480,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.6614999771118164,
+     -0.8884000182151794,
+     0.13992065750062466
+    ],
+    [
+     -1.2454999685287476,
+     -0.8820000290870667,
+     0.5559206511825323
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.6551499771885574,
+     -0.8754000179469585,
+     0.13992065750062466
+    ],
+    [
+     -1.2391499686054885,
+     -0.8690000288188457,
+     0.5559206511825323
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.885200023651123,
+    0.3479206543415785
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.8722000233829021,
+    0.3479206543415785
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R disc hat",
+   "role": "disc_hat",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.5455000400543213,
+     -0.8960000276565552,
+     0.25592063926160336
+    ],
+    [
+     -1.3615000247955322,
+     -0.8880000114440918,
+     0.4399206545203924
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.5391500401310623,
+     -0.8830000273883343,
+     0.25592063926160336
+    ],
+    [
+     -1.3551500248722732,
+     -0.8750000111758709,
+     0.4399206545203924
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    -0.8920000195503235,
+    0.3479206468909979
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    -0.8790000192821026,
+    0.3479206468909979
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R bolt",
+   "role": "bolt",
+   "vertices": 432,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.5370694398880005,
+     -0.9010000228881836,
+     0.26362975500524044
+    ],
+    [
+     -1.369930624961853,
+     -0.8939999938011169,
+     0.43221153877675533
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.5307194399647415,
+     -0.8880000226199627,
+     0.26362975500524044
+    ],
+    [
+     -1.363580625038594,
+     -0.880999993532896,
+     0.43221153877675533
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    -0.8975000083446503,
+    0.3479206468909979
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    -0.8845000080764294,
+    0.3479206468909979
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R bolt.001",
+   "role": "bolt",
+   "vertices": 120,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.5138570070266724,
+     -0.9409999847412109,
+     0.29643951915204525
+    ],
+    [
+     -1.3931429386138916,
+     -0.9340000152587891,
+     0.4097148682922125
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.5075070071034133,
+     -0.92799998447299,
+     0.29643951915204525
+    ],
+    [
+     -1.3867929386906326,
+     -0.9210000149905682,
+     0.4097148682922125
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.9375,
+    0.35307719372212887
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.9244999997317791,
+    0.35307719372212887
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R drill mouths",
+   "role": "drill_mouths",
+   "vertices": 3900,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.6505999565124512,
+     -0.8888000249862671,
+     0.15238684974610806
+    ],
+    [
+     -1.2563999891281128,
+     -0.8885999917984009,
+     0.5434544589370489
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.6442499565891922,
+     -0.8758000247180462,
+     0.15238684974610806
+    ],
+    [
+     -1.2500499892048538,
+     -0.87559999153018,
+     0.5434544589370489
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.888700008392334,
+    0.3479206543415785
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.8757000081241131,
+    0.3479206543415785
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R boss",
+   "role": "boss",
+   "vertices": 384,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4874999523162842,
+     -0.9409999847412109,
+     0.3139206673949957
+    ],
+    [
+     -1.4194999933242798,
+     -0.9300000071525574,
+     0.38192065618932247
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4811499523930252,
+     -0.92799998447299,
+     0.3139206673949957
+    ],
+    [
+     -1.4131499934010208,
+     -0.9170000068843365,
+     0.38192065618932247
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.9354999959468842,
+    0.3479206617921591
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.9224999956786633,
+    0.3479206617921591
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Rear R fine gold bevel",
+   "role": "fine_gold_bevel",
+   "vertices": 288,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4815000295639038,
+     -0.9416000247001648,
+     0.31992064975202084
+    ],
+    [
+     -1.4255000352859497,
+     -0.9409999847412109,
+     0.37592064402997494
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4751500296406448,
+     -0.9286000244319439,
+     0.31992064975202084
+    ],
+    [
+     -1.4191500353626907,
+     -0.92799998447299,
+     0.37592064402997494
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4535000324249268,
+    -0.9413000047206879,
+    0.3479206468909979
+   ],
+   "bbox_center_after_m": [
+    -1.4471500325016677,
+    -0.928300004452467,
+    0.3479206468909979
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Center shield.001",
+   "role": "center_shield",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4704999923706055,
+     -0.9416000247001648,
+     0.3279206659644842
+    ],
+    [
+     -1.4364999532699585,
+     -0.9416000247001648,
+     0.36392064951360226
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4641499924473464,
+     -0.9286000244319439,
+     0.3279206659644842
+    ],
+    [
+     -1.4301499533466995,
+     -0.9286000244319439,
+     0.36392064951360226
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.9416000247001648,
+    0.34592065773904324
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.9286000244319439,
+    0.34592065773904324
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Enamel.001",
+   "role": "enamel",
+   "vertices": 6,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.4674400091171265,
+     -0.9421000480651855,
+     0.3318206574767828
+    ],
+    [
+     -1.4395599365234375,
+     -0.9421000480651855,
+     0.3613406624644995
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.4610900091938674,
+     -0.9291000477969646,
+     0.3318206574767828
+    ],
+    [
+     -1.4332099366001785,
+     -0.9291000477969646,
+     0.3613406624644995
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.453499972820282,
+    -0.9421000480651855,
+    0.34658065997064114
+   ],
+   "bbox_center_after_m": [
+    -1.447149972897023,
+    -0.9291000477969646,
+    0.34658065997064114
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Tyre lettering rear_right 0",
+   "role": "lettering",
+   "vertices": 2488,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.6501518487930298,
+     -0.9544026851654053,
+     0.6093417406082153
+    ],
+    [
+     -1.4969513416290283,
+     -0.9478316307067871,
+     0.6802512407302856
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.6438018488697708,
+     -0.9414026848971844,
+     0.6093417406082153
+    ],
+    [
+     -1.4906013417057693,
+     -0.9348316304385662,
+     0.6802512407302856
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.573551595211029,
+    -0.9511171579360962,
+    0.6447964906692505
+   ],
+   "bbox_center_after_m": [
+    -1.56720159528777,
+    -0.9381171576678753,
+    0.6447964906692505
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Tyre lettering rear_right 1",
+   "role": "lettering",
+   "vertices": 736,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.2228785753250122,
+     -0.9540801644325256,
+     0.5099353194236755
+    ],
+    [
+     -1.1672419309616089,
+     -0.9484567046165466,
+     0.5826608538627625
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.2165285754017532,
+     -0.9410801641643047,
+     0.5099353194236755
+    ],
+    [
+     -1.1608919310383499,
+     -0.9354567043483257,
+     0.5826608538627625
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.1950602531433105,
+    -0.9512684345245361,
+    0.546298086643219
+   ],
+   "bbox_center_after_m": [
+    -1.1887102532200515,
+    -0.9382684342563152,
+    0.546298086643219
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "rear_right",
+   "name": "Tyre lettering rear_right 2",
+   "role": "lettering",
+   "vertices": 1200,
+   "subset_of_merged_mesh": false,
+   "bbox_before_m": [
+    [
+     -1.787495732307434,
+     -0.9539476037025452,
+     0.3118385076522827
+    ],
+    [
+     -1.7740706205368042,
+     -0.9490122199058533,
+     0.3981384336948395
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.781145732384175,
+     -0.9409476034343243,
+     0.3118385076522827
+    ],
+    [
+     -1.7677206206135452,
+     -0.9360122196376324,
+     0.3981384336948395
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.7807831764221191,
+    -0.9514799118041992,
+    0.3549884706735611
+   ],
+   "bbox_center_after_m": [
+    -1.7744331764988601,
+    -0.9384799115359783,
+    0.3549884706735611
+   ],
+   "mean_displacement_m": [
+    0.00634999992325902,
+    0.013000000268220901,
+    0.0
+   ],
+   "max_displacement_error_m": 2.682210009652408e-10
+  },
+  {
+   "wheel": "front_left",
+   "name": "P1R8 sidewall relief batch",
+   "role": "sidewall_relief_vertices",
+   "vertices": 2142,
+   "subset_of_merged_mesh": true,
+   "bbox_before_m": [
+    [
+     0.8573750853538513,
+     0.936191976070404,
+     0.023624924942851067
+    ],
+    [
+     1.4999463558197021,
+     0.9479631781578064,
+     0.6568428874015808
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8510251045227051,
+     0.9541919827461243,
+     0.023624924942851067
+    ],
+    [
+     1.4935963153839111,
+     0.9659631848335266,
+     0.6568428874015808
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1786607205867767,
+    0.9420775771141052,
+    0.34023390617221594
+   ],
+   "bbox_center_after_m": [
+    1.172310709953308,
+    0.9600775837898254,
+    0.34023390617221594
+   ],
+   "mean_displacement_m": [
+    -0.006350021903254404,
+    0.018000006675720215,
+    0.0
+   ],
+   "max_displacement_error_m": 4.0435791159865175e-08,
+   "merged_vertex_index_min": 6426,
+   "merged_vertex_index_max": 8567,
+   "merged_vertex_indices_contiguous": true,
+   "merged_vertex_index_sha256": "74637efa12ef83e64fd69cd92166372824ce2a94215775f8c27256ce8db11f09"
+  },
+  {
+   "wheel": "front_right",
+   "name": "P1R8 sidewall relief batch",
+   "role": "sidewall_relief_vertices",
+   "vertices": 2142,
+   "subset_of_merged_mesh": true,
+   "bbox_before_m": [
+    [
+     0.856779932975769,
+     -0.9413765072822571,
+     0.022502707317471504
+    ],
+    [
+     1.5004312992095947,
+     -0.9296877980232239,
+     0.6574097275733948
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     0.8504299521446228,
+     -0.9593765139579773,
+     0.022502707317471504
+    ],
+    [
+     1.4940812587738037,
+     -0.9476878046989441,
+     0.6574097275733948
+    ]
+   ],
+   "bbox_center_before_m": [
+    1.1786056160926819,
+    -0.9355321526527405,
+    0.33995621744543314
+   ],
+   "bbox_center_after_m": [
+    1.1722556054592133,
+    -0.9535321593284607,
+    0.33995621744543314
+   ],
+   "mean_displacement_m": [
+    -0.006350021903254404,
+    -0.018000006675720215,
+    0.0
+   ],
+   "max_displacement_error_m": 4.0435791159865175e-08,
+   "merged_vertex_index_min": 4284,
+   "merged_vertex_index_max": 6425,
+   "merged_vertex_indices_contiguous": true,
+   "merged_vertex_index_sha256": "3820adf20537ca4b1261f8815c3448cc99629723fefb971ba8b6d358403c79f8"
+  },
+  {
+   "wheel": "rear_left",
+   "name": "P1R8 sidewall relief batch",
+   "role": "sidewall_relief_vertices",
+   "vertices": 2142,
+   "subset_of_merged_mesh": true,
+   "bbox_before_m": [
+    [
+     -1.7924634218215942,
+     0.9446210861206055,
+     0.021256137639284134
+    ],
+    [
+     -1.115755558013916,
+     0.9567899107933044,
+     0.6903794407844543
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7861133813858032,
+     0.9316210746765137,
+     0.021256137639284134
+    ],
+    [
+     -1.109405517578125,
+     0.9437898993492126,
+     0.6903794407844543
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4541094899177551,
+    0.950705498456955,
+    0.35581778921186924
+   ],
+   "bbox_center_after_m": [
+    -1.4477594494819641,
+    0.9377054870128632,
+    0.35581778921186924
+   ],
+   "mean_displacement_m": [
+    0.006350040435791016,
+    -0.013000011444091797,
+    0.0
+   ],
+   "max_displacement_error_m": 4.0435791159865175e-08,
+   "merged_vertex_index_min": 2142,
+   "merged_vertex_index_max": 4283,
+   "merged_vertex_indices_contiguous": true,
+   "merged_vertex_index_sha256": "0eb69273c05ac9e7acb26cefa2399f8750d2fc111cb87ae5f64daf1a7335189d"
+  },
+  {
+   "wheel": "rear_right",
+   "name": "P1R8 sidewall relief batch",
+   "role": "sidewall_relief_vertices",
+   "vertices": 2142,
+   "subset_of_merged_mesh": true,
+   "bbox_before_m": [
+    [
+     -1.7926398515701294,
+     -0.9552749991416931,
+     0.01906745880842209
+    ],
+    [
+     -1.1154758930206299,
+     -0.9430440068244934,
+     0.6906147003173828
+    ]
+   ],
+   "bbox_after_m": [
+    [
+     -1.7862898111343384,
+     -0.9422749876976013,
+     0.01906745880842209
+    ],
+    [
+     -1.1091258525848389,
+     -0.9300439953804016,
+     0.6906147003173828
+    ]
+   ],
+   "bbox_center_before_m": [
+    -1.4540578722953796,
+    -0.9491595029830933,
+    0.35484107956290245
+   ],
+   "bbox_center_after_m": [
+    -1.4477078318595886,
+    -0.9361594915390015,
+    0.35484107956290245
+   ],
+   "mean_displacement_m": [
+    0.006350040435791016,
+    0.013000011444091797,
+    0.0
+   ],
+   "max_displacement_error_m": 4.0435791159865175e-08,
+   "merged_vertex_index_min": 0,
+   "merged_vertex_index_max": 2141,
+   "merged_vertex_indices_contiguous": true,
+   "merged_vertex_index_sha256": "a0272bb2563d285777b6c5bbc52d012bf38ba6609d821b7d7a093e8a0ebf46cf"
+  }
+ ],
+ "anchor_confirmation": {
+  "before": {
+   "front_left": {
+    "disc_bbox_center_xz_before_m": [
+     1.179199993610382,
+     0.3316990491002798
+    ],
+    "disc_anchor_error_before_m": 6.389617945856685e-09,
+    "assembly_bbox_center_xz_before_m": [
+     1.1794076726515696,
+     0.3316727894809532
+    ],
+    "assembly_anchor_error_before_m": 0.00020767265156962367,
+    "tyre_bbox_center_x_before_m": 1.1792401679074462,
+    "tyre_anchor_error_before_m": 4.016790744620913e-05,
+    "disc_side_matches_wheel_side": true
+   },
+   "front_right": {
+    "disc_bbox_center_xz_before_m": [
+     1.179199993610382,
+     0.3316990491002798
+    ],
+    "disc_anchor_error_before_m": 6.389617945856685e-09,
+    "assembly_bbox_center_xz_before_m": [
+     1.1789927434404834,
+     0.33167237140950784
+    ],
+    "assembly_anchor_error_before_m": 0.00020725655951658872,
+    "tyre_bbox_center_x_before_m": 1.1792236428161256,
+    "tyre_anchor_error_before_m": 2.3642816125546418e-05,
+    "disc_side_matches_wheel_side": true
+   },
+   "rear_left": {
+    "disc_bbox_center_xz_before_m": [
+     -1.453499972820282,
+     0.3479206543415785
+    ],
+    "disc_anchor_error_before_m": 2.717971803178898e-08,
+    "assembly_bbox_center_xz_before_m": [
+     -1.4532228572964772,
+     0.34789340331218904
+    ],
+    "assembly_anchor_error_before_m": 0.0002771427035228591,
+    "tyre_bbox_center_x_before_m": -1.4534230274634652,
+    "tyre_anchor_error_before_m": 7.697253653482505e-05,
+    "disc_side_matches_wheel_side": true
+   },
+   "rear_right": {
+    "disc_bbox_center_xz_before_m": [
+     -1.453499972820282,
+     0.3479206543415785
+    ],
+    "disc_anchor_error_before_m": 2.717971803178898e-08,
+    "assembly_bbox_center_xz_before_m": [
+     -1.4536094776287076,
+     0.3478931070781483
+    ],
+    "assembly_anchor_error_before_m": 0.00010947762870761046,
+    "tyre_bbox_center_x_before_m": -1.4534408233043807,
+    "tyre_anchor_error_before_m": 5.917669561927852e-05,
+    "disc_side_matches_wheel_side": true
+   }
+  },
+  "after": {
+   "front_left": {
+    "disc_bbox_center_xz_after_m": [
+     1.172849993687123,
+     0.3316990491002798
+    ],
+    "disc_anchor_error_after_m": 6.312877109948545e-09,
+    "assembly_bbox_center_xz_after_m": [
+     1.1730576727292201,
+     0.331672729876289
+    ],
+    "assembly_anchor_error_after_m": 0.00020767272921995428,
+    "tyre_bbox_center_x_after_m": 1.1728901679850967,
+    "tyre_anchor_error_after_m": 4.016798509653974e-05
+   },
+   "front_right": {
+    "disc_bbox_center_xz_after_m": [
+     1.172849993687123,
+     0.3316990491002798
+    ],
+    "disc_anchor_error_after_m": 6.312877109948545e-09,
+    "assembly_bbox_center_xz_after_m": [
+     1.172642743518134,
+     0.3316723118048823
+    ],
+    "assembly_anchor_error_after_m": 0.0002072564818662581,
+    "tyre_bbox_center_x_after_m": 1.172873642893776,
+    "tyre_anchor_error_after_m": 2.3642893775877027e-05
+   },
+   "rear_left": {
+    "disc_bbox_center_xz_after_m": [
+     -1.447149972897023,
+     0.3479206543415785
+    ],
+    "disc_anchor_error_after_m": 2.710297719588084e-08,
+    "assembly_bbox_center_xz_after_m": [
+     -1.446872856907102,
+     0.347893343707525
+    ],
+    "assembly_anchor_error_after_m": 0.00027714309289805783,
+    "tyre_bbox_center_x_after_m": -1.4470730270740901,
+    "tyre_anchor_error_after_m": 7.69729259100238e-05
+   },
+   "rear_right": {
+    "disc_bbox_center_xz_after_m": [
+     -1.447149972897023,
+     0.3479206543415785
+    ],
+    "disc_anchor_error_after_m": 2.710297719588084e-08,
+    "assembly_bbox_center_xz_after_m": [
+     -1.4472594772393326,
+     0.34789304747352284
+    ],
+    "assembly_anchor_error_after_m": 0.00010947723933241171,
+    "tyre_bbox_center_x_after_m": -1.4470908229150057,
+    "tyre_anchor_error_after_m": 5.917708499447727e-05
+   }
+  }
+ },
+ "counts_from_compression": {
+  "front_left": {
+   "rigid_objects": 10,
+   "rigid_vertices": 10031,
+   "deform_vertices": 17610
+  },
+  "front_right": {
+   "rigid_objects": 10,
+   "rigid_vertices": 9941,
+   "deform_vertices": 17585
+  },
+  "rear_left": {
+   "rigid_objects": 10,
+   "rigid_vertices": 10273,
+   "deform_vertices": 17585
+  },
+  "rear_right": {
+   "rigid_objects": 10,
+   "rigid_vertices": 10217,
+   "deform_vertices": 17645
+  }
+ },
+ "checks": {
+  "used_only_identity_evidence": true,
+  "positive_old_dimensions": true,
+  "targets_reproduce_requested_dimensions": true,
+  "targets_preserve_x_axle_midpoint": true,
+  "compression_counts_match_association": true,
+  "all_expected_roles_present": true,
+  "lettering_present_three_per_wheel": true,
+  "merged_relief_vertices_uniquely_separated": true,
+  "object_set_unchanged": true,
+  "object_pass_index_unchanged": true,
+  "material_pass_index_unchanged": true,
+  "target_material_slots_and_polygon_material_indices_unchanged": true,
+  "target_topology_unchanged": true,
+  "target_local_vertices_unchanged_for_matrix_translated_parts": true,
+  "target_transform_linear_parts_unchanged": true,
+  "non_wheel_objects_transforms_unchanged": true,
+  "non_wheel_world_vertices_unchanged": true,
+  "z_unchanged": true,
+  "compression_evidence_unchanged": true,
+  "disc_bbox_anchor_before": true,
+  "disc_bbox_anchor_after": true,
+  "assembly_bbox_anchor_before": true,
+  "assembly_bbox_anchor_after": true,
+  "tyre_bbox_x_anchor_before": true,
+  "tyre_bbox_x_anchor_after": true,
+  "axle_and_track_midpoints_preserved": true
+ },
+ "numeric_errors": {
+  "max_center_error_m": 8.161269271500515e-09,
+  "max_center_error_mm": 8.161269271500515e-06,
+  "max_vertex_displacement_error_m": 5.960467175381012e-08,
+  "max_vertex_displacement_error_mm": 5.9604671753810123e-05,
+  "max_z_drift_m": 5.960467175381012e-08,
+  "max_target_transform_linear_drift": 7.105427357601002e-15,
+  "max_local_vertex_drift_m_for_matrix_translated_parts": 0.0,
+  "max_body_matrix_drift": 0.0,
+  "max_body_world_vertex_drift_m": 0.0,
+  "wheelbase_error_after_m": 3.820983529578825e-09,
+  "track_front_error_after_m": 6.068126001679275e-10,
+  "track_rear_error_after_m": 2.0546089274375845e-09,
+  "axle_midpoint_x_drift_m": 5.972727867842309e-10,
+  "track_midpoint_front_drift_m": 2.2066903859752074e-11,
+  "track_midpoint_rear_drift_m": 5.578765227554072e-11
+ },
+ "unresolved": [],
+ "assumptions": [
+  "compression['wheels'][key]['loaded_center_world_m'] is the authoritative old centre baseline.",
+  "wheelbase is mean front-axle x minus mean rear-axle x; track is left y minus right y; all values are world-space metres.",
+  "The old axle midpoint in x and each axle's y midpoint are preserved; front/rear receive +/-(requested-old wheelbase)/2 and left/right receive +/-(requested-old track)/2.",
+  "Only a rigid world X/Y translation is applied. Z, contact-load deformation/compression evidence, vertex topology, material slots, polygon material indices, material pass_index, object pass_index and all non-wheel objects are unchanged.",
+  "Generated parts are associated by compression evidence names, the fixed source-assembly identity table plus measured material markers, generator pass_index 71-74, and embossed object names. The single merged P1R8 sidewall relief mesh is split by connected components whose radial annulus fits exactly one compression wheel centre; selection never uses nearest-centre heuristics.",
+  "If here.parent/dimensions.json is missing, the three values stated in the task are used and the fallback is recorded in input.dimensions_source."
+ ],
+ "limitations": [
+  "Only the three supplied planar dimensions are calibrated. Camber, toe, scrub radius, steering/suspension kinematics and real vehicle homologation are not modelled.",
+  "Wheels move relative to the unchanged body, so wheel-arch/brake clearance changes are intentional and not re-fitted here.",
+  "The merged sidewall relief split relies on the observed sidewall.py strip construction. Every connected strip must lie in exactly one radial annulus 0.82R <= rho <= 1.00R; any ambiguity raises before mutation.",
+  "The original assembly-to-wheel identity table is inherited from the prior parallax material-slot ray probe (log/caliper-rays.txt) and is checked against side-specific caliper material markers. If upstream replaces those meshes/materials the script raises instead of guessing by position.",
+  "No Blender 4.5 run was available in the authoring session; this file was only compile-checked with Python builtin compile. The upstream run must execute it in the injected scene."
+ ],
+ "blender_version": "4.5.3",
+ "elapsed_seconds": 0.134
+}

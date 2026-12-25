@@ -1,0 +1,260 @@
+{
+  "schema": "prism17-light-v1",
+  "script": "light.py",
+  "mode": "candidate",
+  "parameters": {
+    "front_gain": 1.0,
+    "side_gain": 1.0,
+    "defaults": {
+      "front_gain": 1.0,
+      "side_gain": 1.0
+    },
+    "allowed_gain_range": [
+      0.05,
+      1.0
+    ],
+    "ior_air_to_glass": 1.52,
+    "nominal_interlayer_m": 0.00076,
+    "glossy_roughness_fallback": 0.026,
+    "seat_sheen_targets": {
+      "Meshesleatherdark20011_diff": {
+        "weight": 0.26,
+        "rough": 0.42
+      },
+      "Meshesleatherwht1_diff": {
+        "weight": 0.16,
+        "rough": 0.42
+      }
+    },
+    "normal_incidence_prediction": {
+      "front": {
+        "single_interface_R0": 0.04257999,
+        "per_channel": [
+          {
+            "channel": "r",
+            "R_net": 0.07636193,
+            "T_net": 0.85345862
+          },
+          {
+            "channel": "g",
+            "R_net": 0.078961,
+            "T_net": 0.88573481
+          },
+          {
+            "channel": "b",
+            "R_net": 0.07802575,
+            "T_net": 0.87425686
+          }
+        ]
+      },
+      "side": {
+        "single_interface_R0": 0.04257999,
+        "per_channel": [
+          {
+            "channel": "r",
+            "R_net": 0.06800005,
+            "T_net": 0.74019167
+          },
+          {
+            "channel": "g",
+            "R_net": 0.07265681,
+            "T_net": 0.80522779
+          },
+          {
+            "channel": "b",
+            "R_net": 0.07124534,
+            "T_net": 0.78608091
+          }
+        ]
+      }
+    }
+  },
+  "input": {
+    "path": "here.parent/glass.json",
+    "found": false,
+    "parsed_object": false,
+    "parse_note": "file missing",
+    "requested_front_gain": 1.0,
+    "requested_side_gain": 1.0,
+    "fallback_reasons": []
+  },
+  "assumptions": [
+    "Both window groups are approximated as a thin, smooth, absorbing slab between two air/glass interfaces (incoherent internal reflections, n_air=1, n_glass=1.52).",
+    "Nominal interlayer thickness is 0.76 mm. No independent physical thickness measurement was available; this is an explicit assumption.",
+    "The per-channel absorption coefficients are derived from the prior normal-incidence optical depths (front 0.073/0.036/0.049, side 0.215/0.131/0.155) divided by the assumed 0.76 mm. They are tint estimates, not spectrophotometer measurements.",
+    "The refracted path is thickness/cos(theta_t) via Snell's law. Multiple internal reflections carry the same per-channel absorption.",
+    "Reflection is one GGX lobe evaluated against the scene's existing world. This file creates no world, texture, lamp, emissive surface, reference card or extra geometry.",
+    "Seat sheen is a Principled BSDF grazing response. The target values are visual estimates, not measured leather BRDF values.",
+    "Gains attenuate the computed reflection lobe in [0.05, 1.0]; they never add energy. Defaults 1.0/1.0 are the full physical estimate."
+  ],
+  "changes": [
+    {
+      "target": "side window material",
+      "material": "window",
+      "operation": "replace only the Material Output Surface connection with a dual-interface Fresnel / refracted-path absorption / shared-world GGX graph; legacy nodes retained but unused"
+    },
+    {
+      "target": "front window material",
+      "material": "window.001",
+      "operation": "replace only the Material Output Surface connection with a dual-interface Fresnel / refracted-path absorption / shared-world GGX graph; legacy nodes retained but unused"
+    },
+    {
+      "target": "seat insert leather",
+      "material": "Meshesleatherdark20011_diff",
+      "operation": "raise the existing Principled sheen weight and set its roughness; keep Base Color/texture links and all indices"
+    },
+    {
+      "target": "seat insert leather",
+      "material": "Meshesleatherwht1_diff",
+      "operation": "raise the existing Principled sheen weight and set its roughness; keep Base Color/texture links and all indices"
+    }
+  ],
+  "control": {
+    "enabled": false,
+    "how_to_run": "Put {\"control\": true} in here.parent/glass.json to measure the legacy graph without editing any shader. Remove control or set it false for the candidate.",
+    "legacy_measurements": {
+      "side": [
+        {
+          "material": "window",
+          "pass_index": 3,
+          "node_count": 21,
+          "node_types": {
+            "BSDF_GLOSSY": 1,
+            "BSDF_TRANSPARENT": 1,
+            "COMBXYZ": 1,
+            "FRESNEL": 1,
+            "MATH": 12,
+            "MIX_SHADER": 1,
+            "NEW_GEOMETRY": 2,
+            "OUTPUT_MATERIAL": 1,
+            "VECT_MATH": 1
+          },
+          "legacy_fresnel_ior": [
+            1.50999999
+          ],
+          "legacy_glossy_roughness": [
+            0.026
+          ],
+          "legacy_multiply_constants": [
+            0.13699999,
+            0.43282548,
+            -0.215,
+            -0.131,
+            -0.155
+          ],
+          "link_count": 22
+        }
+      ],
+      "front": [
+        {
+          "material": "window.001",
+          "pass_index": 3,
+          "node_count": 25,
+          "node_types": {
+            "BSDF_GLOSSY": 1,
+            "BSDF_TRANSPARENT": 1,
+            "COMBXYZ": 1,
+            "FRESNEL": 1,
+            "MATH": 13,
+            "MIX_RGB": 1,
+            "MIX_SHADER": 1,
+            "NEW_GEOMETRY": 3,
+            "OUTPUT_MATERIAL": 1,
+            "SEPXYZ": 1,
+            "VECT_MATH": 1
+          },
+          "legacy_fresnel_ior": [
+            1.50999999
+          ],
+          "legacy_glossy_roughness": [
+            0.026
+          ],
+          "legacy_multiply_constants": [
+            0.024,
+            0.43282548,
+            -0.073,
+            -0.036,
+            -0.049
+          ],
+          "link_count": 26
+        }
+      ]
+    }
+  },
+  "window_materials": {
+    "side": [
+      {
+        "kind": "side",
+        "material": "window",
+        "gain": 1.0,
+        "ior": 1.52,
+        "interlayer_m": 0.00076,
+        "normal_incidence_od_rgb": [
+          0.215,
+          0.131,
+          0.155
+        ],
+        "glossy_roughness_measured": 0.026,
+        "glossy_roughness_used": 0.026,
+        "nodes_added": 109,
+        "surface_output": "Material Output",
+        "transparent_shadow_path": true
+      }
+    ],
+    "front": [
+      {
+        "kind": "front",
+        "material": "window.001",
+        "gain": 1.0,
+        "ior": 1.52,
+        "interlayer_m": 0.00076,
+        "normal_incidence_od_rgb": [
+          0.073,
+          0.036,
+          0.049
+        ],
+        "glossy_roughness_measured": 0.026,
+        "glossy_roughness_used": 0.026,
+        "nodes_added": 109,
+        "surface_output": "Material Output",
+        "transparent_shadow_path": true
+      }
+    ]
+  },
+  "seat_materials": [
+    {
+      "material": "Meshesleatherdark20011_diff",
+      "status": "applied",
+      "before": {
+        "sheen_weight": 0.0,
+        "sheen_roughness": 0.5
+      },
+      "after": {
+        "sheen_weight": 0.26,
+        "sheen_roughness": 0.41999999
+      },
+      "note": "Principled sheen response only; no emission or light added"
+    },
+    {
+      "material": "Meshesleatherwht1_diff",
+      "status": "applied",
+      "before": {
+        "sheen_weight": 0.0,
+        "sheen_roughness": 0.5
+      },
+      "after": {
+        "sheen_weight": 0.16,
+        "sheen_roughness": 0.41999999
+      },
+      "note": "Principled sheen response only; no emission or light added"
+    }
+  ],
+  "unchanged": {
+    "material_count": 109,
+    "all_material_pass_indices_match": true,
+    "window_material_slot_assignments_match": true,
+    "mesh_vertices_and_world_transforms_touched": false,
+    "camera_touched": false,
+    "paint_tyres_tail_rear_touched": false
+  }
+}
