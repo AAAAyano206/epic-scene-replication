@@ -1,0 +1,32 @@
+# P1 · 黑色硬顶车的六个机位
+
+**第一轮未通过。** [六视角原图索引](inventory.json) · [原尺寸对照](proof/tight-compare.jpg) · [未揭示时的记录](blind.md) · [实验约定](design.md)
+
+## 第一轮 · 只改物理底图的引导强度
+
+[物理底图](proof/sky.jpg) · [弱引导](proof/loose.jpg) · [强引导](proof/tight.jpg) · [随机重排](proof/first.jpg) · [编号](proof/first.json) · [原尺寸局部](proof/first-detail.jpg)
+
+![强引导六视角](proof/tight.jpg)
+
+同一辆车、同一场地、相机方位依次为 0°、38°、90°、142°、180°、270°。两台机器都完成了物理渲染。第一台出 0° 和 142°，第二台出其余四张并完成生成。全图 2048 × 1152。正视镜头不能证明轮组。两种强度都有假尾标、驻车钳和主钳同色、近地全景被铺扁的问题。38° 前轮分叉会变。强引导的后轮更接近底图，仍然不能认定为同一个零件。左前方看方向盘上缘有一条视线被前柱遮挡，正面看得到灰色玻璃，不能直接认定为左舵。不能把共享三维资产当作生成结果通过。
+
+### 输入与许可
+
+- 同款 [2022 Huracán EVO Nero Noctis 实拍相册](https://www.flickr.com/photos/79753790%40N07/albums/72177720302155642) 24 张，含两侧、前后斜角、轮圈和左舵内舱。仅在本地目视比对，[校验值](references.json)按读取次序排列。没有外参或辐照标定，年款和轮圈配置可能不同。未用作训练数据、像素贴图或生成首帧，未转载。无原片、时码或音轨。
+- 本次使用 [Galaxy Car Showroom 的 2019 Huracán EVO](https://skfb.ly/pBZKS)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原始 GLB SHA-256 为 `7414ca134f854086f91d829f1b96bdf01d16f6d5b06d8ad0382989b862871f68`。适配 4.52 米车长，前轴轮组下移 17 毫米，重设材料，使用原网格中的座椅及方向盘。未上传原模型。[另一款 22.29 万面模型](https://sketchfab.com/3d-models/2019-lamborghini-huracan-evo-1e01bcc6aac94b6194979a542f7acd05) 标有非商业和相同方式共享条款，未引入。现有车身仍有低多边形局限。
+- [Poly Haven 实拍机库全景 Hanger Exterior Cloudy](https://polyhaven.com/a/hanger_exterior_cloudy)，CC0，16K HDR，MD5 为 `1d2777c4c882ab58757dded45e4ab4fc`。单点高动态范围环境图控制天空、路面和漆面反射。假设采集高度 1.58 米，不是完整街区扫描或多点光场。机位与场地都跟上轮不同，不把场地变化当成同条件增益。
+- Blender 4.5.3 Cycles，CUDA，20 样本，5 次反弹，AgX，固定 50 毫米，曝光补偿 0.45，天空偏航 −18°。着色轨迹导出深度、实例、材质。8 步 Euler、simple、种子 1287、Krea 2 Turbo BF16、Qwen3-VL 4B、图像变分自编码器和深度适配器。每步对预测干净潜变量按可见区域施加同角度物理引导。两组的强度序列见 [photo.py](code/photo.py)，使用[相同的全文提示词](cues.json)，没有拼贴或修图。权重未更新。
+- 6 次完整渲染加 12 次采样，分别累计 289.21、327.49 秒，按各任务记录相加，不含加载与传输。3 次脚本参数错误在首帧前退出，内存压力下停止 3 个未完成探针，不计入出图。两个诊断调用因分支判断顺序没有打印视线，修复后再测。调度避让其他作业。执行和自审由当前 Codex 会话直接完成，无 DSH、无用户补图或真人验收。跨模板待验证。留在 P1。
+
+## 复跑第一轮
+
+资产和权重单独准备。在本目录的工作副本放 assets/huracan.glb 和 assets/sky16.hdr。需已安装 Blender、Python、NumPy、Pillow、OpenEXR，推理依赖沿用[上轮运行环境](../2026-12-24-p1-steps/replay.md)。设置 KREA_HOME 和空闲 GPU 编号。原始图、相机、掩膜已在 [frames](frames) 中，可略过前两行，直接把 frames/sky 复制成 inputs/sky。禁止用同名目录覆盖已生成的证据。
+
+```bash
+blender -b --factory-startup --python-exit-code 1 --python code/scene.py -- --root assets --out out/base --samples 20 --w 2048 --h 1152 --views 123456 --edition 0 --yaw -18 --env assets/sky16.hdr
+python3 code/buffers.py sky base
+for i in 1 2 3 4 5 6; do bash code/launch.sh "$GPU" code/photo.py "h$i" sky "$i" loose,tight 1287; done
+python3 code/contact.py sky loose tight
+```
+
+原始相机编号从 01 开始。复跑时将 out/h*/各方案/ 下各相机 PNG 和同名 JSON 汇入独立工作副本的 frames/各方案/ 后再做联系表。用于核对生成输入一致性的哈希见逐张 JSON。

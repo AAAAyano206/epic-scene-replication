@@ -1,0 +1,74 @@
+"""Denoise one camera against a physically rendered scene and measured visibility."""
+from pathlib import Path
+import json,sys,time,hashlib
+import numpy as np
+from PIL import Image
+import torch,torch.nn.functional as F
+import runtime as rt
+from contextlib import contextmanager
+def lum(x):
+    return x.float().mean(1,keepdim=True)
+def mask(a):
+    return torch.from_numpy(a.astype(np.float32))[None,None]
+def band(x,n):return F.avg_pool2d(x,n,1,n//2)
+def spread(x,n):return F.max_pool2d(x,n,1,n//2)
+def grid(x):return F.avg_pool2d(x,8,8).unsqueeze(2)
+def ids(source,i,name):
+    return np.asarray(Image.open(source/f'{name}{i}.png'))
+def regions(source,i):
+    ob=ids(source,i,'object');ma=ids(source,i,'material')
+    obj=mask((ob>0)|(ma>0))
+    wheel=mask(np.isin(ob,[13,14,31,32,33,34,35,36])|np.isin(ma,[5,6,7,12,13,14,15]))
+    glass=mask((ob==60)|np.isin(ma,[10,11]))
+    paint=mask(ma==2)
+    slot=mask(np.isin(ma,[8,16,17,18]))
+    return [grid(band(spread(m,9),11)) for m in (obj,wheel,glass,paint,slot)]
+@torch.inference_mode()
+def run(batch,src,i,modes,seed):
+    src=Path('inputs')/src
+    folder=Path('out')/batch;folder.mkdir(exist_ok=False,parents=True)
+    w,h=Image.open(src/f'{i:02}.png').size
+    text=json.loads(Path('cues.json').read_text())[i-1]
+    clip=rt.encoder('bf16')
+    cond=rt.conditioning(clip,text)
+    del clip
+    rt.release()
+    vae=rt.sd.VAE(sd=rt.comfy.utils.load_torch_file(str(rt.VAE)))
+    z=rt.encode_depth(vae,rt.pixels(str(src/f'{i:02}.png')))
+    depth=rt.encode_depth(vae,rt.pixels(str(src/f'depth{i}.png')))
+    rt.release()
+    model=rt.sd.load_diffusion_model(str(rt.MODELS/'diffusion_models/Krea2'/rt.PROFILES['turbo-bf16'].base),model_options={'dtype':torch.bfloat16})
+    adapter=rt.KreaControl(model,rt.ADAPTER)
+    physical=model.model.process_latent_in(z)
+    init=torch.zeros_like(z)
+    obj,wheel,glass,paint,slot=regions(src,i)
+    for mode in modes.split(','):
+        start=time.monotonic();torch.cuda.reset_peak_memory_stats();count=0
+        def wrap(apply,args):
+            nonlocal count
+            pred=apply(args['input'],args['timestep'],**args['c'])
+            step=count;count+=1
+            ref=physical.to(pred)
+            if mode=='loose':factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
+            elif mode=='tight':factor=(.61,.65,.69,.67,.6,.50,.38,.23)[step]
+            elif mode=='null':return pred
+            else:raise ValueError(mode)
+            retain=1-obj*(1-factor)
+            retain=torch.maximum(retain,paint*(factor+.095))
+            retain=torch.maximum(retain,glass*(factor+.04))
+            return torch.lerp(pred,ref,retain.clamp(0,1).to(pred))
+        clone=model.clone();clone.model_options['model_function_wrapper']=wrap
+        with adapter.active(clone,depth,1.) as calls:
+            s=rt.comfy.sample.sample(clone,rt.comfy.sample.prepare_noise(init,seed),8,1.,'euler','simple',cond.copy(),[],init,seed=seed,disable_pbar=True)
+        assert calls[0]==count==8
+        rgb=vae.decode(s).reshape(-1,h,w,3)[0]
+        assert torch.isfinite(rgb).all() and rgb.std()>.005
+        dest=folder/mode;dest.mkdir()
+        f=dest/f'{i:02}.png'
+        Image.fromarray((rgb.float().clamp(0,1)*255).round().byte().cpu().numpy()).save(f)
+        meta=dict(view=i,width=w,height=h,mode=mode,source=src.name,seed=seed,model=rt.PROFILES['turbo-bf16'].base,depth_passes=count,
+            seconds=round(time.monotonic()-start,2),peak_mib=round(torch.cuda.max_memory_allocated()/1048576),
+            source_sha256=hashlib.sha256((src/f.name).read_bytes()).hexdigest())
+        f.with_suffix('.json').write_text(json.dumps(meta,indent=1)+'\n')
+        print('DONE',f,meta['seconds'],flush=True)
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4],int(sys.argv[5]))
