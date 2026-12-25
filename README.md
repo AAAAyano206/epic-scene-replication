@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**P1 · 第十七轮发现前轮穿插，调整装配后四轮静态相交数归零，六视角仍未通过**　[研究记录](research/2026-12-25-prism17/README.md) · [六角原图对照](research/2026-12-25-prism17/proof/pr17fit.jpg) · [局部细节](research/2026-12-25-prism17/proof/pr17fit-details.jpg) · [生成清单](research/2026-12-25-prism17/inventory.json)
+**P1 · 第十八轮调低前挡反光并保留五档原图，侧窗与驾驶舱仍未通过**　[研究记录](research/2026-12-25-prism17/README.md) · [六角原图对照](research/2026-12-25-prism17/proof/pr18.jpg) · [局部细节](research/2026-12-25-prism17/proof/pr18-details.jpg) · [生成清单](research/2026-12-25-prism17/inventory.json)
 
 **P1 · 第十六轮修复斜角车尾底板，公开六轮原图和对照。驾驶舱、胎壁与实车材质仍未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r16.jpg) · [局部细节](research/2026-12-25-braid/proof/r16-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
 
