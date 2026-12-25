@@ -24,9 +24,17 @@ for f in sorted(F.glob('*/??.png')):
     if 'source' in m: assert digest(F/m['source']/f.name)==m['source_sha256']
     index.append(dict(file=str(f.relative_to(D)),category='sample' if 'source' in m else 'cycles',sha256=digest(f),seconds=m['seconds']))
 (D/'inventory.json').write_text(json.dumps(index,indent=1)+'\n')
-for key in ['r6','r7','r8','holdout']:
+for key in ['r6','r7','r8','holdout','r9','r10','newseed']:
     if (F/key/'06.png').exists():
-        six(key); crops(['optics',{'r6':'pxload','r7':'pxbody','r8':'pxfull','holdout':'pxfull'}[key],key],key+'-details')
+        six(key); crops(['optics',{'r6':'pxload','r7':'pxbody','r8':'pxfull','holdout':'pxfull','r9':'pxfull','r10':'pxveil','newseed':'pxveil'}[key],key],key+'-details')
 if (F/'r7').exists():crops(['optics','r6','r7'],'all')
 if (F/'r8').exists():crops(['optics','r6','r7','r8'],'all')
+if (F/'r9'/'06.png').exists():crops(['r7','r8','r9'],'signal')
+if (F/'r10'/'06.png').exists():
+    crops(['optics','r8','r10'],'evolution')
+    line=[]
+    for k in ['r6','r7','r8','r9','r10']:
+        orig=img(k,3)
+        line.append([mark(orig[668:990,404:750].copy(),k),orig[668:990,1391:1737].copy(),img(k,1)[453:775,922:1268].copy(),img(k,5)[616:938,851:1197].copy()])
+    dump('rounds',line)
 print(len(index),'images',round(sum(k['seconds'] for k in index),2),'task seconds')
