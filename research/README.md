@@ -1,5 +1,7 @@
 # 实验索引
 
+**P1 · R33 · 实车完整扫描未获验证，剖看驾驶位与车底，仍处 P1**　[研究记录](2026-12-25-optics33/README.md) · [六角原图对照](2026-12-25-optics33/proof/r33.jpg) · [局部细节](2026-12-25-optics33/proof/r33-details.jpg) · [生成清单](2026-12-25-optics33/inventory.json)
+
 **P1 · R32 · 六轮共 132 张静帧，右侧轮廓恢复，最终独立复核 0/6，未进入 P2**　[研究记录](2026-12-25-iris27/README.md) · [六角原图对照](2026-12-25-iris27/proof/consensus.jpg) · [局部细节](2026-12-25-iris27/proof/consensus-details.jpg) · [生成清单](2026-12-25-iris27/inventory.json) · [拖动看变化](2026-12-25-iris27/review.html)
 
 **P1 · 第二十六轮双种子保住轮辋比例，座舱与车漆仍未通过，留在 P1**　[研究记录](2026-12-25-prism17/README.md) · [六角原图对照](2026-12-25-prism17/proof/r26.jpg) · [局部细节](2026-12-25-prism17/proof/r26-details.jpg) · [生成清单](2026-12-25-prism17/inventory.json) · [拖动看变化](2026-12-25-prism17/review.html)

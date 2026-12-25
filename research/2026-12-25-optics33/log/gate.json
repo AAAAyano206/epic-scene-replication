@@ -1,0 +1,158 @@
+{
+ "Volvo S60L": {
+  "observations": {
+   "cabin": {
+    "status": "missing",
+    "evidence": "R32 后窗物品与车顶混在同一个外观场，驾驶位不可见"
+   },
+   "exterior": {
+    "status": "partial",
+    "evidence": "269988 个真实外表面高斯，右侧须对称补全"
+   },
+   "glass": {
+    "status": "missing",
+    "evidence": "没有独立的玻璃内外表面"
+   },
+   "wheels": {
+    "status": "partial",
+    "evidence": "有轮辋，胎壁下沿缺失"
+   },
+   "underbody": {
+    "status": "missing",
+    "evidence": "未提供底盘视角"
+   },
+   "photos": {
+    "status": "measured",
+    "evidence": "175 个已标定实车相机，见上一轮 split.json 和校正记录"
+   },
+   "lighting": {
+    "status": "partial",
+    "evidence": "摄影曝光与漆面反射有耦合"
+   },
+   "load": {
+    "status": "missing",
+    "evidence": "没有轮载测量"
+   }
+  },
+  "check": {
+   "complete": false,
+   "scan_data_complete": false,
+   "verdict": "incomplete",
+   "missing": [
+    "cabin",
+    "exterior",
+    "glass",
+    "wheels",
+    "underbody",
+    "lighting",
+    "load"
+   ],
+   "issues": {
+    "cabin": [
+     "status must be 'measured'; got 'missing'"
+    ],
+    "exterior": [
+     "status must be 'measured'; got 'partial'"
+    ],
+    "glass": [
+     "status must be 'measured'; got 'missing'"
+    ],
+    "wheels": [
+     "status must be 'measured'; got 'partial'"
+    ],
+    "underbody": [
+     "status must be 'measured'; got 'missing'"
+    ],
+    "lighting": [
+     "status must be 'measured'; got 'partial'"
+    ],
+    "load": [
+     "status must be 'measured'; got 'missing'"
+    ]
+   },
+   "visual_pass": null,
+   "research_only": true,
+   "scope": "artifact-evidence-integrity-only; no visual-pass assessment"
+  }
+ },
+ "Huracan EVO": {
+  "observations": {
+   "cabin": {
+    "status": "modeled",
+    "evidence": "独立方向盘与座椅，检查图 01–03，左舵"
+   },
+   "exterior": {
+    "status": "modeled",
+    "evidence": "GLB 车身，轴距和轮距按公开尺寸修整"
+   },
+   "glass": {
+    "status": "modeled",
+    "evidence": "Object_273 与 Object_277 的独立车窗材质"
+   },
+   "wheels": {
+    "status": "modeled",
+    "evidence": "四个轮组，轮辐与胎面均有几何，检查图 04"
+   },
+   "underbody": {
+    "status": "partial",
+    "evidence": "仰拍后增加检查灯，简化平底板与排气"
+   },
+   "photos": {
+    "status": "partial",
+    "evidence": "同款两套实拍，无法证明与网格来自同一台车"
+   },
+   "lighting": {
+    "status": "partial",
+    "evidence": "六机位近似标定，没有同步实车光探针"
+   },
+   "load": {
+    "status": "modeled",
+    "evidence": "轮载由质量、轴荷比和胎压估算"
+   }
+  },
+  "check": {
+   "complete": false,
+   "scan_data_complete": false,
+   "verdict": "incomplete",
+   "missing": [
+    "cabin",
+    "exterior",
+    "glass",
+    "wheels",
+    "underbody",
+    "photos",
+    "lighting",
+    "load"
+   ],
+   "issues": {
+    "cabin": [
+     "status must be 'measured'; got 'modeled'"
+    ],
+    "exterior": [
+     "status must be 'measured'; got 'modeled'"
+    ],
+    "glass": [
+     "status must be 'measured'; got 'modeled'"
+    ],
+    "wheels": [
+     "status must be 'measured'; got 'modeled'"
+    ],
+    "underbody": [
+     "status must be 'measured'; got 'partial'"
+    ],
+    "photos": [
+     "status must be 'measured'; got 'partial'"
+    ],
+    "lighting": [
+     "status must be 'measured'; got 'partial'"
+    ],
+    "load": [
+     "status must be 'measured'; got 'modeled'"
+    ]
+   },
+   "visual_pass": null,
+   "research_only": true,
+   "scope": "artifact-evidence-integrity-only; no visual-pass assessment"
+  }
+ }
+}

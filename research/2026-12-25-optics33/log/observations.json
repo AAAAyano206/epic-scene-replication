@@ -1,0 +1,22 @@
+{
+ "Volvo S60L": {
+  "cabin":["missing","R32 后窗物品与车顶混在同一个外观场，驾驶位不可见"],
+  "exterior":["partial","269988 个真实外表面高斯，右侧须对称补全"],
+  "glass":["missing","没有独立的玻璃内外表面"],
+  "wheels":["partial","有轮辋，胎壁下沿缺失"],
+  "underbody":["missing","未提供底盘视角"],
+  "photos":["measured","175 个已标定实车相机，见上一轮 split.json 和校正记录"],
+  "lighting":["partial","摄影曝光与漆面反射有耦合"],
+  "load":["missing","没有轮载测量"]
+ },
+ "Huracan EVO": {
+  "cabin":["modeled","独立方向盘与座椅，检查图 01–03，左舵"],
+  "exterior":["modeled","GLB 车身，轴距和轮距按公开尺寸修整"],
+  "glass":["modeled","Object_273 与 Object_277 的独立车窗材质"],
+  "wheels":["modeled","四个轮组，轮辐与胎面均有几何，检查图 04"],
+  "underbody":["partial","仰拍后增加检查灯，简化平底板与排气"],
+  "photos":["partial","同款两套实拍，无法证明与网格来自同一台车"],
+  "lighting":["partial","六机位近似标定，没有同步实车光探针"],
+  "load":["modeled","轮载由质量、轴荷比和胎压估算"]
+ }
+}
