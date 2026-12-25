@@ -1,7 +1,8 @@
 """Supervise a new appearance head from projections. Never update the GSA checkpoint."""
 from render import *
 from field27 import fit_view
-rows=json.load(open('data/cameras.json'))
+corrected='corrected' in sys.argv
+rows=json.load(open('data/corrected.json' if corrected else 'data/cameras.json'))
 def obs(s,group):
  for row in rows:
   if row['group']!=group:continue
@@ -46,7 +47,7 @@ def summary(rows,model,j=0):
  return np.mean([r[model][j] for r in rows if r[model][j]!=None])
 def run(seed,steps):
  start=time.time();s=Scan()
- h=Path('work',str(seed));h.mkdir(exist_ok=True)
+ h=Path('work',('aligned' if corrected else '')+str(seed));h.mkdir(exist_ok=True)
  stats={}
  if seed==0:
   for g in ['dev','check']:
@@ -62,8 +63,8 @@ def run(seed,steps):
   def fuse(C):return t.lerp(s.color(C),net(C),T(prior)[s.parts,None])
   stats.update(dev=dev,weights=prior,check=eval_group(s,'check',dict(**m,r30=fuse)))
   print('weights',prior,'check',[summary(stats['check'],k) for k in ['r28','r29','r30']])
-  if seed==277:render(s,'r29',net)
-  render(s,'mix'+str(seed),fuse)
+  if seed==277:render(s,'retrained' if corrected else 'r29',net)
+  render(s,('refit' if corrected else 'mix')+str(seed),fuse)
   for label,angles in [('fixed',YAW),('spare',[-43,-136,23,68,113,161])]:
    for i,a in enumerate(angles):
     C=camera(a,1440,810)[0]
