@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同车六视角　P1 · R27–32</title>
+<style>
+*{box-sizing:border-box}body{background:#111516;color:#edf0e8;margin:0;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{max-width:1380px;margin:auto;padding:26px 3.5vw 48px}h1{font-weight:580;letter-spacing:.04em;margin:4px 0 8px;font-size:clamp(22px,4vw,35px)}small,a{color:#8bd8ce}button,select{font:inherit;color:inherit;background:#20292c;border:1px solid #485452;padding:6px 12px;border-radius:5px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#a4e1d2;color:#11221f}section,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}nav{border-block:1px solid #37403f;padding:13px 0}figure{position:relative;margin:0;width:100%;aspect-ratio:16/9;background:#1b2022;overflow:hidden}img{position:absolute;inset:0;width:100%}#a{clip-path:inset(0 50% 0 0)}#rule{position:absolute;inset:0 auto 0 50%;border-left:2px solid white;filter:drop-shadow(0 1px 2px #111)}input{position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0}figure:focus-within{outline:2px solid #9dd}summary{cursor:pointer}footer{justify-content:space-between}p{color:#c0ccce;margin:6px 0}.tag{color:#ffc288}#details{display:grid;grid-template-columns:1fr 1fr;gap:5px}canvas{width:100%}#other{display:flex;flex-wrap:wrap;gap:14px}#refs{font-size:14px}a{text-underline-offset:3px}
+</style>
+<main><small>P1　/　R27 – R32　　 22 组 · 132 张原图</small>
+<h1>同一辆车，六个机位</h1>
+<p><span class="tag">静态验收未通过</span>　拖动分界线比较两次输出。右侧门板的轮廓恢复了，车窗内仍然看不清驾驶位。左侧几何用于补全右侧，不能证明两侧细节都正确。</p>
+<nav id="pairs"></nav>
+<section><label>左　<select id="left"></select></label><label>右　<select id="right"></select></label><button id="flip">交换</button><button id="reset">居中</button></section>
+<section id="angles"></section>
+<figure><img id="b" alt="右图"><img id="a" alt="左图"><div id="rule"></div><input id="range" aria-label="左右图像分界" type="range" min="0" max="1000" value="500"></figure>
+<footer><a id="la" target="_blank" rel="noopener">左图</a><a id="lb" target="_blank" rel="noopener">右图</a></footer>
+<section id="cuts"></section><div id="details"><canvas id="ca" width="520" height="300"></canvas><canvas id="cb" width="520" height="300"></canvas></div>
+<p>局部读取同一坐标的 520 × 300 原像素。主图可点击下方链接查看原件。右前与右后等补测角度单列。</p>
+<section id="other"><a href="proof/extra.jpg">六个新增角度</a><a href="proof/rounds.jpg">逐轮总览</a><a href="proof/parts.jpg">四处局部</a><a href="proof/lights.jpg">光照压力测试</a><a href="inventory.json">清单</a><a href="README.md">实验记录</a></section>
+<details><summary>全部分组与原图</summary><div id="refs"></div></details></main>
+<script>
+const names={r27:'27 固定颜色',r28:'28 视向颜色',r29:'29 错位学习',mix277:'29 旧混合 277',mix278:'29 旧混合 278',mix279:'29 旧混合 279',r30:'30 对齐重训',shell:'31 侧面壳体',tread:'31 加胎面',r31:'31 阴天初测',sun:'31 日照初测',dusk:'31 夜景初测',fixed:'31 阴天返工',fixedsun:'31 日照返工',fixeddusk:'31 夜景返工',finalcloud:'32 阴天',finalsun:'32 日照',finaldusk:'32 夜景',r32:'32 高清停车场',residual:'32 原场残差',consensus:'32 分区残差'};
+const pairs=[['右侧补全','r28','finalcloud',5],['实测对齐','r29','r30',1],['车漆穿孔','sun','fixedsun',2],['胎壁与车牌','fixedsun','finalsun',1],['更换光照','finalcloud','finalsun',3],['局部校色','r32','consensus',0]];
+const labels=['正前','左前','左侧','左后','正后','右侧'],loc=[[720,279,721,548],[639,290,465,497],[721,308,361,471],[838,311,943,499],[720,264,725,561],[720,305,1015,486]];
+const $=id=>document.getElementById(id),file=(k,i)=>'frames/'+k+'/0'+(i+1)+'.png';
+let pos=5,sub=1,act=0;
+function btn(d,t,cb,on){let a=document.createElement('button');a.textContent=t;a.onclick=cb;a.setAttribute('aria-pressed',on);$(d).append(a)}
+function paint(){for(let n of ['a','b']){let im=$(n),c=$('c'+n).getContext('2d');c.clearRect(0,0,520,300);if(im.complete&&im.naturalWidth)c.drawImage(im,loc[pos][sub*2]-260,loc[pos][sub*2+1]-150,520,300,0,0,520,300)}}
+function show(){
+ for(let j of ['pairs','angles','cuts'])$(j).replaceChildren();
+ pairs.forEach(([d,l,r,i],k)=>btn('pairs',d,()=>{act=k;$('left').value=l;$('right').value=r;pos=i;sub=k===5?0:1;show()},act===k));
+ labels.forEach((d,i)=>btn('angles',d,()=>{pos=i;show()},pos===i));
+ ['玻璃和车顶',pos===0?'车头和试验牌':pos===4?'车尾和下沿':'轮组和下沿'].forEach((n,i)=>btn('cuts',n,()=>{sub=i;show()},sub===i));
+ for(let [f,s,t] of [['a','left','左'],['b','right','右']]){let k=$(s).value;$(f).src=file(k,pos);$('l'+f).href=file(k,pos);$('l'+f).textContent=t+'　'+names[k]+'　↗'}
+ paint()}
+for(let j of ['left','right']){for(let [k,n] of Object.entries(names))$(j).add(new Option(n,k));$(j).onchange=()=>{act=-1;show()}}
+for(let [k,n]of Object.entries({...names,extra:'新增角度'})){let r=document.createElement('p');r.append(n+'　');for(let i=0;i<6;i++){let a=document.createElement('a');a.href=file(k,i);a.textContent=(k==='extra'?[-43,-136,23,68,113,161][i]+'°':labels[i])+'　';r.append(a)}$('refs').append(r)}
+$('flip').onclick=()=>{let a=$('left'),b=$('right');[a.value,b.value]=[b.value,a.value];act=-1;show()};
+$('range').oninput=()=>{let r=$('range').value/10;$('a').style.clipPath='inset(0 '+(100-r)+'% 0 0)';$('rule').style.left=r+'%'};
+$('reset').onclick=()=>{$('range').value=500;$('range').oninput()};
+$('a').onload=$('b').onload=paint;$('left').value='r28';$('right').value='finalcloud';show();
+</script></html>

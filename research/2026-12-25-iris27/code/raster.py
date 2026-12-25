@@ -203,7 +203,7 @@ def _cutoff_features(feat):
 
 
 @torch.no_grad()
-def raster(uv, z, conic, opacity, feat, radius, height, width):
+def raster(uv, z, conic, opacity, feat, radius, height, width, capture=None):
     """Rasterize premultiplied Gaussian splats to [H, W, C] and alpha [H, W]."""
     n, c, device = _check_inputs(
         uv, z, conic, opacity, feat, radius, height, width, cuda=True
@@ -275,6 +275,8 @@ def raster(uv, z, conic, opacity, feat, radius, height, width):
     del point_ids, pair_base, local, local_x, local_y, pair_ntx
     del z_bits, keys, order, sorted_keys, sorted_tile, tile_count, tile_start
 
+    if capture is not None:
+        capture.extend([uv, conic, opacity, sorted_pid, tile_start_i32, tile_count_i32, height, width, tiles_x])
     c_block = _cutoff_features(feat)
     _raster_kernel[(tiles_x * tiles_y,)](
         uv,
