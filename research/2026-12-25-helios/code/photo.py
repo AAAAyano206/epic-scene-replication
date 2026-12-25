@@ -52,6 +52,7 @@ def run(batch,src,i,modes,seed):
     if roi:
         x,y,dx,dy=roi
         emblem=((1.3-((X*8-x)/dx)**2-((Y*8-y)/dy)**2)*2).clamp(0,1)[None,None,None]
+    rim=grid(band(spread(mask(ids(src,i,'material')==21),15),17))
     for mode in modes.split(','):
         start=time.monotonic();torch.cuda.reset_peak_memory_stats();count=0
         def wrap(apply,args):
@@ -59,14 +60,14 @@ def run(batch,src,i,modes,seed):
             pred=apply(args['input'],args['timestep'],**args['c'])
             step=count;count+=1
             ref=physical.to(pred)
-            if mode in ('trace','loose','cast','cast2','guard'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
+            if mode in ('trace','loose','cast','cast2','guard','fidelity'):factor=(.25,.30,.32,.32,.29,.22,.14,.06)[step]
             elif mode=='tight':factor=(.61,.65,.69,.67,.6,.50,.38,.23)[step]
             elif mode=='null':return pred
             else:raise ValueError(mode)
             retain=1-obj*(1-factor)
             retain=torch.maximum(retain,paint*(factor+.095))
             retain=torch.maximum(retain,glass*(factor+.04))
-            if mode in ('trace','cast','cast2','guard'):
+            if mode in ('trace','cast','cast2','guard','fidelity'):
                 # Freeze hard features in latent space, leave room for tyre and leather microstructure.
                 strength=(.82,.84,.84,.8,.74,.68,.58,.49)[step]
                 retain=torch.maximum(retain,wheel*strength)
@@ -74,8 +75,21 @@ def run(batch,src,i,modes,seed):
                 retain=torch.maximum(retain,slot*.7)
                 retain=torch.maximum(retain,parts*.92)
                 retain=torch.maximum(retain,emblem*.995)
-                if mode in ('cast','cast2','guard'):
+                if mode in ('cast','cast2','guard','fidelity'):
                     retain=torch.maximum(retain,paint*(strength-.05))
+            if mode=='fidelity':
+                # No high-band injection on the rim, glass, trim, lamps, mirror or brakes.
+                # Keep a soft boundary round each part. The response may vary on the clearcoat.
+                raised=spread(wheel.squeeze(2),5).unsqueeze(2)
+                over=torch.maximum(torch.maximum(raised,glass),torch.maximum(parts,rim))
+                retain=torch.maximum(retain,raised*(.955-.018*step))
+                retain=torch.maximum(retain,glass*.93)
+                retain=torch.maximum(retain,rim*.992)
+                delta=(pred-ref).float()
+                low=F.avg_pool2d(delta.reshape(-1,1,*delta.shape[-2:]),5,1,2,count_include_pad=False).reshape_as(delta)
+                room=(paint*(1-over)*(1-slot)*(1-emblem)).clamp(0,1).to(delta)
+                addition=.123*torch.tanh((delta-low)*1.9)
+                return (ref.float()+(1-retain.clamp(0,1)).to(delta)*delta+room*(addition-.045*low)).to(pred)
             if mode=='guard':
                 # Keep broad irradiance fields, but let the denoiser describe the small-scale residual.
                 # Filtering along the two spatial axes only. No blending of decoded pixels.

@@ -1,5 +1,23 @@
 # P1 · 黑色硬顶车的六个机位
 
+**第四轮共 104 张物理和生成原图。** [离线对照页](review.html) · [六个主机位加两个补测](proof/fidelity.jpg) · [四轮对照](proof/fidelity-compare.jpg) · [核验清单](inventory.json)
+
+## 第四轮 · 限定重绘部位能否救回远轮
+
+![上六张为验收机位，底部两个为补测](proof/fidelity.jpg)
+
+看[匿名记录](blind.md)、[匿名整图](proof/last.jpg)、[细节](proof/last-detail.jpg)和[编号](proof/last.json)。两次八角度都用了第三轮 film，外加 sweep 两张转向输入。未再次运行 Blender。8 步预测中，扩大保护轮组和驾驶舱的区域，禁止在轮组、车内和尾灯上另加高频残差。仅车漆区域有界放开细节，微调低频响应。镜片本身没有单独标签，仍有漂移。两次均保留完整八角，不按机位拼两种结果。
+
+| 单步检查 | 当前可复核证据 | 保留问题 |
+| --- | --- | --- |
+| 轮组 | [种子 1287](proof/wheels-fidelity.jpg) 和 [2039](proof/wheels-confirm.jpg) 都保住五组分叉、金色轮心和主钳方向。与底图的边缘相关中位数都为 0.992，最低分别 0.987 和 0.988 | 此数值也会奖励照抄建模缺陷。胎侧太光滑 |
+| 座舱 | [原尺寸两列](proof/seats-fidelity.jpg)和[换种子](proof/seats-confirm.jpg)能核对双座、正前左舵及左后上弧 | 38° 方向盘局部边缘相关为 0.408 和 0.302，遮挡后缺少可辨证据。后视镜发青 |
+| 车漆 | [环境换向](proof/response-final.jpg)后，两个角度变化相关为 0.926、0.918 | [数据](response-final.json)低于第三轮 cast2 的 0.955 和 0.926，不能宣称所有指标共同提升 |
+| 车尾 | [两只金属管口和侧壁](proof/last-detail.jpg)有厚度 | 牌照区和小字仍有糊感 |
+| 场地 | 飞机和机库在画面中连续，地面不再上翻 | 近地视差和多点光场没有实拍标定 |
+
+18/18 采样成功，累计 533.33 秒。用第三轮命令只改模式为 fidelity，种子 1287 的 film、sweep 结果存 fidelity、turn-fidelity，2039 的 film 存 confirm。执行 python3 code/contact.py loose cast guard fidelity，python3 code/inspect-parts.py fidelity confirm，python3 code/response.py --final，python3 code/catalog.py。运行环境同第一轮。当前执行者审片，无真人评分。八组离线对照及当时 208 个图片与参数链接可用，375 像素和桌面宽度下已检查。跨模板待验证。继续 P1。
+
 **第三轮优先保留整组 cast2。** 轮组和前挡改善，仍有前斜遮挡、尾标糊和金属表面太干净的问题。没有进入 P2。
 
 ## 第三轮 · 提高清晰度会损伤车轮身份吗
