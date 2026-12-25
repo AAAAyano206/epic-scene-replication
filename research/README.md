@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 · 第六轮四轮接地几何已实跑，材质待复验**　[研究记录](2026-12-25-parallax/README.md) · [六角原图对照](2026-12-25-parallax/proof/r6.jpg) · [局部细节](2026-12-25-parallax/proof/r6-details.jpg) · [生成清单](2026-12-25-parallax/inventory.json)
+**P1 · 第七轮六张同车实拍拟合、反射反演与材料试验，尾标退回**　[研究记录](2026-12-25-parallax/README.md) · [六角原图对照](2026-12-25-parallax/proof/r7.jpg) · [局部细节](2026-12-25-parallax/proof/r7-details.jpg) · [生成清单](2026-12-25-parallax/inventory.json)
 
 **P1 六机位实拍光照复验 · 第 5 轮共 122 张，轮圈和镜面稳定，整组未通过**　[实测与复跑](2026-12-25-helios/README.md) · [六视角](2026-12-25-helios/proof/optics-six.jpg) · [原尺寸局部对照](2026-12-25-helios/proof/optics-compare.jpg) · [先审后揭示](2026-12-25-helios/blind.md) · [全量审片页](2026-12-25-helios/review.html)
 
