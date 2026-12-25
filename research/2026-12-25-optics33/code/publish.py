@@ -28,7 +28,8 @@ def copy(path,tag):
   h,w=im.shape[:2];x,y=int(x*w),int(y*h)
   parts.append(label(im[y-133:y+133,x-225:x+225],s+'   1:1'))
  assert len(parts)
- sheet(panels,tag,1 if len(parts)==1 else 2);sheet(parts,tag+'-details',1 if len(parts)==1 else 2)
+ cols=1 if len(parts)==1 else 3 if len(parts)==3 else 2
+ sheet(panels,tag,cols);sheet(parts,tag+'-details',cols)
 def manifest():
  rows=[]
  for path in sorted((base/'frames').glob('*/*.png')):

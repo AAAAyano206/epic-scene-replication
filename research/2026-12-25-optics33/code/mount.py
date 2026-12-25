@@ -3,7 +3,8 @@ import os,sys
 from pathlib import Path
 root33=Path(__file__).resolve().parent
 sys.path.insert(0,str(root33))
-group33=os.environ.get('OPTICS_GROUP','r33')
+batch33=os.environ.get('OPTICS_GROUP','r33')
+group33={'r35b':'clear','initial':'r35','repeat':'audit'}.get(batch33,batch33)
 os.environ['PRISM_GROUP']='section-fit'
 s17=(root33/'rig17.py').read_text()
 def inject33(src):
@@ -28,6 +29,6 @@ def integrate(s):
 for i in map(int,a.views):""")
  change('    sc.frame_set(i);',"""    configure33(i)
     sc.frame_set(i);""")
- change('meta=dict(view=i,','meta=dict(stage=group33,view=i,')
+ change('meta=dict(view=i,','meta=dict(stage=batch33,view=i,')
  return s
 exec(compile(s17,str(root33/'rig17.py'),'exec'))

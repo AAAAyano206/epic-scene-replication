@@ -68,7 +68,11 @@ if group33 in ('r35','polar','r36','r36b','hold','low','cabin','check','loadtest
         m33=bpy.data.objects[obj].material_slots[0].material
         m33.node_tree.nodes['Glass33 Single Reflection'].inputs['Color'].default_value=(gain33,gain33,gain33,1.)
     if group33!='polar':
-        from undertray import build
+        if (group33=='low' and a.views[0] in ('4','5',4,5)) or batch33=='initial':
+            from runpy import run_path
+            build=run_path(str(root33/'initial-tray.py'))['build']
+        else:
+            from undertray import build
         ut33=build()
         (dest/'tray.json').write_text(json.dumps(ut33,indent=1,default=str))
         print('TRAY',str(ut33)[:175],flush=True)
@@ -95,3 +99,33 @@ if group33 in ('low','cabin','check'):
                 l=bpy.context.object;l.data.energy=energy;l.data.shape='DISK';l.data.size=2.35
                 l.rotation_euler=(Vector((lx*.54,0.,.1))-l.location).to_track_quat('-Z','Y').to_euler()
         (dest/'diagnostic.json').write_text(json.dumps(dict(eye=loc,point=aim,lens=mm,floor_removed=idx>=5)))
+if group33 in ('clear','r36','r36b','hold','cabin','loadtest','warm','haze'):
+    # The exporter uses reversed triangles in the single sheet front windshield.
+    # Use the angle to the near side for either winding. Do not evaluate a ray as inside solid glass.
+    from mathutils import Vector
+    def sheet33(ob,scale33):
+        mat=ob.material_slots[0].material
+        t=mat.node_tree;ns=t.nodes
+        g=ns.new('ShaderNodeNewGeometry')
+        dot=ns.new('ShaderNodeVectorMath');dot.operation='DOT_PRODUCT'
+        t.links.new(g.outputs['Normal'],dot.inputs[0]);t.links.new(g.outputs['Incoming'],dot.inputs[1])
+        def calc(op,x,y=None):
+            n=ns.new('ShaderNodeMath');n.operation=op
+            for j,val in enumerate((x,y)):
+                if val is None:continue
+                if isinstance(val,(float,int)):n.inputs[j].default_value=val
+                else:t.links.new(val,n.inputs[j])
+            return n.outputs[0]
+        c=calc('ABSOLUTE',dot.outputs['Value'])
+        F=calc('ADD',.04,calc('MULTIPLY',.96,calc('POWER',calc('SUBTRACT',1.,c),5.)))
+        t.links.new(F,ns['Glass33 Reflection Gate'].inputs[0])
+        ns['Glass33 Single Reflection'].inputs['Color'].default_value=(scale33,scale33,scale33,1)
+        normal_counts=[0,0]
+        for face in ob.data.polygons:
+            normal=(ob.matrix_world.to_3x3().inverted().transposed()@face.normal).normalized()
+            normal_counts[int(normal.z>0)]+=1
+        return [ob.name,normal_counts,scale33]
+    fitted33=[sheet33(bpy.data.objects['Object_277'],.178),sheet33(bpy.data.objects['Object_273'],.39)]
+    (dest/'thin-window.json').write_text(json.dumps(fitted33))
+if os.environ.get('STILL_DEVICE')=='CPU':
+    sc.cycles.device='CPU'
