@@ -1,0 +1,166 @@
+{
+ "schema": "braid.static-tyre-load.v1",
+ "entry_point": "solve(mass_kg, front_fraction, front_kpa, rear_kpa)",
+ "evidence_class": "reduced-order numerical model; not measured; not FEM",
+ "units": {
+  "drop_m": "m",
+  "normal_load_N": "N",
+  "contact_area_m2": "m^2",
+  "contact_length_m": "m",
+  "contact_width_m": "m",
+  "residual_N": "N",
+  "pressure_pa": "Pa",
+  "pressure_kpa": "kPa gauge",
+  "foundation_stiffness_N_per_m3": "N/m^3",
+  "crown_radius_m": "m",
+  "gravity_m_per_s2": "m/s^2"
+ },
+ "inputs": {
+  "mass_kg": 1641.1,
+  "front_fraction": 0.43,
+  "front_kpa": 180.0,
+  "rear_kpa": 180.0
+ },
+ "gravity_m_per_s2": 9.80665,
+ "total_vehicle_weight_N": 16093.693314999999,
+ "front_axle_load_N": 6920.288125449999,
+ "rear_axle_load_N": 9173.40518955,
+ "front_single_wheel_load_N": 3460.1440627249995,
+ "rear_single_wheel_load_N": 4586.702594775,
+ "front_drop_m": 0.009415534667968753,
+ "rear_drop_m": 0.010253879333496096,
+ "front": {
+  "drop_m": 0.009415534667968753,
+  "target_single_wheel_load_N": 3460.1440627249995,
+  "normal_load_N": 3460.1471584270435,
+  "contact_area_m2": 0.034271316955383754,
+  "contact_length_m": 0.15892024768587584,
+  "contact_width_m": 0.245,
+  "residual_N": 0.0030957020439927874,
+  "residual_abs_N": 0.0030957020439927874,
+  "relative_residual": 8.946743221884237e-07,
+  "converged": true,
+  "iterations": 17,
+  "bracket_steps": 5,
+  "bracket_m": [
+   0.009415493164062502,
+   0.009415576171875002
+  ],
+  "contact_cells": 5408,
+  "peak_contact_pressure_pa": 187153.2205023029,
+  "mean_contact_pressure_pa": 100963.35553523226,
+  "max_indentation_m": 0.009413031800411684,
+  "x_contact_bound_m": 0.07946012384293792,
+  "y_contact_bound_m": 0.1225,
+  "grid_dx_m": 0.0016554192467278734,
+  "grid_dy_m": 0.003828125,
+  "foundation_stiffness_N_per_m3": 19882352.94117647,
+  "crown_radius_m": 1.2249999999999999,
+  "crown_edge_height_m": 0.006125,
+  "radius_m": 0.34,
+  "tread_width_m": 0.245,
+  "inflation_pressure_kpa": 180.0,
+  "wheel_count": 2,
+  "grid_shape": [
+   96,
+   64
+  ],
+  "axle": "front"
+ },
+ "rear": {
+  "drop_m": 0.010253879333496096,
+  "target_single_wheel_load_N": 4586.702594775,
+  "normal_load_N": 4586.704510648477,
+  "contact_area_m2": 0.04439628357487491,
+  "contact_length_m": 0.16989558914498415,
+  "contact_width_m": 0.305,
+  "residual_N": 0.0019158734767188434,
+  "residual_abs_N": 0.0019158734767188434,
+  "relative_residual": 4.177017011962657e-07,
+  "converged": true,
+  "iterations": 18,
+  "bracket_steps": 5,
+  "bracket_m": [
+   0.010253857543945314,
+   0.010253901123046876
+  ],
+  "contact_cells": 5264,
+  "peak_contact_pressure_pa": 196059.63421189378,
+  "mean_contact_pressure_pa": 103312.80326455568,
+  "max_indentation_m": 0.010250921120920633,
+  "x_contact_bound_m": 0.08494779457249207,
+  "y_contact_bound_m": 0.1525,
+  "grid_dx_m": 0.0017697457202602515,
+  "grid_dy_m": 0.004765625,
+  "foundation_stiffness_N_per_m3": 19126050.42016807,
+  "crown_radius_m": 1.525,
+  "crown_edge_height_m": 0.007625,
+  "radius_m": 0.357,
+  "tread_width_m": 0.305,
+  "inflation_pressure_kpa": 180.0,
+  "wheel_count": 2,
+  "grid_shape": [
+   96,
+   64
+  ],
+  "axle": "rear"
+ },
+ "solver_residual_N": 0.0030957020439927874,
+ "solver_residual_definition": "max(abs(integrated single-wheel upward force - target single-wheel load))",
+ "converged": true,
+ "model_parameters": {
+  "tire_specifications": {
+   "front": {
+    "radius_m": 0.34,
+    "tread_width_m": 0.245
+   },
+   "rear": {
+    "radius_m": 0.357,
+    "tread_width_m": 0.305
+   }
+  },
+  "crown_height_fraction_of_tread_width": 0.025,
+  "foundation_base_N_per_m3": 4000000.0,
+  "pressure_tension_coupling_dimensionless": 30.0,
+  "foundation_law": "K_eff = K_BASE + COUPLING * p_gauge_Pa / R",
+  "local_pressure_law": "q = K_eff * c for c>0, q=0 otherwise",
+  "quadrature": "midpoint grid rebuilt over current contact bounding rectangle",
+  "grid_shape": [
+   96,
+   64
+  ],
+  "drop_bracket_start_fraction_of_radius": 0.001,
+  "max_drop_fraction_of_radius": 0.2,
+  "bisection_max_iterations": 80,
+  "drop_interval_tolerance_m": 2e-09,
+  "residual_relative_tolerance": 1e-06,
+  "residual_absolute_floor_N": 0.001,
+  "model_domain": {
+   "mass_kg_min": 50.0,
+   "mass_kg_max": 4000.0,
+   "front_fraction_min_exclusive": 0.0,
+   "front_fraction_max_exclusive": 1.0,
+   "pressure_kpa_min": 60.0,
+   "pressure_kpa_max": 600.0
+  }
+ },
+ "algorithm": "For each axle: split weight across two wheels; integrate F(delta)=integral K_eff*c over discrete contact surface; bracket F=target by doubling a small drop probe; bisect to the equilibrium root.",
+ "assumptions": [
+  "Static vertical equilibrium only: total vehicle weight m*g splits by the supplied static front-axle fraction; each axle has two identical wheels, so each wheel carries half its axle load.",
+  "Pressures are gauge inflation pressures in kPa, converted with 1 kPa = 1000 Pa. No atmospheric-pressure correction is made.",
+  "Unloaded tread geometry is a circular longitudinal profile (radius R) with a parabolic lateral crown. Crown edge height is 2.5% of full tread width, so R_crown = (tread_width/2)^2 / (2*crown_edge_height).",
+  "The road is flat, rigid and horizontal, with no camber or inclination. The tyre is reduced to a single lower-surface contact model; there is no full 3-D carcass, belt, rim guard, or mesh deformation in this solver.",
+  "Local normal pressure is q = K_eff*c where c is local geometric tread indentation and q=0 outside c>0. K_eff = 4.0e6 + 30*(p_gauge/R) N/m^3 is an equivalent pressure-stiffened elastic foundation. Its constants are nominal model choices, not measured material data.",
+  "The contact integral uses midpoint quadrature on a 96 by 64 grid over the exact current bounding rectangle: x in [-sqrt(delta*(2*R-delta)), +...], y in [min(b, b*sqrt(delta/crown_edge_height)), +...]. Contact length and width are occupied-cell extents; contact area is the sum of occupied cell areas, so area need not equal length*width for the rounded/crowned patch.",
+  "F(delta) is assumed monotone for the single dependent variable delta. A short increasing bracket is followed by bisection on the sign of F(delta)-target; the reported drop is an equilibrium root of this discrete model, not a stored or desired value.",
+  "Only static normal load is represented. There is no friction, acceleration, braking, cornering, camber thrust, temperature, wear, viscoelasticity, tyre-to-rim contact, or sidewall buckling."
+ ],
+ "model_boundaries": [
+  "Reduced-order engineering estimate; NOT measured tyre data and NOT a finite-element (FEM) result. It has not been calibrated or validated against a tyre manufacturer load table.",
+  "Use only for the supplied passenger-car-like radii and widths and for the validated parameter envelope: mass 50..4000 kg, 60..600 kPa gauge, 0<front_fraction<1. Results outside that envelope should not be extrapolated.",
+  "The wheel-centre drop must remain below 0.20*R; larger drops are outside the small-deflection/crown profile regime and the solver rejects them rather than returning a nonphysical root.",
+  "The apex crown and elastic foundation constants are effective nominal values. Changing tyre construction, rim, load range, inflation history, or the meaning of 'tread width' requires re-parameterisation and validation.",
+  "The contact patch is an idealised normal-pressure footprint. It is not an original-geometry mesh deformation and is not evidence that a rendered tyre visually matches a real loaded tyre.",
+  "Absolute pressure, contact area, contact length/width, peak pressure and drop are model outputs with model error from the geometry and foundation assumptions, in addition to normal numerical quadrature error."
+ ]
+}

@@ -1,6 +1,6 @@
 # 进展账本
 
-**P1 · 第十二轮实测座椅、透射、清漆与排气。车尾改善，前挡颗粒仍明显，未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r12.jpg) · [局部细节](research/2026-12-25-braid/proof/r12-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
+**P1 · 第十三轮加密胎块并重算前挡。接地跨度最大模型差 1.51 毫米，侧窗和胎壁仍未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r13.jpg) · [局部细节](research/2026-12-25-braid/proof/r13-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
 
 **P1 · 第六至十轮 · 同车六角度与实拍标定，卡钳已修正，座舱和车尾仍未通过**　[研究记录](research/2026-12-25-parallax/README.md) · [六角原图对照](research/2026-12-25-parallax/proof/r10.jpg) · [局部细节](research/2026-12-25-parallax/proof/r10-details.jpg) · [生成清单](research/2026-12-25-parallax/inventory.json) · [拖动看变化](research/2026-12-25-parallax/review.html)
 
