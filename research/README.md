@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 · R30 · 相机错位已纠正，三个学习分支全部回退，P1 未过**　[研究记录](2026-12-25-iris27/README.md) · [六角原图对照](2026-12-25-iris27/proof/r30.jpg) · [局部细节](2026-12-25-iris27/proof/r30-details.jpg) · [生成清单](2026-12-25-iris27/inventory.json)
+**P1 · R31 · 轮门恢复，车漆穿孔返工，发现试验牌镜像和轮辋触底**　[研究记录](2026-12-25-iris27/README.md) · [六角原图对照](2026-12-25-iris27/proof/r31.jpg) · [局部细节](2026-12-25-iris27/proof/r31-details.jpg) · [生成清单](2026-12-25-iris27/inventory.json)
 
 **P1 · 第二十六轮双种子保住轮辋比例，座舱与车漆仍未通过，留在 P1**　[研究记录](2026-12-25-prism17/README.md) · [六角原图对照](2026-12-25-prism17/proof/r26.jpg) · [局部细节](2026-12-25-prism17/proof/r26-details.jpg) · [生成清单](2026-12-25-prism17/inventory.json) · [拖动看变化](2026-12-25-prism17/review.html)
 
