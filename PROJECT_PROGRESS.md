@@ -1,5 +1,7 @@
 # 进展账本
 
+**P1 · R27 · 175 个机位标定，实车基线右侧结构破碎，未通过**　[研究记录](research/2026-12-25-iris27/README.md) · [六角原图对照](research/2026-12-25-iris27/proof/r27.jpg) · [局部细节](research/2026-12-25-iris27/proof/r27-details.jpg) · [生成清单](research/2026-12-25-iris27/inventory.json)
+
 **P1 · 第二十六轮双种子保住轮辋比例，座舱与车漆仍未通过，留在 P1**　[研究记录](research/2026-12-25-prism17/README.md) · [六角原图对照](research/2026-12-25-prism17/proof/r26.jpg) · [局部细节](research/2026-12-25-prism17/proof/r26-details.jpg) · [生成清单](research/2026-12-25-prism17/inventory.json) · [拖动看变化](research/2026-12-25-prism17/review.html)
 
 **P1 · 第十六轮修复斜角车尾底板，公开六轮原图和对照。驾驶舱、胎壁与实车材质仍未通过**　[研究记录](research/2026-12-25-braid/README.md) · [六角原图对照](research/2026-12-25-braid/proof/r16.jpg) · [局部细节](research/2026-12-25-braid/proof/r16-details.jpg) · [生成清单](research/2026-12-25-braid/inventory.json) · [拖动看变化](research/2026-12-25-braid/review.html)
