@@ -13,7 +13,7 @@ for k in ['r20','r21','r22','r23','r24','r25']:
         def warm(x):
             B,G,R=cv2.split(x)
             return (R-B>14)&(R>G+3)&(R>74)
-        ref=im('pr19');image=im(k)
+        ref=im('pr24' if k in ['r24','r25'] else 'pr19');image=im(k)
         new=paint&warm(image)&~warm(ref)
         area=cv2.connectedComponentsWithStats(new.astype('uint8'),connectivity=8)[2][1:,4]
         low=lambda a:cv2.GaussianBlur(a,(61,61),10)[paint]

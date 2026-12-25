@@ -18,7 +18,7 @@
 </main>
 <script>
 const sets=/*DATA*/, $=id=>document.getElementById(id), angles=[0,38,90,142,180,270,318,221];
-const tasks=[['原组合与新图','prev','r21',2],['轮拱穿插','pr17','pr17fit',3],['前挡与座舱','pr17fit','pr18',1],['实拍拟合','pr18','pr19',6],['物理与生成','pr19','r20',4],['放开部件','r20','r21',3],['复查尾牌','seed20','seed21',8],['换种子','r21','seed21',1],['整车表面','r21','r22',4],['压制偏移','r22','r23',2],['最终检查','prev','r23',3]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
+const tasks=[['原组合与新图','prev','r21',2],['轮拱穿插','pr17','pr17fit',3],['前挡与座舱','pr17fit','pr18',1],['实拍拟合','pr18','pr19',6],['物理与生成','pr19','r20',4],['放开部件','r20','r21',3],['复查尾牌','seed20','seed21',8],['换种子','r21','seed21',1],['整车表面','r21','r22',4],['压制偏移','r22','r23',2],['双色座舱','pr19','pr24',1],['新舱与旧舱','r21','r24',1],['反射控制','r24','r25',4],['最终检查','prev','r25',3]].filter(([,l,r,i])=>sets[l]?.views[i]&&sets[r]?.views[i]);
 const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650],[1418,660]],[[708,645]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653],[25,656]]];
 let pos=tasks[0][3],part=0,active=0;
 function button(node,t,fn,on=false,off=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.disabled=off;b.setAttribute('aria-pressed',on);$(node).append(b)}

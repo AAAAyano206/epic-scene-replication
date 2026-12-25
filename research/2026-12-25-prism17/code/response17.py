@@ -3,8 +3,8 @@ from pathlib import Path
 import json,cv2,numpy as np
 d=Path(__file__).resolve().parents[1];f=d/'frames'
 stats={}
-for a,b,ids in [('r20','r21',range(1,9)),('seed20','seed21',[1,3,4,8]),('r21','r22',range(1,9)),('r21','r23',range(1,9))]:
-    if not (f/b).exists():continue
+for a,b,ids in [('r20','r21',range(1,9)),('seed20','seed21',[1,3,4,8]),('r21','r22',range(1,9)),('r21','r23',range(1,9)),('r24','r25',range(1,9))]:
+    if not (f/b).exists() or not (f/a).exists():continue
     result={};maps={'tire':[7],'leather_stitch':[10],'friction':[12],'holes':[15],'paint':[2],'steering':[21],'caliper':[6],'letters':[39,40]}
     for i in ids:
         def sample(name):

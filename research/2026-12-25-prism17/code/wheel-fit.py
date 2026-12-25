@@ -45,7 +45,7 @@ for j,i in enumerate([3,6]):
         fit={k:round(1+(v-1)*float(t),4) for (k,v),t in zip(gain.items(),w)}
         (D/'field-fit.json').write_text(json.dumps(fit,indent=1)+'\n')
     out=dict(photo=score(a),initial=score(before),trial=score(after))
-    for k in ('pr19','r20','r21','r22','r23'):
+    for k in ('pr19','r20','r21','r22','r23','r24','r25'):
         frame=D/f'frames/{k}/0{i}.png'
         if frame.exists():out[k]=score(measure(image(frame),projected(i,D/'frames/uncleared')))
     out['log_ratio_mae']={k:round(float(np.abs(ratio(np.array(v))-ratio(a)).mean()),4) for k,v in out.items() if k!='photo'}
