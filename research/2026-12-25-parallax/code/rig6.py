@@ -21,7 +21,9 @@ if a.edition>=5:
 if a.edition in (6,7,8):
     exec(compile((here/'trim.py').read_text(),'trim.py','exec'))
 if a.edition in (7,8):
-    exec(compile((here/'sidewall.py').read_text(),'sidewall.py','exec'))''')
+    exec(compile((here/'sidewall.py').read_text(),'sidewall.py','exec'))
+if a.edition==8:
+    exec(compile((here/'alloy.py').read_text(),'alloy.py','exec'))''')
 inject('    sc.frame_set(i);', '''    if a.edition==9:
         from mathutils import Matrix
         entry=json.loads((here.parent/'cameras.json').read_text())['fit'][str([0,1,2,7,8,11][i-1])]

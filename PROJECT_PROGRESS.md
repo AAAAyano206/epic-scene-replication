@@ -1,6 +1,6 @@
 # 进展账本
 
-**P1 · 第九轮放开车漆生成后光源对应下降，否决，保留第八轮**　[研究记录](research/2026-12-25-parallax/README.md) · [六角原图对照](research/2026-12-25-parallax/proof/r9.jpg) · [局部细节](research/2026-12-25-parallax/proof/r9-details.jpg) · [生成清单](research/2026-12-25-parallax/inventory.json) · [拖动看变化](research/2026-12-25-parallax/review.html)
+**P1 · 第六至十轮 · 同车六角度与实拍标定，卡钳已修正，座舱和车尾仍未通过**　[研究记录](research/2026-12-25-parallax/README.md) · [六角原图对照](research/2026-12-25-parallax/proof/r10.jpg) · [局部细节](research/2026-12-25-parallax/proof/r10-details.jpg) · [生成清单](research/2026-12-25-parallax/inventory.json) · [拖动看变化](research/2026-12-25-parallax/review.html)
 
 **P1 六机位实拍光照复验 · 第 5 轮共 122 张，轮圈和镜面稳定，整组未通过**　[实测与复跑](research/2026-12-25-helios/README.md) · [六视角](research/2026-12-25-helios/proof/optics-six.jpg) · [原尺寸局部对照](research/2026-12-25-helios/proof/optics-compare.jpg) · [先审后揭示](research/2026-12-25-helios/blind.md) · [全量审片页](research/2026-12-25-helios/review.html)
 

@@ -65,6 +65,28 @@
    }
   }
  },
+ "holdout": {
+  "wheel_r_median": 0.9927,
+  "wheel_r_min": 0.9879,
+  "steering_r_min": 0.9967,
+  "left_side_pair": {
+   "alloy": {
+    "pixels": 4278,
+    "median_luma": 97.0,
+    "mean_absolute_highpass": 13.378
+   },
+   "disc": {
+    "pixels": 13267,
+    "median_luma": 61.0,
+    "mean_absolute_highpass": 3.156
+   },
+   "spoke": {
+    "pixels": 21261,
+    "median_luma": 9.0,
+    "mean_absolute_highpass": 6.806
+   }
+  }
+ },
  "r9": {
   "wheel_r_median": 0.99225,
   "wheel_r_min": 0.9861,
@@ -87,25 +109,69 @@
    }
   }
  },
- "holdout": {
-  "wheel_r_median": 0.9927,
-  "wheel_r_min": 0.9879,
+ "brake": {
+  "wheel_r_median": 0.99225,
+  "wheel_r_min": 0.9865,
   "steering_r_min": 0.9967,
   "left_side_pair": {
    "alloy": {
     "pixels": 4278,
-    "median_luma": 97.0,
-    "mean_absolute_highpass": 13.378
+    "median_luma": 123.0,
+    "mean_absolute_highpass": 16.218
    },
    "disc": {
     "pixels": 13267,
-    "median_luma": 61.0,
-    "mean_absolute_highpass": 3.156
+    "median_luma": 70.0,
+    "mean_absolute_highpass": 4.166
    },
    "spoke": {
     "pixels": 21261,
-    "median_luma": 9.0,
-    "mean_absolute_highpass": 6.806
+    "median_luma": 8.0,
+    "mean_absolute_highpass": 9.001
+   }
+  }
+ },
+ "r10": {
+  "wheel_r_median": 0.9922,
+  "wheel_r_min": 0.9862,
+  "steering_r_min": 0.9969,
+  "left_side_pair": {
+   "alloy": {
+    "pixels": 4273,
+    "median_luma": 123.0,
+    "mean_absolute_highpass": 16.274
+   },
+   "disc": {
+    "pixels": 13251,
+    "median_luma": 70.0,
+    "mean_absolute_highpass": 4.163
+   },
+   "spoke": {
+    "pixels": 21283,
+    "median_luma": 8.0,
+    "mean_absolute_highpass": 8.997
+   }
+  }
+ },
+ "newseed": {
+  "wheel_r_median": 0.993,
+  "wheel_r_min": 0.9876,
+  "steering_r_min": 0.997,
+  "left_side_pair": {
+   "alloy": {
+    "pixels": 4273,
+    "median_luma": 124.0,
+    "mean_absolute_highpass": 16.39
+   },
+   "disc": {
+    "pixels": 13251,
+    "median_luma": 70.0,
+    "mean_absolute_highpass": 4.232
+   },
+   "spoke": {
+    "pixels": 21283,
+    "median_luma": 8.0,
+    "mean_absolute_highpass": 9.036
    }
   }
  }

@@ -18,7 +18,7 @@
 </main>
 <script>
 const sets=/*DATA*/, $=id=>document.getElementById(id), angles=[0,38,90,142,180,270,318,221];
-const tasks=[['六角度总览','optics',sets.r10?'r10':'r8',2],['胎底受载','optics','r6',3],['切削面与卡钳','r8','r10',3],['前挡与座舱','r6','r8',1],['金属尾标','r7','r8',5],['材质和反射','r6','r7',4],['分频控制','r8','r9',4],['光源转向','r8','turn8',2],['换种子','r8','holdout',2],['物理与生成','pxveil','r10',6],['后窗与方向盘','pxbrake','pxveil',1],['末轮转光','r10','turn10',4],['末轮重采','r10','newseed',3]].filter(([,l,r])=>sets[l]&&sets[r]);
+const tasks=[['六角度总览','optics',sets.r10?'r10':'r8',2],['胎底受载','optics','r6',3],['切削面与卡钳','r8','r10',3],['前挡与座舱','r6','r8',1],['金属尾标','r7','r8',5],['材质和反射','r6','r7',4],['分频控制','r8','r9',4],['光源转向','r8','turn8',2],['换种子','r8','holdout',2],['物理与生成','pxveil','r10',6],['轮组单改','r8','brake',3],['后窗与方向盘','brake','r10',1],['末轮转光','r10','turn10',4],['末轮重采','r10','newseed',3]].filter(([,l,r])=>sets[l]&&sets[r]);
 const crops=[[[712,470]],[[730,470],[740,708],[1328,666]],[[670,480],[278,668],[1232,665]],[[559,488],[810,720],[192,650]],[[708,563]],[[735,468],[1137,654],[255,661]],[[721,492],[724,694],[68,625]],[[872,452],[574,702],[1317,653]]];
 let pos=tasks[0][3],part=0,active=0;
 function button(node,t,fn,on=false,off=false){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.disabled=off;b.setAttribute('aria-pressed',on);$(node).append(b)}

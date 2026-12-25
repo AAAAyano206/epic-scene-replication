@@ -64,4 +64,4 @@ def test(k,mode,views):
 if __name__=='__main__':
     for mode in sys.argv[1:]:
         nums=range(1,7)
-        test({"r6":"pxload","r7":"pxbody","r10":"pxveil","newseed":"pxveil"}.get(mode,"pxfull"),mode,nums)
+        test({"r6":"pxload","r7":"pxbody","r10":"pxveil","newseed":"pxveil","brake":"pxbrake"}.get(mode,"pxfull"),mode,nums)

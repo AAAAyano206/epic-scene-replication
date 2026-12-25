@@ -24,9 +24,9 @@ for f in sorted(F.glob('*/??.png')):
     if 'source' in m: assert digest(F/m['source']/f.name)==m['source_sha256']
     index.append(dict(file=str(f.relative_to(D)),category='sample' if 'source' in m else 'cycles',sha256=digest(f),seconds=m['seconds']))
 (D/'inventory.json').write_text(json.dumps(index,indent=1)+'\n')
-for key in ['r6','r7','r8','holdout','r9','r10','newseed']:
+for key in ['r6','r7','r8','holdout','r9','r10','newseed','brake']:
     if (F/key/'06.png').exists():
-        six(key); crops(['optics',{'r6':'pxload','r7':'pxbody','r8':'pxfull','holdout':'pxfull','r9':'pxfull','r10':'pxveil','newseed':'pxveil'}[key],key],key+'-details')
+        six(key); crops(['optics',{'r6':'pxload','r7':'pxbody','r8':'pxfull','holdout':'pxfull','r9':'pxfull','r10':'pxveil','newseed':'pxveil','brake':'pxbrake'}[key],key],key+'-details')
 if (F/'r7').exists():crops(['optics','r6','r7'],'all')
 if (F/'r8').exists():crops(['optics','r6','r7','r8'],'all')
 if (F/'r9'/'06.png').exists():crops(['r7','r8','r9'],'signal')

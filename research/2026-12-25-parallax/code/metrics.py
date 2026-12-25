@@ -18,7 +18,7 @@ def tint(im,t):
     cv2.putText(img,t,(10,26),0,.64,(0,203,255),2,cv2.LINE_AA)
     return img
 out={}
-for key,raw,other,rot in [('r6','pxload',None,None),('r7','pxbody','turn7','pxturn'),('r8','pxfull','turn8','pxswing'),('holdout','pxfull',None,None),('r9','pxfull','turn9','pxswing'),('r10','pxveil','turn10','pxglasslight'),('newseed','pxveil',None,None)]:
+for key,raw,other,rot in [('r6','pxload',None,None),('r7','pxbody','turn7','pxturn'),('r8','pxfull','turn8','pxswing'),('holdout','pxfull',None,None),('r9','pxfull','turn9','pxswing'),('r10','pxveil','turn10','pxglasslight'),('newseed','pxveil',None,None),('brake','pxbrake',None,None)]:
     if not (F/key/'06.png').exists():continue
     out[key]={};pics=[]
     for i in range(1,7):
