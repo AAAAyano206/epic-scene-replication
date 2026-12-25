@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**P1 · R27 · 175 个机位标定，实车基线右侧结构破碎，未通过**　[研究记录](research/2026-12-25-iris27/README.md) · [六角原图对照](research/2026-12-25-iris27/proof/r27.jpg) · [局部细节](research/2026-12-25-iris27/proof/r27-details.jpg) · [生成清单](research/2026-12-25-iris27/inventory.json)
+**P1 · R28 · 恢复方向颜色只改善 0.25 色阶，结构仍然不合格**　[研究记录](research/2026-12-25-iris27/README.md) · [六角原图对照](research/2026-12-25-iris27/proof/r28.jpg) · [局部细节](research/2026-12-25-iris27/proof/r28-details.jpg) · [生成清单](research/2026-12-25-iris27/inventory.json)
 
 **P1 · 第二十六轮双种子保住轮辋比例，座舱与车漆仍未通过，留在 P1**　[研究记录](research/2026-12-25-prism17/README.md) · [六角原图对照](research/2026-12-25-prism17/proof/r26.jpg) · [局部细节](research/2026-12-25-prism17/proof/r26-details.jpg) · [生成清单](research/2026-12-25-prism17/inventory.json) · [拖动看变化](research/2026-12-25-prism17/review.html)
 
