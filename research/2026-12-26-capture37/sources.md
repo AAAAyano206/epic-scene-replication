@@ -22,3 +22,9 @@
 
 - [MERL BRDF Database](https://zenodo.org/records/8101681)，Matusik, Pfister, Brand, McMillan, *A Data-Driven Reflectance Model* (2003)。本目录中基于该库的采样、学习结果、数值表、材质图及其比较图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布。改变包括角度重采样、拟合、光源模拟、渲染与排版。[六份输入摘要与散列](log/materials.json)。仅作材料样本，不能当成某台车的测量值。
 - [The Málaga Urban Dataset](https://w3.ual.es/~jlblanco/datasets/malaga-urban-dataset/), Blanco-Claraco, Moreno-Dueñas and González-Jiménez，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。使用 Extract 04 校正双目序列，处理包括位姿估计、三维重建、合成新视图和实拍缩图比较。原始数据向数据提供方获取。
+
+## 扩大到皮卡后的优先候选
+
+**首选查验 2021 Ford F-150 Hybrid SuperCrew。** [供应方逐项列出的扫描范围](https://cadgaragepro.com/products/ford-f-150-14th-gen-full-vehicle-f150-21-full/)包括车轮、前排与后排、中控、车架、车桥、传动轴、排气及备胎，列明共 29,076,702 个三角形。次选 [Ford Ranger PX MkII Wildtrak](https://cadgaragepro.com/products/ford-ranger-t6-px-mkii-full-vehicle-ranger-px2-full/)，页面还列出左舵方向盘和门板。两页都说明样图由文件渲染。当前核实到的是供应方的几何覆盖声明，未取得实物扫描文件和同车实拍。不能用这些展示图训练后再当相机照片验收。未下单，也未代发询价。
+
+下一次直接核原始交付清单。最少需要一个可关联的采集编号、带比例尺的三区扫描、同车相机文件和可核对的照片。还要把至少六个分布在前后左右的实拍机位隔离出来，不参与训练和选择。若有曝光、色板或环境光探针，可另做车漆逆向渲染的绝对标定。
