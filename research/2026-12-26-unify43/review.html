@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一辆车，两个街段 · P1 六角审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,3vw,44px) 36px;max-width:1480px;background:#111513;color:#e9eeec;font:15px/1.6 system-ui,sans-serif}
+header,.toolbar,.line{display:flex;align-items:center;gap:.9em;justify-content:space-between;flex-wrap:wrap}
+h1{margin:2px 0 3px;font-size:clamp(25px,3vw,39px);letter-spacing:-.04em}a{color:#acdbcb;text-underline-offset:.25em}small,p{margin:2px 0;color:#b4c3bd}small{letter-spacing:.09em}
+mark{background:#31291c;color:#ffd491;border-radius:22px;padding:6px 16px}main{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(265px,1fr);gap:24px;margin-top:22px}
+figure{margin:0}#scene{position:relative;aspect-ratio:4/3;background:#242b29;overflow:hidden;border-radius:6px}
+#scene img,#tick{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#over{clip-path:inset(0 45% 0 0)}
+#tick{border-left:2px solid #d2f9e6;pointer-events:none;width:0}label{color:#9bbaa9;display:flex;align-items:center;gap:.65em;font-size:13px}
+select,button{background:#1c2420;color:#e4eae6;padding:9px 12px;border:1px solid #39443f;border-radius:5px;font:inherit;max-width:100%;cursor:pointer}select{max-width:255px}button:hover,button[aria-pressed=true]{border-color:#abe2c6;color:#abe2c6}
+.toolbar{margin:0 0 12px;gap:8px;justify-content:flex-start}.line{margin:8px 0;gap:10px;font-size:13px}input{flex:1;min-width:80px;accent-color:#81dfaf}h2{font-size:17px;margin:0 0 10px}#angles{display:grid;grid-template-columns:1fr 1fr;gap:9px}#angles button{padding:0;overflow:hidden;text-align:left;line-height:2.2;font-size:13px}#angles img{width:100%;height:auto;display:block;aspect-ratio:2.06/1;object-fit:cover;object-position:50% 98%}#angles span{padding:0 10px}aside article{margin-top:18px;border-top:1px solid #34423a;padding-top:14px}
+section{margin-top:25px;padding-top:16px;border-top:1px solid #34423a}#six{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:15px}#six img{width:100%;display:block;border-radius:5px}#six a{font-size:13px;text-decoration:none}
+#scene b{position:absolute;top:10px;padding:5px 11px;border-radius:4px;background:#0b1210b8;font-size:13px}.left{left:10px}.right{right:10px}footer{margin-top:30px}
+@media(max-width:850px){main{display:block}aside{margin-top:20px}#angles{grid-template-columns:repeat(3,1fr)}#six{grid-template-columns:1fr 1fr}#angles span{padding:0 3px;font-size:11px}}@media(max-width:510px){label{width:100%}select{flex:1}#six{grid-template-columns:1fr}.toolbar{gap:6px}}
+</style>
+<header><div><small>双索　/　P1　 · 　R43 — R50</small><h1>同一辆车，两个街段</h1><p>六个静态角度 · 800 × 600 原图 · 3DRealCar × Málaga</p></div><mark>未通过　0 / 6</mark></header>
+<main><figure>
+<div class="toolbar"><label>左<select id="a"></select></label><label>右<select id="b"></select></label><button id="swap">左右互换</button></div>
+<div id="scene"><img id="under" alt="右侧版本"><img id="over" alt="左侧版本"><i id="tick"></i><b class="left" id="la"></b><b class="right" id="lb"></b></div>
+<div class="line"><a id="downloadA" target="_blank">左图原件</a><input id="pos" aria-label="对照分界" type="range" min="0" max="100" value="42"><a id="downloadB" target="_blank">右图原件</a></div>
+<p>拖动滑杆比较。左右方向键切换车身角度。R50 在路面上另选了部分车位，适合与 R49 观察间距变化。</p>
+</figure><aside><h2>选择视角</h2><div id="angles"></div><article><h2 id="angle"></h2><p id="note"></p></article><article><h2>判断边界</h2><p>同一车辆外观场分别放入两段街道重建。每一格是独立摆车。驾驶舱、轮胎结构和车底缺少可靠实测，均未验收。</p></article></aside></main>
+<section><div class="line"><h2 id="group">右侧版本完整画幅</h2><a id="log">本组参数</a></div><div id="six"></div></section>
+<footer><p><a href="README.md">逐轮记录与素材署名</a>　·　<a href="proof/geometry.jpg">实车扫描剖面</a>　·　<a href="inventory.json">所有图像与校验值</a>　·　<a href="frames/">原图目录</a></p></footer>
+<script>
+const $=k=>document.getElementById(k);
+const groups={
+'r44':'R44 · 基础车场','r44-fixed':'R44 · 固定标定','r44-dirlong':'R44 · 方向色加密','r44-sharp':'R44 · 边界梯度',
+'r45-physical':'R45 · 解析材料','r45':'R45 · 神经材料','r45-dir':'R45 · 方向色神经材料','r45-dir-physical':'R45 · 方向色解析材料',
+'r46-light':'R46 · 多机位光照','r46-single':'R46 · 单机位重投影','r46-soft':'R46 · 宽混合','r46':'R46 · 窄混合','r46-dir':'R46 · 方向色重投影','r46-lane':'R46 · 暗街',
+'r47-depth':'R47 · 深度平滑','r47-edge':'R47 · 轮廓收紧','r47':'R47 · 天空遮蔽','r47-lane':'R47 · 暗街',
+'r48':'R48 · 学习取色','r48-detail':'R48 · 增加细节','r48-lane':'R48 · 暗街学习取色','r48-lane-detail':'R48 · 暗街增加细节',
+'r49-support':'R49 · 轮区校正','r49':'R49 · 曝光','r49-lane-support':'R49 · 暗街轮区','r49-lane':'R49 · 暗街曝光',
+'r50-wide':'R50 · 弯道优先避让','r50-lane-wide':'R50 · 暗街优先避让','r50':'R50 · 弯道车位','r50-lane':'R50 · 暗街车位'};
+const titles=['正面　0°','前斜　45°','正侧　90°','后斜　135°','正后　180°','对侧　−90°'];
+const notes=['观察两侧日行灯、格栅、挡风玻璃和机盖。树影仍来自车身采集地。','比较前轮辐条、门缝与后视镜根部。暗街另看后方停放车的距离。','看前后轮最低处与路面，检查尾端浅色缺口、门缝和立柱。','看后轮下面的阴影以及保险杠与地面的距离。轮胎受力尚未验证。','检查后窗白片、尾灯、排气与底部。亮度变化不能恢复后窗里的结构。','检查门板的高光、窗框和两个轮圈。右侧玻璃仍保留拍摄地反射。'];
+const path=(g,k)=>'frames/'+g+'/0'+(k+1)+'.png';
+let index=1;
+for(const id of ['a','b']){for(const [k,s] of Object.entries(groups))$(id).add(new Option(s,k));$(id).onchange=update}
+$('a').value='r44';$('b').value='r50';
+function slider(){let v=$('pos').value;$('tick').style.left=v+'%';$('over').style.clipPath='inset(0 '+(100-v)+'% 0 0)'}
+function link(img,dl,key){$(img).src=$(dl).href=path(key,index)}
+function update(){
+const a=$('a').value,b=$('b').value;
+link('under','downloadB',b);link('over','downloadA',a);$('la').textContent=a.toUpperCase();$('lb').textContent=b.toUpperCase();
+$('angle').textContent=titles[index];$('note').textContent=notes[index];$('group').textContent=groups[b]+'　/　完整画幅';$('log').href='log/'+b+'.json';
+$('angles').replaceChildren();$('six').replaceChildren();
+titles.forEach((title,k)=>{const el=document.createElement('button');el.setAttribute('aria-pressed',k===index);el.innerHTML='<img alt="" src="'+path(b,k)+'"><span>'+title+'</span>';el.onclick=()=>{index=k;update()};$('angles').append(el);
+const go=document.createElement('a');go.href=path(b,k);go.target='_blank';go.innerHTML='<img alt="'+title+'" src="'+path(b,k)+'">'+title;$('six').append(go)});slider()}
+$('swap').onclick=()=>{const a=$('a').value;$('a').value=$('b').value;$('b').value=a;update()};
+$('pos').oninput=slider;
+window.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){index=(index+(e.key==='ArrowRight'?1:5))%6;update()}};update()
+</script></html>

@@ -47,7 +47,7 @@ def pavement_ratio(src,trg):
     r=(trg@w)/(src@w)
     return float(np.clip(r**.44,.70,1.08))
 @t.no_grad()
-def run2(out):
+def run2(out,placement=None,roads=('arc','lane')):
     start=time.time()
     gate=model();gate.load_state_dict(t.load('out/gate/confidence.pt',weights_only=True));gate.eval()
     c,b,q=bundle(Path('cache'),Path('out/dense'))
@@ -59,13 +59,16 @@ def run2(out):
     light.load_state_dict(fit['state']);n=fit['normal'];wc=classify(c[0],c[4])
     lut=gpu(np.load('response.npz')['neural'])
     xyz=adjusted[0].cpu().numpy();op=c[3].cpu().numpy()
-    for roadname in ['arc','lane']:
+    for roadname in roads:
         street=Path('out')/roadname;g=np.load(street/'ground.npz')
         data={'support':[],'exposure':[]}
         for j,(i,a) in enumerate(zip(STATIONS,ANGLES),1):
             q,V,K,vis=frame(i,a,g,street,xyz,op)
             target,num=target_road(q,*road(g,i));ratio=pavement_ratio(src,target)
             env=np.load(street/'multi'/f'{i:02}.npz')['env']
+            audit={}
+            if placement:
+                V,env,audit=placement(adjusted,street,q,V,K,g,i)
             col,base=change(adjusted,n,wc,V,env,light,lut)
             lit,m0,dep=draw(adjusted,V,K,col);flat=draw(adjusted,V,K,base)[0]
             gain=cv.GaussianBlur(lit+.02,(0,0),2.5)/cv.GaussianBlur(flat+.02,(0,0),2.5)
@@ -74,7 +77,6 @@ def run2(out):
             x,fields,m,d=options(c,b,V,K,800,600)
             pred,w=sample(gate,x,fields)
             paint=(.55*fields[:,:,2]+.45*pred).clamp(0,1)
-            offset=adjusted[0]-c[0]
             # Recover source UV per displaced surface pixel with a splatted
             # inverse correspondence, not a newly drawn wheel or replacement mask.
             uvw=(c[0]@V[:3,:3].T+V[:3,3])@K.T
@@ -89,12 +91,14 @@ def run2(out):
             vis=receiver(xyz,op,V.cpu().numpy(),K.cpu().numpy(),600,800)
             m0=m0*m0/(m0*m0+(1-m0)**2)
             row=stat(i,a,m0,dep,vis,q)
+            row.update(audit)
             row.update(target_road=target.tolist(),road_pixels=num,elapsed=time.time()-start)
-            for tag,mul in [('support',1.),('exposure',ratio)]:
+            for tag,mul in ([('exposure',ratio)] if placement else [('support',1.),('exposure',ratio)]):
                 dst=out/(roadname+'-'+tag);dst.mkdir(exist_ok=True,parents=True)
                 savepng(dst/f'{j:02}.png',blend(q['rgb'],rgb*m0*mul,m0,vis))
                 data[tag].append(dict(row,exposure=mul))
             print(roadname,j,ratio,num,flush=True)
         for tag,rows in data.items():
+            if not rows:continue
             (out/(roadname+'-'+tag)/'report.json').write_text(json.dumps(dict(frames=rows,elapsed=time.time()-start),indent=1)+'\n')
 if __name__=='__main__':run2(Path(sys.argv[1]))

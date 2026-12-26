@@ -20,7 +20,7 @@ def item(tag,name,selected=False):
             im=im[48:442,36:764]
         else:
             assert im.shape==(600,800,3)
-            im=im[248:600,36:764]
+            im=im[248:600,:] if name.startswith('r50') else im[248:600,36:764]
         ims.append(im)
     copy(directory/('report.json' if (directory/'report.json').exists() else 'train.json'),root/'log'/(name+'.json'))
     if selected:
