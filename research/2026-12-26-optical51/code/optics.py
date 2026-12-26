@@ -55,17 +55,17 @@ def setup_stage(scene,world,ob,mats,mode,dst):
         nt.links.new(n.outputs[0],out.inputs['Surface'])
     if mode not in ('control','clear','separate'):
         from trim import supplement
-        if mode in ('balanced','free','macro','macrofree','finish','retake','second','final','wet','fit','cab','chassis','repeat','reproject','relane','recab','retread','basecab'):
+        if mode in ('balanced','free','macro','macrofree','finish','retake','second','final','wet','fit','cab','chassis','repeat','reproject','relane','recab','retread','basecab','gsarc','gslane','gscab'):
             wheels=mats['wheel_log']
             pts=[(w['center'][0],w['center'][2]-w['measured_radius']+w['sink']) for w in wheels]
             slope,drop=np.polyfit(*zip(*pts),1)
             for prop in supplement(mats,drop=drop):
                 for vert in prop.data.vertices:vert.co.z-=vert.co.x*slope
         else:supplement(mats)
-    if mode in ('finish','lane','rigid','testlight','retake','second','final','wet','fit','reproject','relane','recab','retread','basecab'):
+    if mode in ('finish','lane','rigid','testlight','retake','second','final','wet','fit','reproject','relane','recab','retread','basecab','gsarc','gslane','gscab'):
         from detail import enrich
         enrich(mats,ob,mode)
-    if mode in ('fit','final','wet','repeat','cab','reproject','relane','recab','retread','basecab'):
+    if mode in ('fit','final','wet','repeat','cab','reproject','relane','recab','retread','basecab','gsarc','gslane','gscab'):
         from lights import install
         from rubberskin import add_tread
         install(mats,ob)
@@ -77,12 +77,12 @@ def street(i,scene,cam,world,ob,mats,mode,dst):
     if not scene.use_nodes:
         audit=setup_stage(scene,world,ob,mats,mode,dst)
         (dst/f'optics-{i}.json').write_text(json.dumps(audit,indent=1)+'\n')
-    street='lane' if mode in ('lane','second','wet','relane') else 'arc'
+    street='lane' if mode in ('lane','second','wet','relane','gslane') else 'arc'
     root=Path('plates')/street
     rec=json.load(open(root/'cams.json'))[i-1]
     cam.matrix_world=Matrix(rec['mat']);cam.data.lens=rec['focal'];cam.data.shift_x=rec['shiftx'];cam.data.shift_y=rec['shifty']
     path=lambda suffix:str((root/f'{i}-{suffix}').resolve())
-    name='hybrid.hdr' if mode in ('retake','second','final','wet','fit','cab','reproject','relane','recab','retread','basecab') else 'full.hdr'
+    name='hybrid.hdr' if mode in ('retake','second','final','wet','fit','cab','reproject','relane','recab','retread','basecab','gsarc','gslane','gscab') else 'full.hdr'
     sky=world.node_tree.nodes['probe'];sky.image=bpy.data.images.load(path(name))
     scene.node_tree.nodes['street'].image=bpy.data.images.load(path('street.png'))
     pavement=bpy.data.materials.get('road')
@@ -110,7 +110,7 @@ def street(i,scene,cam,world,ob,mats,mode,dst):
         cam.location=Vector(eye);cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler()
         cam.data.lens=f;cam.data.shift_x=0.;cam.data.shift_y=0.
 
-    if mode in ('cab','recab','basecab'):
+    if mode in ('cab','recab','basecab','gscab'):
         from mathutils import Vector
         scene.render.film_transparent=False
         bpy.data.objects['asphalt'].is_shadow_catcher=False
@@ -127,3 +127,7 @@ def street(i,scene,cam,world,ob,mats,mode,dst):
     if mode in ('recab','reproject','relane'):
         from relief import install
         install(scene,mode,i,dst)
+
+    if mode in ('gsarc','gslane','gscab'):
+        from sightline import install
+        install(scene,cam,mode,i)
