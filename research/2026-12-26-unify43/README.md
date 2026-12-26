@@ -136,3 +136,22 @@ done
 python code/surface.py out/dense out/lane out/fit-dense out/side 4 1
 python code/surface.py out/dirlong out/arc out/fit-dirlong out/projdir 4 1
 ```
+
+## R47 · 表面深度平滑和半球阴影能否让轮胎落地
+
+![R47 六个方位](proof/r47.jpg)
+
+[平滑深度](frames/r47-depth/) · [再收紧边缘](frames/r47-edge/) · [再换半球照明遮挡](frames/r47/) · [另一街段](proof/r47-lane.jpg) · [六张开发留出逐帧误差](log/holdout.json)
+
+**目视**　R46 的实心黑垫消退，正侧轮下的接触更集中。后斜车尾与地面间仍有漂浮感，正后窗过亮，对侧出现旧环境纹理。车轮轴心和投影只来自车身高斯几何，没有胎体力学、可见刹车内部或独立底盘扫描。无法验证驾驶舱。六角联合未通过。
+
+**拆开检查**　先在目标深度上按覆盖度和局部方差平滑逆深度，9×9 邻域，角度权重系数取 5，单独过滤换光增益。第二组仅令覆盖度两端更明确。第三组更换地面遮蔽算法。DSH 页面编写的 receiver.py 在实车点云上分 10 个高度层，将 128 条按余弦采样的天空方向投向地面，积分透射率。协调代理完成投影、接入、对比和审片。使用同一三维车场，另一街段只作迁移检查。
+
+**反例**　用完全相同的原采集留出机位，不换光、不放街道、不硬化轮廓。掩膜内 RGB 平均绝对误差越低越好。R44 为 **28.12**，R46 为 **29.68**，新方法的 1.4、5、16 三个权重分别为 **29.49、30.58、31.50**。锐化主观观感与还原误差不一致。5 的展示组仅作诊断，不能据高频细节宣布超过 R44。跨模板待验证。
+
+本轮第一台 6 号卡首次验证缺少留出文件，12 秒退出。将六张留出图送到评估位置后重跑，18 秒完成留出与两组图片，另外 17 秒出两组半球阴影。共 24 张主图，原样保留。用户未参与标注，未做人群测试。新假设是把颜色选择从固定角度权重改为训练数据内部交叉验证学得的权重。
+
+```bash
+for t in test depth edge sun; do python code/refine.py out/dense out/arc out/fit-dense out/$t $t; done
+python code/refine.py out/dense out/lane out/fit-dense out/alternate alternate
+```
