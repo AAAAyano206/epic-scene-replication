@@ -69,3 +69,11 @@ DSH 页面实现 groundlight.py。运行 `python code/ground.py arc` 和 lane。
 **车底接触比 R80 稳定，仍不合格。** 直街侧面离已停车辆太近，另一侧门有破碎高光，侧窗蒙灰。用光照增量保护细节，也会保留原场地的非镜面污染。不能把这个分支声称为完整逆渲染或同车重光照真值。
 
 运行 `python code/integrate.py arc` 和 lane。两个作业各 14 秒，另一台独立弯街复算 20 秒。依赖 base.py、invert.py 和 chooseview.py 的 full 模式输出。[弯街](log/report-jointarc.json) · [直街](log/report-jointlane.json) · [另一台](log/jointcheck.json)
+
+## R83 · 深度裂缝会不会是车门碎斑的主因
+
+[原双次深度平滑](proof/r82.jpg) · [局部切平面](proof/r83.jpg) · [直街](proof/r83-lane.jpg) · [投影留出预测](proof/r83-test.jpg)
+
+以 23×23 邻域对同一部件的逆深度做局部仿射拟合，依据残差迭代重加权三次。只移动投影查询点，限制每个深度修正不超过 12 厘米。其余同 R82。生成六角整车保留目标照明，原场地六角只测原光下的投影。
+
+两机分别运行 `python code/surfacefit.py arc` 和 lane，耗时 40、30 秒，均完成。原场地颜色误差从 R81 同方法的 30.266、30.268 变为 30.330、30.332。两个街段侧门上仍有不连贯的反光，另一侧车身尤其明显，否决升级。下一步保持失败证据，隔离街道摆位，单独检验生成式外观能否维持同一车型。[弯街局部深度变化](log/report-planearc.json) · [直街局部深度变化](log/report-planelane.json)
