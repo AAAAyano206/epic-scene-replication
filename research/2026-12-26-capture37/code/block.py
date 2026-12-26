@@ -24,7 +24,7 @@ def main(arc,folder,mode,n,steps,seed=3701):
     xyz=gpu(d['xyz'][pick]);color=gpu(d['color'][pick])/255.
     footprint=gpu(d['scale'][pick]).clamp(.003,.85)
     s0=(footprint*.61).unsqueeze(1).expand(-1,3).contiguous()
-    if mode=='ground':
+    if mode in ('ground','sky','clear'):
         g=np.load(arc/'ground.npz')
         assert set(g['frame']).issubset(tr) and len(g['xyz'])>0
         xyz=t.cat([xyz,gpu(g['xyz'])])
@@ -37,7 +37,7 @@ def main(arc,folder,mode,n,steps,seed=3701):
     offset=P(t.zeros_like(xyz));log_scale=P(t.zeros_like(s0[:,:1] if mode=='round' else s0))
     quat=P(one);alpha=P(t.full((count,),-1.,device='cuda'));dc=P(basecolor)
     delta=P(t.zeros((len(T),6),device='cuda'))
-    poses=mode in ['pose','wide','ground'];aniso=mode!='round'
+    poses=mode in ['pose','wide','ground','sky','clear'];aniso=mode!='round'
     groups=[dict(params=[dc],lr=.039),dict(params=[alpha],lr=.045),dict(params=[log_scale],lr=.014)]
     if aniso:groups.append(dict(params=[quat],lr=.004))
     if mode!='fixed':groups.append(dict(params=[offset],lr=.018))
@@ -58,9 +58,14 @@ def main(arc,folder,mode,n,steps,seed=3701):
     def draw(i):
         means=xyz+offset*s0
         radii=s0*log_scale.clamp(-2.2,1.45).exp()
-        render,cover,_=gsplat.rasterization(means,quat,radii,alpha.sigmoid(),dc.sigmoid(),pose(i)[None].contiguous(),K[None],width=800,height=600,packed=False,near_plane=.35,far_plane=120.,rasterize_mode='antialiased',backgrounds=bg)
+        render,cover,_=gsplat.rasterization(means,quat,radii,alpha.sigmoid(),dc.sigmoid(),pose(i)[None].contiguous(),K[None],width=800,height=600,packed=False,near_plane=.35,far_plane=120.,rasterize_mode='antialiased',backgrounds=None if skies else bg)
+        if skies:render=render+(1-cover)*skies[i][None]
         return render[0],cover[0]
     bg=t.stack([images[k][:75].mean((0,1))for k in tr]).mean(0,keepdim=True)
+    skies=None
+    if mode in ('sky','clear'):
+        from sky import environment
+        skies,masks,pano=environment(images,K,T)
     @t.no_grad()
     def output(tag):
         path=folder/tag;path.mkdir(exist_ok=True)
@@ -81,6 +86,8 @@ def main(arc,folder,mode,n,steps,seed=3701):
         residual=(im-ref)
         loss=t.sqrt(residual.square()+1.e-5).mean()+.15*residual.square().mean()+.0002*offset.square().mean()+.00007*log_scale.square().mean()
         if poses:loss=loss+.15*delta[:,:3].square().mean()+.005*delta[:,3:].square().mean()
+        if mode=='clear':
+            loss=loss+.13*(c[...,0]*masks[i]).mean()
         loss.backward();optim.step()
         if (j+1)%300==0 or j==0:
             stat=[j+1,round(loss.item(),7),round(time.time()-begin,2)]
@@ -90,6 +97,7 @@ def main(arc,folder,mode,n,steps,seed=3701):
     with t.no_grad():
         np.savez_compressed(folder/'model.npz',xyz=(xyz+offset*s0).cpu().numpy(),scale=(s0*log_scale.clamp(-2.2,1.45).exp()).cpu().numpy(),rotation=F.normalize(quat).cpu().numpy(),color=dc.sigmoid().cpu().numpy(),opacity=alpha.sigmoid().cpu().numpy(),delta=delta.cpu().numpy())
     report=dict(mode=mode,gaussians=count,train=tr,test=te,source_ids=ids.tolist(),seed=seed,steps=steps,train_log=track,coverage_before=pre,coverage_after=post,seconds=round(time.time()-begin,3),gsplat=gsplat.__version__,torch=str(t.__version__),device=t.cuda.get_device_name(),model_hash=hashlib.sha256((folder/'model.npz').read_bytes()).hexdigest())
+    if skies:report['sky_train_pixels']={int(i):int(m.sum())for i,m in masks.items()}
     (folder/'fit.json').write_text(json.dumps(report,indent=1)+'\n')
     print('finished',report['seconds'],flush=True)
 if __name__=='__main__':main(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],int(sys.argv[4]),int(sys.argv[5]))

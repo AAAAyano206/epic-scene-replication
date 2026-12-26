@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 · 同机位审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101416;color:#f3f3ed;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1280px;padding:32px clamp(14px,4vw,56px);margin:auto}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+small,.mono{font:12px/1.8 ui-monospace,monospace;letter-spacing:1px;color:#9bacae}
+header strong{color:#ffd999;font-size:13px}h1{font-size:clamp(24px,4vw,40px);margin:23px 0 2px;line-height:1.25}p{margin:8px 0 20px;color:#b9c5c7;max-width:850px}a{color:#b8e4db;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:#1e2529;border:1px solid #445057;border-radius:7px;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:#9ae8d4}button[aria-pressed=true]{background:#d3f1e2;color:#142723;border-color:transparent}
+nav{justify-content:flex-start;margin:24px 0 20px}.bar{margin:14px 0}.bar>div{display:flex;gap:8px;align-items:center}
+#stage{position:relative;width:100%;max-width:900px;margin:auto;aspect-ratio:4/3;overflow:hidden;background:#202325;border-radius:6px}
+#stage img{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:contain}
+#stage input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0;touch-action:pan-y}
+#stage:focus-within{outline:2px solid #90d5be}
+#stage b{position:absolute;top:14px;background:#101416e6;padding:4px 10px;font-size:14px;border-radius:4px}
+#left{left:14px}#right{right:14px}
+#divider{position:absolute;height:100%;width:2px;top:0;background:white;box-shadow:0 0 4px #000}
+#divider:after{content:'↔';position:absolute;top:50%;transform:translate(-49%,-50%);border-radius:99px;color:#183329;background:white;width:36px;line-height:36px;text-align:center}
+#notes{color:#e4d6b9;margin:15px 0}footer{font-size:14px;border-top:1px solid #354046;margin-top:26px;padding-top:16px}
+details{margin:20px 0}summary{cursor:pointer}.sheets{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:20px 0}summary,.sheets a{color:#c2e5da}
+.sheets img{display:block;width:100%;height:176px;object-fit:contain;background:#1d2326;margin-bottom:8px}
+@media(max-width:700px){main{padding-top:20px}button,select{font-size:14px;padding:7px 10px}#stage b{font-size:12px;top:6px}#left{left:6px}#right{right:6px}.bar>div{flex-wrap:wrap}footer{gap:12px}}
+</style>
+<main>
+<header><small>P1　 /　 R37 — R42　 /　 STATIC LOOK TESTS</small><strong>整车资产待核　·　未进 P2</strong></header>
+<h1>同机位审片</h1>
+<p>拖动分隔线看原图差别。街道是两个真实路段的重建，各六个留出机位。材质球展示同一灯组下的反射。这里没有主车六角验收图。</p>
+<nav id="tabs"></nav>
+<div class="bar"><div><button id="back" aria-label="上一个">←</button><select id="view" aria-label="选择机位或材料"></select><button id="next" aria-label="下一个">→</button></div><span class="mono" id="counter"></span></div>
+<div id="stage"><img id="base" alt="右图"><img id="topImage" alt="左图"><b id="left"></b><b id="right"></b><div id="divider"></div><input id="slide" type="range" min="0" max="100" value="50" aria-label="拖动改变左右画面分界"></div>
+<div class="bar"><div><a id="openL" target="_blank">左 PNG</a><a id="openR" target="_blank">右 PNG</a></div><a id="compare" target="_blank">看本组完整比较</a></div>
+<div id="notes"></div>
+<details><summary>查看全部 13 张证据图，含实拍参考与失败样例</summary><div class="sheets" id="sheets"></div></details>
+<footer><a href="README.md">逐轮实验记录</a><a href="sources.md">来源和许可</a><a href="inventory.json">179 张图的哈希</a><span>MERL · CC BY-SA 4.0　/　Málaga · CC BY 4.0</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const materials=['blue-metallic-paint','red-metallic-paint','silver-metallic-paint','chrome-steel','neoprene-rubber','pure-rubber']
+const names=['蓝金属漆','红金属漆','银金属漆','镀铬钢','氯丁橡胶','橡胶']
+const modes=[
+ ['天空分层','R40 地面约束','R42 方向天空','sky-lane','看云里的点阵、灯杆旁的拉丝和左下角人物。整图改善，前景仍未通过。','r40/lane-long','r42/lane-sky',6],
+ ['弯道路面','R40 等量普通点','R40 地面约束','r40','两侧都训练了 1,800 步。看左下角灰洞、裂纹和路边车的轮廓。','r40/same','r40/ground',378],
+ ['街区重建','R39 训练前','R39 训练后','r39','看楼面恢复和路面空洞。两边点数不同，分步对照见研究记录。','r39/start','r39/wide',378],
+ ['高光特征','R37 初始','R38 径向','equal','同曝光和灯组。红漆亮斑收圆，蓝漆与银漆的留出误差却增大。','raw','lobe'],
+ ['参考灯 73','自由拟合','参考灯强','witness-73','共享光源后，蓝漆、银漆误差上升。看红漆的光晕和镀铬钢的暗部。','s','w'],
+ ['参考灯 109','自由拟合','参考灯强','witness-109','换一组灯和留出角度，只有镀铬钢的预测改善。','s','w']]
+let idx=0
+const range=$('slide')
+function divide(){const p=range.value;$('topImage').style.clipPath='inset(0 '+(100-p)+'% 0 0)';$('divider').style.left=p+'%'}
+function draw(){
+ const [title,l,r,proof,note,a,b,origin]=modes[idx],i=$('view').selectedIndex
+ const file=k=>origin?'frames/'+k+'/'+String(2+i*6).padStart(2,'0')+'.png':idx===3?'frames/calibrated/'+materials[i]+'/'+k+'.png':'frames/r41/'+proof.split('-')[1]+'/'+materials[i]+'/'+k+'.png'
+ $('stage').style.aspectRatio=origin?'4/3':'1';$('stage').style.maxWidth=origin?'800px':'480px'
+ $('topImage').src=$('openL').href=file(a);$('base').src=$('openR').href=file(b)
+ $('notes').textContent=note;$('left').textContent=l;$('right').textContent=r
+ $('counter').textContent=(i+1)+' / '+$('view').length+'　·　'+(origin?'800 × 600':'384 × 384')
+ $('compare').href='proof/'+proof+'.jpg';divide()
+}
+function choose(i){
+ idx=i;const origin=modes[i][7],list=origin?Array.from({length:6},(_,j)=>'实拍帧 #'+(origin+4+j*12)):names.slice(0,i===3?6:4)
+ $('view').replaceChildren(...list.map(n=>new Option(n,n)))
+ $('view').selectedIndex=i===0?1:i===1?2:0
+ Array.from($('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));draw()
+}
+modes.forEach(([title],i)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>choose(i);$('tabs').append(b)})
+function step(d){const v=$('view');v.selectedIndex=(v.selectedIndex+d+v.length)%v.length;draw()}
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('view').onchange=draw;range.oninput=divide
+for(const [p,t] of Object.entries({'r37':'37 单灯','r37-b':'37 三灯','r38':'38 单灯','r38-b':'38 三灯',equal:'38 等曝光实测对照',inverse:'38 灯强反演',r39:'39 街区训练前后',r40:'40 路面返工',lane:'40 第二路段','witness-73':'41 参考灯 73','witness-109':'41 参考灯 109','sky-bend':'42 弯道天空','sky-lane':'42 第二段天空'})){
+ const a=document.createElement('a'),im=document.createElement('img');im.src=a.href='proof/'+p+'.jpg';im.alt=t;im.loading='lazy';a.target='_blank';a.append(im,t);$('sheets').append(a)
+}
+choose(0)
+</script>
+</html>
