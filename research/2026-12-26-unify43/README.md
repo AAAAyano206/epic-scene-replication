@@ -155,3 +155,21 @@ python code/surface.py out/dirlong out/arc out/fit-dirlong out/projdir 4 1
 for t in test depth edge sun; do python code/refine.py out/dense out/arc out/fit-dense out/$t $t; done
 python code/refine.py out/dense out/lane out/fit-dense out/alternate alternate
 ```
+
+## R48 · 从未参与建模的照片学习每个像素的取色比例
+
+![R48 仅学习取色的结果](proof/r48.jpg)
+
+[加入较窄取色的对照](proof/r48-detail.jpg) · [第二街段学习组](frames/r48-lane/) · [第二街段混合组](proof/r48-lane-detail.jpg) · [辅助场原图](frames/field-teacher/) · [训练轨迹](log/train-gate.json) · [留出误差](log/gate-test.json)
+
+**结果**　纯学习分支在六图中改善四张。原采集同机位误差均值由重算的 28.124 降至 **27.655**，另两张 24、14 号退步。向纯学习组再混入 55% 窄视角取色，均值升至 28.729。增加细节的画面看上去更清楚，纯学习组看上去仍偏软。两组都能看到车漆带原环境倒影，后窗发白，正侧车尾还有浅色边缘。未达到实拍级。车场管理和光照模型与 R47 共用，不能据此确认完整新车型或新场景泛化。
+
+**学习办法**　从 113 张内部切出 [85 张重新融合训练、28 张只监督取色](log/fold.json)。这些 28 张的颜色和深度均不进入这个辅助场的几何或配准。六张开发留出不在两者中。以相机画幅、源视深度检查后的 458,752 个车身像素为训练样本。输入含基础颜色、两种投影颜色、局部差和均值，共 46 个数。46→48→48→4 多层感知机对基础场、宽投影、窄投影和细节残差做归一化混合。AdamW 学习率 0.003，1,800 步，每步 4,096 个样本，种子 448。[小网络权重](log/confidence.pt) 已保存。冻结后用 113 张拟合的主场评估。主街六角车身内平均权重约为 54.26%、45.70%、0.039%、0.005%。网络几乎舍弃窄投影和细节残差。验证没有更换光照，街道展示才应用 R45 的逆向光照、R46 的多机位查询及 R47 的半球阴影。
+
+第一台 6 号卡 46 秒完成辅助场重训，31 秒完成取色学习、评估及双街段共四组六角渲染，均成功。另保留辅助场六图。独立复核代理检查了 R44、R46、R47，指出后窗、侧漆、轮下和第二条街道的曝光问题，偏好 R47 前斜。该复核没有覆盖 R48。协调代理复核两种新取色。无真人盲评，跨模板待验证。
+
+```bash
+python code/split.py
+python code/train.py fold out/teacher 290000 9600 sharp 434
+python code/confidence.py out/gate
+```
