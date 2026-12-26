@@ -74,3 +74,39 @@ python3 code/compare.py "$W"
 ```
 
 [径向逐项记录](log/r38/) · [反演逐项记录](log/inverse/) · [新增两辆完整几何候选的缺项](sources.md#扩大到皮卡后的优先候选)
+
+## R39 · 用真实街道双目照片重建后，未参加拟合的视点还原得怎样
+
+[6 行实拍、初始和重建对照](proof/r39.jpg) · [全部 30 张 800×600 输出](frames/r39/) · [相机求解](log/r39/arc-poses.json) · [逐视图误差和训练日志](log/r39/) · [汇总](log/r39.json)
+
+**范围**　西班牙 Málaga 的弯道临街立面，使用 [Extract 04](sources.md)。压缩包 SHA-256 为 `4e34950f9dac07c1d8734ec6cebaec3ab0c4d6803e115cdebbdd30c9bd1aebd2`。校正左图按文件名排序，零基取 378 到 448，步长 2，共 36 对。内参及基线见日志。固定留出序列位置 2、8、14、20、26、32，剩 30 个训练机位。测试照片用于定位其自身和算分，建图与损失不读取测试机位的颜色和深度，训练位姿只依赖之前的训练机位。这是沿已知轨迹插值，机位未独立实测。没有验证全街区自由穿行、道路背面、车外反射或多时段重光。
+
+**方法**　DSH 页面会话实现双目预处理及独立评测。协调代理实现输入隔离、三维高斯泼溅（3D Gaussian Splatting，3DGS）拟合和诊断。半全局双目匹配、特征跟踪与透视多点位姿求解，35 次求解全部完成，最差帧的中位重投影误差 0.83 像素。训练帧生成 699,249 个深度候选。gsplat 1.5.3、PyTorch 2.14.1+cu130、Python 3.12，种子 3701，训练 1,800 步。每个阶段依次引入各向异性、训练机位微调及增加点数。四个 GPU 作业全部完成，用时 30–33 秒，初始图是首个作业的第零步。两次前期编译环境探测失败后改用现有预编译环境。第一次评测的通道维度错误导致五组中止，修复后五组各六张均已重新核算。
+
+| 方案 | 全图峰值信噪比 dB ↑ | 结构相似度 ↑ | 下 1/3 信噪比 dB ↑ | 全图边缘误差 ↓ |
+|---|---:|---:|---:|---:|
+| [初始化](frames/r39/start/) | 15.03 | 0.5724 | 13.22 | 0.01788 |
+| [10.8 万球形](frames/r39/round/) | 24.18 | 0.8404 | 22.45 | 0.01007 |
+| [改椭球](frames/r39/aniso/) | 24.78 | 0.8600 | 22.73 | 0.00898 |
+| [加位姿修正](frames/r39/pose/) | 25.11 | 0.8596 | 23.24 | 0.00921 |
+| [增至 20.5 万点](frames/r39/wide/) | 25.38 | 0.8678 | 23.20 | 0.00871 |
+
+峰值信噪比（Peak Signal-to-Noise Ratio，PSNR）与结构相似度（Structural Similarity Index Measure，SSIM）均按单张求值再平均。下三分之一只作路面近似区域，也包含路边车与人行道。没有将指标阈值等同于电影级写实。
+
+**逐张复核**　382 左下大片缺失，394 左边缘有黑点，406 路面浅色块和车轮不清，418 裂缝变淡且树边发糊，430 小车侧面反光拖长，442 左侧建筑糊成斑块。楼面、招牌位置与弯道关系可辨。摄影主画面不通过。下一步检验局部几何约束，跨模板待验证。
+
+```bash
+python3 code/stereo.py "$PAIRS" "$W/arc.npz" --start 378 --stop 450 --step 2
+python3 code/pack.py "$W/arc.npz" "$PAIRS" "$W/arc"
+mkdir -p "$W/refs"
+mv "$W/arc/test" "$W/refs/arc"
+for mode in round aniso pose wide; do
+  n=108000
+  if [ "$mode" = wide ]; then n=205000; fi
+  python3 code/block.py "$W/arc" "$W/out/gs-$mode" "$mode" "$n" 1800
+  python3 code/views.py "$W/refs/arc" "$W/out/gs-$mode/pred" "$W/eval/$mode"
+done
+python3 code/views.py "$W/refs/arc" "$W/out/gs-round/before" "$W/eval/start"
+```
+
+PAIRS 是 Extract 04 中直接含有校正左右图的目录。实际执行时仅发送训练数据给拟合端，评测时单独放入 refs。归档代码在本地读取保留的 `arc/test` 对照缩图。原始数据和可复跑代码分开保存。

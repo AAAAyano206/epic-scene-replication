@@ -1,0 +1,137 @@
+[
+  {
+    "variant": "start",
+    "before_training": true,
+    "node": "B",
+    "card": 4,
+    "wall_s": 31,
+    "job": "gs-round",
+    "rc": 0,
+    "summary": {
+      "full": {
+        "psnr_db_mean_finite": 15.033497927347675,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.5724372469926524,
+        "edge_gradient_mae_mean": 0.017882286294512474
+      },
+      "bottom_third": {
+        "psnr_db_mean_finite": 13.22245150058896,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.5493364416129453,
+        "edge_gradient_mae_mean": 0.01275932673313497
+      }
+    },
+    "gaussians": 108000,
+    "steps": 0
+  },
+  {
+    "variant": "round",
+    "before_training": false,
+    "node": "B",
+    "card": 4,
+    "wall_s": 31,
+    "job": "gs-round",
+    "rc": 0,
+    "summary": {
+      "full": {
+        "psnr_db_mean_finite": 24.183780319268795,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8403947367550982,
+        "edge_gradient_mae_mean": 0.010073968847966595
+      },
+      "bottom_third": {
+        "psnr_db_mean_finite": 22.449816304453936,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8409904265793174,
+        "edge_gradient_mae_mean": 0.006954259791653456
+      }
+    },
+    "gaussians": 108000,
+    "steps": 1800
+  },
+  {
+    "variant": "aniso",
+    "before_training": false,
+    "node": "B",
+    "card": 5,
+    "wall_s": 31,
+    "job": "gs-aniso",
+    "rc": 0,
+    "summary": {
+      "full": {
+        "psnr_db_mean_finite": 24.775368659241593,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8599719282274697,
+        "edge_gradient_mae_mean": 0.008975348615306166
+      },
+      "bottom_third": {
+        "psnr_db_mean_finite": 22.725024111156472,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8486786541700719,
+        "edge_gradient_mae_mean": 0.006716996925539873
+      }
+    },
+    "gaussians": 108000,
+    "steps": 1800
+  },
+  {
+    "variant": "pose",
+    "before_training": false,
+    "node": "B",
+    "card": 6,
+    "wall_s": 30,
+    "job": "gs-pose",
+    "rc": 0,
+    "summary": {
+      "full": {
+        "psnr_db_mean_finite": 25.11387646823596,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8595927597082721,
+        "edge_gradient_mae_mean": 0.009206226528591275
+      },
+      "bottom_third": {
+        "psnr_db_mean_finite": 23.242953859054552,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8489135992435871,
+        "edge_gradient_mae_mean": 0.00684670800517806
+      }
+    },
+    "gaussians": 108000,
+    "steps": 1800
+  },
+  {
+    "variant": "wide",
+    "before_training": false,
+    "node": "B",
+    "card": 7,
+    "wall_s": 33,
+    "job": "gs-wide",
+    "rc": 0,
+    "summary": {
+      "full": {
+        "psnr_db_mean_finite": 25.379032881815803,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8678324445757634,
+        "edge_gradient_mae_mean": 0.0087067865532754
+      },
+      "bottom_third": {
+        "psnr_db_mean_finite": 23.197586456856737,
+        "psnr_db_finite_views": 6,
+        "psnr_db_infinite_views": 0,
+        "ssim_mean": 0.8518930391080151,
+        "edge_gradient_mae_mean": 0.0066725750001042335
+      }
+    },
+    "gaussians": 205000,
+    "steps": 1800
+  }
+]

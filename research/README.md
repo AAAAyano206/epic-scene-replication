@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 · R37–38 神经逆向渲染与高光返工 · 同车整包未到位，六角未启动，P2 冻结**　[逐轮记录](2026-12-26-capture37/README.md) · [资产核查](2026-12-26-capture37/sources.md) · [实测材质](2026-12-26-capture37/proof/r37-b.jpg) · [反演对照](2026-12-26-capture37/proof/inverse.jpg) · [原图](2026-12-26-capture37/frames/) · [哈希](2026-12-26-capture37/inventory.json)
+**P1 · R37–39 街道六个机位留出对照 · 同车整包未到位，六角未启动，P2 冻结**　[逐轮记录](2026-12-26-capture37/README.md) · [资产核查](2026-12-26-capture37/sources.md) · [实测材质](2026-12-26-capture37/proof/r37-b.jpg) · [反演对照](2026-12-26-capture37/proof/inverse.jpg) · [实拍与重建](2026-12-26-capture37/proof/r39.jpg) · [原图](2026-12-26-capture37/frames/) · [哈希](2026-12-26-capture37/inventory.json)
 
 **P1 · R36 · 四轮 139 张原图含 4 张复算，主组六角 0/6，未进 P2**　[研究记录](2026-12-25-optics33/README.md) · [六角原图对照](2026-12-25-optics33/proof/six.jpg) · [局部细节](2026-12-25-optics33/proof/evolution.jpg) · [生成清单](2026-12-25-optics33/inventory.json) · [拖动看变化（本地打开）](2026-12-25-optics33/review.html)
 
