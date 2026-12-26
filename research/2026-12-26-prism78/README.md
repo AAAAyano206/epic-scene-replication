@@ -59,3 +59,13 @@ DSH 页面实现 groundlight.py。运行 `python code/ground.py arc` 和 lane。
 近看灯组边缘和轮辐变得更清晰，侧门有不连续反光，前后轮边缘依旧有锯齿，误差均变高。**否决无条件开放。** 在另一台 5090 独立复算弯街，基准、逆向重建、全部件三项误差分别 27.673、29.386、30.266。两机一致不能当作新模板。
 
 执行 `python code/chooseview.py arc trim`、`python code/chooseview.py arc full`，再用 lane 复算。DSH 页面会话提供 coherent.py，初次四项因 14 个相机的先验张量少一个广播维度退出，耗时 25、25、25、24 秒。Codex 修复维度后，四项正常完成，33、33、32、32 秒。另一机复核三项共 129 秒。[选源记录](log/report-fullarc.json) · [另一台复算](log/fullcheck.json)
+
+## R82 · 把分解结果用于完整街道画面
+
+[接地与部件基准](proof/r82-base.jpg) · [开启换光](proof/r82.jpg) · [直街基准](proof/r82-base-lane.jpg) · [直街换光](proof/r82-lane.jpg)
+
+合并 R78 既有三维接地遮蔽和 R80 天空遮蔽，取两者中较强者，防止阴影重复叠乘。采用 R81 部件摄影结果，目标测光增益先限幅，再取 0.68 次幂。保留其中的摄影信息，用 R79 的新旧线性光照差限制在漆面与玻璃部分。基准版和换光版唯一差别是相对反射传递。弯街变化 2.89、直街 3.49 级，数值仅说明干预确实改变了图像。
+
+**车底接触比 R80 稳定，仍不合格。** 直街侧面离已停车辆太近，另一侧门有破碎高光，侧窗蒙灰。用光照增量保护细节，也会保留原场地的非镜面污染。不能把这个分支声称为完整逆渲染或同车重光照真值。
+
+运行 `python code/integrate.py arc` 和 lane。两个作业各 14 秒，另一台独立弯街复算 20 秒。依赖 base.py、invert.py 和 chooseview.py 的 full 模式输出。[弯街](log/report-jointarc.json) · [直街](log/report-jointlane.json) · [另一台](log/jointcheck.json)
