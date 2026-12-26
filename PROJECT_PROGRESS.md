@@ -1,11 +1,6 @@
 # 进展账本
 
-**P1 · R71–76 · 同车细节、世界调度与偏振实测 · P2 冻结**　[验收记录](research/2026-12-26-anchor71/README.md) · [原尺寸摄影](research/2026-12-26-anchor71/proof/r71.jpg) · [部件保护](research/2026-12-26-anchor71/proof/r72.jpg) · [WorldMax](research/2026-12-26-anchor71/proof/r73.jpg) · [光照对照](research/2026-12-26-anchor71/proof/r74.jpg) · [六角重审](research/2026-12-26-anchor71/proof/r75.jpg) · [复测](research/2026-12-26-anchor71/proof/r76.jpg) · [原图](research/2026-12-26-anchor71/frames/)
-
-
-
-
-
+**P1 · R71–77 · 同车细节、世界调度与偏振实测 · P2 冻结**　[验收记录](research/2026-12-26-anchor71/README.md) · [原尺寸摄影](research/2026-12-26-anchor71/proof/r71.jpg) · [部件保护](research/2026-12-26-anchor71/proof/r72.jpg) · [WorldMax](research/2026-12-26-anchor71/proof/r73.jpg) · [光照对照](research/2026-12-26-anchor71/proof/r74.jpg) · [六角重审](research/2026-12-26-anchor71/proof/r75.jpg) · [学习复测](research/2026-12-26-anchor71/proof/r76.jpg) · [最新六角](research/2026-12-26-anchor71/proof/r77.jpg) · [离线审片](research/2026-12-26-anchor71/review.html) · [原图](research/2026-12-26-anchor71/frames/)
 
 **P1 · R59–70 · 同车外观、可见性与街道复验 · 六角未过，P2 冻结**　[实测与结论](research/2026-12-26-observer59/README.md) · [同车六角](research/2026-12-26-observer59/proof/r59.jpg) · [反射](research/2026-12-26-observer59/proof/r60.jpg) · [街道](research/2026-12-26-observer59/proof/r61.jpg) · [部件外观](research/2026-12-26-observer59/proof/r62.jpg) · [载荷](research/2026-12-26-observer59/proof/r63.jpg) · [受控换光](research/2026-12-26-observer59/proof/r64.jpg) · [光线回投](research/2026-12-26-observer59/proof/r65.jpg) · [同输入校核](research/2026-12-26-observer59/proof/r66.jpg) · [反射迁移](research/2026-12-26-observer59/proof/r67.jpg) · [联合版](research/2026-12-26-observer59/proof/r68.jpg) · [轮组保护](research/2026-12-26-observer59/proof/r69.jpg) · [最新六角](research/2026-12-26-observer59/proof/r70.jpg) · [离线审片](research/2026-12-26-observer59/review.html) · [原图](research/2026-12-26-observer59/frames/)
 

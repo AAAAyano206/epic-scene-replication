@@ -61,6 +61,10 @@ def run(street,option):
             prior,wgt=gate(*v)
             keep=parts[sy,sx,1:2]>.95
             protected[sy,sx]=t.where(keep,prior,v[-1])*m[sy,sx]
+        if option in ('panels','allparts'):
+            from atlas import atlas
+            mix,inside=atlas(bundle,V,K,buf,protected,option=='panels')
+            return protected,mix,m,dep,parts,inside
         # R67 without its independent lighting experiment.
         sharp=projection(V,K,buf,bundle)
         # Keep the Gaussian prior on every part boundary. Only measured, well
