@@ -1,5 +1,7 @@
 # 实验索引
 
+**P1 · R51 · Camry 拆解扫描结构 · 六角未过，P2 冻结**　[实验与证据](2026-12-26-optical51/README.md) · [座舱与底盘](2026-12-26-optical51/proof/r51.jpg) · [原图](2026-12-26-optical51/frames/)
+
 **P1 · R43–50 · 两个真实街段整车六角，0/6 通过 · 舱内与底盘缺项，P2 冻结**　[实测记录](2026-12-26-unify43/README.md) · [三车剖面](2026-12-26-unify43/proof/geometry.jpg) · [街道六角](2026-12-26-unify43/proof/r44.jpg) · [神经材质](2026-12-26-unify43/proof/r45.jpg) · [返工](2026-12-26-unify43/proof/r46.jpg) · [复验](2026-12-26-unify43/proof/r47.jpg) · [学习取色](2026-12-26-unify43/proof/r48.jpg) · [轮区与曝光](2026-12-26-unify43/proof/r49.jpg) · [弯道六角](2026-12-26-unify43/proof/r50.jpg) · [暗街六角](2026-12-26-unify43/proof/r50-lane.jpg) · [本地审片](2026-12-26-unify43/review.html) · [原图与校验](2026-12-26-unify43/inventory.json)
 
 **P1 · R37–42 材质、逆向渲染与街区重建，166 张原图 · 同车整包未到位，六角未启动，P2 冻结**　[逐轮记录](2026-12-26-capture37/README.md) · [资产核查](2026-12-26-capture37/sources.md) · [实测材质](2026-12-26-capture37/proof/r37-b.jpg) · [反演对照](2026-12-26-capture37/proof/inverse.jpg) · [实拍与重建](2026-12-26-capture37/proof/r39.jpg) · [路面返工](2026-12-26-capture37/proof/r40.jpg) · [参考材质](2026-12-26-capture37/proof/witness-73.jpg) · [天空分层](2026-12-26-capture37/proof/sky-lane.jpg) · [滑动比较（本地打开）](2026-12-26-capture37/review.html) · [原图](2026-12-26-capture37/frames/) · [哈希](2026-12-26-capture37/inventory.json)
