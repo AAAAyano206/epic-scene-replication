@@ -1,6 +1,6 @@
 # 大场面视频生成研究
 
-**P1 · R43–45 · 黑车六角与材质对照 · 舱内与底盘缺项，P2 冻结**　[实测记录](research/2026-12-26-unify43/README.md) · [三车剖面](research/2026-12-26-unify43/proof/geometry.jpg) · [街道六角](research/2026-12-26-unify43/proof/r44.jpg) · [神经材质](research/2026-12-26-unify43/proof/r45.jpg) · [原图与校验](research/2026-12-26-unify43/inventory.json)
+**P1 · R43–46 · 车身重投影及双街段试验 · 舱内与底盘缺项，P2 冻结**　[实测记录](research/2026-12-26-unify43/README.md) · [三车剖面](research/2026-12-26-unify43/proof/geometry.jpg) · [街道六角](research/2026-12-26-unify43/proof/r44.jpg) · [神经材质](research/2026-12-26-unify43/proof/r45.jpg) · [返工](research/2026-12-26-unify43/proof/r46.jpg) · [原图与校验](research/2026-12-26-unify43/inventory.json)
 
 **P1 · R37–42 材质、逆向渲染与街区重建，166 张原图 · 同车整包未到位，六角未启动，P2 冻结**　[逐轮记录](research/2026-12-26-capture37/README.md) · [资产核查](research/2026-12-26-capture37/sources.md) · [实测材质](research/2026-12-26-capture37/proof/r37-b.jpg) · [反演对照](research/2026-12-26-capture37/proof/inverse.jpg) · [实拍与重建](research/2026-12-26-capture37/proof/r39.jpg) · [路面返工](research/2026-12-26-capture37/proof/r40.jpg) · [参考材质](research/2026-12-26-capture37/proof/witness-73.jpg) · [天空分层](research/2026-12-26-capture37/proof/sky-lane.jpg) · [滑动比较（本地打开）](research/2026-12-26-capture37/review.html) · [原图](research/2026-12-26-capture37/frames/) · [哈希](research/2026-12-26-capture37/inventory.json)
 

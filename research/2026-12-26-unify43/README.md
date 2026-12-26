@@ -103,3 +103,36 @@ for m in dense dirlong; do python code/relight.py out/$m out/arc out/fit-$m; don
 ```
 
 [MERL BRDF Database](https://zenodo.org/records/8101681)，Matusik、Pfister、Brand、McMillan，*A Data-Driven Reflectance Model* (2003)。材料表和受其影响的渲染及比较图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布。变更包含参数拟合、神经残差、半球积分、场景渲染和排版。沿用前述车辆和街景署名。
+
+## R46 · 轮辐和门缝能否从同车可见表面恢复
+
+![R46 主街](proof/r46.jpg)
+
+[第二街段](proof/r46-lane.jpg) · [主组](frames/r46/) · [只换多机位照明](frames/r46-light/) · [单机位照明加表面](frames/r46-single/) · [扩大纹理混合](frames/r46-soft/) · [替代车身场](frames/r46-dir/) · [第二路段原图](frames/r46-lane/)
+
+**审片**　前斜和正侧可辨轮辐分叉、门把手及门缝。正面机盖仍有原拍摄地树影，侧门高光碎裂。车尾玻璃泛白，后轮着地和排气附近的阴影需要返工。第二路段有位置接近路边停放车辆的风险，车身亮度和暗街道不协调。没有将这两组作为成品放行。
+
+**照明对照**　DSH 页面实现多机位深度筛选。第一台服务器 6 号卡用 R42 模型重渲 6 个弯道机位，两机分别处理两个街段。把每个机位的重建 RGB 与深度反投影到同一街道坐标，利用高斯位置作第二次遮挡检查。每个反射方向只保留最前 0.25 m 或 4% 距离带内的样本。可由重建 RGB-D 直接支撑的方向格，弯道平均 [9.80%](log/probe-arc.json)，第二段 [19.61%](log/probe-lane.json)。这套筛选比单机位更严，点云独自提供的颜色不记作观测。弯道数字反而下降，不能说光场覆盖改善。R45 和只换多机位照明组看起来差别很小。
+
+**更换表面采样**　协调代理实现基于图像的渲染（Image-Based Rendering，IBR）。先以同一车身场渲染所有训练相机的遮挡深度。目标像素根据车身深度回到三维车体坐标，再投向 16 个候选相机，剔除越界、掩膜外、低透明度或深度差大于 21 cm 的样本。按视线夹角、画幅边缘和几何误差加权取色。将 R45 的换光增益作用到通过可见性检查的表面上。没有使用留出照片、整车二维贴图或手画修补。每个视角都能变换车体姿态，但材质里仍混有来源照片的反射。
+
+| 对照 | 六个车身外接框平均绝对拉普拉斯响应 | 目视 |
+|---|---:|---|
+| R45 单机位 | 9.83 | 大面积灰斑 |
+| 只换多机位 | 9.85 | 灰斑保留 |
+| 多机位 + 宽混合，系数 0.9 | 17.29 | 轮辐可见，车门纹理偏软 |
+| 多机位 + 窄混合，系数 4 | 23.76 | 轮辐较清楚，反射像碎线 |
+
+用 OpenCV 对 8 位灰度框做 3×3 十字拉普拉斯，取绝对值均值，再对六角等权平均。高频含有伪影。主组 [99.07%](log/r46.json) 的车内像素至少找到一个合格训练视角，这个数不能代表配准正确率。将以六帧开发留出误差复核。换街段同时换光，不能单独归因。跨模板待验证。
+
+**运行**　第二台机器所有卡已有负载，六次调度因文件锁退出，未开始生成。切换到第一台空闲 6 号卡，分两批执行 4+2 组，23 秒与 17 秒，保留 36 张原图。另有一次弯道重渲 14 秒，光照汇聚耗时见 probe 日志。生成任务成功和画面通过分别计数。无用户逐图参与、无真人验收。
+
+```bash
+python code/multicam.py prev/arc prev/out/gs-sky/model.npz out/arc/multi
+python code/multicam.py prev/lane prev/out/gs-lane-sky/model.npz out/lane/multi
+for args in 'multilight 0 1' 'texture 4 1' 'single 4 0' 'soft 0.9 1'; do
+  python code/surface.py out/dense out/arc out/fit-dense out/$args
+done
+python code/surface.py out/dense out/lane out/fit-dense out/side 4 1
+python code/surface.py out/dirlong out/arc out/fit-dirlong out/projdir 4 1
+```
