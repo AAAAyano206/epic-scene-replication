@@ -1,6 +1,7 @@
 # 大场面视频生成研究
 
-**P1 · R59–61 · 同车外观、可见性与街道复验 · 六角未过，P2 冻结**　[实测与结论](research/2026-12-26-observer59/README.md) · [同车六角](research/2026-12-26-observer59/proof/r59.jpg) · [反射](research/2026-12-26-observer59/proof/r60.jpg) · [街道](research/2026-12-26-observer59/proof/r61.jpg) · [原图](research/2026-12-26-observer59/frames/)
+**P1 · R59–62 · 同车外观、可见性与街道复验 · 六角未过，P2 冻结**　[实测与结论](research/2026-12-26-observer59/README.md) · [同车六角](research/2026-12-26-observer59/proof/r59.jpg) · [反射](research/2026-12-26-observer59/proof/r60.jpg) · [街道](research/2026-12-26-observer59/proof/r61.jpg) · [部件外观](research/2026-12-26-observer59/proof/r62.jpg) · [原图](research/2026-12-26-observer59/frames/)
+
 
 
 
