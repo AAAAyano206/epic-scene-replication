@@ -74,8 +74,15 @@ def setup_stage(scene,world,ob,mats,mode,dst):
     audit.update(base=rgb.tolist(),mode=mode)
     return audit
 def street(i,scene,cam,world,ob,mats,mode,dst):
+    contained=mode.startswith('safezone')
+    if contained:mode='lens'+mode[8:]
+    lens=mode in ('lensarc','lenslane','lenscab')
+    if lens:mode='gs'+mode[4:]
     if not scene.use_nodes:
         audit=setup_stage(scene,world,ob,mats,mode,dst)
+        if lens:
+            from lampshell import install as taillamp
+            taillamp(ob,mats,contained);audit['rear_insert']=True;audit['bvh_mask']=contained
         (dst/f'optics-{i}.json').write_text(json.dumps(audit,indent=1)+'\n')
     street='lane' if mode in ('lane','second','wet','relane','gslane') else 'arc'
     root=Path('plates')/street

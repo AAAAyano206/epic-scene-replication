@@ -97,7 +97,7 @@ def wheel_regions(x,f,parts,loaded):
 def build(mats,loaded):
     data=np.load('car/shell.npz');x=data['x'];f=data['f'];x[:,0]+=2.40354
     parts=json.load(open('car/stats.json'))['areas']
-    revised=mode in ('balanced','free','macro','macrofree','finish','retake','second','final','wet','fit','cab','chassis','repeat','reproject','relane','recab','retread','basecab','gsarc','gslane','gscab')
+    revised=mode in ('safezonearc','safezonelane','safezonecab','lensarc','lenslane','lenscab','balanced','free','macro','macrofree','finish','retake','second','final','wet','fit','cab','chassis','repeat','reproject','relane','recab','retread','basecab','gsarc','gslane','gscab')
     if revised:
         from casing import wheel_regions as solve
     else:solve=wheel_regions
