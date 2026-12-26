@@ -1,6 +1,7 @@
 # 实验索引
 
-**P1 · R59–60 · 同车外观、可见性与街道复验 · 六角未过，P2 冻结**　[实测与结论](2026-12-26-observer59/README.md) · [同车六角](2026-12-26-observer59/proof/r59.jpg) · [反射](2026-12-26-observer59/proof/r60.jpg) · [原图](2026-12-26-observer59/frames/)
+**P1 · R59–61 · 同车外观、可见性与街道复验 · 六角未过，P2 冻结**　[实测与结论](2026-12-26-observer59/README.md) · [同车六角](2026-12-26-observer59/proof/r59.jpg) · [反射](2026-12-26-observer59/proof/r60.jpg) · [街道](2026-12-26-observer59/proof/r61.jpg) · [原图](2026-12-26-observer59/frames/)
+
 
 
 **P1 · R51–58 · 同车结构、受力轮胎与双街段玻璃透射 · 六角未过，P2 冻结**　[实验与证据](2026-12-26-optical51/README.md) · [座舱与底盘](2026-12-26-optical51/proof/r51.jpg) · [街道整车](2026-12-26-optical51/proof/r52.jpg) · [负载轮胎](2026-12-26-optical51/proof/r53.jpg) · [混合照明](2026-12-26-optical51/proof/r54.jpg) · [复验](2026-12-26-optical51/proof/r55.jpg) · [深度回投](2026-12-26-optical51/proof/r56.jpg) · [观察点重绘](2026-12-26-optical51/proof/r57.jpg) · [最新六角](2026-12-26-optical51/proof/r58.jpg) · [离线审片](2026-12-26-optical51/review.html) · [原图](2026-12-26-optical51/frames/)
