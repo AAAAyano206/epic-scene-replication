@@ -1,6 +1,6 @@
 # 进展账本
 
-**P1 · R78 · 同车反射分离与街景融合 · P2 冻结**　[验收记录](research/2026-12-26-prism78/README.md) · [底片对照](research/2026-12-26-prism78/proof/r78.jpg) · [原图](research/2026-12-26-prism78/frames/)
+**P1 · R78–79 · 同车反射分离与街景融合 · P2 冻结**　[验收记录](research/2026-12-26-prism78/README.md) · [底片对照](research/2026-12-26-prism78/proof/r78.jpg) · [神经换光](research/2026-12-26-prism78/proof/r79.jpg) · [原图](research/2026-12-26-prism78/frames/)
 
 **P1 · R71–77 · 同车细节、世界调度与偏振实测 · P2 冻结**　[验收记录](research/2026-12-26-anchor71/README.md) · [原尺寸摄影](research/2026-12-26-anchor71/proof/r71.jpg) · [部件保护](research/2026-12-26-anchor71/proof/r72.jpg) · [WorldMax](research/2026-12-26-anchor71/proof/r73.jpg) · [光照对照](research/2026-12-26-anchor71/proof/r74.jpg) · [六角重审](research/2026-12-26-anchor71/proof/r75.jpg) · [学习复测](research/2026-12-26-anchor71/proof/r76.jpg) · [最新六角](research/2026-12-26-anchor71/proof/r77.jpg) · [离线审片](research/2026-12-26-anchor71/review.html) · [原图](research/2026-12-26-anchor71/frames/)
 
