@@ -1,0 +1,279 @@
+{
+  "schema": "capture37.views.v1",
+  "status": "ok",
+  "paired_views": 6,
+  "identical_views": 0,
+  "counts": {
+    "real_images": 6,
+    "render_images": 6
+  },
+  "metrics": {
+    "rgb": "PIL convert('RGB'); alpha, if present, is discarded; values normalized to [0, 1]",
+    "psnr": "10*log10(1/mse) over RGB; psnr_db is null when mse is exactly zero (psnr_status='infinite', strict JSON has no Infinity)",
+    "ssim": {
+      "window": [
+        11,
+        11
+      ],
+      "gaussian_sigma": 1.5,
+      "data_range": 1.0,
+      "c1": 0.0001,
+      "c2": 0.0009,
+      "border": "replicate",
+      "aggregation": "mean over RGB channels and all pixels"
+    },
+    "edge_gradient_mae": "mean absolute difference of 3x3 gradient magnitudes on Rec.709 luma; 1/8-normalized kernels; replicate border",
+    "bottom_third": "bottom max(1, floor(height/3)) rows, evaluated as a separate crop",
+    "identical": "exact equality of decoded 8-bit RGB arrays"
+  },
+  "display": {
+    "error_map": "per-pixel mean absolute RGB difference in [0, 1]",
+    "fixed_scale": [
+      0.0,
+      0.25
+    ],
+    "clip_above_scale": true,
+    "colormap": "fixed dark-purple-orange-pale heat map",
+    "panel_fit": "same isotropic thumbnail scale for all three panels of a view"
+  },
+  "views": [
+    {
+      "index": 1,
+      "stem": "02",
+      "real_file": "02.png",
+      "render_file": "02.png",
+      "status": "evaluated",
+      "identical": false,
+      "width": 800,
+      "height": 600,
+      "metrics": {
+        "full": {
+          "top_row": 0,
+          "height": 600,
+          "width": 800,
+          "pixel_count": 480000,
+          "identical": false,
+          "mse": 0.0018224483852364475,
+          "psnr_db": 27.393447627764743,
+          "psnr_status": "finite",
+          "ssim": 0.8500494980102626,
+          "edge_gradient_mae": 0.008212863582836637
+        },
+        "bottom_third": {
+          "top_row": 400,
+          "height": 200,
+          "width": 800,
+          "pixel_count": 160000,
+          "identical": false,
+          "mse": 0.002488173458926054,
+          "psnr_db": 26.041193467993345,
+          "psnr_status": "finite",
+          "ssim": 0.8038606355029859,
+          "edge_gradient_mae": 0.007171299914517452
+        }
+      },
+      "sheet": "sheets/0001.png"
+    },
+    {
+      "index": 2,
+      "stem": "08",
+      "real_file": "08.png",
+      "render_file": "08.png",
+      "status": "evaluated",
+      "identical": false,
+      "width": 800,
+      "height": 600,
+      "metrics": {
+        "full": {
+          "top_row": 0,
+          "height": 600,
+          "width": 800,
+          "pixel_count": 480000,
+          "identical": false,
+          "mse": 0.0013612703233798966,
+          "psnr_db": 28.6605562329431,
+          "psnr_status": "finite",
+          "ssim": 0.8727874818118103,
+          "edge_gradient_mae": 0.008192164426385828
+        },
+        "bottom_third": {
+          "top_row": 400,
+          "height": 200,
+          "width": 800,
+          "pixel_count": 160000,
+          "identical": false,
+          "mse": 0.0017190066320645907,
+          "psnr_db": 27.64722447766991,
+          "psnr_status": "finite",
+          "ssim": 0.8235496016006256,
+          "edge_gradient_mae": 0.007240349799568119
+        }
+      },
+      "sheet": "sheets/0002.png"
+    },
+    {
+      "index": 3,
+      "stem": "14",
+      "real_file": "14.png",
+      "render_file": "14.png",
+      "status": "evaluated",
+      "identical": false,
+      "width": 800,
+      "height": 600,
+      "metrics": {
+        "full": {
+          "top_row": 0,
+          "height": 600,
+          "width": 800,
+          "pixel_count": 480000,
+          "identical": false,
+          "mse": 0.0007320768080652741,
+          "psnr_db": 31.354433512244487,
+          "psnr_status": "finite",
+          "ssim": 0.9143471658208776,
+          "edge_gradient_mae": 0.006662301104780402
+        },
+        "bottom_third": {
+          "top_row": 400,
+          "height": 200,
+          "width": 800,
+          "pixel_count": 160000,
+          "identical": false,
+          "mse": 0.0005974256055363322,
+          "psnr_db": 32.2371616756245,
+          "psnr_status": "finite",
+          "ssim": 0.907035879078697,
+          "edge_gradient_mae": 0.00537502205092719
+        }
+      },
+      "sheet": "sheets/0003.png"
+    },
+    {
+      "index": 4,
+      "stem": "20",
+      "real_file": "20.png",
+      "render_file": "20.png",
+      "status": "evaluated",
+      "identical": false,
+      "width": 800,
+      "height": 600,
+      "metrics": {
+        "full": {
+          "top_row": 0,
+          "height": 600,
+          "width": 800,
+          "pixel_count": 480000,
+          "identical": false,
+          "mse": 0.0017602481737793154,
+          "psnr_db": 27.544260975809202,
+          "psnr_status": "finite",
+          "ssim": 0.8672676659616408,
+          "edge_gradient_mae": 0.010265435172137023
+        },
+        "bottom_third": {
+          "top_row": 400,
+          "height": 200,
+          "width": 800,
+          "pixel_count": 160000,
+          "identical": false,
+          "mse": 0.0012210165641419967,
+          "psnr_db": 29.132784444362215,
+          "psnr_status": "finite",
+          "ssim": 0.8733945259652313,
+          "edge_gradient_mae": 0.007030309750418682
+        }
+      },
+      "sheet": "sheets/0004.png"
+    },
+    {
+      "index": 5,
+      "stem": "26",
+      "real_file": "26.png",
+      "render_file": "26.png",
+      "status": "evaluated",
+      "identical": false,
+      "width": 800,
+      "height": 600,
+      "metrics": {
+        "full": {
+          "top_row": 0,
+          "height": 600,
+          "width": 800,
+          "pixel_count": 480000,
+          "identical": false,
+          "mse": 0.000910760519458328,
+          "psnr_db": 30.405958038726833,
+          "psnr_status": "finite",
+          "ssim": 0.9104244473453239,
+          "edge_gradient_mae": 0.006773190909669653
+        },
+        "bottom_third": {
+          "top_row": 400,
+          "height": 200,
+          "width": 800,
+          "pixel_count": 160000,
+          "identical": false,
+          "mse": 0.0006293828335255671,
+          "psnr_db": 32.01085106683032,
+          "psnr_status": "finite",
+          "ssim": 0.9110272168687663,
+          "edge_gradient_mae": 0.0050920613153089545
+        }
+      },
+      "sheet": "sheets/0005.png"
+    },
+    {
+      "index": 6,
+      "stem": "32",
+      "real_file": "32.png",
+      "render_file": "32.png",
+      "status": "evaluated",
+      "identical": false,
+      "width": 800,
+      "height": 600,
+      "metrics": {
+        "full": {
+          "top_row": 0,
+          "height": 600,
+          "width": 800,
+          "pixel_count": 480000,
+          "identical": false,
+          "mse": 0.0011992652719039687,
+          "psnr_db": 29.210847423543385,
+          "psnr_status": "finite",
+          "ssim": 0.9045789131254718,
+          "edge_gradient_mae": 0.006872049063773693
+        },
+        "bottom_third": {
+          "top_row": 400,
+          "height": 200,
+          "width": 800,
+          "pixel_count": 160000,
+          "identical": false,
+          "mse": 0.0004060429001666025,
+          "psnr_db": 33.914280789317836,
+          "psnr_status": "finite",
+          "ssim": 0.9282340366230422,
+          "edge_gradient_mae": 0.004331082305250603
+        }
+      },
+      "sheet": "sheets/0006.png"
+    }
+  ],
+  "summary": {
+    "full": {
+      "psnr_db_mean_finite": 29.094917301838624,
+      "psnr_db_finite_views": 6,
+      "psnr_db_infinite_views": 0,
+      "ssim_mean": 0.8865758620125646,
+      "edge_gradient_mae_mean": 0.007829667376597205
+    },
+    "bottom_third": {
+      "psnr_db_mean_finite": 30.163915986966355,
+      "psnr_db_finite_views": 6,
+      "psnr_db_infinite_views": 0,
+      "ssim_mean": 0.8745169826065581,
+      "edge_gradient_mae_mean": 0.0060400208559985005
+    }
+  }
+}

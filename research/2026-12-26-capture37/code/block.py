@@ -24,14 +24,20 @@ def main(arc,folder,mode,n,steps,seed=3701):
     xyz=gpu(d['xyz'][pick]);color=gpu(d['color'][pick])/255.
     footprint=gpu(d['scale'][pick]).clamp(.003,.85)
     s0=(footprint*.61).unsqueeze(1).expand(-1,3).contiguous()
-    count=len(pick)
+    if mode=='ground':
+        g=np.load(arc/'ground.npz')
+        assert set(g['frame']).issubset(tr) and len(g['xyz'])>0
+        xyz=t.cat([xyz,gpu(g['xyz'])])
+        color=t.cat([color,gpu(g['color'])/255.])
+        s0=t.cat([s0,(gpu(g['scale']).clamp(.003,.85)*.61)[:,None].expand(-1,3)])
+    count=len(xyz)
     basecolor=t.logit(color.clamp(.005,.995));one=gpu([[1.,0.,0.,0.]]).expand(count,-1).contiguous()
     # A symmetric control and a full elliptical 3D covariance fit start at the same location.
     P=t.nn.Parameter
     offset=P(t.zeros_like(xyz));log_scale=P(t.zeros_like(s0[:,:1] if mode=='round' else s0))
     quat=P(one);alpha=P(t.full((count,),-1.,device='cuda'));dc=P(basecolor)
     delta=P(t.zeros((len(T),6),device='cuda'))
-    poses=mode in ['pose','wide'];aniso=mode!='round'
+    poses=mode in ['pose','wide','ground'];aniso=mode!='round'
     groups=[dict(params=[dc],lr=.039),dict(params=[alpha],lr=.045),dict(params=[log_scale],lr=.014)]
     if aniso:groups.append(dict(params=[quat],lr=.004))
     if mode!='fixed':groups.append(dict(params=[offset],lr=.018))
