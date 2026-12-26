@@ -1,0 +1,1941 @@
+{
+ "schema": "worldmax-p1-static-six-view/v1",
+ "uid": "2024_08_13_11_04_34",
+ "scope": {
+  "p": "P1",
+  "state": "static",
+  "n_views": 6,
+  "samples_per_view": 1,
+  "relation": "single vehicle, fixed shared surface points"
+ },
+ "method": {
+  "reference": "WorldMax: Agentic Long Video Generation from a Code World, arXiv:2612.25832v1, Section 3.3 and Appendix B",
+  "original": "WorldMax samples unoccluded visibility and projected bounding-box screen coverage in boundary time intervals of adjacent shots, builds a category-weighted prominence Jaccard over scene entities at thresholds 0.20/0.60, assigns linear shot waves, and supplies last-frame references on anchor and serial cuts.",
+  "static_adaptation": "One static camera sample; part_id groups are entities; visibility is the supplied per-point flag; coverage is the visible fraction of a part and prominence is its share of points visible in the view; same physical points are matched by content hashes.  All 15 camera pairs form an undirected overlap relation and a canonical index-oriented dependency DAG.  A separate paper-style chain schedule over view order 0..5 is also reported.  No rendering, anchor/serial frame, prompt, proxy video, or generation is performed.",
+  "differences_from_paper": [
+   "Visibility: paper queries unoccluded entity visibility and raycasts at boundary times; this static input supplies per-point visibility directly.",
+   "Coverage: paper uses the projected entity bounding box's screen-area fraction; here coverage is a point-count fraction and area_share is the point-count prominence stand-in because no intrinsics, image size, bounding boxes, or occluding geometry are supplied.",
+   "Entities/categories: paper has chr/prop/str/loc entities with category weights 3/2/1/0.5; here entities are part_id groups with no semantic category, so every category weight is 1.0.",
+   "Time/presence: paper uses M uniform boundary samples and a 20% presence ratio; here there is one static sample and a part is present with at least one visible point.",
+   "Dependency: paper only classifies adjacent temporal cuts into a linear chain; here every camera pair is scored, the canonical DAG is a static convention, and the chain schedule is reported separately.",
+   "Output: paper drives last-frame references, prompts, and conditional video generation; this module emits only static world, coverage, overlap, identity, and dependency metadata."
+  ]
+ },
+ "constants": {
+  "n_views": 6,
+  "tau_parallel": 0.2,
+  "tau_serial": 0.6,
+  "category_weight": 1.0,
+  "prominence_scale": 20.0,
+  "prominence_weight_formula": "1.0 + ln(1 + 20 * max(area_share_i, area_share_j))",
+  "presence_rule": "visible point count > 0 in the static sample",
+  "overlap_rule": "weighted Jaccard over present part sets",
+  "identity_round_decimals": 6,
+  "identity_quantization_m": 1e-06
+ },
+ "world_state": {
+  "n_points": 290000,
+  "n_parts": 6,
+  "part_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "part_point_counts": [
+   8075,
+   205884,
+   29397,
+   28739,
+   3402,
+   14503
+  ],
+  "bounds_min_m": [
+   -1.141989707947,
+   -0.056258480996,
+   -2.54903626442
+  ],
+  "bounds_max_m": [
+   1.145383119583,
+   1.65003156662,
+   2.548731327057
+  ],
+  "extent_m": [
+   2.28737282753,
+   1.706290047616,
+   5.097767591476
+  ],
+  "centroid_m": [
+   -0.054228670651,
+   0.684922623129,
+   -0.113095563578
+  ],
+  "coordinate_frame": "caller-supplied shared world frame",
+  "static_frames": 1,
+  "n_views": 6,
+  "empty": false
+ },
+ "views": [
+  {
+   "view": 0,
+   "visible_points": 8388,
+   "visible_fraction": 0.028924137931,
+   "camera_center_world_m": [
+    7.47e-10,
+    1.581027801799,
+    8.380000069015
+   ],
+   "camera_forward_world": [
+    0.0,
+    0.124315388643,
+    -0.992242754645
+   ],
+   "camera_rotation_det": 0.999999974894,
+   "camera_rotation_orthonormality_error": 2.6958e-08,
+   "camera_bottom_row_error": 0.0,
+   "visible_depth_min_m": 5.798094036712,
+   "visible_depth_median_m": 6.006682065195,
+   "visible_depth_max_m": 8.949807888415,
+   "visible_nonpositive_depth_count": 0,
+   "view_visible_identity_sha256": "a3a3ca8bebbc022707854a6ec0809cc6677b4e1ff3d5bb71b34d5f56361c4d0b"
+  },
+  {
+   "view": 1,
+   "visible_points": 11858,
+   "visible_fraction": 0.040889655172,
+   "camera_center_world_m": [
+    5.925555357102,
+    1.536123503117,
+    5.925555333023
+   ],
+   "camera_forward_world": [
+    -0.701406674478,
+    0.126717615179,
+    -0.701406674478
+   ],
+   "camera_rotation_det": 1.000000012741,
+   "camera_rotation_orthonormality_error": 7.2261e-08,
+   "camera_bottom_row_error": 0.0,
+   "visible_depth_min_m": 6.085825989268,
+   "visible_depth_median_m": 6.925977345084,
+   "visible_depth_max_m": 9.455726053437,
+   "visible_nonpositive_depth_count": 0,
+   "view_visible_identity_sha256": "0248157cf72372a3b1f429428ca71d044f0605a30bb18363527462400c88b27a"
+  },
+  {
+   "view": 2,
+   "visible_points": 12285,
+   "visible_fraction": 0.042362068966,
+   "camera_center_world_m": [
+    6.949999643949,
+    1.491986003661,
+    -2.748e-09
+   ],
+   "camera_forward_world": [
+    -0.990081199374,
+    0.140496329652,
+    0.0
+   ],
+   "camera_rotation_det": 0.99999991527,
+   "camera_rotation_orthonormality_error": 8.8789e-08,
+   "camera_bottom_row_error": 0.0,
+   "visible_depth_min_m": 5.716311439169,
+   "visible_depth_median_m": 5.897575735593,
+   "visible_depth_max_m": 7.256775926469,
+   "visible_nonpositive_depth_count": 0,
+   "view_visible_identity_sha256": "6a4ab0db0fbaac26519de9c625518728332a67bac5537cc26eaa780633f4dec4"
+  },
+  {
+   "view": 3,
+   "visible_points": 11374,
+   "visible_fraction": 0.039220689655,
+   "camera_center_world_m": [
+    5.925555275514,
+    1.495424333056,
+    -5.925554878252
+   ],
+   "camera_forward_world": [
+    -0.699923761294,
+    0.142174036845,
+    0.699923761294
+   ],
+   "camera_rotation_det": 1.000000033671,
+   "camera_rotation_orthonormality_error": 9.8393e-08,
+   "camera_bottom_row_error": 0.0,
+   "visible_depth_min_m": 6.008218399961,
+   "visible_depth_median_m": 6.936615102721,
+   "visible_depth_max_m": 9.085915177482,
+   "visible_nonpositive_depth_count": 0,
+   "view_visible_identity_sha256": "bf54b24147018c8f139332bd498547cbc056f9564b3457aac0577c666fd1be35"
+  },
+  {
+   "view": 4,
+   "visible_points": 6734,
+   "visible_fraction": 0.023220689655,
+   "camera_center_world_m": [
+    -2.234e-09,
+    1.521818774536,
+    -8.380000753451
+   ],
+   "camera_forward_world": [
+    0.0,
+    0.137015971563,
+    0.990568838363
+   ],
+   "camera_rotation_det": 0.999999942646,
+   "camera_rotation_orthonormality_error": 4.593e-08,
+   "camera_bottom_row_error": 0.0,
+   "visible_depth_min_m": 5.688434496641,
+   "visible_depth_median_m": 5.892619000087,
+   "visible_depth_max_m": 7.765120685457,
+   "visible_nonpositive_depth_count": 0,
+   "view_visible_identity_sha256": "c5951c39bb5928a3b748cf30d931e4654304086db827b0136ea6e5c9e53c0381"
+  },
+  {
+   "view": 5,
+   "visible_points": 13835,
+   "visible_fraction": 0.047706896552,
+   "camera_center_world_m": [
+    -6.94999996665,
+    1.558681682053,
+    -1.081e-09
+   ],
+   "camera_forward_world": [
+    0.992097604949,
+    0.125468491086,
+    0.0
+   ],
+   "camera_rotation_det": 1.000000050474,
+   "camera_rotation_orthonormality_error": 4.4388e-08,
+   "camera_bottom_row_error": 0.0,
+   "visible_depth_min_m": 5.739293749425,
+   "visible_depth_median_m": 5.92850090509,
+   "visible_depth_max_m": 7.418761519562,
+   "visible_nonpositive_depth_count": 0,
+   "view_visible_identity_sha256": "9d4b800965312b1bc3fabf2d6fdd87240a84496059b494abb91cc2e97fe5c007"
+  }
+ ],
+ "part_coverage": {
+  "view_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "part_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "part_point_counts": [
+   8075,
+   205884,
+   29397,
+   28739,
+   3402,
+   14503
+  ],
+  "visible_counts": [
+   [
+    156,
+    4785,
+    460,
+    38,
+    166,
+    2783
+   ],
+   [
+    413,
+    6649,
+    1082,
+    1736,
+    145,
+    1833
+   ],
+   [
+    442,
+    7678,
+    1497,
+    2543,
+    39,
+    86
+   ],
+   [
+    349,
+    6959,
+    1214,
+    1952,
+    430,
+    470
+   ],
+   [
+    124,
+    4899,
+    68,
+    135,
+    624,
+    884
+   ],
+   [
+    685,
+    9056,
+    1202,
+    2760,
+    51,
+    81
+   ]
+  ],
+  "coverage_fraction": [
+   [
+    0.019318885449,
+    0.023241242641,
+    0.015647855223,
+    0.001322245033,
+    0.048794826573,
+    0.191891332828
+   ],
+   [
+    0.051145510836,
+    0.032294884498,
+    0.036806476851,
+    0.06040572045,
+    0.042621987066,
+    0.126387643936
+   ],
+   [
+    0.054736842105,
+    0.037292844514,
+    0.050923563629,
+    0.088486029437,
+    0.011463844797,
+    0.005929807626
+   ],
+   [
+    0.043219814241,
+    0.033800586738,
+    0.041296730959,
+    0.067921639584,
+    0.126396237507,
+    0.032407088189
+   ],
+   [
+    0.015356037152,
+    0.023794952498,
+    0.002313161207,
+    0.004697449459,
+    0.183421516755,
+    0.060952906295
+   ],
+   [
+    0.084829721362,
+    0.043985933827,
+    0.04088852604,
+    0.096036744494,
+    0.014991181658,
+    0.005585051369
+   ]
+  ],
+  "area_share": [
+   [
+    0.018597997139,
+    0.570457796853,
+    0.054840247973,
+    0.004530281354,
+    0.019790176443,
+    0.331783500238
+   ],
+   [
+    0.034828807556,
+    0.560718502277,
+    0.091246415922,
+    0.14639905549,
+    0.012228031709,
+    0.154579187047
+   ],
+   [
+    0.035978835979,
+    0.62498982499,
+    0.121855921856,
+    0.207000407,
+    0.003174603175,
+    0.007000407
+   ],
+   [
+    0.030684016177,
+    0.611834007385,
+    0.106734657992,
+    0.171619483031,
+    0.037805521365,
+    0.04132231405
+   ],
+   [
+    0.018414018414,
+    0.727502227502,
+    0.010098010098,
+    0.020047520048,
+    0.092664092664,
+    0.131274131274
+   ],
+   [
+    0.049512106975,
+    0.654571738345,
+    0.086881098663,
+    0.199494036863,
+    0.003686302855,
+    0.005854716299
+   ]
+  ],
+  "present_mask": [
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  ],
+  "coverage_definition": "visible points of part / all points of part in the view",
+  "area_share_definition": "visible points of part / all visible points in the view"
+ },
+ "same_point_overlap": {
+  "intersection": [
+   [
+    8388,
+    3995,
+    1047,
+    373,
+    1,
+    1356
+   ],
+   [
+    3995,
+    11858,
+    6645,
+    4753,
+    336,
+    215
+   ],
+   [
+    1047,
+    6645,
+    12285,
+    6776,
+    799,
+    8
+   ],
+   [
+    373,
+    4753,
+    6776,
+    11374,
+    3013,
+    180
+   ],
+   [
+    1,
+    336,
+    799,
+    3013,
+    6734,
+    974
+   ],
+   [
+    1356,
+    215,
+    8,
+    180,
+    974,
+    13835
+   ]
+  ],
+  "union": [
+   [
+    8388,
+    16251,
+    19626,
+    19389,
+    15121,
+    20867
+   ],
+   [
+    16251,
+    11858,
+    17498,
+    18479,
+    18256,
+    25478
+   ],
+   [
+    19626,
+    17498,
+    12285,
+    16883,
+    18220,
+    26112
+   ],
+   [
+    19389,
+    18479,
+    16883,
+    11374,
+    15095,
+    25029
+   ],
+   [
+    15121,
+    18256,
+    18220,
+    15095,
+    6734,
+    19595
+   ],
+   [
+    20867,
+    25478,
+    26112,
+    25029,
+    19595,
+    13835
+   ]
+  ],
+  "jaccard": [
+   [
+    1.0,
+    0.245831025783,
+    0.053347600122,
+    0.019237712105,
+    6.6133192e-05,
+    0.064982987492
+   ],
+   [
+    0.245831025783,
+    1.0,
+    0.379757686593,
+    0.257210888035,
+    0.018404907975,
+    0.008438652955
+   ],
+   [
+    0.053347600122,
+    0.379757686593,
+    1.0,
+    0.401350470888,
+    0.043852908891,
+    0.000306372549
+   ],
+   [
+    0.019237712105,
+    0.257210888035,
+    0.401350470888,
+    1.0,
+    0.19960251739,
+    0.007191657677
+   ],
+   [
+    6.6133192e-05,
+    0.018404907975,
+    0.043852908891,
+    0.19960251739,
+    1.0,
+    0.049706557795
+   ],
+   [
+    0.064982987492,
+    0.008438652955,
+    0.000306372549,
+    0.007191657677,
+    0.049706557795,
+    1.0
+   ]
+  ],
+  "definition": "Jaccard of the same canonical point identities visible in each view; intersection/union counts are point counts"
+ },
+ "part_overlap": {
+  "prominence_weighted_jaccard": [
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  ],
+  "presence_unweighted_jaccard": [
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  ],
+  "present_mask": [
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  ],
+  "definition": "prominence_weighted_jaccard uses present part sets and the per-pair weight in constants; presence_unweighted_jaccard uses the same sets with unit weights"
+ },
+ "dependencies": {
+  "node_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "thresholds": {
+   "parallel_max_inclusive": 0.2,
+   "serial_min_inclusive": 0.6
+  },
+  "mode_rule": "parallel: overlap <= 0.20; anchor: 0.20 < overlap < 0.60; serial: overlap >= 0.60",
+  "mode_matrix": [
+   [
+    "self",
+    "serial",
+    "serial",
+    "serial",
+    "serial",
+    "serial"
+   ],
+   [
+    "serial",
+    "self",
+    "serial",
+    "serial",
+    "serial",
+    "serial"
+   ],
+   [
+    "serial",
+    "serial",
+    "self",
+    "serial",
+    "serial",
+    "serial"
+   ],
+   [
+    "serial",
+    "serial",
+    "serial",
+    "self",
+    "serial",
+    "serial"
+   ],
+   [
+    "serial",
+    "serial",
+    "serial",
+    "serial",
+    "self",
+    "serial"
+   ],
+   [
+    "serial",
+    "serial",
+    "serial",
+    "serial",
+    "serial",
+    "self"
+   ]
+  ],
+  "mode_counts": {
+   "parallel": 0,
+   "anchor": 0,
+   "serial": 15
+  },
+  "pairs": [
+   {
+    "views": [
+     0,
+     1
+    ],
+    "same_point_intersection": 3995,
+    "same_point_union": 16251,
+    "same_point_jaccard": 0.245831025783,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.819956290227,
+    "weight_sum_union": 13.819956290227,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.518434582162,
+      "shared_visible_points": 1899,
+      "point_jaccard_within_part": 0.199160985842
+     },
+     {
+      "part_id": 5,
+      "weight": 3.032830689211,
+      "shared_visible_points": 1735,
+      "point_jaccard_within_part": 0.602221450885
+     },
+     {
+      "part_id": 3,
+      "weight": 2.368125581366,
+      "shared_visible_points": 3,
+      "point_jaccard_within_part": 0.001693958216
+     },
+     {
+      "part_id": 2,
+      "weight": 2.038482990271,
+      "shared_visible_points": 177,
+      "point_jaccard_within_part": 0.12967032967
+     },
+     {
+      "part_id": 0,
+      "weight": 1.528612191427,
+      "shared_visible_points": 40,
+      "point_jaccard_within_part": 0.07561436673
+     },
+     {
+      "part_id": 4,
+      "weight": 1.33347025579,
+      "shared_visible_points": 141,
+      "point_jaccard_within_part": 0.829411764706
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     0,
+     2
+    ],
+    "same_point_intersection": 1047,
+    "same_point_union": 19626,
+    "same_point_jaccard": 0.053347600122,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.382741843358,
+    "weight_sum_union": 14.382741843358,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.602674611242,
+      "shared_visible_points": 852,
+      "point_jaccard_within_part": 0.073378692619
+     },
+     {
+      "part_id": 5,
+      "weight": 3.032830689211,
+      "shared_visible_points": 74,
+      "point_jaccard_within_part": 0.026475849732
+     },
+     {
+      "part_id": 3,
+      "weight": 2.637054663125,
+      "shared_visible_points": 2,
+      "point_jaccard_within_part": 0.000775494378
+     },
+     {
+      "part_id": 2,
+      "weight": 2.234633456721,
+      "shared_visible_points": 86,
+      "point_jaccard_within_part": 0.045964724746
+     },
+     {
+      "part_id": 0,
+      "weight": 1.54207816727,
+      "shared_visible_points": 33,
+      "point_jaccard_within_part": 0.058407079646
+     },
+     {
+      "part_id": 4,
+      "weight": 1.33347025579,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     0,
+     3
+    ],
+    "same_point_intersection": 373,
+    "same_point_union": 19389,
+    "same_point_jaccard": 0.019237712105,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.288911487638,
+    "weight_sum_union": 14.288911487638,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.582991774936,
+      "shared_visible_points": 300,
+      "point_jaccard_within_part": 0.026214610276
+     },
+     {
+      "part_id": 5,
+      "weight": 3.032830689211,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 3,
+      "weight": 2.488938865397,
+      "shared_visible_points": 2,
+      "point_jaccard_within_part": 0.001006036217
+     },
+     {
+      "part_id": 2,
+      "weight": 2.142531293645,
+      "shared_visible_points": 51,
+      "point_jaccard_within_part": 0.031423290203
+     },
+     {
+      "part_id": 4,
+      "weight": 1.563101378936,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 0,
+      "weight": 1.478517485512,
+      "shared_visible_points": 20,
+      "point_jaccard_within_part": 0.041237113402
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     0,
+     4
+    ],
+    "same_point_intersection": 1,
+    "same_point_union": 15121,
+    "same_point_jaccard": 6.6133192e-05,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.219169987087,
+    "weight_sum_union": 13.219169987087,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.744063503576,
+      "shared_visible_points": 1,
+      "point_jaccard_within_part": 0.000103273779
+     },
+     {
+      "part_id": 5,
+      "weight": 3.032830689211,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 4,
+      "weight": 2.048469859249,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 2,
+      "weight": 1.740414738279,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 3,
+      "weight": 1.337150864123,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 0,
+      "weight": 1.31624033265,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     0,
+     5
+    ],
+    "same_point_intersection": 1356,
+    "same_point_union": 20867,
+    "same_point_jaccard": 0.064982987492,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.314626063659,
+    "weight_sum_union": 14.314626063659,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.645567149463,
+      "shared_visible_points": 1007,
+      "point_jaccard_within_part": 0.078463456444
+     },
+     {
+      "part_id": 5,
+      "weight": 3.032830689211,
+      "shared_visible_points": 79,
+      "point_jaccard_within_part": 0.028366247756
+     },
+     {
+      "part_id": 3,
+      "weight": 2.607412009129,
+      "shared_visible_points": 23,
+      "point_jaccard_within_part": 0.008288288288
+     },
+     {
+      "part_id": 2,
+      "weight": 2.007089650591,
+      "shared_visible_points": 192,
+      "point_jaccard_within_part": 0.130612244898
+     },
+     {
+      "part_id": 0,
+      "weight": 1.688256309476,
+      "shared_visible_points": 55,
+      "point_jaccard_within_part": 0.069974554707
+     },
+     {
+      "part_id": 4,
+      "weight": 1.33347025579,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     1,
+     2
+    ],
+    "same_point_intersection": 6645,
+    "same_point_union": 17498,
+    "same_point_jaccard": 0.379757686593,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.644155579534,
+    "weight_sum_union": 13.644155579534,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.602674611242,
+      "shared_visible_points": 3973,
+      "point_jaccard_within_part": 0.383716438092
+     },
+     {
+      "part_id": 3,
+      "weight": 2.637054663125,
+      "shared_visible_points": 1586,
+      "point_jaccard_within_part": 0.588934274044
+     },
+     {
+      "part_id": 5,
+      "weight": 2.408932117826,
+      "shared_visible_points": 79,
+      "point_jaccard_within_part": 0.042934782609
+     },
+     {
+      "part_id": 2,
+      "weight": 2.234633456721,
+      "shared_visible_points": 740,
+      "point_jaccard_within_part": 0.402392604676
+     },
+     {
+      "part_id": 0,
+      "weight": 1.54207816727,
+      "shared_visible_points": 267,
+      "point_jaccard_within_part": 0.454081632653
+     },
+     {
+      "part_id": 4,
+      "weight": 1.218782563351,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     1,
+     3
+    ],
+    "same_point_intersection": 4753,
+    "same_point_union": 18479,
+    "same_point_jaccard": 0.257210888035,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.715107622168,
+    "weight_sum_union": 13.715107622168,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.582991774936,
+      "shared_visible_points": 2598,
+      "point_jaccard_within_part": 0.235967302452
+     },
+     {
+      "part_id": 3,
+      "weight": 2.488938865397,
+      "shared_visible_points": 1341,
+      "point_jaccard_within_part": 0.571367703451
+     },
+     {
+      "part_id": 5,
+      "weight": 2.408932117826,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 2,
+      "weight": 2.142531293645,
+      "shared_visible_points": 606,
+      "point_jaccard_within_part": 0.358579881657
+     },
+     {
+      "part_id": 4,
+      "weight": 1.563101378936,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 0,
+      "weight": 1.528612191427,
+      "shared_visible_points": 208,
+      "point_jaccard_within_part": 0.375451263538
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     1,
+     4
+    ],
+    "same_point_intersection": 336,
+    "same_point_union": 18256,
+    "same_point_jaccard": 0.018404907975,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.136686243715,
+    "weight_sum_union": 14.136686243715,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.744063503576,
+      "shared_visible_points": 278,
+      "point_jaccard_within_part": 0.024667258208
+     },
+     {
+      "part_id": 5,
+      "weight": 2.408932117826,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 3,
+      "weight": 2.368125581366,
+      "shared_visible_points": 37,
+      "point_jaccard_within_part": 0.020174482007
+     },
+     {
+      "part_id": 4,
+      "weight": 2.048469859249,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 2,
+      "weight": 2.038482990271,
+      "shared_visible_points": 20,
+      "point_jaccard_within_part": 0.017699115044
+     },
+     {
+      "part_id": 0,
+      "weight": 1.528612191427,
+      "shared_visible_points": 1,
+      "point_jaccard_within_part": 0.001865671642
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     1,
+     5
+    ],
+    "same_point_intersection": 215,
+    "same_point_union": 25478,
+    "same_point_jaccard": 0.008438652955,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.607433139515,
+    "weight_sum_union": 13.607433139515,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.645567149463,
+      "shared_visible_points": 127,
+      "point_jaccard_within_part": 0.008152522789
+     },
+     {
+      "part_id": 3,
+      "weight": 2.607412009129,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 5,
+      "weight": 2.408932117826,
+      "shared_visible_points": 33,
+      "point_jaccard_within_part": 0.017543859649
+     },
+     {
+      "part_id": 2,
+      "weight": 2.038482990271,
+      "shared_visible_points": 55,
+      "point_jaccard_within_part": 0.024674742037
+     },
+     {
+      "part_id": 0,
+      "weight": 1.688256309476,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 4,
+      "weight": 1.218782563351,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     2,
+     3
+    ],
+    "same_point_intersection": 6776,
+    "same_point_union": 16883,
+    "same_point_jaccard": 0.401350470888,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.181914433215,
+    "weight_sum_union": 13.181914433215,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.602674611242,
+      "shared_visible_points": 3949,
+      "point_jaccard_within_part": 0.369479790419
+     },
+     {
+      "part_id": 3,
+      "weight": 2.637054663125,
+      "shared_visible_points": 1668,
+      "point_jaccard_within_part": 0.590024761231
+     },
+     {
+      "part_id": 2,
+      "weight": 2.234633456721,
+      "shared_visible_points": 867,
+      "point_jaccard_within_part": 0.470173535792
+     },
+     {
+      "part_id": 5,
+      "weight": 1.602372155921,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 4,
+      "weight": 1.563101378936,
+      "shared_visible_points": 33,
+      "point_jaccard_within_part": 0.075688073394
+     },
+     {
+      "part_id": 0,
+      "weight": 1.54207816727,
+      "shared_visible_points": 259,
+      "point_jaccard_within_part": 0.486842105263
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     2,
+     4
+    ],
+    "same_point_intersection": 799,
+    "same_point_union": 18220,
+    "same_point_jaccard": 0.043852908891,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.494287067449,
+    "weight_sum_union": 14.494287067449,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.744063503576,
+      "shared_visible_points": 673,
+      "point_jaccard_within_part": 0.05653561828
+     },
+     {
+      "part_id": 3,
+      "weight": 2.637054663125,
+      "shared_visible_points": 62,
+      "point_jaccard_within_part": 0.02370030581
+     },
+     {
+      "part_id": 5,
+      "weight": 2.287987417509,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 2,
+      "weight": 2.234633456721,
+      "shared_visible_points": 18,
+      "point_jaccard_within_part": 0.0116354234
+     },
+     {
+      "part_id": 4,
+      "weight": 2.048469859249,
+      "shared_visible_points": 37,
+      "point_jaccard_within_part": 0.05910543131
+     },
+     {
+      "part_id": 0,
+      "weight": 1.54207816727,
+      "shared_visible_points": 9,
+      "point_jaccard_within_part": 0.016157989228
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     2,
+     5
+    ],
+    "same_point_intersection": 8,
+    "same_point_union": 26112,
+    "same_point_jaccard": 0.000306372549,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 12.407681877199,
+    "weight_sum_union": 12.407681877199,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.645567149463,
+      "shared_visible_points": 8,
+      "point_jaccard_within_part": 0.000478297262
+     },
+     {
+      "part_id": 3,
+      "weight": 2.637054663125,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 2,
+      "weight": 2.234633456721,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 0,
+      "weight": 1.688256309476,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 5,
+      "weight": 1.131035402739,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 4,
+      "weight": 1.071134895676,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     3,
+     4
+    ],
+    "same_point_intersection": 3013,
+    "same_point_union": 15095,
+    "same_point_jaccard": 0.19960251739,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.190508424888,
+    "weight_sum_union": 14.190508424888,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.744063503576,
+      "shared_visible_points": 2058,
+      "point_jaccard_within_part": 0.21
+     },
+     {
+      "part_id": 3,
+      "weight": 2.488938865397,
+      "shared_visible_points": 84,
+      "point_jaccard_within_part": 0.041937094358
+     },
+     {
+      "part_id": 5,
+      "weight": 2.287987417509,
+      "shared_visible_points": 428,
+      "point_jaccard_within_part": 0.462203023758
+     },
+     {
+      "part_id": 2,
+      "weight": 2.142531293645,
+      "shared_visible_points": 15,
+      "point_jaccard_within_part": 0.01183898974
+     },
+     {
+      "part_id": 4,
+      "weight": 2.048469859249,
+      "shared_visible_points": 405,
+      "point_jaccard_within_part": 0.624036979969
+     },
+     {
+      "part_id": 0,
+      "weight": 1.478517485512,
+      "shared_visible_points": 23,
+      "point_jaccard_within_part": 0.051111111111
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     3,
+     5
+    ],
+    "same_point_intersection": 180,
+    "same_point_union": 25029,
+    "same_point_jaccard": 0.007191657677,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 13.24924029657,
+    "weight_sum_union": 13.24924029657,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.645567149463,
+      "shared_visible_points": 156,
+      "point_jaccard_within_part": 0.009836685794
+     },
+     {
+      "part_id": 3,
+      "weight": 2.607412009129,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 2,
+      "weight": 2.142531293645,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 0,
+      "weight": 1.688256309476,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 5,
+      "weight": 1.602372155921,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 4,
+      "weight": 1.563101378936,
+      "shared_visible_points": 24,
+      "point_jaccard_within_part": 0.052516411379
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   },
+   {
+    "views": [
+     4,
+     5
+    ],
+    "same_point_intersection": 974,
+    "same_point_union": 19595,
+    "same_point_jaccard": 0.049706557795,
+    "part_presence_jaccard": 1.0,
+    "prominence_weighted_jaccard": 1.0,
+    "weight_sum_intersection": 14.383278749529,
+    "weight_sum_union": 14.383278749529,
+    "n_present_parts_in_either_view": 6,
+    "n_shared_parts": 6,
+    "top_shared_parts": [
+     {
+      "part_id": 1,
+      "weight": 3.744063503576,
+      "shared_visible_points": 865,
+      "point_jaccard_within_part": 0.066080977846
+     },
+     {
+      "part_id": 3,
+      "weight": 2.607412009129,
+      "shared_visible_points": 3,
+      "point_jaccard_within_part": 0.001037344398
+     },
+     {
+      "part_id": 5,
+      "weight": 2.287987417509,
+      "shared_visible_points": 0,
+      "point_jaccard_within_part": 0.0
+     },
+     {
+      "part_id": 4,
+      "weight": 2.048469859249,
+      "shared_visible_points": 42,
+      "point_jaccard_within_part": 0.0663507109
+     },
+     {
+      "part_id": 2,
+      "weight": 2.007089650591,
+      "shared_visible_points": 11,
+      "point_jaccard_within_part": 0.008737092931
+     },
+     {
+      "part_id": 0,
+      "weight": 1.688256309476,
+      "shared_visible_points": 53,
+      "point_jaccard_within_part": 0.070105820106
+     }
+    ],
+    "mode": "serial",
+    "depends": true
+   }
+  ],
+  "edges": [
+   {
+    "from": 0,
+    "to": 1,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 0,
+    "to": 4,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 0,
+    "to": 5,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 1,
+    "to": 2,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 1,
+    "to": 4,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 1,
+    "to": 5,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 2,
+    "to": 5,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 3,
+    "to": 5,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "mode": "serial",
+    "prominence_weighted_jaccard": 1.0
+   }
+  ],
+  "edge_rule": "depends iff prominence_weighted_jaccard > 0.20",
+  "orientation": "canonical static convention: lower view index -> higher view index; it is not a claim of temporal order",
+  "dag_waves": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "dag_max_wave": 5,
+  "dag_wave_rule": "longest-path level after orienting every dependency edge from lower to higher view index",
+  "worldmax_chain": {
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "boundary_overlap": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "boundary_modes": [
+    "serial",
+    "serial",
+    "serial",
+    "serial",
+    "serial"
+   ],
+   "waves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "max_wave": 5,
+   "rule": "WorldMax Eq. 8 on ordered views: next wave = previous + 1 when the adjacent cut is anchor or serial, otherwise 0"
+  }
+ },
+ "identity": {
+  "point_token_algorithm": "sha256(uid + NUL + part_id<little int64> + round(xyz, 6)<little float64 x3> + duplicate_occurrence<little int64>); hex prefix 16 chars",
+  "identity_quantization_m": 1e-06,
+  "uid_sha256": "77f2c8c119427e6ea3fdfe1a6f8c2a68da98c5c30c9c67de8d239ccf4cdce225",
+  "point_identity_sha256": "dcd758bdbfc7ec1a8c222913b95bade590b2bdd608db0476095ec2c1501140af",
+  "view_visible_identity_sha256": [
+   "a3a3ca8bebbc022707854a6ec0809cc6677b4e1ff3d5bb71b34d5f56361c4d0b",
+   "0248157cf72372a3b1f429428ca71d044f0605a30bb18363527462400c88b27a",
+   "6a4ab0db0fbaac26519de9c625518728332a67bac5537cc26eaa780633f4dec4",
+   "bf54b24147018c8f139332bd498547cbc056f9564b3457aac0577c666fd1be35",
+   "c5951c39bb5928a3b748cf30d931e4654304086db827b0136ea6e5c9e53c0381",
+   "9d4b800965312b1bc3fabf2d6fdd87240a84496059b494abb91cc2e97fe5c007"
+  ],
+  "canonical_order": "part_id, rounded world xyz, exact world xyz, visibility bitmask; duplicate points with the same part_id and rounded xyz receive successive occurrence indices",
+  "row_order_invariant": true
+ },
+ "warnings": [],
+ "capture_stats": {
+  "parts": [
+   8075,
+   205884,
+   29397,
+   28739,
+   3402,
+   14503
+  ],
+  "rays": 1517752,
+  "usable": [
+   2457,
+   63615,
+   9500,
+   10032,
+   1791,
+   7447
+  ],
+  "train_ids": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   25,
+   26,
+   29,
+   30,
+   31,
+   32,
+   35,
+   36,
+   37,
+   38,
+   39,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   72,
+   73,
+   76,
+   77,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   119,
+   120,
+   121,
+   122,
+   123,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133
+  ],
+  "seconds": 17.531
+ }
+}
