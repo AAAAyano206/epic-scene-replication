@@ -17,8 +17,10 @@ def build(src):
             w=740;im=cv.resize(b,(w,round(b.shape[0]*w/b.shape[1])),interpolation=cv.INTER_AREA)
             cell=cv.copyMakeBorder(im,0,36,0,0,cv.BORDER_CONSTANT,value=(23,20,16))
             tag=('FRONT 0','FRONT +45','SIDE +90','REAR +135','REAR 180','SIDE -90')[i-1] if slug[:3]!='r51' else ('FRONT','SECTION','UNDERBODY','CABIN','FRONT WHEEL','REAR')[i-1]
-            if slug.startswith('r53-zoom') or slug.startswith('r53-macro'):
+            if slug.startswith('r53-zoom') or slug.startswith('r53-macro') or slug=='r55-macro':
                 tag=('FRONT WHEEL','FRONT CONTACT','FRONT OBLIQUE','REAR WHEEL','REAR CONTACT','REAR OBLIQUE')[i-1]
+            if slug=='r55-cab':
+                tag=('WINDSCREEN','DRIVER SIDE','INSIDE','PASSENGER SIDE','HEADLAMP','TAIL LIGHT')[i-1]
             cv.putText(cell,'%02d   %s'%(i,tag),(15,len(cell)-11),cv.FONT_HERSHEY_DUPLEX,.53,(235,235,225),1,cv.LINE_AA)
             cv.putText(cell,slug.upper(),(w-195,len(cell)-11),0,.56,(163,196,167),1,cv.LINE_AA)
             rows.append(cell)

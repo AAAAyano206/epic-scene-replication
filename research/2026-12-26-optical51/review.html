@@ -15,9 +15,9 @@ section{margin-top:25px;padding-top:16px;border-top:1px solid #34423a}#six{displ
 #scene b{position:absolute;top:10px;padding:5px 11px;border-radius:4px;background:#0b1210b8;font-size:13px}.left{left:10px}.right{right:10px}footer{margin-top:30px}
 @media(max-width:850px){main{display:block}aside{margin-top:20px}#angles{grid-template-columns:repeat(3,1fr)}#six{grid-template-columns:1fr 1fr}#angles span{padding:0 3px;font-size:11px}}@media(max-width:510px){label{width:100%}select{flex:1}#six{grid-template-columns:1fr}.toolbar{gap:6px}}
 </style>
-<header><div><small>双索　/　P1　 · 　R51 — R54</small><h1>车身结构与光学审片</h1><p>六个静态角度 · Camry 拆解网格 × Málaga 街景</p></div><mark>未通过　0 / 6</mark></header>
+<header><div><small>双索　/　P1　 · 　R51 — R55</small><h1>车身结构与光学审片</h1><p>六个静态角度 · Camry 拆解网格 × Málaga 街景</p></div><mark>未通过　0 / 6</mark></header>
 <main><figure>
-<div class="toolbar"><label>实验<select id="type"><option value="car">整车与光照</option><option value="tyre">胎冠与载荷</option><option value="parts">结构诊断</option></select></label><label>左<select id="a"></select></label><label>右<select id="b"></select></label><button id="swap">左右互换</button></div>
+<div class="toolbar"><label>实验<select id="type"><option value="car">整车与光照</option><option value="tyre">胎冠与载荷</option><option value="cab">车窗与车灯</option><option value="parts">结构诊断</option></select></label><label>左<select id="a"></select></label><label>右<select id="b"></select></label><button id="swap">左右互换</button></div>
 <div id="scene"><img id="under" alt="右侧版本"><img id="over" alt="左侧版本"><i id="tick"></i><b class="left" id="la"></b><b class="right" id="lb"></b></div>
 <div class="line"><a id="downloadA" target="_blank">左图原件</a><input id="pos" aria-label="对照分界" type="range" min="0" max="100" value="42"><a id="downloadB" target="_blank">右图原件</a></div>
 <p>拖动滑杆比较。左右方向键切换车身角度。上方切换实验。轮胎组第 3、6 张最容易看到胎面缺失与修正，整车组第 2、4 张适合看光照。</p>
@@ -32,12 +32,16 @@ const studies={
  'r52-through':'R52 · 直通窗片','r52-glass':'R52 · 双界面玻璃','r52-paint':'R52 · 漆面分离','r52':'R52 · 外饰',
  'r53-partial-free':'R53 · 漏胎冠 / 空载','r53-partial':'R53 · 漏胎冠 / 轮载',
  'r53-free':'R53 · 完整胎 / 空载','r53':'R53 · 完整胎 / 轮载',
- 'r54-base':'R54 · 外饰与透射','r54':'R54 · 场外光照','r54-lane':'R54 · 另一街段'},
+ 'r54-base':'R54 · 外饰与透射','r54':'R54 · 场外光照','r54-lane':'R54 · 另一街段',
+ 'r55-base':'R55 · 光学部件与胎纹','r55':'R55 · 调整入射光','r55-lane':'R55 · 暗街复拍'},
  titles:['正面　0°','前斜　45°','正侧　90°','后斜　135°','正后　180°','对侧　−90°'],
- notes:['前灯内部、格栅开口与头枕可见性。','前轮上的高光是否与街道一致。留意镜壳和车门缝隙。','看窗内座椅、接地阴影和门板的倒影。','检查尾灯层次与后窗透射，比较不同环境光的影响。','车牌为占位件。尾灯和车尾纹理需与实物进一步核对。','检查右侧门板反射和两只轮组是否像同一个物体。'],start:['r52','r54']},
- tyre:{groups:{'r53-zoom-free':'漏胎冠 / 空载','r53-zoom':'漏胎冠 / 轮载','r53-macro-free':'完整胎 / 空载','r53-macro':'完整胎 / 轮载'},
+ notes:['前灯内部、格栅开口与头枕可见性。','前轮上的高光是否与街道一致。留意镜壳和车门缝隙。','看窗内座椅、接地阴影和门板的倒影。','检查尾灯层次与后窗透射，比较不同环境光的影响。','车牌为占位件。尾灯和车尾纹理需与实物进一步核对。','检查右侧门板反射和两只轮组是否像同一个物体。'],start:['r54','r55']},
+ tyre:{groups:{'r53-zoom-free':'漏胎冠 / 空载','r53-zoom':'漏胎冠 / 轮载','r53-macro-free':'完整胎 / 空载','r53-macro':'完整胎 / 轮载','r55-macro':'R55 · 带花纹 / 轮载'},
  titles:['前轮全貌','前轮接地','前轮斜视','后轮全貌','后轮接地','后轮斜视'],
- notes:['观察轮辋和侧壁相对位置。','用两组完整胎比较受载前后。','原版两个侧壁之间漏掉了胎冠。','左右车轴承担不同载荷。','比较接触带和轴心高度。','检查中间的缺口是否消失。'],start:['r53-zoom','r53-macro']},
+ notes:['观察轮辋和侧壁相对位置。','用两组完整胎比较受载前后。','原版两个侧壁之间漏掉了胎冠。','左右车轴承担不同载荷。','比较接触带和轴心高度。','检查中间的缺口是否消失。'],start:['r53-zoom','r55-macro']},
+ cab:{groups:{'r55-cab':'R55 · 检查机位'},
+ titles:['前窗','左侧窗','车内','右侧窗','前灯','尾灯'],
+ notes:['从车外检查前窗的反射与透射。','观察窗柱、方向盘和侧门。','从中间看驾驶位布局。','检查右侧座椅与窗内环境。','前灯内部补件为近似结构。','检查灯罩和尾门过渡。'],start:['r55-cab','r55-cab']},
  parts:{groups:{'r51-initial':'初拍','r51':'重新取景'},titles:['前部','座舱分件','底盘','驾驶位','钢圈','尾部'],
  notes:['同一工程网格。','诊断拆件和座椅位置。','复拍扩大了取景范围。','隐藏玻璃的诊断视角。','这里的胎冠不完整。','注意补充外饰前的结构缺口。'],start:['r51-initial','r51']}
 };
@@ -46,7 +50,9 @@ let index=1,groups,titles,notes;
 function selectStudy(){
  const study=studies[$('type').value];
  ({groups,titles,notes}=study);
- index=$('type').value==='tyre'?2:1;
+ index=['cab','tyre'].includes($('type').value)?2:1;
+ const one=Object.keys(groups).length===1;
+ for (const e of [$('a').parentNode,$('downloadA'),$('swap'),$('tick'),$('pos'),$('la'),$('over')])e.style.display=one?'none':'';
  $('scene').style.aspectRatio=$('type').value==='parts'?'5/3':'16/9';
  ['a','b'].forEach((id,i)=>{$(id).replaceChildren();for(const [k,t] of Object.entries(groups))$(id).add(new Option(t,k));$(id).value=study.start[i];$(id).onchange=update});
  update()

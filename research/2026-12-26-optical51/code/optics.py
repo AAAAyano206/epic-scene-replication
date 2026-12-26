@@ -65,23 +65,29 @@ def setup_stage(scene,world,ob,mats,mode,dst):
     if mode in ('finish','lane','rigid','testlight','retake','second','final','wet','fit'):
         from detail import enrich
         enrich(mats,ob,mode)
+    if mode in ('fit','final','wet','repeat','cab'):
+        from lights import install
+        from rubberskin import add_tread
+        install(mats,ob)
+        add_tread(ob['tire'],mats['wheel_log'])
+        if mode!='fit':sky.inputs[1].default_value=2.32
     audit.update(base=rgb.tolist(),mode=mode)
     return audit
 def street(i,scene,cam,world,ob,mats,mode,dst):
     if not scene.use_nodes:
         audit=setup_stage(scene,world,ob,mats,mode,dst)
         (dst/f'optics-{i}.json').write_text(json.dumps(audit,indent=1)+'\n')
-    street='lane' if mode in ('lane','second') else 'arc'
+    street='lane' if mode in ('lane','second','wet') else 'arc'
     root=Path('plates')/street
     rec=json.load(open(root/'cams.json'))[i-1]
     cam.matrix_world=Matrix(rec['mat']);cam.data.lens=rec['focal'];cam.data.shift_x=rec['shiftx'];cam.data.shift_y=rec['shifty']
     path=lambda suffix:str((root/f'{i}-{suffix}').resolve())
-    name='hybrid.hdr' if mode in ('retake','second','final','wet','fit') else 'full.hdr'
+    name='hybrid.hdr' if mode in ('retake','second','final','wet','fit','cab') else 'full.hdr'
     sky=world.node_tree.nodes['probe'];sky.image=bpy.data.images.load(path(name))
     scene.node_tree.nodes['street'].image=bpy.data.images.load(path('street.png'))
     pavement=bpy.data.materials.get('road')
     pavement.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*rec['road'],1.)
-    if mode in ('zoom','zoomzero','macro','macrofree'):
+    if mode in ('zoom','zoomzero','macro','macrofree','repeat'):
         from mathutils import Vector
         scene.render.film_transparent=False
         bpy.data.objects['asphalt'].is_shadow_catcher=False
@@ -101,5 +107,19 @@ def street(i,scene,cam,world,ob,mats,mode,dst):
             ((-1.73,2.36,.389),(-1.33,.796,.317),40),
             ((-1.332,1.609,.107),(-1.332,.841,.063),68),
             ((-2.18,1.23,.117),(-1.332,.791,.078),60)][i-1]
+        cam.location=Vector(eye);cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler()
+        cam.data.lens=f;cam.data.shift_x=0.;cam.data.shift_y=0.
+
+    if mode=='cab':
+        from mathutils import Vector
+        scene.render.film_transparent=False
+        bpy.data.objects['asphalt'].is_shadow_catcher=False
+        eye,aim,f=[
+            ((3.23,1.68,1.55),(.12,.07,1.019),58),
+            ((.465,2.272,1.348),(-.18,.26,1.01),49),
+            ((-.59,-.072,1.18),(.7,.18,.934),20),
+            ((-.447,-2.10,1.27),(.17,.10,.972),39),
+            ((2.93,1.35,.819),(2.15,.61,.706),56),
+            ((-3.233,1.577,1.087),(-2.04,.55,.82),57)][i-1]
         cam.location=Vector(eye);cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler()
         cam.data.lens=f;cam.data.shift_x=0.;cam.data.shift_y=0.
