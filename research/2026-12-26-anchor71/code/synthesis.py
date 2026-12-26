@@ -68,8 +68,8 @@ def run(street,option):
         for y,x in zip(sy.split(8192),sx.split(8192)):
             v=sample(bundle,V,K,(raw,m,dz,parts),(y,x))
             feat,col,cost,good,prior=v
-            if option=='admit':
-                from admit import admit
+            if option=='cluster':
+                from optical import resolve as admit
                 spec,trust=admit(*v,parts[y,x])
                 sample_rgb=spec*m[y,x]
             else:

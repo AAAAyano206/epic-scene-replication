@@ -1,6 +1,7 @@
 # 实验索引
 
-**P1 · R71–74 · 同车细节、世界调度与偏振实测 · P2 冻结**　[验收记录](2026-12-26-anchor71/README.md) · [原尺寸摄影](2026-12-26-anchor71/proof/r71.jpg) · [部件保护](2026-12-26-anchor71/proof/r72.jpg) · [WorldMax](2026-12-26-anchor71/proof/r73.jpg) · [光照对照](2026-12-26-anchor71/proof/r74.jpg) · [原图](2026-12-26-anchor71/frames/)
+**P1 · R71–75 · 同车细节、世界调度与偏振实测 · P2 冻结**　[验收记录](2026-12-26-anchor71/README.md) · [原尺寸摄影](2026-12-26-anchor71/proof/r71.jpg) · [部件保护](2026-12-26-anchor71/proof/r72.jpg) · [WorldMax](2026-12-26-anchor71/proof/r73.jpg) · [光照对照](2026-12-26-anchor71/proof/r74.jpg) · [六角重审](2026-12-26-anchor71/proof/r75.jpg) · [原图](2026-12-26-anchor71/frames/)
+
 
 
 
