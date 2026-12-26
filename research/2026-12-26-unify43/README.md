@@ -82,3 +82,24 @@ for m in fixed sharp dirlong dense; do python code/street.py out/$m out/arc out/
 ```
 
 街景据 [The Málaga Urban Dataset](https://w3.ual.es/~jlblanco/datasets/malaga-urban-dataset/) 的 Extract 04 双目数据重建。Blanco-Claraco、Moreno-Dueñas、González-Jiménez，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。变更包括重建、相机重投影和加入车身、光照及阴影。
+
+## R45 · 实测材质与逆向光照能消掉多少灰斑
+
+![神经材质与单机位光照，车辆和机位沿用 R44](proof/r45.jpg)
+
+[解析响应](frames/r45-physical/) · [神经响应](frames/r45/) · [另一个车场的解析组](frames/r45-dir-physical/) · [对应神经组](frames/r45-dir/) · [每个方向的测量](log/r45.json)
+
+**结论**　侧窗和车门的灰斑仍在，灯组没有恢复锐度。对固定加密车场、同一张街道、同一个估光网络，只替换材质响应表，六个车身外接框内平均绝对差 **0.562/255**，每张等权，逐通道统计。换光和材质两项合计相对 R44，在透明度大于 0.5 的车身区域均差 **3.945/255**。两种统计区域不同。差值只量化开关效果，不能当作实拍误差下降。留出图拍摄于另一个街区，无法提供本次换光的真值。
+
+1. **实测材料**　复用 R38 拟合的双向反射分布函数（Bidirectional Reflectance Distribution Function，BRDF）。DSH 页面实现半球积分。对蓝金属漆、银金属漆、铬钢、氯丁橡胶各取 96 个出射角余弦，在粗糙微表面分布 GGX 与余弦分布上分别取 192² 个样本。保留关闭神经残差的同参数对照，并用 128² 复算。[结果表](log/response.npz) 由本地和第一台服务器 CPU 独立计算，9.24、12.65 秒，最大绝对差 2.98×10⁻⁸。铬钢残差触及上限，掠射角不宜外推。
+2. **同车逆向估计**　协调代理实现局部主成分法线、随角度的 BRDF 及方向光照反演。依据轮心附近半径和亮度近似分配材料。以训练相机方向、已拟合车辆场的方向色相对基色的差异为监督，训练 9→64→64→3 的多层感知机 850 步，每步 8,192 个点，种子 445。网络只估计方向变化量，无法恢复绝对反照率，也无法把旧环境反射从原始颜色中完全移除。这是同车外观场的受约束反演，车漆和橡胶的实测先验取自其他样品。
+3. **街景参与光照**　把车中心放回街道相机坐标，将该机位的重建颜色和深度投影到 128×64 经纬图，以车辆场法线和视线查询镜面方向，在近似线性空间替换有界亮度分量。去掉中心 2.8 m 内的数据。单机位约 **11.18%** 的经纬格有直接重建观测，其余插值。经纬格比例不等于立体角，也不代表测到了完整高动态范围光场。
+
+两次神经反演任务在第二台服务器 4、5 号卡执行，各 23 秒，均完成，各出 12 张。没有用户逐图参与或外部盲测。技术试验仍未过整车标准。下一步在三维表面比较不同视角的同一点。跨模板待验证。
+
+```bash
+python code/finish.py prev/code prev/out response.npz
+for m in dense dirlong; do python code/relight.py out/$m out/arc out/fit-$m; done
+```
+
+[MERL BRDF Database](https://zenodo.org/records/8101681)，Matusik、Pfister、Brand、McMillan，*A Data-Driven Reflectance Model* (2003)。材料表和受其影响的渲染及比较图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布。变更包含参数拟合、神经残差、半球积分、场景渲染和排版。沿用前述车辆和街景署名。
