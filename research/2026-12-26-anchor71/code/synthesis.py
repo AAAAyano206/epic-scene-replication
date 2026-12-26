@@ -49,6 +49,9 @@ def run(street,option):
     labels=F.one_hot(part,6).float()
     bundle=load_textures(c,False)
     make,gate,trace=fit(c,part,labels,bundle,obs,dirs,valid,n)
+    if option in ('conservative','residual'):
+        from residual import fit_residual
+        apply,trace['head']=fit_residual(option,bundle,make,gate)
     @t.no_grad()
     def predict(V,K,w,h):
         buf=make(V,K,w,h);raw,m,dep,parts=buf
@@ -68,6 +71,11 @@ def run(street,option):
         for y,x in zip(sy.split(8192),sx.split(8192)):
             v=sample(bundle,V,K,(raw,m,dz,parts),(y,x))
             feat,col,cost,good,prior=v
+            if option in ('conservative','residual'):
+                # The R70 decoder and the new estimator see exactly the same ray.
+                direct=sample(bundle,V,K,buf,(y,x))
+                mix[y,x]=apply(direct,parts[y,x])*m[y,x]
+                continue
             if option=='cluster':
                 from optical import resolve as admit
                 spec,trust=admit(*v,parts[y,x])
