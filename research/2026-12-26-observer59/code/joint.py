@@ -17,7 +17,7 @@ class WeightNet(nn.Module):
         confidence=self.keep(inp).sigmoid()*valid.any(1)[:,None]
         return base+(result-base)*confidence,confidence
 
-def run(street):
+def run(street,guard=False):
     start=time.time();road=ROOT/'out'/street
     xyz,op,g,c=scene(CAR,road);x=c[0]
     obs,dirs,valid,err,n,part=t.load('out/data.pt',weights_only=True)
@@ -53,7 +53,8 @@ def run(street):
         opt.zero_grad();loss.backward();opt.step()
         if step%200==0 or step==1449:trace.append([step+1,float(loss.detach()),float(w.detach().mean())])
     gate.eval()
-    folders=[HOME/'out'/(name+street) for name in ['paired','joint']]
+    names=['repeat','guard'] if guard else ['paired','joint']
+    folders=[HOME/'out'/(name+street) for name in names]
     for folder in folders:folder.mkdir(exist_ok=True)
     @t.no_grad()
     def predict(V,K,w,h):
@@ -62,6 +63,13 @@ def run(street):
         avg=t.zeros(6,device='cuda');count=avg.clone()
         for sy,sx in zip(y.split(16384),xp.split(16384)):
             v=sample(bundle,V,K,buf,(sy,sx));pred,amount=gate(*v)
+            if guard:
+                # Let the decoder change only paint and glass. Protect all
+                # mixed boundary pixels with any significant rigid contribution.
+                region=parts[sy,sx]
+                keep=(region[:,1:3].sum(1,keepdim=True)>.95).float()
+                amount=amount*keep
+                pred=t.where(keep.bool(),pred,v[-1])
             im[sy,sx]=pred*m[sy,sx]
             avg+=(amount*parts[sy,sx]).sum(0);count+=parts[sy,sx].sum(0)
         return [raw,im],m,dep,parts,(avg/count.clamp_min(1)).cpu().tolist()
@@ -88,8 +96,8 @@ def run(street):
         for dest,im in zip(folders,outputs):
             savepng(dest/('%02d.png'%j),blend(bg,im.cpu().numpy(),m,vis))
     for j,folder in enumerate(folders):
-        data=dict(mode=['paired','joint'][j],street=street,tests=tests[j],shots=shots,
+        data=dict(mode=names[j],street=street,tests=tests[j],shots=shots,
             trace=dict(parts=partloss,gate=trace if j else [],training_rays=len(inputs[0])),seconds=round(time.time()-start,2))
         (folder/'scores.json').write_text(json.dumps(data,indent=1,allow_nan=False)+'\n')
         print(folder.name,np.mean([i['masked_mae'] for i in tests[j]]))
-if __name__=='__main__':run(sys.argv[1])
+if __name__=='__main__':run(sys.argv[1],sys.argv[2:]==['guard'])
