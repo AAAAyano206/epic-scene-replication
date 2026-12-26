@@ -55,7 +55,13 @@ def setup_stage(scene,world,ob,mats,mode,dst):
         nt.links.new(n.outputs[0],out.inputs['Surface'])
     if mode not in ('control','clear','separate'):
         from trim import supplement
-        supplement(mats)
+        if mode in ('balanced','free','macro','macrofree','finish','retake','second','final','wet','fit','cab','chassis','repeat'):
+            wheels=mats['wheel_log']
+            pts=[(w['center'][0],w['center'][2]-w['measured_radius']+w['sink']) for w in wheels]
+            slope,drop=np.polyfit(*zip(*pts),1)
+            for prop in supplement(mats,drop=drop):
+                for vert in prop.data.vertices:vert.co.z-=vert.co.x*slope
+        else:supplement(mats)
     if mode in ('finish','lane','rigid','testlight','retake','second','final','wet','fit'):
         from detail import enrich
         enrich(mats,ob,mode)
@@ -75,7 +81,7 @@ def street(i,scene,cam,world,ob,mats,mode,dst):
     scene.node_tree.nodes['street'].image=bpy.data.images.load(path('street.png'))
     pavement=bpy.data.materials.get('road')
     pavement.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*rec['road'],1.)
-    if mode in ('zoom','zoomzero'):
+    if mode in ('zoom','zoomzero','macro','macrofree'):
         from mathutils import Vector
         scene.render.film_transparent=False
         bpy.data.objects['asphalt'].is_shadow_catcher=False

@@ -97,11 +97,31 @@ def wheel_regions(x,f,parts,loaded):
 def build(mats,loaded):
     data=np.load('car/shell.npz');x=data['x'];f=data['f'];x[:,0]+=2.40354
     parts=json.load(open('car/stats.json'))['areas']
-    x,wheels=wheel_regions(x,f,parts,loaded)
+    revised=mode in ('balanced','free','macro','macrofree','finish','retake','second','final','wet','fit','cab','chassis','repeat')
+    if revised:
+        from casing import wheel_regions as solve
+    else:solve=wheel_regions
+    rest=x
+    x,wheels=solve(x,f,parts,loaded)
+    if revised:
+        # Keep the body's fitted pitch, but use the actual height of each
+        # wheel for the two steel rim meshes. The solver returns tyre vertices.
+        lookup={p['id']:p for p in parts}
+        def indices(k):
+            p=lookup[k];return np.unique(f[p['start']:p['start']+p['faces']])
+        body=np.ones(len(x),dtype=bool)
+        for w in wheels:
+            k=w['id']
+            for p in (k,k+1):body[indices(p)]=False
+            for p in (k+2,k+3):
+                ix=indices(p);ix=ix[body[ix]]
+                x[ix,2]=rest[ix,2]-w['body_drop_m'];body[ix]=False
+        intercept=wheels[0]['body_drop_at_origin_m'];slope=wheels[0]['body_drop_slope_m_per_m']
+        x[body,2]=rest[body,2]-intercept-slope*rest[body,0]
     sets={}
     for p in parts:
         k=classify(p['id'],p['name'])
-        if k=='ignore' or p['id'] in [2000425,2000484,2000488,2000492]:continue
+        if k=='ignore' or (not revised and p['id'] in [2000425,2000484,2000488,2000492]):continue
         i=p['start'];sets.setdefault(k,[]).append(f[i:i+p['faces']])
     allob={};remap=np.empty(len(x),dtype='i')
     for k,fs in sets.items():
@@ -153,7 +173,7 @@ def shot(i,ob,mats,mode):
     scene.render.filepath=str((dst/f'{i:02}.png').resolve())
     bpy.ops.render.render(write_still=True)
 if mode in ['audit','verify']:studio()
-mats=materials();ob,wheels=build(mats,mode not in ('rigid','noload','zoomzero'))
+mats=materials();ob,wheels=build(mats,mode not in ('rigid','noload','zoomzero','free','macrofree'))
 mats['wheel_log']=wheels
 times=[]
 for i in map(int,ids.split(',')):

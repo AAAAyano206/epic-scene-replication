@@ -1,6 +1,6 @@
 # 实验索引
 
-**P1 · R51–52 · 同一结构的玻璃与漆面对照 · 六角未过，P2 冻结**　[实验与证据](2026-12-26-optical51/README.md) · [座舱与底盘](2026-12-26-optical51/proof/r51.jpg) · [街道整车](2026-12-26-optical51/proof/r52.jpg) · [原图](2026-12-26-optical51/frames/)
+**P1 · R51–53 · 修正胎冠缺失，四角静载与近地复核 · 六角未过，P2 冻结**　[实验与证据](2026-12-26-optical51/README.md) · [座舱与底盘](2026-12-26-optical51/proof/r51.jpg) · [街道整车](2026-12-26-optical51/proof/r52.jpg) · [负载轮胎](2026-12-26-optical51/proof/r53.jpg) · [原图](2026-12-26-optical51/frames/)
 
 **P1 · R43–50 · 两个真实街段整车六角，0/6 通过 · 舱内与底盘缺项，P2 冻结**　[实测记录](2026-12-26-unify43/README.md) · [三车剖面](2026-12-26-unify43/proof/geometry.jpg) · [街道六角](2026-12-26-unify43/proof/r44.jpg) · [神经材质](2026-12-26-unify43/proof/r45.jpg) · [返工](2026-12-26-unify43/proof/r46.jpg) · [复验](2026-12-26-unify43/proof/r47.jpg) · [学习取色](2026-12-26-unify43/proof/r48.jpg) · [轮区与曝光](2026-12-26-unify43/proof/r49.jpg) · [弯道六角](2026-12-26-unify43/proof/r50.jpg) · [暗街六角](2026-12-26-unify43/proof/r50-lane.jpg) · [本地审片](2026-12-26-unify43/review.html) · [原图与校验](2026-12-26-unify43/inventory.json)
 
