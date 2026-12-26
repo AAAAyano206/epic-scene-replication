@@ -28,3 +28,33 @@ python code/decode.py 2012-toyota-camry-detailed-v5a.zip car
 blender -b -t 4 --factory-startup --python-exit-code 1 -P code/scene.py -- out/audit audit 1,2,3,4,5,6 24
 blender -b -t 4 --factory-startup --python-exit-code 1 -P code/scene.py -- out/verify verify 1,2,3,4,5,6 32
 ```
+
+## R52 · 玻璃出现反射后还能看清驾驶舱吗，漆面能否摆脱原场景残影
+
+![R52 补外饰后的六面](proof/r52.jpg)
+
+|分支|保持相同机位的变化|可见现象|
+|---|---|---|
+|[直通](proof/r52-through.jpg) · [原图](frames/r52-through/)|薄色透明，16 采样|正面能直接看到头枕，侧窗像拆了玻璃|
+|[折射](proof/r52-glass.jpg) · [原图](frames/r52-glass/)|只换成双界面，16 采样|前窗出现天空反射，侧窗却形成灰绿色整块，遮掉座椅|
+|[漆面分离](proof/r52-paint.jpg) · [原图](frames/r52-paint/)|只换为去高光基色，16 采样|车门更深，侧面反射依然均匀，未恢复建筑线条|
+|[外饰返工](proof/r52.jpg) · [原图](frames/r52/)|补镜壳、把手、格栅及牌照座，20 采样|轮廓更容易辨认，前灯依旧像白板，轮毂还是裸钢圈。多项变化仅作复核|
+
+前两次对照采用 5 mm 前挡、4 mm 侧窗的加厚网格。直通对照不计算折射。另一组用折射率 1.52、粗糙度 0.014 和八次透射上限。先按菲涅耳反射与吸收计算平板的[六个入射角](log/glass.json)，用正入射透过率估算双面滤色，再交给 Cycles 追踪弯曲玻璃的进出光线。简化了斜入射时的体吸收和真实夹层。远处透过窗户的物体来自环境球，不能保证与活动街景逐点重合。
+
+[实拍漆面实验](log/paint.json)从 Du 等的 [3DRealCar](https://xiaobiaodu.github.io/3drealcar/download.html) 上一轮黑色轿车采集 2024_08_13_11_04_34 取样，使用[上一轮配准的神经外观场与法线](../2026-12-26-unify43/README.md)。90 个拟合机位、23 个复核机位。1,473 个车门候选中，956 个点提供 16,057 次有效拟合观测。4,011 条复核光线上，逐点均色与分角度模型的平均绝对误差分别为 **10.67 和 9.48**。这些机位已参与上游重建，只能衡量同车反射近似，无法证明跨车还原。新车只接收混合色或分离后的基色中位数，统一乘 2.25，再用清漆层重算高光。没有把供色车的倒影贴到 Camry 上，也没有标定这辆 Camry 的原厂色。
+
+街景沿用 [Málaga Urban Dataset](https://w3.ual.es/~jlblanco/datasets/malaga-urban-dataset/) Extract 04，Blanco-Claraco、Moreno-Dueñas、González-Jiménez，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。三维高斯泼溅（3D Gaussian Splatting，3DGS）街段重建、重投影，叠加光追车辆和接触阴影。街景 800×600 的 720×405 区域放至 1440×810，整车按 1440×810 渲染。取地面法线和高度对齐，同一车辆依次朝 0、45、90、135、180、−90 度，背景沿街道第 2、8、14、20、26、32 站采样。**这是六次虚拟摆车，不能当成同步六机位实拍。** 场外方向用 128×64 观测和拟合天光补齐。24 张均完成，八个渲染批次各 28–389 秒，材料作业 23 秒。DSH 页面负责玻璃、分离算法和外饰生成，协调代理执行接线与对照审片。未通过。
+
+在与上一轮私有产物 unify43 同级的 W 下，使用上轮 PyTorch 与 gsplat 环境执行前处理。后续相同命令替换输出目录、模式和采样数。
+
+```bash
+python code/measure.py
+python code/plates.py arc
+python code/plates.py lane
+for mode in control clear separate trimmed; do
+  n=16
+  if [ "$mode" = trimmed ]; then n=20; fi
+  blender -b -t 4 --factory-startup --python-exit-code 1 -P code/scene.py -- out/$mode "$mode" 1,2,3,4,5,6 "$n"
+done
+```

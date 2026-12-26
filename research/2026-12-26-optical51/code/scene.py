@@ -78,7 +78,11 @@ def wheel_regions(x,f,parts,loaded):
         ix=pts(k);outer=x[ix];ctr=(outer.max(0)+outer.min(0))/2
         w=float(np.ptp(outer[:,1]));r=float(np.ptp(outer[:,2])*.5);rr=.217
         force=(4260 if ctr[0]>0 else 3015) if loaded else 0.
-        sol=load_curve(r,w,230.,force,rim=rr)
+        measured=mode in ('rigid','finish','lane','testlight','retake','second','rubber','noload','zoom','zoomzero','final','wet','fit')
+        if measured:
+            kg={2000424:449.6,2000491:440.5,2000487:286.7,2000483:282.2}[k]
+            force=kg*9.80665 if loaded else 0.
+        sol=load_curve(r,w,240. if measured else 230.,force,rim=rr)
         rows.append((k,ix,ctr,sol,r,w))
     # Chassis heave & pitch through the two axle heights.
     a,b=rows[:2];level=lambda v:v[2][2]-v[4]+v[3]['sink']
@@ -149,7 +153,8 @@ def shot(i,ob,mats,mode):
     scene.render.filepath=str((dst/f'{i:02}.png').resolve())
     bpy.ops.render.render(write_still=True)
 if mode in ['audit','verify']:studio()
-mats=materials();ob,wheels=build(mats,mode!='rigid')
+mats=materials();ob,wheels=build(mats,mode not in ('rigid','noload','zoomzero'))
+mats['wheel_log']=wheels
 times=[]
 for i in map(int,ids.split(',')):
     before=time.time();shot(i,ob,mats,mode);times.append([i,round(time.time()-before,3)])
