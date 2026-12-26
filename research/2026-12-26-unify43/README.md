@@ -33,3 +33,52 @@ python3 code/sections.py "$W/cars" log/audit proof/geometry.jpg
 ```
 
 数据来自 Du 等人的 3DRealCar，按[项目授权声明](https://github.com/xiaobiaodu/3DRealCar_Toolkit)及 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)使用。保留来源和采集编号，变更包括选取目录、剔除地面、投影与重新渲染。原图、第三方原始网格、相机和深度文件不对外分发。额外数据见[材料与街道署名](../2026-12-26-capture37/sources.md)。
+
+## R44 · 同一外观场能否支撑六个整车角度
+
+![街景整车六角，低位画幅裁切，原始图见下](proof/r44.jpg)
+
+[固定标定街景](proof/r44-fixed.jpg) · [加密场六角](proof/field-dense.jpg) · [完整街景原图](frames/r44/) · [全部对照](frames/) · [训练留出表](log/field-dense.json) · [输入散列](log/capture.json) · [作业回执](log/jobs.json)
+
+**可同时画全，质感未过。** 同一黑车，正面、前斜、侧面、后斜、正后、对侧各一张。车身边界都在画内。侧面车门像沾灰，玻璃变成乳白色，后保险杠下方悬空，车底投影偏平。保留这些错误作为后续同机位比较基准。拼图只裁取原图 x=36…763、y=248…599 区域，加图外说明。原图为 800×600，未补画。角度是相机相对车体的水平角。六次静态摆车使用不同的街景机位，不能当成沿固定车位绕拍，更不属于动态阶段。
+
+**测量口径**　[黑车](log/points.json)的 134 张 1920×1440 照片按序配对米制深度和 ARKit 相机。依据三维范围自动确定框，[Segment Anything Model 2.1 Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny) 在 960×720 图上分割，按粗几何重合及置信度选掩膜。检查后去掉 15 个轮廓错误或严重缺失的视角。保留 6 张作评估，其余 113 张的 256×192 深度提供 1,391,461 个采样，约 6.67 mm 体素去重到 1,334,754 个点。留出编号为图序 1、40、34、74、24、14，不参与外观训练或点融合。坐标系取自整车公开扫描，留出不是独立重扫，掩膜也不是人工真值。
+
+**三维高斯泼溅（3D Gaussian Splatting，3DGS）**　用 CUDA 和 gsplat 联合拟合中心、椭球轴、四元数、不透明度与色彩。以固定标定为起点，依次开放相机微调、方向色与曝光、梯度损失。最后两组同时增加点数与步数，不能把差异单归因于密度。每组同一随机种子 434。前四组各 17.4 万点、5,500 步，后两组各 29 万点、9,600 步。仅梯度组、两组加密模型和固定基准进街道对照。训练原图使用预乘透明度，正常查看请用拼图或先做反预乘。
+
+| 车辆原图 | 六张平均轮廓交并比 ↑ | 掩膜内 RGB 平均绝对误差 ↓（0–255） | 街景原图 |
+|---|---:|---:|---|
+| [固定相机](frames/field-fixed/) | 0.9182 | 25.68 | [固定](frames/r44-fixed/) |
+| [调整相机](frames/field-pose/) | 0.9083 | 28.79 | — |
+| [增加方向色及曝光](frames/field-dir/) | 0.9085 | 28.31 | — |
+| [增加边界梯度损失](frames/field-sharp/) | 0.9085 | 28.20 | [边界](frames/r44-sharp/) |
+| [加密方向色](frames/field-dirlong/) | 0.9048 | 28.34 | [加密](frames/r44-dirlong/) |
+| [加密及梯度损失](frames/field-dense/) | 0.9052 | 28.12 | [后续共同底座](frames/r44/) |
+
+固定标定的数字最好，但轮辐和前灯明显重影。后续选加密及梯度损失组做细节实验，报告保留它相对固定标定的退步。六张留出参与分支选择，仅作开发验证。跨模板待验证。
+
+**街道**　用[上一轮](../2026-12-26-capture37/)训练的两个 Málaga 街段高斯模型，在每段的 2、8、14、20、26、32 号机位重算彩色、覆盖、期望深度和方向图。没读留出照片作背景。取邻近训练帧的路面法线和高度，在相机系按米放置汽车。六层车身厚度投影估计天空遮挡。当前用车在前方的分层渲染，未处理穿越车身前方的交通。根据深度抽查，[有一张约 3.7%](log/r44.json) 的车像素出现路面或街道深度更近的冲突，轮下必须复核。
+
+**执行**　DSH 页面会话写街景重渲染及地面投影。协调代理检查变换方向，去除会在轮下挖白边的遮蔽剔除，完成训练、摆位、审图。四个分割分片首次因输出形状处理错误退出，修正后 4/4 成功，六次训练 6/6 成功，街道重渲染 2/2、摆位 4/4 成功。各分片 110–113 秒，训练 43–64 秒，摆位 14–16 秒，多卡并行，不能直接累加。共 36 张车辆训练视图及 24 张街景整车图。静态研究无原片、时码、文本生成提示或视频秒数。没有真人验收。
+
+### 复跑 R44
+
+Python 3.12、PyTorch 2.14.1+cu130、gsplat 1.5.3、Transformers、NumPy、SciPy、OpenCV 和 Pillow。以下在私有工作目录运行，code 指向本轮代码，sam 放置上述分割权重，prev 指向上一轮工作目录。分割权重使用版本 de431c4043854a71d8101e17995dfe596bf101a5。报告内的设备序号仅为当时空闲卡的索引。
+
+```bash
+python code/prepare.py cars/2024_08_13_11_04_34 car
+for i in 0 1 2 3; do python code/segment.py car sam masks "$i" 4; done
+python code/fuse.py car masks cache
+for m in fixed pose dir sharp; do python code/train.py cache out/$m 174000 5500 $m 434; done
+python code/train.py cache out/dirlong 290000 9600 dir 434
+python code/train.py cache out/dense 290000 9600 sharp 434
+for a in arc lane; do
+  model=gs-sky
+  if [ "$a" = lane ]; then model=gs-lane-sky; fi
+  python code/radiance.py prev/$a prev/out/$model/model.npz out/$a --frames 2 8 14 20 26 32
+  cp prev/$a/ground.npz out/$a/
+done
+for m in fixed sharp dirlong dense; do python code/street.py out/$m out/arc out/road-$m; done
+```
+
+街景据 [The Málaga Urban Dataset](https://w3.ual.es/~jlblanco/datasets/malaga-urban-dataset/) 的 Extract 04 双目数据重建。Blanco-Claraco、Moreno-Dueñas、González-Jiménez，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。变更包括重建、相机重投影和加入车身、光照及阴影。
