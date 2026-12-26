@@ -17,7 +17,7 @@ class WeightNet(nn.Module):
         confidence=self.keep(inp).sigmoid()*valid.any(1)[:,None]
         return base+(result-base)*confidence,confidence
 
-def run(street,guard=False):
+def run(street,guard=''):
     start=time.time();road=ROOT/'out'/street
     xyz,op,g,c=scene(CAR,road);x=c[0]
     obs,dirs,valid,err,n,part=t.load('out/data.pt',weights_only=True)
@@ -54,6 +54,7 @@ def run(street,guard=False):
         if step%200==0 or step==1449:trace.append([step+1,float(loss.detach()),float(w.detach().mean())])
     gate.eval()
     names=['repeat','guard'] if guard else ['paired','joint']
+    if guard=='paint':names=['identity','paint']
     folders=[HOME/'out'/(name+street) for name in names]
     for folder in folders:folder.mkdir(exist_ok=True)
     @t.no_grad()
@@ -67,7 +68,8 @@ def run(street,guard=False):
                 # Let the decoder change only paint and glass. Protect all
                 # mixed boundary pixels with any significant rigid contribution.
                 region=parts[sy,sx]
-                keep=(region[:,1:3].sum(1,keepdim=True)>.95).float()
+                permitted=region[:,1:2] if guard=='paint' else region[:,1:3]
+                keep=(permitted.sum(1,keepdim=True)>.95).float()
                 amount=amount*keep
                 pred=t.where(keep.bool(),pred,v[-1])
             im[sy,sx]=pred*m[sy,sx]
@@ -100,4 +102,4 @@ def run(street,guard=False):
             trace=dict(parts=partloss,gate=trace if j else [],training_rays=len(inputs[0])),seconds=round(time.time()-start,2))
         (folder/'scores.json').write_text(json.dumps(data,indent=1,allow_nan=False)+'\n')
         print(folder.name,np.mean([i['masked_mae'] for i in tests[j]]))
-if __name__=='__main__':run(sys.argv[1],sys.argv[2:]==['guard'])
+if __name__=='__main__':run(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else '')
