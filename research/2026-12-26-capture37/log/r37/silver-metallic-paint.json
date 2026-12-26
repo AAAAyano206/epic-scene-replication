@@ -1,0 +1,476 @@
+{
+  "schema": "capture37-brdf-v1",
+  "seed": 37,
+  "steps": 1800,
+  "config": {
+    "hidden": 128,
+    "hidden_layers": 2,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 2048,
+    "group_deg": 10.0,
+    "val_frac": 0.2,
+    "knn_k": 5,
+    "knn_max_ref": 20000,
+    "device": "cuda",
+    "preview_size": 512,
+    "preview_aa": 2
+  },
+  "data": {
+    "n_input": 26394,
+    "n_kept": 26394,
+    "n_dropped_nonfinite_or_zero_direction": 0,
+    "n_negative_values_clipped": 0,
+    "normal_assumption": "local +Z is the surface normal; wi and wo point away from it",
+    "rgb_space": "linear reflectance"
+  },
+  "split": {
+    "method": "grouped_by_incident_direction",
+    "grouping_axis": "wi",
+    "group_angle_deg": 10.0,
+    "n_incident_wi_groups": 7,
+    "n_groups": 7,
+    "n_val_groups": 2,
+    "val_group_ids": [
+      0,
+      6
+    ],
+    "target_val_fraction": 0.2,
+    "val_fraction": 0.22793059028567098,
+    "n_train": 20378,
+    "n_val": 6016,
+    "note": "whole incident-direction angular groups held out"
+  },
+  "features": {
+    "names": [
+      "cos_i_plus_cos_o",
+      "cos_i_times_cos_o",
+      "abs_cos_i_minus_cos_o",
+      "sqrt_cos_i_cos_o",
+      "min_cos_i_cos_o",
+      "max_cos_i_cos_o",
+      "cos_half_vector",
+      "wi_dot_wo",
+      "tangent_azimuth_cos",
+      "cos_2_azimuth"
+    ],
+    "count": 10,
+    "reciprocal_by_construction": true,
+    "description": "symmetric combinations of cos_i, cos_o, half-vector, wi.wo and even tangent azimuth terms"
+  },
+  "target_transform": {
+    "name": "log1p",
+    "scale_per_channel": [
+      0.01971578598022461,
+      0.02058621123433113,
+      0.021545695140957832
+    ],
+    "decode": "log_scale * expm1(prediction)"
+  },
+  "model": {
+    "architecture": "MLP with SiLU activations",
+    "n_parameters": 18307,
+    "n_features": 10,
+    "hidden": 128,
+    "hidden_layers": 2
+  },
+  "train": {
+    "n": 20378,
+    "rmse": 0.012988804825806617,
+    "mae": 0.005108412409836954,
+    "r2": 0.9975366510180551,
+    "relative_mae": 0.03770849789374967,
+    "mean_bias": [
+      -0.0008021018382425833,
+      -0.000729837878927587,
+      -0.0008154229858950686
+    ],
+    "mean_true": [
+      0.1378064791715966,
+      0.13537565905062687,
+      0.13323121912477068
+    ],
+    "mean_pred": [
+      0.13700437733335402,
+      0.1346458211716993,
+      0.1324157961388756
+    ],
+    "per_channel_rmse": [
+      0.013362855081215258,
+      0.01245443050843322,
+      0.01313196166601623
+    ],
+    "per_channel_mae": [
+      0.005321899993821908,
+      0.0049037752984354335,
+      0.005099561937253519
+    ],
+    "log1p_rmse": 0.03862944267276951
+  },
+  "val": {
+    "n": 6016,
+    "rmse": 0.06124872862597116,
+    "mae": 0.02237525661004825,
+    "r2": 0.969019742367252,
+    "relative_mae": 0.11804153858856621,
+    "mean_bias": [
+      -0.011097770343962537,
+      -0.008718986482021369,
+      -0.008695516980375767
+    ],
+    "mean_true": [
+      0.19317077384581122,
+      0.18872283222926273,
+      0.1867686685171917
+    ],
+    "mean_pred": [
+      0.18207300350184866,
+      0.18000384574724135,
+      0.17807315153681594
+    ],
+    "per_channel_rmse": [
+      0.0628619225746936,
+      0.06059031043769723,
+      0.06026120846921612
+    ],
+    "per_channel_mae": [
+      0.023363540066248845,
+      0.021954762897137776,
+      0.02180746686675814
+    ],
+    "log1p_rmse": 0.11929955290358049
+  },
+  "baselines": {
+    "lambert_median": {
+      "description": "per-channel median training reflectance, constant predictor",
+      "params": [
+        0.01971578598022461,
+        0.020586210303008556,
+        0.021545695140957832
+      ],
+      "val": {
+        "n": 6016,
+        "rmse": 0.386835839532914,
+        "mae": 0.17715455742783745,
+        "r2": -0.23578886033697333,
+        "relative_mae": 0.9345857744204592,
+        "mean_bias": [
+          -0.1734549878655866,
+          -0.16813662192625417,
+          -0.16522297337623387
+        ],
+        "mean_true": [
+          0.19317077384581122,
+          0.18872283222926273,
+          0.1867686685171917
+        ],
+        "mean_pred": [
+          0.01971578598022461,
+          0.020586210303008556,
+          0.021545695140957832
+        ],
+        "per_channel_rmse": [
+          0.3958185858902517,
+          0.38412971254594985,
+          0.38039178651044875
+        ],
+        "per_channel_mae": [
+          0.18157798399144978,
+          0.17643217199912078,
+          0.17345351629294184
+        ],
+        "log1p_rmse": 1.4265728025914166
+      }
+    },
+    "lambert_cos_median": {
+      "description": "Lambert-style variant: median of rgb / cos_i on lit training rows, times cos_i",
+      "params": [
+        0.02977013489445444,
+        0.030936136516034586,
+        0.03237802964133787
+      ],
+      "val": {
+        "n": 6016,
+        "rmse": 0.38677961279807016,
+        "mae": 0.17660726251281678,
+        "r2": -0.23542964169338965,
+        "relative_mae": 0.9316984987589265,
+        "mean_bias": [
+          -0.17355058312189006,
+          -0.16833418095649003,
+          -0.16542972870114953
+        ],
+        "mean_true": [
+          0.19317077384581122,
+          0.18872283222926273,
+          0.1867686685171917
+        ],
+        "mean_pred": [
+          0.019620190723935036,
+          0.02038865127276725,
+          0.021338939816043234
+        ],
+        "per_channel_rmse": [
+          0.3956674899317876,
+          0.3840794283264121,
+          0.3804282281537614
+        ],
+        "per_channel_mae": [
+          0.18085313061233024,
+          0.1758690739998784,
+          0.17309958292622915
+        ],
+        "log1p_rmse": 1.4236892242915884
+      }
+    },
+    "angular_knn": {
+      "description": "median target of k nearest neighbours in standardized reciprocal angular features",
+      "params": {
+        "k": 5,
+        "n_reference": 20000
+      },
+      "val": {
+        "n": 6016,
+        "rmse": 0.1264520461180063,
+        "mae": 0.046617364210928276,
+        "r2": 0.867948727481018,
+        "relative_mae": 0.24593172236202876,
+        "mean_bias": [
+          -0.04178557320057657,
+          -0.039015611109866864,
+          -0.03861762032806353
+        ],
+        "mean_true": [
+          0.19317077384581122,
+          0.18872283222926273,
+          0.1867686685171917
+        ],
+        "mean_pred": [
+          0.15138520064523464,
+          0.14970722111939586,
+          0.14815104818912816
+        ],
+        "per_channel_rmse": [
+          0.13316048555532395,
+          0.12294665562513203,
+          0.12297465128861795
+        ],
+        "per_channel_mae": [
+          0.048670759536106105,
+          0.04595078510472841,
+          0.04523054799195032
+        ],
+        "log1p_rmse": 0.19616077465749887
+      }
+    },
+    "angular_ridge": {
+      "description": "closed-form ridge regression on the reciprocal angular features in log1p space",
+      "params": {
+        "ridge": 0.001
+      },
+      "val": {
+        "n": 6016,
+        "rmse": 0.22572289916630733,
+        "mae": 0.10046944431256848,
+        "r2": 0.5792325772151133,
+        "relative_mae": 0.5300304704647711,
+        "mean_bias": [
+          -0.006108344159998449,
+          -0.0057374929316481495,
+          -0.008062848276596618
+        ],
+        "mean_true": [
+          0.19317077384581122,
+          0.18872283222926273,
+          0.1867686685171917
+        ],
+        "mean_pred": [
+          0.18706242968581335,
+          0.18298533929761365,
+          0.17870582024059614
+        ],
+        "per_channel_rmse": [
+          0.23597832749379571,
+          0.22812339364026216,
+          0.21242981864938254
+        ],
+        "per_channel_mae": [
+          0.10431605863944979,
+          0.10092718845078792,
+          0.09616508584746915
+        ],
+        "log1p_rmse": 0.5674340740014806
+      }
+    }
+  },
+  "comparison": {
+    "model_val_rmse": 0.06124872862597116,
+    "lambert_median_val_rmse": 0.386835839532914,
+    "lambert_cos_median_val_rmse": 0.38677961279807016,
+    "angular_knn_val_rmse": 0.1264520461180063,
+    "angular_ridge_val_rmse": 0.22572289916630733,
+    "model_vs_lambert_median_rmse_ratio": 0.15833261132144866,
+    "model_vs_angular_knn_rmse_ratio": 0.48436328637033865,
+    "model_vs_angular_ridge_rmse_ratio": 0.271344772073145,
+    "beats_lambert_median_on_val_rmse": true,
+    "beats_angular_knn_on_val_rmse": true,
+    "beats_angular_ridge_on_val_rmse": true
+  },
+  "reciprocity": {
+    "by_construction": true,
+    "feature_max_abs_diff_under_swap": 0.0,
+    "prediction_max_abs_diff_under_swap": 0.0
+  },
+  "training_history": [
+    {
+      "step": 0,
+      "train_loss": null,
+      "val_rmse": 0.3769480371947743
+    },
+    {
+      "step": 180,
+      "train_loss": 0.007169454358518124,
+      "val_rmse": 0.1032240310418833
+    },
+    {
+      "step": 360,
+      "train_loss": 0.0026480876840651035,
+      "val_rmse": 0.08916733743665273
+    },
+    {
+      "step": 540,
+      "train_loss": 0.001607202342711389,
+      "val_rmse": 0.07596139402865865
+    },
+    {
+      "step": 720,
+      "train_loss": 0.0013311980292201042,
+      "val_rmse": 0.07301427066446245
+    },
+    {
+      "step": 900,
+      "train_loss": 0.0010867789387702942,
+      "val_rmse": 0.06859094956848294
+    },
+    {
+      "step": 1080,
+      "train_loss": 0.0009075510315597057,
+      "val_rmse": 0.06580591967571671
+    },
+    {
+      "step": 1260,
+      "train_loss": 0.0009603663347661495,
+      "val_rmse": 0.06270104571870419
+    },
+    {
+      "step": 1440,
+      "train_loss": 0.0008053983910940588,
+      "val_rmse": 0.062220161862307555
+    },
+    {
+      "step": 1620,
+      "train_loss": 0.0007797998259775341,
+      "val_rmse": 0.06154722684391119
+    },
+    {
+      "step": 1800,
+      "train_loss": 0.0006780711701139808,
+      "val_rmse": 0.06124872862597116
+    }
+  ],
+  "previews": {
+    "enabled": true,
+    "size": 512,
+    "supersampling": 2,
+    "view_direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "normal_local": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "exposure": 4.603254584305438,
+    "tone_map": "1 - exp(-exposure * linear_radiance), then gamma 2.2",
+    "note": "model-only qualitative sphere preview; shared exposure is arbitrary",
+    "lighting": {
+      "light_a": {
+        "description": "single white key light from upper left",
+        "lights": [
+          {
+            "direction": [
+              -0.45,
+              0.55,
+              0.7
+            ],
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "intensity": 1.0
+          }
+        ],
+        "file": "preview_light_a.png"
+      },
+      "light_b": {
+        "description": "three colored lights: warm key, cool fill, violet rim",
+        "lights": [
+          {
+            "direction": [
+              0.55,
+              0.45,
+              0.55
+            ],
+            "color": [
+              1.0,
+              0.72,
+              0.45
+            ],
+            "intensity": 0.9
+          },
+          {
+            "direction": [
+              -0.6,
+              0.1,
+              0.55
+            ],
+            "color": [
+              0.25,
+              0.5,
+              1.0
+            ],
+            "intensity": 0.7
+          },
+          {
+            "direction": [
+              0.0,
+              -0.55,
+              0.6
+            ],
+            "color": [
+              0.85,
+              0.45,
+              1.0
+            ],
+            "intensity": 0.5
+          }
+        ],
+        "file": "preview_light_b.png"
+      }
+    }
+  },
+  "artifacts": {
+    "weights": "weights.pt",
+    "predictions_val": "predictions_val.npz",
+    "metrics": "metrics.json"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "torch": "2.14.1+cu130",
+    "PIL": "11.3.0"
+  },
+  "elapsed_seconds": 15.74007773399353
+}
