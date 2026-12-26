@@ -151,3 +151,33 @@ done
 ```
 
 评测每个输出的 pred 目录使用 R39 的 views.py，与对应路段实拍比较。两段测试照片只在各自首轮训练完成后用于评测。后续复跑保持评测库隔离，训练程序不加载它。
+
+## R41 · 从另一块材料估计同一组灯，能否改善车漆
+
+[种子 73 三列对照](proof/witness-73.jpg) · [种子 109 三列对照](proof/witness-109.jpg) · [16 张重打光原图](frames/r41/) · [18 个作业](log/r41.json) · [各次结果](log/r41/)
+
+R38 的镀铬灯强估计失效。改成已知每种材料在同一组模拟光源下测量的受控试验。用氯丁橡胶单独反演该组灯，只把入射方向和恢复的 20 个灯强交给新模型，两支模型都冻结灯强。每个种子有 1 次参考拟合、4 次独立反演、4 次固定灯强反演。每次保持原始 GGX 及其神经残差两种拟合，均为 1,600 步。使用两个新种子，分别留出 5,291 / 5,290 行。逐对断言观测、留出下标完全相同，参考强度与冻结后最大差低于 0.000002。各行左图直接查实测表，中图单独估计照明，右图共用参考灯强。各行使用相同三灯重渲，不复用模拟灯值。
+
+| 材料 | 73 独立 → 固定，RMSE | 109 独立 → 固定，RMSE |
+|---|---:|---:|
+| 蓝金属漆 | 0.00783 → 0.01091 | 0.01043 → 0.01586 |
+| 红金属漆 | 7.92608 → 7.78309 | 9.42459 → 9.59039 |
+| 银金属漆 | 0.02440 → 0.02535 | 0.03264 → 0.03850 |
+| 镀铬钢 | 31.56988 → 29.14899 | 25.68483 → 25.04145 |
+
+**拒绝统一替换。** 两套灯的相对误差降到约 1.1% 与 1.2%。这两组灯分别在四种材料间共享，只计两次光照实验。8 个成对反射测试只改善 3 个。镀铬两次都改善但中心以外的条带状反射仍消失，红漆出现大块红晕。说明单独解决照明没有解决镜面和材质表达。不能外推到真实街区光场。重载权重后在 CPU 复算留出预测，最大相对二范数误差 0.000623 以内。
+
+DSH 页面会话编写冻结模块。协调代理在训练前修正调用，确保双方都从同一未缩放实测表注入模拟灯强，另做复算、成对审图。两机 18/18 完成，单作业 15–28 秒。无额外人工干预，跨模板待验证。
+
+```bash
+for seed in 73 109; do
+  for m in neoprene-rubber chrome-steel red-metallic-paint blue-metallic-paint silver-metallic-paint; do
+    python3 code/invert.py "$W/data/$m.npz" "$W/out/s$seed-$m" --seed "$seed" --steps 1600 --device cuda
+  done
+  python3 code/calibrator.py "$W/out/s$seed-neoprene-rubber/pred.npz" "$W/c$seed.npz"
+  for m in chrome-steel red-metallic-paint blue-metallic-paint silver-metallic-paint; do
+    python3 code/witness.py "$W/c$seed.npz" "$W/data/$m.npz" "$W/out/w$seed-$m" --seed "$seed" --steps 1600 --device cuda
+  done
+done
+python3 code/relight.py "$W" "$W/relight"
+```
