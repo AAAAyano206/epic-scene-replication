@@ -1,5 +1,7 @@
 # 实验索引
 
+**P1 · R43 实取三套扫描与 507 张照片 · 舱内与底盘缺项，P2 冻结**　[实测记录](2026-12-26-unify43/README.md) · [三车剖面](2026-12-26-unify43/proof/geometry.jpg)
+
 **P1 · R37–42 材质、逆向渲染与街区重建，166 张原图 · 同车整包未到位，六角未启动，P2 冻结**　[逐轮记录](2026-12-26-capture37/README.md) · [资产核查](2026-12-26-capture37/sources.md) · [实测材质](2026-12-26-capture37/proof/r37-b.jpg) · [反演对照](2026-12-26-capture37/proof/inverse.jpg) · [实拍与重建](2026-12-26-capture37/proof/r39.jpg) · [路面返工](2026-12-26-capture37/proof/r40.jpg) · [参考材质](2026-12-26-capture37/proof/witness-73.jpg) · [天空分层](2026-12-26-capture37/proof/sky-lane.jpg) · [滑动比较（本地打开）](2026-12-26-capture37/review.html) · [原图](2026-12-26-capture37/frames/) · [哈希](2026-12-26-capture37/inventory.json)
 
 **P1 · R36 · 四轮 139 张原图含 4 张复算，主组六角 0/6，未进 P2**　[研究记录](2026-12-25-optics33/README.md) · [六角原图对照](2026-12-25-optics33/proof/six.jpg) · [局部细节](2026-12-25-optics33/proof/evolution.jpg) · [生成清单](2026-12-25-optics33/inventory.json) · [拖动看变化（本地打开）](2026-12-25-optics33/review.html)

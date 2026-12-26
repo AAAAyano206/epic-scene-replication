@@ -1,0 +1,296 @@
+{
+  "schema": "r43-parts/1",
+  "status": "ok",
+  "car_dir_name": "2024_04_22_15_36_00",
+  "inputs": {
+    "info_json": {
+      "path": "info.json",
+      "bytes": 1747,
+      "sha256": "c73d7051ca9d9965b837984d9b473180f2dc5b4449acc99d318737b553b80442"
+    },
+    "mesh_obj": {
+      "path": "export_refined.obj",
+      "bytes": 7647306,
+      "sha256": "36096f72db2a80a09a09f657aa89322ae33a992dfc118505245b7d0d3776620c"
+    },
+    "frame_json": {
+      "path_pattern": "frame_*.json",
+      "count": 1142,
+      "bytes_total": 1180213,
+      "manifest_sha256": "8bf245673a1d839b41b84219c6aa2acdd717997d71e3e1a569966e129fbc2dba",
+      "manifest_definition": "sha256 of sorted '<filename>:<file sha256>\\n' lines"
+    },
+    "frame_rgb_files": {
+      "path_pattern": "frame_*.jpg",
+      "count": 212,
+      "bytes_total": 183685668,
+      "opened": false,
+      "used_for_geometry": false
+    }
+  },
+  "info_declared": {
+    "numImages": 1142,
+    "numFaces": 210522,
+    "numVertices": 127983,
+    "numFaces_orig": 37889,
+    "numVertices_orig": 113667,
+    "appVersionString": "2.1.3",
+    "captureMode": 1,
+    "captureResolution": -1
+  },
+  "mesh_parsed": {
+    "vertex_count": 114841,
+    "triangle_count": 221052,
+    "face_lines": 221052,
+    "invalid_face_references": 0,
+    "polygon_sizes": {
+      "3": 221052
+    },
+    "degenerate_or_invalid_triangles": 0,
+    "surface_area_m2": 60.64447594330919,
+    "world_bounds_min": [
+      -3.393,
+      -0.949,
+      -5.135
+    ],
+    "world_bounds_max": [
+      3.445,
+      0.949,
+      5.161
+    ],
+    "count_matches_info": {
+      "vertices": false,
+      "faces": false
+    }
+  },
+  "ground_plane": {
+    "fit": "y = a*x + b*z + c; lower-30% start, 5 passes of 0.08 m inliers",
+    "coefficients_a_b_c": [
+      0.0025117094486426413,
+      -0.0001161157768575606,
+      -0.8459177582735466
+    ],
+    "up_normal": [
+      -0.0025117015089567065,
+      0.9999968389313744,
+      0.00011611540980762144
+    ],
+    "inlier_tolerance_m": 0.08,
+    "inlier_vertex_count": 47335,
+    "inlier_rmse_m": 0.024776010306252188,
+    "ground_like_triangle_count": 85655,
+    "ground_like_area_m2": 26.321713183940602
+  },
+  "vehicle": {
+    "segmentation": "footprint seed vertices > 0.20 m above plane; largest 8-connected 0.05 m top-down component, filled; triangle centroids > 0.12 m inside footprint",
+    "selected_triangle_count": 89312,
+    "selected_area_m2": 21.80769460936859,
+    "excluded_triangle_count": 131740,
+    "excluded_area_m2": 38.83678133394061,
+    "footprint_seed_clearance_m": 0.2,
+    "surface_clearance_m": 0.12,
+    "axes_rows_local_x_y_z": [
+      [
+        0.670426107751288,
+        0.0015977606343898665,
+        0.7419745825878495
+      ],
+      [
+        0.7419720516306446,
+        0.0019414654809406936,
+        -0.6704280015861492
+      ],
+      [
+        -0.0025117015089567065,
+        0.9999968389313744,
+        0.00011611540980762144
+      ]
+    ],
+    "local_yaw_deg_mod_180": 47.89997339449706,
+    "origin_world_on_ground_plane": [
+      0.0027167192389775,
+      -0.8459481076142867,
+      0.3201369454513164
+    ],
+    "surface_bounds_local_m": {
+      "x": [
+        -2.355194328397562,
+        2.7178696768051185
+      ],
+      "y": [
+        -0.9957697972286318,
+        0.949592744811422
+      ],
+      "z": [
+        0.10271372698454535,
+        1.4580780831413949
+      ]
+    },
+    "approx_bbox_local_m": {
+      "x": [
+        -2.355194328397562,
+        2.7178696768051185
+      ],
+      "y": [
+        -0.9957697972286318,
+        0.949592744811422
+      ],
+      "z": [
+        0.0,
+        1.4580780831413949
+      ]
+    },
+    "dimensions_length_width_height_m": [
+      5.0730640052026805,
+      1.9453625420400538,
+      1.4580780831413949
+    ],
+    "note": "bounding box is above-ground scan geometry, not a metric label"
+  },
+  "coverage": {
+    "method": "vehicle silhouette extruded from ground (z=0) to per-column highest rasterised surface; top gaps borrow nearest height; covered means within one voxel (Chebyshev, 0.08 m) of a triangle sample",
+    "voxel_cell_m": 0.08,
+    "voxel_shape": [
+      64,
+      25,
+      19
+    ],
+    "barycentric_steps": 5,
+    "surface_voxels_total": 4549,
+    "zones_local_definition": {
+      "body": "whole filled above-ground vehicle envelope",
+      "cabin": "length 20..85 %, |width| <= 35 % of full width, height 30..95 %",
+      "chassis": "length 10..90 %, height 0..25 %"
+    },
+    "zones": {
+      "body": {
+        "envelope_voxels": 20948,
+        "envelope_volume_m3": 10.725376000000002,
+        "surface_voxels": 4549,
+        "surface_fraction": 0.21715676914263893,
+        "covered_voxels_1cell": 10730,
+        "coverage_1cell": 0.5122207370632041,
+        "covered_voxels_2cells": 14578,
+        "coverage_2cells": 0.6959136910444911,
+        "uncovered_voxels_1cell": 10218,
+        "hole_components": 7,
+        "hole_components_ge_min_voxels": 4,
+        "largest_hole_voxels": 10148,
+        "largest_hole_m3": 5.195776000000001
+      },
+      "cabin": {
+        "envelope_voxels": 6837,
+        "envelope_volume_m3": 3.5005440000000005,
+        "surface_voxels": 1179,
+        "surface_fraction": 0.17244405440982888,
+        "covered_voxels_1cell": 2814,
+        "coverage_1cell": 0.41158402808249234,
+        "covered_voxels_2cells": 4351,
+        "coverage_2cells": 0.63639022963288,
+        "uncovered_voxels_1cell": 4023,
+        "hole_components": 1,
+        "hole_components_ge_min_voxels": 1,
+        "largest_hole_voxels": 4023,
+        "largest_hole_m3": 2.0597760000000003
+      },
+      "chassis": {
+        "envelope_voxels": 6338,
+        "envelope_volume_m3": 3.2450560000000004,
+        "surface_voxels": 688,
+        "surface_fraction": 0.10855159356263806,
+        "covered_voxels_1cell": 2317,
+        "coverage_1cell": 0.3655727358788261,
+        "covered_voxels_2cells": 3358,
+        "coverage_2cells": 0.5298201325339223,
+        "uncovered_voxels_1cell": 4021,
+        "hole_components": 5,
+        "hole_components_ge_min_voxels": 4,
+        "largest_hole_voxels": 3960,
+        "largest_hole_m3": 2.0275200000000004
+      }
+    },
+    "hole_min_voxels": 8,
+    "hole_definition": "6-connected uncovered voxel components >= hole_min_voxels"
+  },
+  "cameras": {
+    "declared_photo_count_numImages": 1142,
+    "calibration_frame_json_count": 1142,
+    "frame_json_parsed": 1142,
+    "pose_valid": 1142,
+    "intrinsics_valid": 1142,
+    "projection_valid": 1142,
+    "calibrated_pose_and_intrinsics": 1142,
+    "invalid_pose": 0,
+    "invalid_intrinsics": 0,
+    "invalid_projection": 0,
+    "calibration_fraction_of_declared_photos": 1.0,
+    "rgb_frame_jpg_count": 212,
+    "frame_index_summary": {
+      "min": 0.0,
+      "max": 1141.0,
+      "unique": 1142,
+      "missing_in_range": 0
+    },
+    "pose_convention": "ARKit 4x4 row-major; camera centre = elements 3, 7, 11",
+    "camera_height_above_fitted_ground_m": {
+      "count": 1142,
+      "min": 1.2099026376669773,
+      "p05": 1.2527851159779635,
+      "p50": 1.4869137536913057,
+      "p95": 1.6688045908121942,
+      "max": 1.7009461767524003
+    },
+    "camera_world_y_m": {
+      "count": 1142,
+      "min": 0.36779871582984924,
+      "p05": 0.4062430620193481,
+      "p50": 0.6403665840625763,
+      "p95": 0.8159480571746827,
+      "max": 0.8583222031593323
+    },
+    "camera_horizontal_radius_m": {
+      "count": 1142,
+      "min": 1.4546471684642384,
+      "p05": 1.8668504182811043,
+      "p50": 3.556962976334544,
+      "p95": 4.177255460638682,
+      "max": 4.3147275726403205
+    },
+    "camera_elevation_from_half_height_deg": {
+      "count": 1142,
+      "min": 7.127630687720159,
+      "p05": 7.601215738010149,
+      "p50": 12.580789536277923,
+      "p95": 21.1978581180003,
+      "max": 30.0217095572657
+    },
+    "orbit": {
+      "center_world_xz": [
+        0.0027167192389775,
+        0.3201369454513164
+      ],
+      "azimuth_bin_deg": 10.0,
+      "azimuth_bin_count": 36,
+      "azimuth_occupied_bins": 36,
+      "azimuth_coverage_fraction": 1.0,
+      "azimuth_coverage_deg": 360.0,
+      "azimuth_max_empty_bin_run_deg": 0.0,
+      "max_gap_between_sorted_camera_azimuths_deg": 4.207613550557227,
+      "azimuth_definition": "atan2(z-center_z, x-center_x), mod 360"
+    }
+  },
+  "verification": {
+    "interior": "unverified",
+    "underbody": "unverified",
+    "chassis": "unverified",
+    "interior_geometry_proven": false,
+    "underbody_geometry_proven": false,
+    "reason": "voxel proximity to scan triangles is not semantic or occlusion evidence that interior/underbody parts were actually reconstructed"
+  },
+  "limitations": [
+    "No colour, texture, segmentation labels or outside data were used.",
+    "Ground and non-vehicle geometry are removed only by the stated height/footprint rule.",
+    "Coverage is a voxelisation proxy at 0.08 m and depends on cell size; it is not a metric completeness proof.",
+    "Interior, cabin contents and underbody are explicitly unverified, even where proxy coverage is nonzero."
+  ]
+}
