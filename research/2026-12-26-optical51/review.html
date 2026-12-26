@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>车身结构与光学审片 · P1 六角审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,3vw,44px) 36px;max-width:1480px;background:#111513;color:#e9eeec;font:15px/1.6 system-ui,sans-serif}
+header,.toolbar,.line{display:flex;align-items:center;gap:.9em;justify-content:space-between;flex-wrap:wrap}
+h1{margin:2px 0 3px;font-size:clamp(25px,3vw,39px);letter-spacing:-.04em}a{color:#acdbcb;text-underline-offset:.25em}small,p{margin:2px 0;color:#b4c3bd}small{letter-spacing:.09em}
+mark{background:#31291c;color:#ffd491;border-radius:22px;padding:6px 16px}main{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(265px,1fr);gap:24px;margin-top:22px}
+figure{margin:0}#scene{position:relative;aspect-ratio:16/9;background:#242b29;overflow:hidden;border-radius:6px}
+#scene img,#tick{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#over{clip-path:inset(0 45% 0 0)}
+#tick{border-left:2px solid #d2f9e6;pointer-events:none;width:0}label{color:#9bbaa9;display:flex;align-items:center;gap:.65em;font-size:13px}
+select,button{background:#1c2420;color:#e4eae6;padding:9px 12px;border:1px solid #39443f;border-radius:5px;font:inherit;max-width:100%;cursor:pointer}select{max-width:255px}button:hover,button[aria-pressed=true]{border-color:#abe2c6;color:#abe2c6}
+.toolbar{margin:0 0 12px;gap:8px;justify-content:flex-start}.line{margin:8px 0;gap:10px;font-size:13px}input{flex:1;min-width:80px;accent-color:#81dfaf}h2{font-size:17px;margin:0 0 10px}#angles{display:grid;grid-template-columns:1fr 1fr;gap:9px}#angles button{padding:0;overflow:hidden;text-align:left;line-height:2.2;font-size:13px}#angles img{width:100%;height:auto;display:block;aspect-ratio:2.06/1;object-fit:cover;object-position:50% 98%}#angles span{padding:0 10px}aside article{margin-top:18px;border-top:1px solid #34423a;padding-top:14px}
+section{margin-top:25px;padding-top:16px;border-top:1px solid #34423a}#six{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:15px}#six img{width:100%;display:block;border-radius:5px}#six a{font-size:13px;text-decoration:none}
+#scene b{position:absolute;top:10px;padding:5px 11px;border-radius:4px;background:#0b1210b8;font-size:13px}.left{left:10px}.right{right:10px}footer{margin-top:30px}
+@media(max-width:850px){main{display:block}aside{margin-top:20px}#angles{grid-template-columns:repeat(3,1fr)}#six{grid-template-columns:1fr 1fr}#angles span{padding:0 3px;font-size:11px}}@media(max-width:510px){label{width:100%}select{flex:1}#six{grid-template-columns:1fr}.toolbar{gap:6px}}
+</style>
+<header><div><small>双索　/　P1　 · 　R51 — R54</small><h1>车身结构与光学审片</h1><p>六个静态角度 · Camry 拆解网格 × Málaga 街景</p></div><mark>未通过　0 / 6</mark></header>
+<main><figure>
+<div class="toolbar"><label>实验<select id="type"><option value="car">整车与光照</option><option value="tyre">胎冠与载荷</option><option value="parts">结构诊断</option></select></label><label>左<select id="a"></select></label><label>右<select id="b"></select></label><button id="swap">左右互换</button></div>
+<div id="scene"><img id="under" alt="右侧版本"><img id="over" alt="左侧版本"><i id="tick"></i><b class="left" id="la"></b><b class="right" id="lb"></b></div>
+<div class="line"><a id="downloadA" target="_blank">左图原件</a><input id="pos" aria-label="对照分界" type="range" min="0" max="100" value="42"><a id="downloadB" target="_blank">右图原件</a></div>
+<p>拖动滑杆比较。左右方向键切换车身角度。上方切换实验。轮胎组第 3、6 张最容易看到胎面缺失与修正，整车组第 2、4 张适合看光照。</p>
+</figure><aside><h2>选择视角</h2><div id="angles"></div><article><h2 id="angle"></h2><p id="note"></p></article><article><h2>判断边界</h2><p>驾驶舱和车底取自同一辆车的工程网格。轮载来自同款另一辆车，车漆参考另一个采集对象。不同街段只作复验。</p></article></aside></main>
+<section><div class="line"><h2 id="group">右侧版本完整画幅</h2><a id="log">本组参数</a></div><div id="six"></div></section>
+<footer><p><a href="README.md">逐轮记录与素材署名</a>　·　<a href="proof/r51.jpg">工程网格拆件</a>　·　<a href="inventory.json">所有图像与校验值</a>　·　<a href="frames/">原图目录</a></p></footer>
+<script>
+const $=k=>document.getElementById(k);
+
+const studies={
+ car:{groups:{
+ 'r52-through':'R52 · 直通窗片','r52-glass':'R52 · 双界面玻璃','r52-paint':'R52 · 漆面分离','r52':'R52 · 外饰',
+ 'r53-partial-free':'R53 · 漏胎冠 / 空载','r53-partial':'R53 · 漏胎冠 / 轮载',
+ 'r53-free':'R53 · 完整胎 / 空载','r53':'R53 · 完整胎 / 轮载',
+ 'r54-base':'R54 · 外饰与透射','r54':'R54 · 场外光照','r54-lane':'R54 · 另一街段'},
+ titles:['正面　0°','前斜　45°','正侧　90°','后斜　135°','正后　180°','对侧　−90°'],
+ notes:['前灯内部、格栅开口与头枕可见性。','前轮上的高光是否与街道一致。留意镜壳和车门缝隙。','看窗内座椅、接地阴影和门板的倒影。','检查尾灯层次与后窗透射，比较不同环境光的影响。','车牌为占位件。尾灯和车尾纹理需与实物进一步核对。','检查右侧门板反射和两只轮组是否像同一个物体。'],start:['r52','r54']},
+ tyre:{groups:{'r53-zoom-free':'漏胎冠 / 空载','r53-zoom':'漏胎冠 / 轮载','r53-macro-free':'完整胎 / 空载','r53-macro':'完整胎 / 轮载'},
+ titles:['前轮全貌','前轮接地','前轮斜视','后轮全貌','后轮接地','后轮斜视'],
+ notes:['观察轮辋和侧壁相对位置。','用两组完整胎比较受载前后。','原版两个侧壁之间漏掉了胎冠。','左右车轴承担不同载荷。','比较接触带和轴心高度。','检查中间的缺口是否消失。'],start:['r53-zoom','r53-macro']},
+ parts:{groups:{'r51-initial':'初拍','r51':'重新取景'},titles:['前部','座舱分件','底盘','驾驶位','钢圈','尾部'],
+ notes:['同一工程网格。','诊断拆件和座椅位置。','复拍扩大了取景范围。','隐藏玻璃的诊断视角。','这里的胎冠不完整。','注意补充外饰前的结构缺口。'],start:['r51-initial','r51']}
+};
+const path=(g,k)=>'frames/'+g+'/0'+(k+1)+'.png';
+let index=1,groups,titles,notes;
+function selectStudy(){
+ const study=studies[$('type').value];
+ ({groups,titles,notes}=study);
+ index=$('type').value==='tyre'?2:1;
+ $('scene').style.aspectRatio=$('type').value==='parts'?'5/3':'16/9';
+ ['a','b'].forEach((id,i)=>{$(id).replaceChildren();for(const [k,t] of Object.entries(groups))$(id).add(new Option(t,k));$(id).value=study.start[i];$(id).onchange=update});
+ update()
+}
+$('type').onchange=selectStudy;
+function slider(){let v=$('pos').value;$('tick').style.left=v+'%';$('over').style.clipPath='inset(0 '+(100-v)+'% 0 0)'}
+function link(img,dl,key){$(img).src=$(dl).href=path(key,index)}
+function update(){
+const a=$('a').value,b=$('b').value;
+link('under','downloadB',b);link('over','downloadA',a);$('la').textContent=a.toUpperCase();$('lb').textContent=b.toUpperCase();
+$('angle').textContent=titles[index];$('note').textContent=notes[index];$('group').textContent=groups[b]+'　/　完整画幅';$('log').href='log/'+b+'.json';
+$('angles').replaceChildren();$('six').replaceChildren();
+titles.forEach((title,k)=>{const el=document.createElement('button');el.setAttribute('aria-pressed',k===index);el.innerHTML='<img alt="" src="'+path(b,k)+'"><span>'+title+'</span>';el.onclick=()=>{index=k;update()};$('angles').append(el);
+const go=document.createElement('a');go.href=path(b,k);go.target='_blank';go.innerHTML='<img alt="'+title+'" src="'+path(b,k)+'">'+title;$('six').append(go)});slider()}
+$('swap').onclick=()=>{const a=$('a').value;$('a').value=$('b').value;$('b').value=a;update()};
+$('pos').oninput=slider;
+window.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){index=(index+(e.key==='ArrowRight'?1:5))%6;update()}};selectStudy()
+</script></html>
