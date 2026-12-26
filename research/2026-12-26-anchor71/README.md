@@ -28,3 +28,28 @@ R71 的问题是同一辆实车、同一组相机，原尺寸训练照片比缩�
 ### 计算与复跑
 
 在 [R59 工作目录说明](../2026-12-26-observer59/README.md) 的同级建立本轮目录。保留 observer59/code、unify43 的训练照片与道路标定，链接 observer59/out 里的 carlo、data.pt、arcwide、lanewide 到本轮 out。将训练编号对应原图依序命名 raw/native/NNN.jpg。运行 `python code/common.py arc half` 和 `python code/common.py arc native`，直街用 lane。图像渲染为 800×600，留出预测为 640×480。Python 3.12、PyTorch 2.14.1+cu130、gsplat 1.5.3、OpenCV、NumPy、Pillow、SciPy，沿用 R59 固定种子 591 的模型，不训练新几何。无生图提示词、原片或视频。一次缺少上轮依赖，补齐后四项成功，弯街 18、20 秒，直街 24、26 秒。作业空闲卡预检查未通过的不计提交。代理目视复核，未获人工签收。
+
+## R72 · 把清晰表面投影接到 R70 的部件解码器
+
+[原绘制](proof/r72-base.jpg) · [较强回投](proof/r72-hard.jpg) · [限制色差的同次基准](proof/r72-pair.jpg) · [限制色差](proof/r72.jpg) · [直街强回投](proof/r72-hard-lane.jpg) · [直街限制色差](proof/r72-lane.jpg)
+
+训练使用 R70 的部件先验、傅里叶特征和调制网络，850 步、种子 1259。对 56 个训练机位进行邻视图颜色学习，权重网络 1450 步、种子 680。只在高斯前景覆盖超过 0.88 且漆面贡献超过 95% 的像素引入 R67 的平滑深度重投影。两组皆按通过遮挡的机位数和深度误差加权，第二组另外用双曲正切限制每通道的色差。轮组和窗部的锐度不会随之提高，这是这项保护的局限。两种实验使用同次训练的配对基准，不用旧图代测。
+
+|同车留出重建|颜色误差|梯度误差|轮组误差|玻璃误差|
+|---|---:|---:|---:|---:|
+|强回投基准|27.677|11.487|32.371|29.589|
+|强回投|29.443|13.691|32.371|29.589|
+|限制色差基准|27.675|11.485|32.367|29.589|
+|限制色差|28.457|12.697|32.367|29.589|
+
+**两种均未胜过基准。** 强回投改善门把手和车门轮廓，但正面车盖与后斜车身出现碎点。限制色差减轻碎点，玻璃和轮组仍糊。外观保护区的数值不退化，目测仍有重建痕迹。只控制颜色融合，未恢复内饰。
+
+### WorldMax 的实际调用
+
+本轮使用官方 [WorldMax 固定提交](https://github.com/jankinf/WorldMax/tree/f696d875d90ba75f68060e9cd6ad1e7dd1668b5f)。原版调度模块、页面渲染和测量在本地运行，未改上游代码。Python 3.12 虚拟环境安装 Playwright、Pillow、python-dotenv、httpx、PyYAML、filelock。安装 Chromium 或设置 WORLDMAX_CHROMIUM 指向已有可执行文件。将其 src 加到 PYTHONPATH。
+
+1. 运行 `python code/observe.py arc`。用真实标定、车身坐标、部件、深度和透明度提取稳定表面块，保存本地逐点索引与 [六视角实体快照](log/views-arc.json)。同一车共 2,581 个空间块，视角可见数分别为 267、449、424、446、258、447。训练端与调度端传递快照，不传照片。
+2. 运行 `python code/wmplan.py log/views-arc.json work-arc raw/plan-arc.json`，每个静态观察机位提供固定的网页实体快照。WorldMax 的 render.sample_entities 通过浏览器读取实体，schedule.plan 计算交集、权重、依赖和批次。缺少可见性时拒绝退回默认串行。复跑包也保存[弯街调度](log/plan-arc.json)与[直街调度](log/plan-lane.json)。网页只报告预先投影的静态可见性，官方调度器没有做三维光栅化。
+3. 运行 `python code/synthesis.py arc hard` 与 `python code/synthesis.py arc bounded`，街段 arc 依次替换为 lane。按照 levels 计算六张图，批次内部本轮逐个计算。R72 只评估不传递外观的分支，下一轮对比同一次作业产生的依赖传递分支。四个作业一次出多版，弯街 35、42 秒，直街 32、32 秒。两次实体测量 23、15 秒。时间不重复累计。
+
+DSH 页面会话完成实车资料核查、三维表面可见性、官方调度接入和独立反射模块。协调代理负责任务设计、代码整合、两机运行、核查和目视审片。未调用 WorldMax 的剧本、视频模型或云端大模型，P1 仍限静态。
